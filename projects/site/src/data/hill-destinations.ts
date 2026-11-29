@@ -14,6 +14,7 @@ import saptasajyaImage from '../../../../kb/research/destinations/saptasajya-ima
 import malayagiriImage from '../../../../kb/research/destinations/malayagiri-image.json';
 import gonasikaImage from '../../../../kb/research/destinations/gonasika-image.json';
 import devagiriImage from '../../../../kb/research/places/devagiri-image.json';
+import sikharchandiImage from '../../../../kb/research/places/sikharchandi-image.json';
 import gupteswarImage from '../../../../kb/research/places/gupteswar-image.json';
 import mahavinayakImage from '../../../../kb/research/places/mahavinayak-image.json';
 import olasuniImage from '../../../../kb/research/places/olasuni-image.json';
@@ -231,4 +232,14 @@ export const gupteswarGuide = {
  aliases: [],
 };
 
-export const hillDestinationGuides = [deomaliGuide,daringbadiGuide,putsilGuide,mandasaruGuide,mahendragiriGuide,taptapaniGuide,jirangChandragiriGuide,panchalingeswarGuide,kapilashGuide,gandhamardanGuide,belgharTumudibandhaGuide,kalingaGhatiGuide,tensaGuide,saptasajyaGuide,malayagiriGuide,gonasikaGuide,baruneiGuide,olasuniGuide,mahavinayakGuide,devagiriGuide,gupteswarGuide].filter(guide => allowsPage(guide.href));
+export const sikharchandiGuide = {
+ title: 'Sikharchandi',
+ odia: '',
+ summary: 'A hill shrine and its vegetation at Bhubaneswar’s edge.',
+ href: '/destinations/sikharchandi/',
+ photo: sikharchandiImage,
+ regions: ['Khordha'],
+ aliases: [],
+};
+
+export const hillDestinationGuides = [deomaliGuide,daringbadiGuide,putsilGuide,mandasaruGuide,mahendragiriGuide,taptapaniGuide,jirangChandragiriGuide,panchalingeswarGuide,kapilashGuide,gandhamardanGuide,belgharTumudibandhaGuide,kalingaGhatiGuide,tensaGuide,saptasajyaGuide,malayagiriGuide,gonasikaGuide,baruneiGuide,olasuniGuide,mahavinayakGuide,devagiriGuide,gupteswarGuide,sikharchandiGuide].filter(guide => allowsPage(guide.href));

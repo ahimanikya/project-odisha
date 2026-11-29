@@ -1,0 +1,154 @@
+{
+  "status": "in_progress",
+  "article_id": "POD-EDIT-SIKHARCHANDI-20261128",
+  "route": "/destinations/sikharchandi/",
+  "owner": "Disha",
+  "started_on": "2026-11-28",
+  "authorization": "POD-DEC-2026112891",
+  "authorization_quote": "Once the other chat returns the slot, continue with the next uncovered hill destination—research, review and publish it with a high-quality credited image in the article and preview.",
+  "work_id": "POD-WORK-2026112891",
+  "programme_credit": 0,
+  "scope_released": false,
+  "input_head": "7ff68b48e3b7a4552f04ff665b7ddf3d0e186831",
+  "prior_handoff": {
+    "record": "records/chakulia-panda-publication-20261127.json",
+    "receipt_pr": 915,
+    "receipt_merge": "7ff68b48e3b7a4552f04ff665b7ddf3d0e186831",
+    "required_ci": 46063833327,
+    "result": "SUCCESS",
+    "explicit_return_received": true
+  },
+  "reuse_before_research": {
+    "queries": [
+      "query_research.py Sikharchandi --json",
+      "rg Sikharchandi/Shikharchandi/Sikharachandi in KB and public source"
+    ],
+    "finding": "No dedicated narrative or alias match in the scoped map and corpus. Hill/shrine, not classified as a hill station. Dumuriput screened but not selected.",
+    "pointers": [
+      "research/methods/research-map.md",
+      "research/methods/trip-planning-content.md",
+      "research/references/data/research-queue.json:RES-013",
+      "research/references/data/research-queue.json:RES-023"
+    ]
+  },
+  "assignments": {
+    "Anvesha": {
+      "scope": [
+        "outputs/sikharchandi-publication-2026-11-28/research",
+        "kb/research/places/sikharchandi-article.md"
+      ],
+      "task": "Independent bounded source research and original draft; no shared or site edits.",
+      "status": "completed"
+    },
+    "Samanta": {
+      "scope": [
+        "outputs/sikharchandi-publication-2026-11-28/media",
+        "outputs/sikharchandi-publication-2026-11-28/capacity",
+        "outputs/sikharchandi-publication-2026-11-28/implementation",
+        "kb/media/sikharchandi/",
+        "kb/research/places/sikharchandi-image.json",
+        "projects/site/src/pages/destinations/sikharchandi.astro",
+        "projects/site/src/data/hill-destinations.ts",
+        "projects/site/public/images/destinations/sikharchandi-temple-hemant-sahu-raj.webp",
+        "projects/site required route/edition/discovery registrations and directly affected count expectations only",
+        "projects/site/tools/optimize-publication-jpeg.mjs: Abhisarika quality only",
+        "projects/site/tests/publication-jpeg.test.mjs: directly dependent assertion only",
+        "outputs/sikharchandi-publication-2026-11-28/verify-local.py"
+      ],
+      "task": "Photograph/capacity preparation, scoped website integration and corrected local/live evidence helpers completed. Frozen inputs preserved.",
+      "status": "completed"
+    },
+    "Drishti": {
+      "scope": [
+        "outputs/sikharchandi-publication-2026-11-28/review"
+      ],
+      "task": "Separate source/media/candidate/rendered/delivery review when assigned; no shared files or publishing.",
+      "status": "exact_commit_review_pending"
+    }
+  },
+  "foreign_ownership": {
+    "current_task": {
+      "kind": "article_receipt",
+      "owner": "Disha",
+      "status": "receipt_integration",
+      "article_id": "POD-EDIT-133",
+      "handoff": "records/kala-bhoomi-editorial-2026-11-11.json",
+      "scope_released": false
+    },
+    "handoff_home": "records/kala-bhoomi-editorial-2026-11-11.json",
+    "current_preparation": {
+      "id": "POD-EDIT-CHAKULIA-PANDA-20261127",
+      "owner": "Disha",
+      "phase": "preparation",
+      "handoff": "records/antaranga-after-devagiri-preparation-20261127.json",
+      "scope_released": true,
+      "status": "prepared_reviewed",
+      "topic": "Chakulia Panda: Verse at the Doorstep",
+      "release_condition": "Effective after separately reviewed local preparation commit and explicit return to coordinating hill chat."
+    }
+  },
+  "protected_preparation": {
+    "manifest": "outputs/sikharchandi-publication-2026-11-28/protected-preparation.json",
+    "count": 141,
+    "checked_exact": true
+  },
+  "capacity": {
+    "last_combined_receipt_bytes": 999965773,
+    "files": 3818,
+    "remaining_bytes": 34227,
+    "status": "One reviewed Abhisarika q88 delivery change and selected800px photo integrated. Actual local package passed999096168bytes3822files; hosted Linux measurement remains pending.",
+    "proposal": "outputs/sikharchandi-publication-2026-11-28/capacity/proposal.json",
+    "selected_photo_projection": "outputs/sikharchandi-publication-2026-11-28/media/800-payload-projection.json",
+    "review": "outputs/sikharchandi-publication-2026-11-28/review/media-capacity-review.json",
+    "projected_headroom_before_HTML": 73156,
+    "local_payload_evidence": "outputs/sikharchandi-publication-2026-11-28/release/local-payload.json"
+  },
+  "next_action": "Commit exact reviewed candidate, obtain separate exact-commit review and required hosted checks, then publish and freshly verify delivery. Slot remains held through actual final receipt merge.",
+  "research": {
+    "manuscript": "research/places/sikharchandi-article.md",
+    "source_dossier": "outputs/sikharchandi-publication-2026-11-28/research/source-manifest.json",
+    "coverage_audit": "outputs/sikharchandi-publication-2026-11-28/research/coverage-audit.json",
+    "allocation": "outputs/sikharchandi-publication-2026-11-28/research/draft-source-allocation.json",
+    "independent_source_review": "outputs/sikharchandi-publication-2026-11-28/review/source-review.json"
+  },
+  "image": {
+    "provenance": "research/places/sikharchandi-image.json",
+    "selected": "outputs/sikharchandi-publication-2026-11-28/media/sikharchandi-temple-800.webp",
+    "review": "outputs/sikharchandi-publication-2026-11-28/review/media-capacity-review.json",
+    "status": "separately_reviewed"
+  },
+  "implementation": {
+    "report": "outputs/sikharchandi-publication-2026-11-28/implementation/report.json",
+    "review": "outputs/sikharchandi-publication-2026-11-28/review/implementation-review.json",
+    "status": "static_pass",
+    "limits": "Static review passed; its then-pending helper corrections are resolved by helper-review.json and actual468-check local verification. Root rendered review completed; separate final integrated review and hosted/live checks remain.",
+    "helper_review": "outputs/sikharchandi-publication-2026-11-28/review/helper-review.json"
+  },
+  "local_validation": {
+    "stages": 13,
+    "full_tests": 853,
+    "coast_tests": 605,
+    "page_checks": 5700,
+    "artifact_checks": 468,
+    "package_bytes": 999096168,
+    "package_files": 3822,
+    "results": "outputs/sikharchandi-publication-2026-11-28/build-results.json",
+    "artifact": "outputs/sikharchandi-publication-2026-11-28/local-verification.json",
+    "payload": "outputs/sikharchandi-publication-2026-11-28/release/local-payload.json",
+    "browser": "outputs/sikharchandi-publication-2026-11-28/browser-local.json",
+    "independent_final_review": {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/final-review.json",
+      "sha256": "623558cffffb84616b3bc8cf5e0a6ead8074f9e6b3ea0abe9cb31065131fef41",
+      "status": "pass",
+      "scope": "Reviewed local checkpoint; this final record integration receives separate exact-commit review."
+    },
+    "hosted_linux_capacity": "pending"
+  },
+  "next_reservation": {
+    "chat": "01a1fb2f-f551-7330-b96b-507aaed53178",
+    "scope": "One independently researched Antaranga Kalinga website/social lead, original article with credited image, preparation only.",
+    "effective_after": "Sikharchandi actual reviewed publication receipt merge and explicit completed handoff.",
+    "basis": "Other chat relayed its direct human instruction under standing coordination permission; no publication inferred."
+  },
+  "review_id": "POD-REV-2026112891"
+}

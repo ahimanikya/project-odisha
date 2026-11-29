@@ -1,0 +1,61 @@
+{
+  "result": "pass_corrected_helper_design_and_bounded_probes",
+  "reviewer": "Drishti, separate AI reviewer",
+  "time_utc": "2026-11-27T21:29:44.763573+00:00",
+  "helper_sha256": "8a13a0d435f8398bc0c63a6aa8eeb4a950a76ec191b75f3ce4c509566177632a",
+  "scope": "Static review and pure parser probes; no network or live execution.",
+  "required_correction": {
+    "finding": "The helper requires matching successful deployment and merged PR JSON but does not prove that the supplied merge commit contains the reviewed source tree. Local frozen source hashes alone do not bind the supplied successful remote release.",
+    "remedy": "Before network work, resolve the expected merge Git object and verify its committed contract and all frozen source hashes against reviewed bytes. Retain an explicit requirement for root to independently authenticate fresh GitHub evidence.",
+    "reported_to": [
+      "Disha",
+      "Samanta"
+    ]
+  },
+  "accepted_design": [
+    "Five explicit same-origin routes: Sikharchandi, Hills, Destinations, Explore and Ashta Nayika. No obsolete Chakulia exclusion.",
+    "Local PASS, complete same-source stage sequence, original identity and exact local image bytes are prerequisites.",
+    "Selected base and two responsive variants are scheduled from actual markup. Painting base and any actual variants/additional article images are paired; unrelated related-card images are explicitly outside decode scope and their URL changes retained.",
+    "Fresh timestamped captures retain HTML, images, bounded HTTP metadata, raw page/fragment differences, parsed text-node and ordered-link comparisons. No responsive or analytics normalization is silently accepted.",
+    "Sharp decodes actual paired bytes, checks geometry and reports pixel differences and EXIF/ICC/IPTC/XMP hashes. Differences produce REVIEW_DIFFERENCES; no perceptual equality or encoding cause is inferred.",
+    "Source-specific captions, rights, six reference markers/four notes/six returns, card identity and credits are checked against actual markup.",
+    "HTTP header capture uses a small allowlist excluding cookies; same-origin path validation rejects absolute URLs, traversal, query and fragment paths. Requests have bounded response sizes."
+  ],
+  "independent_probes": {
+    "syntax": "pass",
+    "positive_cases": 2,
+    "negative_cases_rejected": 7,
+    "cases": "Valid relative path/srcset; rejected absolute or scheme-relative URL, traversal, query, fragment, repeated widths and non-width descriptor.",
+    "network": false,
+    "main": false
+  },
+  "notes_file": "Requested implementation/live-helper-review.md was absent at review; actual helper was inspected directly.",
+  "limits": [
+    "The helper cannot establish live deployment authenticity from supplied JSON alone; independent fresh release evidence remains necessary.",
+    "Full-page differences outside scoped cards/articles require classification, not automatic acceptance. Related-image differences may need additional bounded independent inspection.",
+    "Visual review and actual execution remain pending."
+  ],
+  "followup": "Samanta has been asked to implement the bounded pre-network tree binding; re-review final hash before execution.",
+  "initial_result": "correction_required_before_live_execution",
+  "correction_followup": {
+    "time_utc": "2026-11-29T09:21:54.563633+00:00",
+    "helper_sha256": "feb57e2367470233e13e9a763760019da8effccb6a2e89ac00a05f07014a6d1b",
+    "notes_path": "outputs/sikharchandi-publication-2026-11-28/implementation/live-helper-review.md",
+    "notes_sha256": "546498329689fab1381a329c83fce8d4a8558e5cf94c74568f8f89dea4e615d3",
+    "finding_closed": "Expected full commit is resolved without replacement objects; exact committed regular-file contract and each frozen source SHA are checked before HTTP. Report includes tree/blob hashes and explicitly leaves remote evidence authentication to root.",
+    "independent_probes": {
+      "syntax": "pass",
+      "positive": "Existing HEAD/AGENTS.md regular commit/blob proof accepted.",
+      "negative_rejected": 4,
+      "negative_cases": [
+        "wrong frozen source hash",
+        "parent path traversal",
+        "as-yet uncommitted release contract",
+        "missing source file"
+      ],
+      "network_execution": false,
+      "main_execution": false
+    },
+    "remaining_limits": "Actual deployment evidence, committed release contract and completed local artifacts still must pass at execution. No live or publication claim."
+  }
+}

@@ -181,7 +181,14 @@ test('Abhisarika delivery retains the complete painting, museum credit and sourc
  await mkdir(path.dirname(path.join(dir,page)),{recursive:true});await writeFile(path.join(dir,page),html);
  const result=await optimizePublicationJPEGs(pathToFileURL(dir+'/'));
  assert.equal(result.files.length,1);assert.equal(result.files[0].status,'resized-and-compressed');assert.ok(result.saved_bytes>1000000);
- const actual=await sharp(await readFile(path.join(dir,asset))).metadata(),original=await sharp(source).metadata();
+ const delivered=await readFile(path.join(dir,asset));
+ assert.deepEqual(result.files[0].settings,{maximum_dimension:2048,quality:88,chromaSubsampling:'4:4:4',mozjpeg:true,preserve_metadata:true});
+ const priorDelivery=await sharp(source).resize({width:2048,height:2048,fit:'inside',withoutEnlargement:true}).keepMetadata().jpeg({quality:95,chromaSubsampling:'4:4:4',mozjpeg:true}).toBuffer();
+ assert.ok(priorDelivery.length-delivered.length>450000,'Reviewed quality change must recover meaningful capacity without reducing geometry');
+ const actual=await sharp(delivered).metadata(),original=await sharp(source).metadata();
+ const priorMetadata=await sharp(priorDelivery).metadata();
+ assert.deepEqual(actual.exif,priorMetadata.exif);
+ assert.deepEqual(actual.xmp,priorMetadata.xmp);
  assert.equal(actual.width,1488);assert.equal(actual.height,2048);assert.equal(actual.orientation??1,original.orientation??1);
  for(const field of ['icc','iptc','xmp'])assert.deepEqual(actual[field],original[field]);
  assert.equal(await readFile(path.join(dir,page),'utf8'),html.replace('public domain.','public domain. Full frame, resized and compressed for web delivery.').replace('property="og:image:width" content="2907"','property="og:image:width" content="1488"').replace('property="og:image:height" content="4000"','property="og:image:height" content="2048"'));

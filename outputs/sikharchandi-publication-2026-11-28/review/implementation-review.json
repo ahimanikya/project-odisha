@@ -1,0 +1,91 @@
+{
+  "result": "pass_static_implementation_with_helper_followup_pending",
+  "reviewer": "Drishti, separate AI reviewer",
+  "time_utc": "2026-11-27T21:21:12.705520+00:00",
+  "scope": "Actual source, media wiring, edition registration, bounded optimizer/test change and preliminary helper audit. Source may enter the build; no rendered, package, hosted or live approval.",
+  "base_commit": "7ff68b48e3b7a4552f04ff665b7ddf3d0e186831",
+  "manuscript_sha256": "b78bbfdf69d5941b309dfa9ecc5d11d8d84734db944d06665a5208f3417ad9c6",
+  "contract": {
+    "path": "outputs/sikharchandi-publication-2026-11-28/reviewed-article-contract.json",
+    "sha256": "96df7f3714bd079112050b53796fe65937d90e275cceb1cc3b25b314106f6017",
+    "inputs": 23,
+    "mismatches": [],
+    "paragraphs": 5,
+    "source_urls": 4
+  },
+  "reviewed_source_hashes": {
+    "kb/reference/public-website-routes.json": "da70e0bb1e8285435ab0ad239665781ab65ec399413d40be476ee9f276c43229",
+    "kb/research/places/sikharchandi-article.md": "b78bbfdf69d5941b309dfa9ecc5d11d8d84734db944d06665a5208f3417ad9c6",
+    "kb/research/places/sikharchandi-image.json": "df7e578f5bfc9ba0c28911d84b6d2d3b83ee200cd3df3d8afa9e98aca531b9f4",
+    "projects/odia-dhaga/pdf-delivery.json": "54729ef67725de7f864551624bdbcda4b0da604be0d17d76ad3483ed8d1eb068",
+    "projects/site/editions/coast.json": "0304e48e64060a1be6fa88c651a302135fdf7917eb9e6f5bf305dfea2ae79604",
+    "projects/site/editions/responsive-images.json": "0f05d31dc8d23295c17b3214c75a72a234e8b19a74ab7a325cd54a2487270638",
+    "projects/site/editions/search-candidate.json": "74259f86936519c591e9caea0961793f91efaf689ab695b8c3e3d6c8043fc9c6",
+    "projects/site/public/images/destinations/sikharchandi-temple-hemant-sahu-raj.webp": "997bb882c8184a8cac4d92d610671ab059af065c21a0ede5d866df1aab5516e6",
+    "projects/site/src/components/DestinationCards.astro": "3956f2a8e87e1ccbf1c703583f9eddbe82a4f3f9e1d1e7be3e7cde268dc7ebb9",
+    "projects/site/src/data/hill-destinations.ts": "be0f259a8471742d60f8c9c1518798380a43f80f9fa5aa1b730bfcc12f71c77c",
+    "projects/site/src/pages/destinations/hills.astro": "959c2567da4caa442910d5fc1bf20280002dc04e47ccd77c543a73430939d85b",
+    "projects/site/src/pages/destinations/index.astro": "ad694b40cf402acd7c19d583d43b805578b3776a034448769c14669740222988",
+    "projects/site/src/pages/destinations/sikharchandi.astro": "6212b3e66638e5e67f5d044dcfbd83f61691920c1cdc8b1c16306913bca8c4fe",
+    "projects/site/src/pages/explore.astro": "0912a03ca95d0771a3039c2f9a783298bce0aa96d45c30893bee482e87aa2c92",
+    "projects/site/tests-coast/discovery-flow.test.mjs": "ac3bc9e00266b67545a274ee5c38b78393457e0b124867c9ef3fdb254b2940b4",
+    "projects/site/tests-coast/edition.test.mjs": "f910f3123103b4164b989f89f0ece1e65ba944fa34582b4a2ac177dd24d9e6bc",
+    "projects/site/tests/build.test.mjs": "bd2b44e0d212c23813121952943b5f40c7ae17b3b8ab4883a7880aae4f896b55",
+    "projects/site/tests/publication-jpeg.test.mjs": "7d79dea0f8bde38fdca0caeda6ee001dfa6e8dcbdae97b85fad5e23893568648",
+    "projects/site/tools/build-publication.mjs": "6433899cd39cf420e19556b5819e33194ef5b69e5c48a66ae3e879eeb3e8c48b",
+    "projects/site/tools/nimuhi-footnote-heading.mjs": "37be39eaef44c5b9bb78b4c1a8332c1fb1a99be46922b8f716221ef7604320c4",
+    "projects/site/tools/optimize-publication-jpeg.mjs": "9afb479d844dec0376f2d76e24a0c90f41e7bcfff16790e34ab09dc9742a5049",
+    "projects/site/tools/prepare-search-review.mjs": "a13da9fa3cf2947539bb161d9588ed49d172bf3b382855f0c49f9eda18636281",
+    "projects/site/tools/storage-copy.mjs": "a3d42748f64451ce10f8e59d03e28e942883cff2506df4cb3dfa093c063db4dd"
+  },
+  "source_budget": {
+    "heritage": 170,
+    "committee": 140,
+    "botany": 145,
+    "visit": 112,
+    "finding": "Exact title, description, preview, guide name and Khordha fields match the reviewed allocation. Wrapper adds no new source-derived claims; related descriptions reuse existing articles. Caption remains nine words."
+  },
+  "implementation_findings": [
+    "The Astro wrapper imports the exact corrected Markdown and image JSON, supplies one h1/byline, native Markdown notes, two existing destination reading links and the hill collection. The central Shell retains the existing disclosure and sharing pattern.",
+    "The hero uses ResponsiveImage, intrinsic 800×1067 geometry, eager/high loading priority, auto height and a maximum width of 30rem; no object-fit crop or global CSS change was added. Actual layout remains to inspect.",
+    "One guide entry feeds Hills, Destinations and Explore with the same image and summary. Existing linked credit disclosures receive creator, licence, source and changes. No new aliases. Actual portrait preview crops remain a visual gate.",
+    "Only the existing Abhisarika quality token changes from 95 to 88. Maximum dimension, metadata handling, source URL, disclosure and other optimizer entries remain byte-equivalent to the baseline.",
+    "The actual-source regression checks unchanged geometry, metadata against the old derivative, original XMP, exact page transformation and meaningful incremental savings. Samanta reports 11 passing tests; this reviewer inspected the test but did not rerun it.",
+    "Coastal/portable routes, responsive source and search hold each add exactly the intended entry. Fixed full-page addend increases 216 to 217; three coastal discovery assertions increase 189 to 190. Actual emitted counts remain build gates."
+  ],
+  "preservation": {
+    "protected_files": 141,
+    "mismatches": [],
+    "foreign_fields": [
+      "current_task",
+      "handoff_home",
+      "current_preparation"
+    ],
+    "foreign_mismatches": [],
+    "implementation_manifest_mismatches": []
+  },
+  "helper_review": {
+    "run_checks_sha256": "a95dddcbfb3796139d2edf67f230e2f4b57fa1ab458a06bee3d9290647a31877",
+    "verify_local_sha256_at_initial_review": "e421ac5888ad1ae81f5f2c19e31231edd5303a5ef3525d5214029965d7ea8804",
+    "syntax_parse": "pass",
+    "runner": "Thirteen explicit existing commands; stops on failure; frozen hashes and pinned PDF are checked before and after every stage. Resume requires an exact successful prefix with matching source hashes. No execution claimed.",
+    "contract": "Now exists and binds current 23 inputs, selected 800-pixel photo, five paragraphs and four URLs. Historical 900-pixel proposal projection is explicitly separated from selected 800-pixel projection; no projected capacity is a final limit pass.",
+    "necessary_followup": [
+      "Decode actual base and responsive bytes and validate dimensions; compare hero and Explore srcsets while preserving plain-image hub expectations.",
+      "Scope preview attribution checks to the matching credit item, and assert exact card title/summary/image attributes.",
+      "Check internal original/media exclusion using aggregate size/hash matching, including renamed copies, rather than filename alone.",
+      "Validate affected Ashta article/figure continuity with only documented optimizer transformations, preserving other images and exact credit.",
+      "Verify pinned PDF in actual editions as well as the runner input."
+    ],
+    "coordination": "These findings were sent directly to root and Samanta. Samanta is assigned verifier-only remediation; acceptance requires separate inspection of its final bytes and actual execution."
+  },
+  "guidance": "Read the available HTML image/figure and resource-priority guidance retained in OUT/web-guidance.md. Existing semantic and responsive patterns were reviewed; no new CLI execution or implementation by this reviewer.",
+  "remaining_gates": [
+    "Corrected helper review and successful actual execution",
+    "Desktop/mobile article, portrait crop, credits, notes and incoming card review",
+    "Strict actual local and Linux package limits",
+    "Exact committed candidate, required CI, deployment and independent live verification"
+  ],
+  "human_review_claimed": false,
+  "required_public_source_changes": []
+}

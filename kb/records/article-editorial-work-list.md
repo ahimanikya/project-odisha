@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1438. blocked: 1, completed: 283, excluded: 873, queued: 281.
+Route inventory: 1439. blocked: 1, completed: 283, excluded: 873, in_progress: 1, queued: 281.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1462,3 +1462,4 @@ Route inventory: 1438. blocked: 1, completed: 283, excluded: 873, queued: 281.
 | POD-EDIT-CHAKULIA-PANDA-20261127 | [Chakulia Panda: Verse at the Doorstep](https://projectodisha.org/sounds-of-odisha/chakulia-panda/) | completed | Authorized new original performance article with credited photograph and three incoming previews; zero programme credit. |
 | POD-EDIT-BAHUDA-YATRA | [Bahuda Yatra: What the Deities Eat on the Way Home](https://projectodisha.org/stories/bahuda-yatra/) | queued | article |
 | POD-EDIT-MANIKAPATNA-ANCHOR-20261127 | [What a stone anchor at Manikapatna tells us about Odisha and Gujarat](https://projectodisha.org/knowledge/manikapatna-anchor/) | queued | article |
+| POD-EDIT-SIKHARCHANDI-20261128 | [Sikharchandi: A Hill Shrine at the City’s Edge](https://projectodisha.org/destinations/sikharchandi/) | in_progress | One original hill-and-shrine destination article with credited photograph and previews; zero programme credit. |

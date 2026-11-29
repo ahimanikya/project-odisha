@@ -1,0 +1,89 @@
+{
+  "status": "implementation_frozen_for_independent_review_and_root_build",
+  "source_files": {
+    "projects/site/src/pages/destinations/sikharchandi.astro": "6212b3e66638e5e67f5d044dcfbd83f61691920c1cdc8b1c16306913bca8c4fe",
+    "projects/site/src/data/hill-destinations.ts": "be0f259a8471742d60f8c9c1518798380a43f80f9fa5aa1b730bfcc12f71c77c",
+    "projects/site/editions/coast.json": "0304e48e64060a1be6fa88c651a302135fdf7917eb9e6f5bf305dfea2ae79604",
+    "projects/site/editions/search-candidate.json": "74259f86936519c591e9caea0961793f91efaf689ab695b8c3e3d6c8043fc9c6",
+    "projects/site/editions/responsive-images.json": "0f05d31dc8d23295c17b3214c75a72a234e8b19a74ab7a325cd54a2487270638",
+    "projects/site/tools/nimuhi-footnote-heading.mjs": "37be39eaef44c5b9bb78b4c1a8332c1fb1a99be46922b8f716221ef7604320c4",
+    "projects/site/tests/build.test.mjs": "bd2b44e0d212c23813121952943b5f40c7ae17b3b8ab4883a7880aae4f896b55",
+    "projects/site/tests-coast/edition.test.mjs": "f910f3123103b4164b989f89f0ece1e65ba944fa34582b4a2ac177dd24d9e6bc",
+    "projects/site/tests-coast/discovery-flow.test.mjs": "ac3bc9e00266b67545a274ee5c38b78393457e0b124867c9ef3fdb254b2940b4",
+    "projects/site/tools/optimize-publication-jpeg.mjs": "9afb479d844dec0376f2d76e24a0c90f41e7bcfff16790e34ab09dc9742a5049",
+    "projects/site/tests/publication-jpeg.test.mjs": "7d79dea0f8bde38fdca0caeda6ee001dfa6e8dcbdae97b85fad5e23893568648",
+    "projects/site/public/images/destinations/sikharchandi-temple-hemant-sahu-raj.webp": "997bb882c8184a8cac4d92d610671ab059af065c21a0ede5d866df1aab5516e6",
+    "kb/research/places/sikharchandi-image.json": "df7e578f5bfc9ba0c28911d84b6d2d3b83ee200cd3df3d8afa9e98aca531b9f4"
+  },
+  "manuscript": {
+    "path": "kb/research/places/sikharchandi-article.md",
+    "sha256": "b78bbfdf69d5941b309dfa9ecc5d11d8d84734db944d06665a5208f3417ad9c6",
+    "changed_by_Samanta": false,
+    "native_notes": 4,
+    "references_and_returns_expected": 6
+  },
+  "public_prose": {
+    "title": "Sikharchandi: A Hill Shrine at the City’s Edge",
+    "description": "Sikharchandi’s hilltop goddess, botanical records and changing landscape near Patia in Bhubaneswar.",
+    "preview_summary": "A hill shrine and its vegetation at Bhubaneswar’s edge.",
+    "eyebrow_and_region": "Khordha",
+    "aliases": [],
+    "image_caption": "The shaded courtyard at Sikharchandi temple, photographed in 2018.",
+    "image_alt": "A yellow lion figure beside steps beneath trees in the Sikharchandi temple courtyard.",
+    "image_changes": "Resized and converted to WebP; full frame in the article. Preview crops may differ. Derivative under the same licence.",
+    "related": "Barunei and Gupteswar reuse their existing titles/summaries/images; no new source-derived claims. Further reading uses existing general hill-collection wording.",
+    "budgets": "Manuscript and its exact metadata unchanged. Source-family review owned by Anvesha/Drishti; new Commons-derived image fields remain separate. No new source facts added in wrapper."
+  },
+  "integration": {
+    "route": "/destinations/sikharchandi/",
+    "full_fixed_addend": "216→217",
+    "coastal_discovery_addend": "189→190 in three existing assertions",
+    "coast_and_search_routes": "1424→1425",
+    "responsive_sources": "138→139",
+    "hero": "Full 800×1067 frame; width min(100%,30rem), auto height, eager/high priority, intrinsic geometry. Existing ResponsiveImage supplies actual content-addressed variants at build time.",
+    "preview": "Existing hill guide feeds Hills, Destinations and Explore. Same photograph and linked credits. Default crop remains unchanged; actual mobile/desktop crop inspection pending.",
+    "share": "Same selected image;800×1067.",
+    "portable_route_inventory": "Root owns kb/reference/public-website-routes.json; not edited here."
+  },
+  "capacity": {
+    "review": "outputs/sikharchandi-publication-2026-11-28/review/media-capacity-review.json",
+    "review_sha256": "5d1c401bc2fb3d34be2b7c3d80b80d54ab621383c5d5c2bd5fe1af6a65bc6f7f",
+    "change": "Only existing Abhisarika override quality95→88; unchanged max2048,4:4:4,mozjpeg,metadata/credit/share guards and other ten entries.",
+    "candidate_sha256": "767576afd531d03ef3a09534c86df3b0babb4b9dcfd4fdde875a922443661678",
+    "measured_saving": 534701,
+    "projected_image_payload": 495772,
+    "margin_before_HTML": 73156,
+    "actual_package_gate": "Pending root full/coastal/publication and Linux hosted builds."
+  },
+  "checks": {
+    "publication_jpeg": "11 tests passed,0 failed; updated actual-source Abhisarika regression requires >450000 incremental saving at unchanged geometry, preserves original/XMP/current technical EXIF/credit/share guards.",
+    "syntax": "Astro7 installed compiler-rs parse+transform pass; hill data node syntax pass; JSON unique route/source arrays pass. First compiler probe used absent prior @astrojs/compiler package and failed; corrected to installed @astrojs/compiler-rs without dependency changes.",
+    "git_diff_check": "pass",
+    "protected_preparation": {
+      "count": 141,
+      "mismatches": []
+    },
+    "public_asset_hash": "Exact selected derivative; verified APFS clone with one cloned file and zero full copies."
+  },
+  "export_boundary": {
+    "static_verified": "Reading room enumerates pending-reading-room manifest, where neither new Sikharchandi internal files nor Kaincha are selected. select-content.mjs selects only five explicit legacy notes. finalize-edition.py keeps explicit routes and reachable resources; build-publication.mjs takes finalized coast tree and rejects extra HTML. New public code imports only intended manuscript and image JSON, not capture directories or original JPEG.",
+    "Kaincha": "No dedicated public route; internal draft/media exclusion remains required in actual finalized artifact.",
+    "Chakulia": "Now explicitly public; do not apply obsolete exclusion.",
+    "required_actual_artifact_checks": [
+      "No kb/media/sikharchandi original filename/hash or captures in dist-coast/dist-publish.",
+      "No internal Kaincha manuscript/media/body/hash.",
+      "Selected public photo and variants present; four native source notes and six returns valid."
+    ],
+    "limits": "No new full build run by Samanta; actual output exclusion and rendered checks remain pending."
+  },
+  "guidance": {
+    "read": "Installed modern-web skill, project standard and root-retrieved OUT/web-guidance.md html/responsive-design. No new CLI execution.",
+    "applied": "Semantic figure/figcaption, native links, width/height, eager high-priority hero and existing responsive variants. Unchanged static Baseline Widely available pattern; no new global CSS or JS."
+  },
+  "no_changes": [
+    "No manuscript edits",
+    "No shared records/map/catalogue/register/operations",
+    "No Git mutations or publication",
+    "No full build or browser claims"
+  ]
+}
