@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "evidence_ready",
+  "reviewed_on": "2026-11-29",
+  "reviewer": "Anvesha, task-scoped AI source researcher",
+  "article_id": "POD-EDIT-PUCHI-20261129",
+  "handoff": "records/antaranga-after-sikharchandi-preparation-20261129.json",
+  "publication_authorized": false,
+  "discovery": {
+    "url": "https://antarangakalinga.org/ପୁଚିଖେଳ/",
+    "title": "ପୁଚିଖେଳ",
+    "author": "Dev Tripathy",
+    "publication_date": "2021-06-10",
+    "access": "Original webpage opened and inspected through web tool, including title/date/byline and article body.",
+    "role": "Topic discovery and originality comparison only; no factual evidence, prose, structure, lyrics or image reused.",
+    "excluded": "Moonlit festival scene, reproductive/health claims, exclusivity/origin, decline narrative, quoted lyrics and named posture taxonomy are not adopted."
+  },
+  "reuse_and_novelty": {
+    "method": "Read research-map rules and RES-033 reuse pointers; ran query_research.py Puchi and scoped case-insensitive Puchi/Puchhi/ପୁଚି search across KB and site before substantive research.",
+    "existing": [
+      {"path": "kb/research/culture/osha/raja-parba.md:44", "scope": "Brief Puchi mention among Raja swings, ballads and visits. No dedicated game rules or classroom narrative."},
+      {"path": "kb/research/references/data/raja-research.json:190", "scope": "Physiological explanation quarantined; not adopted."},
+      {"path": "projects/site/src/data/cultural-book.json:5840", "scope": "Brief SCERT2025 local-games/toys paragraph; policy intention distinguished from participation survey."},
+      {"path": "projects/site/src/data/cultural-book.json:5909", "scope": "Existing SCERT source title/URL and printed83 locator reused. No separate stable source ID located in scoped KB search."}
+    ],
+    "new_contribution": "Read movement and song together, then distinguish a literary teaching description from a national textbook's explicit classroom version and a state curricular recommendation.",
+    "limits": "Scoped examination, not exhaustive semantic deduplication. Raja festival history and existing physiological exclusions remain unchanged."
+  },
+  "source_policy": {
+    "derived_word_ceiling_per_family": 200,
+    "count_scope": "Article, notes, title/dek, any source-dependent illustration caption/alt and new substantive brief statements. Identical reading-copy delivery is counted once. Related editions/mirrors of one work form one family.",
+    "quotations": "No lyrics adopted. Maximum25 verbatim words per nonsong source; maximum10 words from any song. Public narrative should use original paraphrase and cite connected claims.",
+    "media": "No publisher illustration reproduced or adapted. Original imagined classroom image may be informed by broad movement facts, with clear illustration caption and credit. Source pages are internal inspection evidence only."
+  },
+  "sources": [
+    {
+      "id": "puchi-ncert-khel-yoga-2026",
+      "family": "ncert-grade4-khel-yoga",
+      "title": "Khel Yoga: Physical Education and Well-being, Textbook for Grade4",
+      "author": "National Council of Educational Research and Training",
+      "publisher": "NCERT",
+      "first_edition": "March2025",
+      "inspected_reprint": "January2026; chapter footer Reprint2026–27",
+      "isbn": "978-93-5729-022-7",
+      "url": "https://ncert.nic.in/textbook/pdf/deky102.pdf",
+      "prelims_url": "https://ncert.nic.in/textbook/pdf/deky1ps.pdf",
+      "locator": "Unit2 Our Games, OG9 Puchi Khela, printed66/PDF12; prelimsPDF2 edition panel",
+      "evidence_type": "Primary evidence of the textbook's prescribed classroom activity, not field observation or universal traditional rules",
+      "access": "Original chapter and prelims downloaded; original text extracted and full page66 plus edition panel personally visually inspected. First chapter download interrupted with curl18; bounded retry completed. Initial web open timed out.",
+      "originals": [
+        {"ephemeral_path": "/tmp/puchi-ncert-unit2.pdf", "sha256": "0c9b06f2d0545a74a843ce6755aa59244a128643540f64e7f40b0981bab9cf8c"},
+        {"ephemeral_path": "/tmp/puchi-ncert-prelims.pdf", "sha256": "55cb8b1cc667a1fba560d719990e72af95f6ce0c543a5008de8fcd7a7a65f8c5"}
+      ],
+      "captures": ["outputs/antaranga-after-sikharchandi-20261129/research/ncert-p66.png", "outputs/antaranga-after-sikharchandi-20261129/research/ncert-edition.png"],
+      "supported_claims": [
+        "Textbook associates Puchi Khela with Odisha and Kumar Poornima.",
+        "Its activity starts with students squatting in a circle and moving to a song or rhyme; right and left legs extend with the song.",
+        "Its stated competition ends with the last remaining participant after tired students leave.",
+        "Suggested variations change group size and song speed."
+      ],
+      "visual_observation": "Seven illustrated children in a loose circle, bodies low and knees bent; arms vary. Diagram is not a motion sequence and does not name thia/basa forms.",
+      "limits": ["Do not universalize classroom rules or classify posture as thia/basa.", "Do not infer exact alternation sequence, foot contact, elimination penalties, count or complete safety protocol beyond the short text.", "Purpose box describes pedagogical aims, not measured benefits. No health or reproductive claim adopted.", "Festival association is source-specific, not proof Puchi occurs only at one festival."],
+      "rights": "All rights reserved, explicitly verified in prelims. No textbook artwork, page layout or lyric reused in public output.",
+      "draft_budget_guidance": "Reserve roughly50words for shared metadata, note and source-dependent illustration description; keep classroom-specific narrative around110–130words. Final actual tally required."
+    },
+    {
+      "id": "puchi-ignou-meg16-2018",
+      "family": "ignou-meg16-block6",
+      "title": "MEG-16 Indian Folk Literature, Block6: Folk in Contemporary Indian Fiction",
+      "author": "IGNOU School of Humanities; multiple block contributors listed",
+      "publisher": "Indira Gandhi National Open University",
+      "publication_date": "June2018",
+      "isbn": "978-93-87960-59-6",
+      "url": "https://egyankosh.ac.in/bitstream/123456789/48599/1/MEG-16B6E.pdf",
+      "locator": "Unit22 The Folk Culture of Odisha: Gopinath Mohanty's Paraja, §22.5 Folktales and Folk Music of Odisha, printed/PDF21, final sentence; edition/creditsPDF2",
+      "evidence_type": "Primary evidence of an institutional literary teaching account; secondary description of the game, not original field research",
+      "access": "Original PDF downloaded and extracted; entire printed21 and edition page personally visually inspected. Initial web open timed out. Unit-specific author not identified by block preparation list; no individual authorship inferred.",
+      "ephemeral_original": "/tmp/puchi-ignou-block6.pdf",
+      "original_sha256": "b60b89ffce2244e1153ea915d9c556a99f8756c29a9a3b4de6c9fe5c672bb486",
+      "captures": ["outputs/antaranga-after-sikharchandi-20261129/research/ignou-p21.png", "outputs/antaranga-after-sikharchandi-20261129/research/ignou-edition.png"],
+      "supported_claims": ["The unit describes girls sitting in a circle, moving hands and legs while singing rhythmic romantic and nonsense verse."],
+      "limits": ["No lyrics, tune, named village, individual performer or fieldwork date supplied for this sentence.", "Do not imply this is a direct passage from Paraja or assign song authorship to Gopinath Mohanty.", "The surrounding page contains sweeping stereotypes about tribal communities and unsupported decline assertions; these are excluded entirely.", "This literary account does not establish a statewide rulebook, exclusive gender rule, origin or present participation."],
+      "rights": "All rights reserved, edition page inspected. Brief original paraphrase only; no verse quotation.",
+      "draft_budget_guidance": "A short attributed literary paragraph plus interpretation/notes should remain under150words before shared metadata."
+    },
+    {
+      "id": "puchi-scert-ocf2025",
+      "family": "odisha-curriculum-framework2025",
+      "title": "Odisha Curriculum Framework for School Education2025",
+      "author": "Directorate of Teacher Education and SCERT, Odisha, Bhubaneswar",
+      "publisher": "Government of Odisha",
+      "edition_year": 2025,
+      "publication_date": null,
+      "url": "https://scert.odisha.gov.in/wp-content/uploads/2026/01/OCF-SE-2025-Final-252-A_11zon.pdf",
+      "locator": "Printed83/PDF101, §3.7 Strategies for Literacy and Numeracy, paragraph beginning In the foundational stage",
+      "evidence_type": "Primary policy recommendation, not implementation or outcome survey",
+      "reuse": "Same original work already cited in cultural-book.json local-games chapter; source family preserved rather than counted as a new independent corroboration.",
+      "access": "Original24MB scanned PDF downloaded. Text extraction yielded no searchable page text. Cover and actual printed83/PDF101 personally visually inspected. Initial probePDF87 was printed69, retained as access history, not a Puchi source locator.",
+      "ephemeral_original": "/tmp/puchi-scert2025.pdf",
+      "original_sha256": "05ba49b1dd04489d5d92333a77b2bc4c85df36e112e5961271796398167762d7",
+      "captures": ["outputs/antaranga-after-sikharchandi-20261129/research/scert-p83.png", "outputs/antaranga-after-sikharchandi-20261129/research/scert-cover.png"],
+      "supported_claims": ["Framework names Puchi among local sports/traditional games to integrate into foundational-stage learning grounded in children's context, culture and experiences."],
+      "limits": ["Foundational-stage recommendation must not be conflated with NCERT Grade4 activity.", "No evidence that every school implements Puchi, that participation rose, or that learning/health outcomes were measured.", "January2026 URL directory is not a verified publication date;2025 is the cover's framework year.", "Do not repeat existing book's broad toy list merely to pad a new article."],
+      "rights": "No explicit open licence established; cite and paraphrase. No framework artwork reused.",
+      "draft_budget_guidance": "A focused60–100word policy paragraph plus note and shared metadata is sufficient."
+    }
+  ],
+  "claim_matrix": [
+    {"group": "Movement with song", "source_ids": ["puchi-ncert-khel-yoga-2026", "puchi-ignou-meg16-2018"], "scope": "Shared emphasis across different institutional accounts, not independent field corroboration of every rule"},
+    {"group": "Classroom circle and competition", "source_ids": ["puchi-ncert-khel-yoga-2026"], "scope": "Explicit textbook version only"},
+    {"group": "Verse as part of play", "source_ids": ["puchi-ignou-meg16-2018"], "scope": "Attributed description of romantic/nonsense verse; no invented or copied song"},
+    {"group": "Local culture in learning", "source_ids": ["puchi-scert-ocf2025"], "scope": "Foundational pedagogy recommendation, distinct from Grade4 textbook"}
+  ],
+  "suggested_outline": [
+    "Open with the relationship between rhythm and bodily movement, grounded in the two accounts, without inventing a witnessed scene.",
+    "Explain a few concrete features of NCERT's classroom version with clear attribution; avoid a full procedural recipe and health promises.",
+    "Use IGNOU's short literary description to discuss the song as part of the play; leave lyrics/tunes and local variants open.",
+    "Place the SCERT recommendation beside this classroom treatment while keeping its foundational-stage scope and policy status clear.",
+    "End with original questions for future documentation, such as which song accompanies a local version, without claiming that such fieldwork has occurred."
+  ],
+  "unused_lead": {
+    "url": "https://ccrtindia.gov.in/wp-content/fellowship_research_project/TribalandTraditionalFolkDanceofOdisha.pdf",
+    "access": "Search-index excerpt only; not downloaded or visually inspected.",
+    "reason_not_adopted": "Printed60 concerns Thia Puchi style within Ghumura; risks conflating game and dance nomenclature. Three inspected sources already suffice."
+  },
+  "scope_released": true,
+  "next_step": "Root authors manuscript; source claims and final aggregate budgets can be audited on request. No manuscript, shared record, site or Git changes made by this research task."
+}

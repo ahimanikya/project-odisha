@@ -1,0 +1,34 @@
+{
+  "web_tool": "three open attempts returned internal errors; direct HTTP checks below",
+  "checks": [
+    {
+      "url": "https://projectodisha.org/culture/osha/raja-parba/",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "url": "https://projectodisha.org/stories/odisha/raja/",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "url": "https://projectodisha.org/stories/bagha-chheli-tigers-goats-and-the-rules-of-play/",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    }
+  ],
+  "unrestricted_retry": [
+    {
+      "url": "https://projectodisha.org/culture/osha/raja-parba/",
+      "status": 200,
+      "final_url": "https://projectodisha.org/culture/osha/raja-parba/"
+    },
+    {
+      "url": "https://projectodisha.org/stories/odisha/raja/",
+      "status": 200,
+      "final_url": "https://projectodisha.org/stories/odisha/raja/"
+    },
+    {
+      "url": "https://projectodisha.org/stories/bagha-chheli-tigers-goats-and-the-rules-of-play/",
+      "status": 200,
+      "final_url": "https://projectodisha.org/stories/bagha-chheli-tigers-goats-and-the-rules-of-play/"
+    }
+  ]
+}

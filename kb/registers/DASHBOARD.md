@@ -5,7 +5,7 @@ title: "Project Odisha dashboard"
 
 # Project Odisha · dashboard
 
-Generated from `records.json` and `activity.jsonl`. Source SHA-256: `5bb805629c004a859dd53483bf6ae2df368206b80b182e252a8e55cfffd528f2`.
+Generated from `records.json` and `activity.jsonl`. Source SHA-256: `b896db9c15112ceb38bc88afe84960be29067f6037ccff4b5055551fc92621a5`.
 
 Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports records; it grants no authority.
 
@@ -444,6 +444,7 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-WORK-20261127007 · Verified archive fallback for the Pentha news source | in_progress | reviewed | Ahimanikya Satapathy | Review and publish the bounded archive-note addition, then verify the live note and fallback. | — |
 | POD-WORK-20261127410 · Publish Chakulia Panda: Verse at the Doorstep | completed | published | Ahimanikya Satapathy | Separately review and merge the evidence-only receipt after required checks, then return the slot explicitly. | — |
 | POD-WORK-2026112891 · Research, review and publish Sikharchandi | completed | published | Ahimanikya Satapathy | Obtain separate integrated and exact-commit receipt reviews, run required hosted checks, merge the actual reviewed receipt and explicitly return the reserved preparation-only slot. | — |
+| POD-WORK-20261129310 · Prepare original Puchi article and credited image | completed | reviewed | Ahimanikya Satapathy | Reviewed original draft and credited illustration prepared; return slot after reviewed local commit. No website publication authorized. | — |
 
 ## Pending human review and decisions
 
@@ -816,6 +817,7 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-DEC-20261127007 · Add verified archive fallback for Pentha news report | recorded_direction | Ahimanikya Satapathy | Verify and publish archive fallback for existing Pentha news source; preserve article and CAG attribution. |
 | POD-DEC-20261127410 · Publish reviewed Chakulia Panda after Gupteswar receipt and slot return | recorded_direction | Ahimanikya Satapathy | One article, credited photograph, relevant incoming links, mobile/desktop checks and actual publication/live review; preserve original preparation. |
 | POD-DEC-2026112891 · Apply standing sequential hill-publication direction after Chakulia return | recorded_direction | Ahimanikya Satapathy | Standing human instruction applied to the next uncovered hill: Sikharchandi, with credited article/preview photograph, separate review and publication. No new human message or approval fabricated. |
+| POD-DEC-20261129310 · Prepare next original Antaranga lead after Sikharchandi release | recorded_direction | Ahimanikya Satapathy | One independently researched original Puchi article and credited image; preparation only. |
 
 ## Reviews
 
@@ -1259,6 +1261,7 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-REV-20261127007 | pass | True | — |
 | POD-REV-20261127410 | pass | True | — |
 | POD-REV-2026112891 | pass | True | — |
+| POD-REV-20261129310 | pass | True | — |
 
 ## Publication and application history
 
@@ -1598,8 +1601,6 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 
 | Event | Recorded at | Summary | Next action |
 |---|---|---|---|
-| POD-EVT-2026112793 | 2026-11-27T00:35:16.421165+00:00 | Accepted completed Chakulia Panda preparation handoff, verified26delivery files/completion and113prior files, selected Gupteswar after scoped reuse checks. | Independent research and media, then separate review, implementation, actual layout/build/CI/deployment/live checks and receipt. |
-| POD-EVT-20261127005 | 2026-11-27T00:07:59.654960+00:00 | Authorized separate public news corroboration of675-to505metre design revision after exactCAG public-copy recovery remained unresolved. Anonymous full article retrieved; implementation and separate review underway. No programme credit. | — |
 | POD-EVT-2026112794 | 2026-11-27T02:43:46.680954+00:00 | PR909 passed required CI45924144778, merged766932a0b; deployment45926477622 succeeded. Root and separate live review complete with actual image differences and screenshot limits retained. Incoming908 preserved. Evidence-only receipt still requires separate exact review, required checks and actual merge before Chakulia handoff. Zero programme credit. | — |
 | POD-EVT-20261127006 | 2026-11-27T01:30:49.718712+00:00 | PR907 and publication45919123289 succeeded. Fresh anonymous article and news GETs pass; desktop/mobile full note and footnote return navigation verified. News corroborates historic design lengths separately from CAG. No programme credit. | — |
 | POD-EVT-20261127007 | 2026-11-27T01:39:45.356368+00:00 | Existing15October2019 Wayback capture verified by actual anonymous replay and ordinary browser. Same2015news report atformerpublisheraddress; bounded fallback addition authorized. Preserve CAG distinction and zero programmecredit. | — |
@@ -1608,6 +1609,8 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-EVT-2026112891 | 2026-11-27T21:03:17.237772+00:00 | Verified Chakulia receipt915 and explicit return; selected uncovered Sikharchandi hill after scoped reuse check. Research and licensed-image review assigned; no publication yet, zero programme credit. | — |
 | POD-EVT-2026112892 | 2026-11-29T09:24:42.119519+00:00 | Separate final review passed468artifact checks,853full/605coastal tests,5700pagechecks and20rootcaptures with4attempts retained. Actual local package999096168bytes3822files. Hosted checks, publication and live receipt remain; no completion or programme credit. | — |
 | POD-EVT-2026112893 | 2026-11-29T10:38:14.561889+00:00 | PR916 reviewed candidate passed required CI46247518899 and merged266fa962; deployment46250127198 attempt1 succeeded at999955055 bytes/3822 files. Separate live review passed five routes/twelve images/eighteen captures with explicit differences and framing limits. Final receipt review/checks/merge and explicit reserved preparation handoff remain; zero programme credit. | — |
+| POD-EVT-20261129310 | 2026-11-29T11:14:11.691389+00:00 | Verified Sikharchandi receipt917 merge and required checks; accepted sole preparation slot. Scoped search selects Puchi, distinct from existing Raja mentions. Independent research and credited image only; no publication or programme credit. | — |
+| POD-EVT-20261129311 | 2026-11-29T11:34:45.640798+00:00 | Original Puchi manuscript, three-source dossier and credited imagined illustration prepared. Separate source/content/media reviews pass; all141 prior files and foreign task retained. No website integration or deployment. Completion-record review, local commit and explicit slot return follow; zero programme credit. | — |
 
 ## Deferred extensions
 

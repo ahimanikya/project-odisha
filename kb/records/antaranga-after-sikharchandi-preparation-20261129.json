@@ -1,0 +1,311 @@
+{
+  "status": "prepared_reviewed",
+  "owner": "Disha",
+  "article_id": "POD-EDIT-PUCHI-20261129",
+  "authorization": "POD-DEC-20261129310",
+  "work_id": "POD-WORK-20261129310",
+  "authorization_quote": "Once Sikharchandi’s release is complete, find another uncovered topic from Antaranga Kalinga’s website or social posts, research it independently, and prepare an original Project Odisha article with a credited image. Don’t copy their content.",
+  "scope": "One independently researched original Puchi article and credited image; preparation only.",
+  "publication_authorized": false,
+  "scope_released": true,
+  "programme_credit": 0,
+  "input_head": "af7aac860edd27a394288a7dbd64ec4e1e4e2fc7",
+  "prior_receipt": {
+    "path": "records/sikharchandi-publication-20261128.json",
+    "pr": 917,
+    "merge": "af7aac860edd27a394288a7dbd64ec4e1e4e2fc7",
+    "ci": 46253646659,
+    "conclusion": "success",
+    "explicit_return_received": true
+  },
+  "foreign_ownership": {
+    "current_task": {
+      "kind": "article_receipt",
+      "owner": "Disha",
+      "status": "receipt_integration",
+      "article_id": "POD-EDIT-133",
+      "handoff": "records/kala-bhoomi-editorial-2026-11-11.json",
+      "scope_released": false
+    },
+    "handoff_home": "records/kala-bhoomi-editorial-2026-11-11.json"
+  },
+  "inherited_preparation_pointer": {
+    "id": "POD-EDIT-CHAKULIA-PANDA-20261127",
+    "owner": "Disha",
+    "phase": "preparation",
+    "handoff": "records/antaranga-after-devagiri-preparation-20261127.json",
+    "scope_released": true,
+    "status": "prepared_reviewed",
+    "topic": "Chakulia Panda: Verse at the Doorstep",
+    "release_condition": "Effective after separately reviewed local preparation commit and explicit return to coordinating hill chat."
+  },
+  "inherited_article_pointer": {
+    "id": "POD-EDIT-SIKHARCHANDI-20261128",
+    "route": "/destinations/sikharchandi/",
+    "owner": "Disha",
+    "phase": "receipt_integrated",
+    "handoff": "records/sikharchandi-publication-20261128.json",
+    "scope_released": false,
+    "status": "completed",
+    "release_condition": "The sole article slot returns only after this separately reviewed evidence-only receipt actually merges following required checks and an explicit handoff to the reserved preparation chat. No following hill is claimed.",
+    "receipt_pending": true
+  },
+  "topic": "Puchi: A Game of Movement and Song",
+  "discovery": {
+    "url": "https://antarangakalinga.org/ପୁଚିଖେଳ/",
+    "role": "Topic lead only; no prose, lyrics, image or article structure reused."
+  },
+  "reuse_before_research": {
+    "query": "query_research.py Puchi and spelling searches across KB/site",
+    "finding": "Existing Raja material briefly mentions Puchi and a cultural-book school-framework paragraph names it; no dedicated narrative found in scoped search. Extend game/song/classroom scope, preserve festival narrative.",
+    "pointers": [
+      "research/methods/research-map.md",
+      "research/culture/osha/raja-parba.md",
+      "research/references/data/raja-research.json",
+      "research/references/data/research-queue.json:RES-033"
+    ]
+  },
+  "assignments": {
+    "Anvesha": {
+      "scope": [
+        "outputs/antaranga-after-sikharchandi-20261129/research",
+        "kb/research/culture/puchi-sources.json"
+      ],
+      "status": "completed"
+    },
+    "Samanta": {
+      "scope": [
+        "outputs/antaranga-after-sikharchandi-20261129/media",
+        "kb/media/puchi",
+        "kb/research/culture/puchi-image.json"
+      ],
+      "status": "completed"
+    },
+    "Drishti": {
+      "scope": [
+        "outputs/antaranga-after-sikharchandi-20261129/review"
+      ],
+      "status": "completed"
+    }
+  },
+  "capacity_note": "Sikharchandi actual hosted payload999955055 bytes leaves44945 bytes; preparation does not change public delivery. Future publication needs separate capacity review.",
+  "next_action": "After separate completion-record review and local commit, explicitly return the single-article slot to the coordinating hill chat. New article remains unpublished; no publication authorization inferred.",
+  "manuscript": "research/culture/puchi.md",
+  "reading_copy": "outputs/antaranga-after-sikharchandi-20261129/article.md",
+  "validation": {
+    "result": "PASS",
+    "canonical_sha256": "f31aa1a2a856a54acc2e0a7b7c68bbf39f09acb5ea61699d1ad0ad1eed52f262",
+    "reading_copy_matches": true,
+    "footnote_references": [
+      "1",
+      "2",
+      "3"
+    ],
+    "footnote_definitions": [
+      "1",
+      "2",
+      "3"
+    ],
+    "footnotes_complete": true,
+    "image_links_resolve": true,
+    "portable_image_link_resolves": true,
+    "portable_image_hash_matches": true,
+    "protected_files": 141,
+    "protected_mismatches": [],
+    "foreign_task_and_handoff_exact": true,
+    "public_site_diff": "",
+    "reading_room_draft_entry_present": false,
+    "current_preparation_changed_with_prior_record_preserved": true,
+    "browser_layout_and_deployment": "Not applicable; preparation only, no site integration or publication authorized.",
+    "current_remote_main_observed": "af7aac860edd27a394288a7dbd64ec4e1e4e2fc7",
+    "observation_date": "2026-11-29"
+  },
+  "source_review": {
+    "reviewer": "Anvesha",
+    "kind": "separate_ai_agent",
+    "status": "pass",
+    "record": "outputs/antaranga-after-sikharchandi-20261129/research/draft-source-audit.json",
+    "sha256": "5725f6b0d7ff25064f5c6b21769cd57873dd69f437d0095ec0e05bc6bf5d963f",
+    "scope_released": true
+  },
+  "media": {
+    "record": "research/culture/puchi-image.json",
+    "credited_image": "media/puchi/puchi-classroom-1200.webp",
+    "original_preserved": "media/puchi/puchi-classroom-original.png",
+    "initial_preserved": "media/puchi/puchi-classroom-initial.png",
+    "credit": "Illustration: Project Odisha",
+    "kind": "Original imagined classroom illustration; no human artist or documentary claim",
+    "candidate_bytes": 136684,
+    "public_delivery_limit": "Candidate alone exceeds historical44945-byte headroom; future authorized publication requires separately reviewed capacity handling.",
+    "review": "outputs/antaranga-after-sikharchandi-20261129/review/integrated-review.json",
+    "status": "pass"
+  },
+  "closing_remote_observation": {
+    "main": "af7aac860edd27a394288a7dbd64ec4e1e4e2fc7",
+    "date": "2026-11-29",
+    "method": "git ls-remote origin refs/heads/main"
+  },
+  "publication_status": "unpublished_preparation",
+  "deployment_required": false,
+  "deployment_reason": "User authorized preparation only. No site route, public article/media integration or incoming links changed; deployment would exceed the current instruction.",
+  "release_condition": "Effective after separately reviewed local preparation commit and explicit return to coordinating hill chat.",
+  "human_review_claimed": false,
+  "future_publication": {
+    "proposed_route": "/stories/puchi-movement-and-song/",
+    "brief": "outputs/antaranga-after-sikharchandi-20261129/publication-brief.md",
+    "requires_new_authorization": true,
+    "capacity_status": "No new hosted package measured; candidate illustration136684bytes exceeds historical44945-byte headroom before variants and HTML."
+  },
+  "completed_on": "2026-11-29",
+  "integrated_review": {
+    "reviewer": "Drishti",
+    "kind": "separate_ai_agent",
+    "status": "pass",
+    "record": "outputs/antaranga-after-sikharchandi-20261129/review/integrated-review.json",
+    "sha256": "22a6a25a5b54187d4e5503de9b3d3dfa0057389039658923389a589145e7be95",
+    "scope_released": true
+  },
+  "completion_checks": {
+    "result": "PASS",
+    "record": "outputs/antaranga-after-sikharchandi-20261129/checks.json",
+    "sha256": "2a0ac11e04727525a2aada259389a5d3e403fbd4f6bb441e6d071713e2b825c6",
+    "catalogue_concepts": 1988,
+    "bundle_local_links": 8852,
+    "research_map_records": 1893,
+    "register_record_count": 1488,
+    "register_event_count": 924,
+    "website_layout_and_delivery": "Not applicable; preparation only."
+  },
+  "delivery_files": [
+    {
+      "path": "kb/media/puchi/puchi-classroom-1200.webp",
+      "sha256": "68f5dcbf03a1f8005e1c96727dfa73d32704b33e3997c813126bc366e1206703"
+    },
+    {
+      "path": "kb/media/puchi/puchi-classroom-initial.png",
+      "sha256": "1043b6010fde2952fd6d26f6e77fdd27c5eff48b66c28eb37d970c9e951ba8d2"
+    },
+    {
+      "path": "kb/media/puchi/puchi-classroom-original.png",
+      "sha256": "7ee6cac38e46f35b4f9619b52180d0414665085ac439bfa5d863e2c495ba85d7"
+    },
+    {
+      "path": "kb/research/culture/puchi-image.json",
+      "sha256": "e046ae7eb67812a05597a690f9afdf509cb4def9c94a3fa00993a566627b0389"
+    },
+    {
+      "path": "kb/research/culture/puchi-sources.json",
+      "sha256": "2a5fcf004119274d5149207bbe84263e3b9e2df9eaf718ed67380f6cfa1fac3c"
+    },
+    {
+      "path": "kb/research/culture/puchi.md",
+      "sha256": "f31aa1a2a856a54acc2e0a7b7c68bbf39f09acb5ea61699d1ad0ad1eed52f262"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/article.md",
+      "sha256": "a8bbe7c06de1a03f22ca75b1780ea1c6af859612f5ff6341df8d2679614176d3"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/checks.json",
+      "sha256": "2a0ac11e04727525a2aada259389a5d3e403fbd4f6bb441e6d071713e2b825c6"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/coverage.json",
+      "sha256": "3c41eca547fadd924f6d4f86593a38311eff1bd28a9259f7492cad9726d0bcb0"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/media/generation-plan.json",
+      "sha256": "1dcc01e944354fef740bd37b5f24115c90206d56e9d409be98979a68ea7dffa9"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/media/generation-prompts.json",
+      "sha256": "eea7ff6ddeb5413dc85081b86b5475e97de876601cb128184ffdb99c8358048f"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/media/media-measurement.json",
+      "sha256": "47a877bc47c3b3e5597dee163455393fda14271b019afab89b00173309c6b090"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/media/media-report.json",
+      "sha256": "cf913a1f2277fef4beef343779eff1941be6cfad57f10fa59474bb1821ae481e"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/media/puchi-classroom-1200.webp",
+      "sha256": "68f5dcbf03a1f8005e1c96727dfa73d32704b33e3997c813126bc366e1206703"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/media/rights-search.json",
+      "sha256": "97b03c3c493bffdf456a056ac8de843b2ce5fd522aa92d2b0a03ffe87aab88d9"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/preservation.json",
+      "sha256": "52bcd2366c51101e37a4e1f3a9cff9b326d7d696d2fe9325c516b4bc16410245"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/publication-brief.md",
+      "sha256": "d19d92a3a5acd733eb78761c152dbff6b962ddcb26729e45120a9e849f822245"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/related-links.json",
+      "sha256": "b8742587a279c4a1dfee01d76e74e82a500ab7bbebc8b70117a3dabfda0402e6"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/draft-source-audit.json",
+      "sha256": "5725f6b0d7ff25064f5c6b21769cd57873dd69f437d0095ec0e05bc6bf5d963f"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/ignou-edition.png",
+      "sha256": "f62a1b6c6cfeaf950dd312884881a53fcd6c41b040f2ab35affb6366f95720a9"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/ignou-p21.png",
+      "sha256": "e8472cf646d96991b4365d0cbae3666ed00a0b7bfb61b9d68aedaf3f8d59dc1d"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/inspection-manifest.json",
+      "sha256": "84e116b6cbc2fe1b6dc8554ad2d13f6bf1ad634fdb3f088f75a2980352b5ae44"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/ncert-edition.png",
+      "sha256": "34bd5fe2fb8b52aac982c4323d4cacb945736c5df8fc532518d53242421adfb8"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/ncert-p66.png",
+      "sha256": "95af3eb7e5da001abf3da11f4dc181ce1dea9e041ca090ecf95c590d3929a45d"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/scert-cover.png",
+      "sha256": "97cae0ce6bc43795a827d6d1dbba647fd0846e8c4f1166da38a1937842a55c6b"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/scert-p83.png",
+      "sha256": "d2182171dac496edc014fd31908973171e0e8f22daa42d07dd97eec42f768758"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/research/scert-pdf87.png",
+      "sha256": "acd397d4ee9ebd0c2ac32ec4038347d21f332edf0c55406262207307948b01d6"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/review/integrated-review.json",
+      "sha256": "22a6a25a5b54187d4e5503de9b3d3dfa0057389039658923389a589145e7be95"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/root-inspection.json",
+      "sha256": "c21a08919029b2329a21df02ec149a53180ab634df7fe3094791cb668102b83b"
+    },
+    {
+      "path": "outputs/antaranga-after-sikharchandi-20261129/validation.json",
+      "sha256": "d4169992562e71423f699f49a2ea7c29c6897bd5634d66f559009a7d87ab1716"
+    }
+  ],
+  "completion_record_review": {
+    "reviewer": "Drishti",
+    "kind": "separate_ai_agent",
+    "status": "pass",
+    "record": "outputs/antaranga-after-sikharchandi-20261129/review/completion-review.json",
+    "sha256": "20c474d59ce487baa123a1547d9451a9b2cac1cd36991dec03587fedae56ffef",
+    "delivery_hashes_verified": 30,
+    "protected_hashes_verified": 141,
+    "limits": "Local commit and explicit handoff follow this review; no publication authorized."
+  }
+}

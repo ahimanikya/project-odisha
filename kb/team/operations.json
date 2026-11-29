@@ -54,17 +54,7 @@
     "The ownership record detects conflicts; it is not an atomic lock across separate worktrees.",
     "Stop affected work on a newer Founder stop instruction; preserve handoff and do not self-restart."
   ],
-  "current_article": {
-    "id": "POD-EDIT-SIKHARCHANDI-20261128",
-    "route": "/destinations/sikharchandi/",
-    "owner": "Disha",
-    "phase": "receipt_integrated",
-    "handoff": "records/sikharchandi-publication-20261128.json",
-    "scope_released": false,
-    "status": "completed",
-    "release_condition": "The sole article slot returns only after this separately reviewed evidence-only receipt actually merges following required checks and an explicit handoff to the reserved preparation chat. No following hill is claimed.",
-    "receipt_pending": true
-  },
+  "current_article": null,
   "project_identity": "reference/project-identity.md",
   "current_task": {
     "kind": "article_receipt",
@@ -910,17 +900,44 @@
   ],
   "next_article_coordination": {
     "status": "preparation_complete_pending_local_commit_handoff",
-    "evidence": "records/antaranga-after-devagiri-preparation-20261127.json",
-    "scope": "Explicit return to coordinating hill chat follows reviewed local preparation commit. No publication authorization for Chakulia Panda."
+    "evidence": "records/antaranga-after-sikharchandi-preparation-20261129.json",
+    "scope": "Explicit return to coordinating hill chat follows reviewed local preparation commit. No publication authorization for Puchi."
   },
   "current_preparation": {
-    "id": "POD-EDIT-CHAKULIA-PANDA-20261127",
+    "id": "POD-EDIT-PUCHI-20261129",
     "owner": "Disha",
     "phase": "preparation",
-    "handoff": "records/antaranga-after-devagiri-preparation-20261127.json",
+    "handoff": "records/antaranga-after-sikharchandi-preparation-20261129.json",
     "scope_released": true,
     "status": "prepared_reviewed",
-    "topic": "Chakulia Panda: Verse at the Doorstep",
+    "topic": "Puchi: A Game of Movement and Song",
     "release_condition": "Effective after separately reviewed local preparation commit and explicit return to coordinating hill chat."
-  }
+  },
+  "preparation_handoff_history": [
+    {
+      "article": {
+        "id": "POD-EDIT-SIKHARCHANDI-20261128",
+        "route": "/destinations/sikharchandi/",
+        "owner": "Disha",
+        "phase": "receipt_integrated",
+        "handoff": "records/sikharchandi-publication-20261128.json",
+        "scope_released": true,
+        "status": "completed",
+        "release_condition": "The sole article slot returns only after this separately reviewed evidence-only receipt actually merges following required checks and an explicit handoff to the reserved preparation chat. No following hill is claimed.",
+        "receipt_pending": false,
+        "receipt_merge": "af7aac860edd27a394288a7dbd64ec4e1e4e2fc7"
+      },
+      "previous_preparation": {
+        "id": "POD-EDIT-CHAKULIA-PANDA-20261127",
+        "owner": "Disha",
+        "phase": "preparation",
+        "handoff": "records/antaranga-after-devagiri-preparation-20261127.json",
+        "scope_released": true,
+        "status": "prepared_reviewed",
+        "topic": "Chakulia Panda: Verse at the Doorstep",
+        "release_condition": "Effective after separately reviewed local preparation commit and explicit return to coordinating hill chat."
+      },
+      "evidence": "records/antaranga-after-sikharchandi-preparation-20261129.json"
+    }
+  ]
 }
