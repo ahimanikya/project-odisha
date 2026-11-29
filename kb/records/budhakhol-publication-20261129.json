@@ -1,5 +1,5 @@
 {
-  "status": "in_progress",
+  "status": "completed",
   "article_id": "POD-EDIT-BUDHAKHOL-20261129",
   "route": "/destinations/budhakhol/",
   "owner": "Disha",
@@ -84,28 +84,36 @@
         "projects/site/tools/nimuhi-footnote-heading.mjs (one manuscript)",
         "projects/site/tools/optimize-publication-jpeg.mjs (existing Hindola settings only)",
         "projects/site/tests/publication-jpeg.test.mjs (dependent expectation)",
-        "projects/site/tests/build.test.mjs and tests-coast/edition.test.mjs and tests-coast/discovery-flow.test.mjs (directly dependent count/registration expectations only)"
+        "projects/site/tests/build.test.mjs and tests-coast/edition.test.mjs and tests-coast/discovery-flow.test.mjs (directly dependent count/registration expectations only)",
+        "outputs/budhakhol-publication-2026-11-29/live-tools"
       ],
       "task": "Reuse licensed original Figure7B if suitable; verify image identity/rights, propose reviewed derivative and bounded capacity solution. No public implementation before review.",
-      "status": "implementation_completed"
+      "status": "completed"
     },
     "Drishti": {
       "scope": [
         "outputs/budhakhol-publication-2026-11-29/review"
       ],
       "task": "Separate source/media/implementation/rendered/delivery review on assignment.",
-      "status": "static_source_media_implementation_helper_reviews_completed"
+      "status": "source_media_code_rendered_package_exact_candidate_live_reviews_completed; final receipt review pending"
     }
   },
   "capacity": {
     "last_combined_receipt_bytes": 999955055,
     "files": 3822,
     "remaining_bytes": 44945,
-    "status": "Selected960px photo and one bounded Hindola1408/q86 delivery change separately reviewed. Original and ICC/IPTC/XMP retained; EXIF dimension rewrites and lossy differences explicit. Actual package/Linux gate pending.",
+    "status": "Actual Linux publication and deployment measurements recorded. One bounded Hindola full-frame1408/q86 delivery derivative only; original and ICC/IPTC/XMP preserved, EXIF dimension rewrites and lossy differences retained. No further optimization.",
     "proposal": "outputs/budhakhol-publication-2026-11-29/capacity/final-proposal.json",
-    "review": "outputs/budhakhol-publication-2026-11-29/review/media-capacity-review.json"
+    "review": "outputs/budhakhol-publication-2026-11-29/review/media-capacity-review.json",
+    "current_bytes": 999884237,
+    "current_files": 3826,
+    "current_remaining_bytes": 115763,
+    "local_payload_evidence": "outputs/budhakhol-publication-2026-11-29/release/local-payload.json",
+    "hosted_payload_evidence": "outputs/budhakhol-publication-2026-11-29/release/publication-payload.json",
+    "deployment_payload_evidence": "outputs/budhakhol-publication-2026-11-29/release/deployment-payload.json",
+    "historical_baseline_note": "Inherited Sikharchandi capacity fields remain historical, distinct from current release measurements."
   },
-  "next_action": "Submit unchanged frozen source candidate for required checks while local build/rendered verification finishes. Merge and publish only after separate final candidate review and all required gates pass; retain slot through actual reviewed receipt merge.",
+  "next_action": "Obtain separate integrated and exact-commit receipt reviews, pass required hosted checks, merge the actual reviewed receipt, then release the single-article slot. No next hill is claimed.",
   "research": {
     "manuscript": "research/places/budhakhol-article.md",
     "dossier": "outputs/budhakhol-publication-2026-11-29/research/source-manifest.json",
@@ -131,10 +139,94 @@
   "candidate": {
     "contract": "outputs/budhakhol-publication-2026-11-29/reviewed-article-contract.json",
     "frozen_inputs": 25,
-    "local_pipeline": "running",
-    "required_hosted": "pending",
-    "publication": "not yet performed",
+    "local_pipeline": "passed13stages",
+    "required_hosted": "CI46261418651 attempt1 success",
+    "publication": "Merged918 and successful deployment46293519063; separately live reviewed. Historical static limits remain in original evidence.",
     "source_scope": "Reviewed source/media/static implementation; no delivery or rendering pass inferred.",
     "record_checks": "outputs/budhakhol-publication-2026-11-29/release/candidate-record-checks.json"
+  },
+  "completed_on": "2026-11-30",
+  "receipt_pending": true,
+  "release_id": "POD-REL-2026112991",
+  "pull_request": 918,
+  "live_url": "https://projectodisha.org/destinations/budhakhol/",
+  "verified_routes": [
+    "/destinations/budhakhol/",
+    "/destinations/hills/",
+    "/destinations/",
+    "/explore/",
+    "/stories/jhulana-in-odisha/"
+  ],
+  "release_condition": "Scope release becomes effective only after this separately reviewed evidence-only receipt actually merges with successful required checks and explicit completion. No subsequent article is claimed.",
+  "local_validation": {
+    "stages": 13,
+    "full_tests": 853,
+    "coast_tests": 605,
+    "page_checks": 5704,
+    "artifact_checks": 443,
+    "package_bytes": 999025516,
+    "package_files": 3826,
+    "results": "outputs/budhakhol-publication-2026-11-29/build-results.json",
+    "artifact": "outputs/budhakhol-publication-2026-11-29/local-verification.json",
+    "browser": "outputs/budhakhol-publication-2026-11-29/browser-local.json",
+    "final_independent_review": {
+      "path": "outputs/budhakhol-publication-2026-11-29/review/final-candidate-review.json",
+      "sha256": "e082ffcc09f593b41213a3b1393e6cb20ed8a4463d2215d24a852670de1ddda8",
+      "result": "pass"
+    }
+  },
+  "publication": {
+    "pull_request": 918,
+    "reviewed_head": "775086f2a1a9f2cb24a5ca0c8cc64b23c04bfda0",
+    "merge": "384f033ae98cfd5a1b90ef384c508b3fc95d6641",
+    "tree": "e7be60426043d4454259e5fafe8026f1ed9319c1",
+    "status": "published_and_live_reviewed",
+    "exact_review": "outputs/budhakhol-publication-2026-11-29/release/source-candidate-review.json",
+    "final_review": "outputs/budhakhol-publication-2026-11-29/review/final-candidate-review.json",
+    "merge_evidence": "outputs/budhakhol-publication-2026-11-29/release/publication-pr-merged.json",
+    "required_ci": 46261418651,
+    "ci_attempt": 1,
+    "ci_conclusion": "success",
+    "ci_evidence": "outputs/budhakhol-publication-2026-11-29/release/ci.json",
+    "deployment": 46293519063
+  },
+  "deployment": {
+    "run": 46293519063,
+    "head": "384f033ae98cfd5a1b90ef384c508b3fc95d6641",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "bytes": 999884237,
+    "files": 3826,
+    "remaining_bytes": 115763,
+    "evidence": "outputs/budhakhol-publication-2026-11-29/release/deployment.json",
+    "log": "outputs/budhakhol-publication-2026-11-29/release/deployment.log",
+    "payload": "outputs/budhakhol-publication-2026-11-29/release/deployment-payload.json"
+  },
+  "delivery": {
+    "result": "pass",
+    "review": "outputs/budhakhol-publication-2026-11-29/review/delivery-review.json",
+    "review_sha256": "58559029600b79596bdf35ce2089b4314d709a552bd032dc3554e38ed1fdb341",
+    "root_raw_verification": "outputs/budhakhol-publication-2026-11-29/live-tools/live-verification.json",
+    "root_acceptance": "outputs/budhakhol-publication-2026-11-29/live-tools/root-acceptance.json",
+    "browser": "outputs/budhakhol-publication-2026-11-29/browser-live.json",
+    "limits": "Raw capture/encoding/shell differences, scoped image limits and screenshot framing limits retained in cited evidence; no encoding cause, blanket pixel identity, exhaustive device test or analytics behavior claim."
+  },
+  "receipt": {
+    "scope": "Evidence-only completion; no website source changes or additional deployment required.",
+    "review_status": "pending",
+    "required_checks": "pending",
+    "merge": "not yet performed",
+    "closing_evidence": "Actual receipt head/checks/merge will be independently recorded in closing evidence after they occur.",
+    "checks": "outputs/budhakhol-publication-2026-11-29/release/receipt-checks.json",
+    "preservation": "outputs/budhakhol-publication-2026-11-29/release/receipt-preservation.json"
+  },
+  "runtime_evidence": {
+    "upload": "outputs/budhakhol-publication-2026-11-29/release/push-observation.json",
+    "browser": "Local continuation expiry and recovery retained in browser-local.json; final captures and exact artifacts verified.",
+    "copy": "Workspace metadata application denied; native independent APFS clone via temporary path and rename preserved content, no full-copy fallback.",
+    "receipt_record_correction": "Initial team check rejected phase receipt_integration with completed rollout row; corrected owned phase to supported receipt_integrated. Scope remains unreleased until actual reviewed receipt merge; raw initial check retained.",
+    "live_capture": "Initial HTTP connection reset retained as FAIL; unchanged retry succeeded. No underlying cause inferred.",
+    "receipt_view_correction": "Separate receipt review found stale generated work-list row and candidate research-map state. Regenerated owned work-list row and changed only Budhakhol map publication state to published_verified; prior checks retained and rollout check added."
   }
 }

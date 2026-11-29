@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-10-17T03:38:12.459503+00:00",
-  "updated_at": "2026-11-29T10:38:14.561889+00:00",
+  "updated_at": "2026-11-30",
   "authorization": "POD-DEC-2026101702",
   "work_id": "POD-WORK-302",
   "reference_route": "/stories/nimuhi-temple/",
@@ -25912,24 +25912,25 @@
     {
       "id": "POD-EDIT-BUDHAKHOL-20261129",
       "route": "/destinations/budhakhol/",
-      "title": "Budhakhol",
-      "status": "in_progress",
+      "title": "Budhakhol: Five Shrines on a Wooded Hill",
+      "status": "completed",
       "owner": "Disha",
       "scope": "One original hill destination with credited photograph and previews; zero programme credit.",
       "source_template": "projects/site/src/pages/destinations/budhakhol.astro",
       "checks": {
-        "authorship": false,
-        "language": false,
-        "formatting": false,
-        "footnotes": false,
-        "images": false,
-        "kb_alignment": false,
-        "responsive": false
+        "authorship": true,
+        "language": true,
+        "formatting": true,
+        "footnotes": true,
+        "images": true,
+        "kb_alignment": true,
+        "responsive": true
       },
       "evidence": [
         "records/budhakhol-publication-20261129.json"
       ],
-      "blocker": null
+      "blocker": null,
+      "publication_receipt": "records/budhakhol-publication-20261129.json"
     }
   ]
 }

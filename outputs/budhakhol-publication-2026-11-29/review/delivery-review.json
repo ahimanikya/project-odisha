@@ -1,0 +1,460 @@
+{
+  "result": "pass",
+  "reviewer": "Drishti, separate AI reviewer",
+  "reviewed_at": "2026-11-29T18:48:12.807065+00:00",
+  "scope": "Actual deployed Budhakhol article, three incoming previews and affected Hindola painting, with bounded related Kalinga480 verification. Integrated receipt and actual receipt merge remain pending.",
+  "publication_merge": "384f033ae98cfd5a1b90ef384c508b3fc95d6641",
+  "reviewed_candidate": "775086f2a1a9f2cb24a5ca0c8cc64b23c04bfda0",
+  "identical_tree": "e7be60426043d4454259e5fafe8026f1ed9319c1",
+  "release": {
+    "pull_request": 918,
+    "publication_ci": 46261418651,
+    "deployment_run": 46293519063,
+    "attempt": 1,
+    "status": "success",
+    "linux_bytes": 999884237,
+    "files": 3826,
+    "headroom": 115763,
+    "independent_remote_check": "Fresh gh run view and gh pr view confirmed successful exact-merge deployment and PR918 merged from the reviewed candidate; CI success was independently read during final candidate review.",
+    "deployment_payload": {
+      "path": "outputs/budhakhol-publication-2026-11-29/release/deployment-payload.json",
+      "sha256": "dbaf7c85df012bbdabec3c03505d8245bc23a177b161bf0b8733baed252e72b4"
+    },
+    "deployment_log": {
+      "path": "outputs/budhakhol-publication-2026-11-29/release/deployment.log",
+      "sha256": "4a8b6e628e0ae2b1c24202d426d20ea5da4c82b9ffc09656a4f60d30e0029550"
+    },
+    "payload_lines": [
+      3979,
+      3980
+    ]
+  },
+  "fresh_independent_http": {
+    "report": {
+      "path": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/independent-http.json",
+      "sha256": "12adf71b7729b79d342c8fe26edd738ddd75f21fa4b19be32327abf60cc7efe2"
+    },
+    "capture_started_utc": "2026-11-29T18:42:22.885711Z",
+    "routes": 5,
+    "core_images": 4,
+    "extended_related_images": 1,
+    "total_image_pairs": 5,
+    "all_http_200": true,
+    "checks_recorded": 522,
+    "method": "New HTTP responses captured using the previously reviewed helper functions with an independent output directory, then an additional actual related-reading URL was fetched. Root capture files were not reused as fresh responses.",
+    "raw_status_retained": "REVIEW_DIFFERENCES",
+    "source_claims_and_credits": "Exact title, four reviewed paragraphs, four citation markers/two notes/four distinct valid returns, byline, source links, eight named copyright authors, CC BY4.0/extraction disclosure and sharing dimensions passed. Three preview cards and all three scoped credits are byte-exact against local reviewed fragments."
+  },
+  "fragment_differences": {
+    "budhakhol": "Only one observed Kalinga Ghati480 responsive filename substitution; all parsed text nodes and ordered links exact. Kalinga is the actual related source, correcting the initial Taptapani label in coordination.",
+    "budhakhol_live_sha256": "e885e60da67763ce1d6bf608b5f637f17de0dd6351c58df6e4c406d0f788f95c",
+    "budhakhol_local_sha256": "eb0bd3713f6eabd993047caad36b05b86ea6a14535d7f6d9c87b0451d24d9b67",
+    "hindola_article": "Byte-exact whole primary article, including existing museum attribution and delivery-modification disclosure.",
+    "hindola_article_sha256": "e02d02c55deaa634e0c4e497bb2428d2ccfcefa27d45785a30c891aa1a6ac3e6",
+    "raw_fragments": [
+      {
+        "label": "/destinations/budhakhol/",
+        "raw_exact": false,
+        "live_sha256": "e885e60da67763ce1d6bf608b5f637f17de0dd6351c58df6e4c406d0f788f95c",
+        "local_sha256": "eb0bd3713f6eabd993047caad36b05b86ea6a14535d7f6d9c87b0451d24d9b67",
+        "observed_image_url_changes": {
+          "/images/responsive/ef01992f5f867325-480.webp": "/images/responsive/c6ea82f262607026-480.webp"
+        },
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/0.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "observed_responsive_urls_only"
+      },
+      {
+        "label": "/destinations/hills/ card",
+        "raw_exact": true,
+        "live_sha256": "0f767bdeb96f4fa3f9c519bc5413365a57e8ba8e6b30664f5fedc5e40104f973",
+        "local_sha256": "0f767bdeb96f4fa3f9c519bc5413365a57e8ba8e6b30664f5fedc5e40104f973",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/1.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      },
+      {
+        "label": "/destinations/hills/ credit",
+        "raw_exact": true,
+        "live_sha256": "94e1d5ba71856a03530c6d7191298b234de31a7ad29675c6f510d6275d95578a",
+        "local_sha256": "94e1d5ba71856a03530c6d7191298b234de31a7ad29675c6f510d6275d95578a",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/2.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      },
+      {
+        "label": "/destinations/ card",
+        "raw_exact": true,
+        "live_sha256": "0f767bdeb96f4fa3f9c519bc5413365a57e8ba8e6b30664f5fedc5e40104f973",
+        "local_sha256": "0f767bdeb96f4fa3f9c519bc5413365a57e8ba8e6b30664f5fedc5e40104f973",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/3.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      },
+      {
+        "label": "/destinations/ credit",
+        "raw_exact": true,
+        "live_sha256": "94e1d5ba71856a03530c6d7191298b234de31a7ad29675c6f510d6275d95578a",
+        "local_sha256": "94e1d5ba71856a03530c6d7191298b234de31a7ad29675c6f510d6275d95578a",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/4.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      },
+      {
+        "label": "/explore/ card",
+        "raw_exact": true,
+        "live_sha256": "923ff6d5321d7e81e6e633f866d240f4a4d5654da7723f7357ce3ca2634f082b",
+        "local_sha256": "923ff6d5321d7e81e6e633f866d240f4a4d5654da7723f7357ce3ca2634f082b",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/5.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      },
+      {
+        "label": "/explore/ credit",
+        "raw_exact": true,
+        "live_sha256": "383332134d628bb076a740815ec20b402af14c10aa2ff3c879612314901957bf",
+        "local_sha256": "383332134d628bb076a740815ec20b402af14c10aa2ff3c879612314901957bf",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/6.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      },
+      {
+        "label": "/stories/jhulana-in-odisha/",
+        "raw_exact": true,
+        "live_sha256": "e02d02c55deaa634e0c4e497bb2428d2ccfcefa27d45785a30c891aa1a6ac3e6",
+        "local_sha256": "e02d02c55deaa634e0c4e497bb2428d2ccfcefa27d45785a30c891aa1a6ac3e6",
+        "observed_image_url_changes": {},
+        "raw_diff_file": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/fragments/7.diff",
+        "equal_after_only_observed_image_url_substitutions": true,
+        "classification": "exact"
+      }
+    ]
+  },
+  "image_measurement": {
+    "report": {
+      "path": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/pixel-measurements.json",
+      "sha256": "807cff3d3de6e0aa75786c3dd06b7296b05a2930f35952c09d8c5c016e5c93c7"
+    },
+    "new_budhakhol_files": "All three actual files are byte-exact and decoded-exact:960×679 base,480×340 and960×679 variants. Hash-addressed filenames match actual content.",
+    "hindola": {
+      "geometry": [
+        1043,
+        1408
+      ],
+      "local_bytes": 561073,
+      "live_bytes": 561003,
+      "changed_pixels": 104,
+      "changed_channels": 261,
+      "maximum_channel_delta": 4,
+      "mean_absolute_delta": 6.877560359103984e-05,
+      "metadata": "EXIF/ICC/IPTC/XMP hashes match the reviewed local delivery candidate. Original source metadata limitations remain in the earlier capacity report."
+    },
+    "kalinga_related_480": {
+      "geometry": [
+        480,
+        311
+      ],
+      "local_bytes": 65518,
+      "live_bytes": 65572,
+      "changed_pixels": 61794,
+      "changed_channels": 184711,
+      "maximum_channel_delta": 19,
+      "mean_absolute_delta": 1.1602715255448375
+    },
+    "actual_visual_review": "Personally opened both exact local/live Hindola JPEGs and both exact local/live Kalinga480 WebPs. Complete framing and readable detail retained; no conspicuous display-quality blocker. Accept these two bounded differences while retaining measured nonidentity and raw bytes. No encoding cause is inferred.",
+    "viewed_pair_files": [
+      {
+        "local": "projects/site/dist-publish/assets/jhulana-in-odisha/hindola-raga.jpg",
+        "live": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/images/3.jpg",
+        "local_sha256": "c9c9c8c0ad5cb76c7c6c0b10d8d63ca3c3965d081340ac2f64a577fe076acfc5",
+        "live_sha256": "b04515b77977e0fc2f0b11adcc9a8c47072f56837d6e9efbe4e66a3f45f15052"
+      },
+      {
+        "local": "projects/site/dist-publish/images/responsive/ef01992f5f867325-480.webp",
+        "live": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/images/related-c6ea82f262607026-480.webp",
+        "local_sha256": "ef01992f5f867325e234a821b2d7a6cd7715536f5384d970a39bbd527bd142e6",
+        "live_sha256": "c6ea82f2626070268e9509eb6591da640a7a922aefd1a3ab186f3921b0f8e1bc"
+      }
+    ]
+  },
+  "full_page_classification": {
+    "evidence": {
+      "path": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/shell-classification.json",
+      "sha256": "07cf0522e2de43f304e0415fa3f9c0addb13ba88d2a9a2eff0454800ed627165"
+    },
+    "raw_token_differences": {
+      "path": "outputs/budhakhol-publication-2026-11-29/review/live-independent/captures/20261129T184222.885711Z/full-page-differences.json",
+      "sha256": "17bfa1dd30c0c3ada58a039175168039efb957ed6739e7d0f9813576c1635865"
+    },
+    "analytics": "Each of five pages adds exactly one analytics JSON configuration, consent-choice section and status paragraph. UI block is byte-identical across routes; canonical/title/allowedPaths are route-specific. Existing Analytics component is byte-unchanged from the prepublication base. No analytics behavior audit or removal to manufacture equality.",
+    "budhakhol": "One exact related-image filename substitution beyond analytics.",
+    "explore": "55 existing image tags differ only in61 actual responsive filename substitutions representing38 unique pairs. All other attributes and width descriptors remain exact; precise raw-tag transformation equality checked. Budhakhol card/credit remain exact.",
+    "hills_destinations_hindola": "Only the identified analytics insertion outside reviewed content.",
+    "other_changes": 0,
+    "limit": "Unrelated Explore image bytes and visual quality are not accepted or exhaustively audited by this token classification."
+  },
+  "browser_review": {
+    "manifest": {
+      "path": "outputs/budhakhol-publication-2026-11-29/browser-live.json",
+      "sha256": "39064b605cdbbd8f5dcdd13a0e637cc5ab65514b777ec1dfbac8b8f1071ccbd3"
+    },
+    "captures_personally_opened": 19,
+    "accepted_for_stated_scope": 17,
+    "unsuitable_attempts_retained": 2,
+    "captures": [
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-article.png",
+        "sha256": "eed1851858acf79223f4924a596a8057958f132855277590efb9e7f74e68edd4",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Header and photograph upper portion; full frame verified across photo capture and actual files.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-destinations-preview.png",
+        "sha256": "b89f768ae99fe94afe7fbf50c41509c9b9c468738cdac718a58644c59001f9ea",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-explore-preview.png",
+        "sha256": "d1f5c0406f95b33372ee7fd6bb041dd5837afa2dbff85130519ad64d8fe7de58",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-hills-preview.png",
+        "sha256": "b57987ca7eb12d59f86cabb2f90d00834d31cbd216c537ed2fd967f8bb26c979",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-hindola-credit.png",
+        "sha256": "3dfa5b298bf44ece4ae03ed522d2e8563415d198a0bc73ca1be6603eac1159bd",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Upper painting outside viewport; full caption visible.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-hindola-framing.png",
+        "sha256": "8d41ed768964e012a08325aa49f3fcf1a7244fe4f8c7acc9a83674c49bf15e68",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Full painting visible, caption continues beyond lower edge.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-photo-credit.png",
+        "sha256": "2c074947379e6b9ea85fbfb0be57dbab6fd807e1f0cee5cd8c27f359604f8a5c",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Photograph top clipped by viewport; full credit and first paragraph visible.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/desktop-source-notes.png",
+        "sha256": "348d6d2ddb4a59561159493213a64af34b0a54bd7e08b6d396dda131450d7f63",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "accepted_for_scope": true,
+        "limit": "Note1 first line partly above viewport; source targets and Enter return separately operated.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-article.png",
+        "sha256": "f733312c4fe3a95c1f2ef924e1927ee25064fa56a00d7539b3b4208d6fed87a2",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-destinations-preview.png",
+        "sha256": "62f2ffa1c2e77119ba42cc794dfe81b8eb8d8aaf474708075875f1a128afcbeb",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-explore-preview.png",
+        "sha256": "066ebddcc7f388cc6c9a9c85efcbf35bff71d0f9982fbef476e9fd7c934dfe14",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-hills-preview.png",
+        "sha256": "dd74d90cb6938390f4d0e755124ea1ab982e13f865326d3b011024e68af3750e",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-hindola-final.png",
+        "sha256": "aaaf44a5d5677dc433eccecd37a55621f8d449fe6b8983eedf1bcb5fd666df19",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-hindola-full.png",
+        "sha256": "cf1fd6755c1e1c6f37f555a627218b556d81f37d737f5d1be5d24ce61bcc6e16",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": false,
+        "limit": "Header-only framing attempt; superseded by mobile-hindola-final.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-hindola.png",
+        "sha256": "f713bcd938e89f1d5b31a9c0410834ed544f04d1caf0a6e43dc2befd0bc1b109",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Painting bottom outside viewport; superseded by mobile-hindola-final.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-photo-credit.png",
+        "sha256": "c8a50214c21d94b389db8166768e10814675e8d1f1a986af46116e098340e5e8",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Photo top clipped; full credit visible.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-preview-credit-framing.png",
+        "sha256": "d79d0a9f22ad2c7e0cf42cd28b792e279a17cc4084a270ce5bf1031a91d0a13d",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": false,
+        "limit": "Footer-only framing attempt; no credit proof.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-preview-credit.png",
+        "sha256": "98799c0c11864844d78ac1262c4d2ee3953ed7be0c4b5794e54914f84db91fb1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Scoped visible content inspected; not a full-page capture.",
+        "independently_viewed": true
+      },
+      {
+        "file": "outputs/budhakhol-publication-2026-11-29/browser-live/mobile-source-note.png",
+        "sha256": "e98065eefc45a59d9aee18095569022d0af5df459dfa845808b1c4bc53351a4b",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "accepted_for_scope": true,
+        "limit": "Second source note and related cards; first source outside frame.",
+        "independently_viewed": true
+      }
+    ],
+    "assessment": "Readable desktop/mobile article and preview layouts; complete mobile photograph and copyright credit, all six card captures recognizable, full Hindola composition and museum caption covered across scoped captures. Both unsuitable header/footer attempts were viewed and excluded as proof of the requested image/credit. Source and photograph clipping limits retained.",
+    "attribution": "Root operated all six incoming card clicks and desktop source1/mobile source2 native clicks plus Enter returns; expanded credit and reset viewport. This reviewer inspected saved screenshots and actual HTTP/markup/images, without browser interaction.",
+    "limits": "No claim that every capture shows an entire image or note list. Exact native targets are verified in HTTP; screenshots supplement root interaction evidence."
+  },
+  "preservation": {
+    "frozen_inputs_exact": 25,
+    "protected_files_exact": 173,
+    "foreign_fields_exact": [
+      "current_task",
+      "handoff_home",
+      "current_preparation"
+    ],
+    "original_full_figure_exact": true,
+    "Hindola_KB_and_public_original_exact": true,
+    "source_manuscript_and_media_unchanged": true,
+    "Puchi_and_Kaincha": "Retained internal preparation and local-package exclusion proof; five live routes also contain no tested private markers or internal resource URLs. No exhaustive live-site private-content scan claimed."
+  },
+  "failure_history": {
+    "root_initial_capture": {
+      "path": "outputs/budhakhol-publication-2026-11-29/live-tools/captures/20261129T183711.014649Z/report.json",
+      "sha256": "ddf3386d40a2fc7f6b1dafc0bf459465f234e6a65ce4282cec901c9c4ca27eed"
+    },
+    "finding": "Initial root network capture failed connection reset. Raw failure retained; successful unchanged retry remains REVIEW_DIFFERENCES. Independent fresh capture completed without a retry.",
+    "initial_static_helpers": "Previously recorded findings and corrected reviews remain immutable; no failure erased."
+  },
+  "root_review": {
+    "path": "outputs/budhakhol-publication-2026-11-29/live-tools/root-acceptance.json",
+    "sha256": "16259c2e425507be87a425744dd1450e4c6850902b58fa4be3fa16a4b5936fef"
+  },
+  "blocking_findings": [],
+  "remaining": [
+    "Integrated evidence-only receipt and record review",
+    "Exact receipt candidate checks and actual merge before slot release/handoff"
+  ],
+  "limits": [
+    "No human, field or independent browser-operation claim. Earlier source-access and image-identity limits remain intact.",
+    "Pass accepts this specific deployed release and bounded measured differences; it does not claim pixel identity, an encoding cause, or exhaustive unrelated-image/analytics/accessibility review.",
+    "No shared/public source files or Git state changed during this review. Programme credit remains zero."
+  ]
+}

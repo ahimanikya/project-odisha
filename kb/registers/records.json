@@ -11286,16 +11286,17 @@
       "id": "POD-WORK-2026112991",
       "title": "Research, review and publish Budhakhol",
       "category": "publication",
-      "status": "in_progress",
-      "readiness": "reviewed",
+      "status": "completed",
+      "readiness": "published",
       "human_owner": "Ahimanikya Satapathy",
       "execution_owner": "Disha with Anvesha, Samanta and separate Drishti review",
       "authorization": "POD-DEC-2026112991",
-      "next_action": "Submit unchanged frozen source candidate for required checks while local build/rendered verification finishes. Merge and publish only after separate final candidate review and all required gates pass; retain slot through actual reviewed receipt merge.",
+      "next_action": "Obtain separate integrated and exact-commit receipt reviews, pass required hosted checks, merge the actual reviewed receipt, then release the single-article slot. No next hill is claimed.",
       "blockers": [],
       "refs": [
         "POD-DEC-2026112991",
-        "POD-REV-2026112991"
+        "POD-REV-2026112991",
+        "POD-REL-2026112991"
       ],
       "evidence": [
         "records/budhakhol-publication-20261129.json"
@@ -27515,7 +27516,7 @@
     },
     {
       "id": "POD-REV-2026112991",
-      "title": "Budhakhol independent source, media, capacity and static implementation review",
+      "title": "Budhakhol independent source, media, implementation, rendered package and live delivery review",
       "status": "pass",
       "reviewer": {
         "kind": "ai_assistant",
@@ -27529,7 +27530,7 @@
       "evidence": [
         "records/budhakhol-publication-20261129.json"
       ],
-      "summary": "Independent source, licensed complete-panel photo, one-image capacity, code and corrected artifact-helper reviews passed. Initial helper findings retained. Actual build/rendered/package/hosted/live and final receipt reviews remain mandatory; no publication or programme credit claimed."
+      "summary": "Separate source/media/capacity/code/helper/exact-candidate/rendered/package and fresh live delivery reviews passed; actual image differences and screenshot limits retained. All173 protected files and three foreign fields preserved. Receipt review/merge remains; zero programme credit."
     }
   ],
   "releases": [
@@ -32285,6 +32286,21 @@
       ],
       "evidence": [
         "records/sikharchandi-publication-20261128.json"
+      ]
+    },
+    {
+      "id": "POD-REL-2026112991",
+      "title": "Budhakhol: Five Shrines on a Wooded Hill with credited photograph",
+      "status": "published",
+      "authorization": "POD-DEC-2026112991",
+      "destination": "https://projectodisha.org/destinations/budhakhol/",
+      "refs": [
+        "POD-WORK-2026112991",
+        "POD-DEC-2026112991",
+        "POD-REV-2026112991"
+      ],
+      "evidence": [
+        "records/budhakhol-publication-20261129.json"
       ]
     }
   ],
