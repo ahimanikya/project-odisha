@@ -1,0 +1,456 @@
+{
+  "result": "pass",
+  "reviewer": "Drishti, separate AI reviewer",
+  "recorded_utc": "2026-11-29T10:33:56.209795+00:00",
+  "scope": "Independent fresh delivery review of Sikharchandi, its three incoming previews and the existing Abhisarika delivery image. This is not the later integrated receipt or exact receipt-commit review.",
+  "publication": {
+    "pull_request": 916,
+    "reviewed_candidate": "e0f486cda623b3807bed74068696a0a990aa677d",
+    "publication_merge": "266fa962e746902875aa4ba1b5e211709f79adef",
+    "tree": "de9c343bca975661acb64ae7ab01dfcbd34538d6",
+    "ci": {
+      "run": 46247518899,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "deployment": {
+      "run": 46250127198,
+      "attempt": 1,
+      "conclusion": "success",
+      "source_merge": "266fa962e746902875aa4ba1b5e211709f79adef"
+    },
+    "independently_refreshed_github_evidence": true,
+    "actual_linux_payload": {
+      "bytes": 999955055,
+      "files": 3822,
+      "headroom_bytes": 44945,
+      "strict_limit_bytes": 1000000000,
+      "both_ci_and_deployment_logs_checked": true
+    }
+  },
+  "independent_http": {
+    "routes": 5,
+    "images": 12,
+    "all_http_200": true,
+    "captured_from": "2026-11-29T10:23:46.050777+00:00",
+    "captured_until": "2026-11-29T10:24:03.520623+00:00",
+    "image_bytes_exact": 10,
+    "image_differences_separately_accepted": 2,
+    "new_sikharchandi_base_and_both_variants_byte_exact": true,
+    "image_geometry_and_pixel_comparisons": "All twelve actual image pairs decoded and measured; detailed results retained.",
+    "fragments": [
+      {
+        "route": "/destinations/sikharchandi/",
+        "local_sha256": "8e738b3f0d014949788404619ebb71ccd5a132727305b8a3f1a1c91a033a26ed",
+        "live_sha256": "fe5fc2acb11e903a4f81f57fc2e0544628b2d5bfa387a8cfc7966cdcdf9fe547",
+        "raw_exact": false,
+        "exact_after_only_observed_image_url_substitutions": true,
+        "observed_image_url_substitutions": {
+          "/images/responsive/1277c0a08d3b8fa1-960.webp": "/images/responsive/823ccaf027940bd9-960.webp"
+        },
+        "diff": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fragment-0.diff"
+      },
+      {
+        "route": "/destinations/hills/",
+        "local_sha256": "598f4429f13b843d1472630ead6fa721b9db4b38b743cbc0f7bb1eff0e915daf",
+        "live_sha256": "598f4429f13b843d1472630ead6fa721b9db4b38b743cbc0f7bb1eff0e915daf",
+        "raw_exact": true,
+        "exact_after_only_observed_image_url_substitutions": true,
+        "observed_image_url_substitutions": {},
+        "diff": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fragment-1.diff"
+      },
+      {
+        "route": "/destinations/",
+        "local_sha256": "598f4429f13b843d1472630ead6fa721b9db4b38b743cbc0f7bb1eff0e915daf",
+        "live_sha256": "598f4429f13b843d1472630ead6fa721b9db4b38b743cbc0f7bb1eff0e915daf",
+        "raw_exact": true,
+        "exact_after_only_observed_image_url_substitutions": true,
+        "observed_image_url_substitutions": {},
+        "diff": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fragment-2.diff"
+      },
+      {
+        "route": "/explore/",
+        "local_sha256": "a21a34b9d2bcd1164f8ab89dfb7fecb7222368dac5fe40069e823d92ad82ce5a",
+        "live_sha256": "a21a34b9d2bcd1164f8ab89dfb7fecb7222368dac5fe40069e823d92ad82ce5a",
+        "raw_exact": true,
+        "exact_after_only_observed_image_url_substitutions": true,
+        "observed_image_url_substitutions": {},
+        "diff": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fragment-3.diff"
+      },
+      {
+        "route": "/stories/ashta-nayika/",
+        "local_sha256": "6106ce457784ab69b16c68747e49656c13ba6c998b7bd802407553f45fa74c91",
+        "live_sha256": "6106ce457784ab69b16c68747e49656c13ba6c998b7bd802407553f45fa74c91",
+        "raw_exact": true,
+        "exact_after_only_observed_image_url_substitutions": true,
+        "observed_image_url_substitutions": {},
+        "diff": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fragment-4.diff"
+      }
+    ],
+    "native_notes": {
+      "references": 6,
+      "notes": 4,
+      "returns": 6
+    },
+    "sharing": {
+      "image": "https://projectodisha.org/images/destinations/sikharchandi-temple-hemant-sahu-raj.webp",
+      "width": "800",
+      "height": "1067"
+    },
+    "content_credit_checks": "Reviewed source paragraphs, ordered links, four source relationships, creator Hemant_sahu_Raj, CC BY-SA 4.0, 2018 caption, resizing/full-frame/preview-crop disclosure and three incoming title/summary/credit mappings retained."
+  },
+  "accepted_image_differences": [
+    {
+      "url": "/images/responsive/823ccaf027940bd9-960.webp",
+      "live_file": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/images/9.webp",
+      "local_file": "projects/site/dist-publish/images/responsive/1277c0a08d3b8fa1-960.webp",
+      "live": {
+        "geometry": {
+          "width": 960,
+          "height": 638,
+          "channels": 3,
+          "orientation": 1
+        },
+        "bytes": 69506,
+        "sha256": "823ccaf027940bd95fcb51980c5c3f76b648ad3e86299cb446bc83bbc532f4d2",
+        "metadata": {
+          "icc": null,
+          "exif": null,
+          "iptc": null,
+          "xmp": null
+        }
+      },
+      "local": {
+        "geometry": {
+          "width": 960,
+          "height": 638,
+          "channels": 3,
+          "orientation": 1
+        },
+        "bytes": 69544,
+        "sha256": "1277c0a08d3b8fa1cb44911baf7c1d5ca068767984ae497ba53f4da19243b086",
+        "metadata": {
+          "icc": null,
+          "exif": null,
+          "iptc": null,
+          "xmp": null
+        }
+      },
+      "byte_exact": false,
+      "pixel_comparison": {
+        "samples": 1837440,
+        "changed_channels": 733661,
+        "changed_pixels": 260802,
+        "maximum": 22,
+        "mean": 0.8495967215256008,
+        "rms": 1.6909417827585045,
+        "decoded_exact": false
+      },
+      "independently_viewed_both_actual_files": true,
+      "visual_result": "accepted",
+      "visual_finding": "Same full shrine frame and legible rock, lingam and foreground detail; no conspicuous quality problem observed.",
+      "limits": "Pixels differ as measured. No encoding cause, pixel identity or unchanged metadata beyond the measured fields is inferred."
+    },
+    {
+      "url": "/assets/ashta-nayika/abhisarika-met.jpg",
+      "live_file": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/images/11.jpg",
+      "local_file": "projects/site/dist-publish/assets/ashta-nayika/abhisarika-met.jpg",
+      "live": {
+        "geometry": {
+          "width": 1488,
+          "height": 2048,
+          "channels": 3,
+          "orientation": 1
+        },
+        "bytes": 719174,
+        "sha256": "fb9ec2c1070d41b56bcb59188214f6ee93e82641e3b62cdd9d215db721af68ed",
+        "metadata": {
+          "icc": null,
+          "exif": {
+            "bytes": 186,
+            "sha256": "39fa6ca3c41742f0c109edb869f10d540098b2f37efa07b491f742faf3191a3b"
+          },
+          "iptc": null,
+          "xmp": {
+            "bytes": 3380,
+            "sha256": "0687c09d5c663dba93a8b3c647253643b1c07b28891dc24f2865869df409bfb7"
+          }
+        }
+      },
+      "local": {
+        "geometry": {
+          "width": 1488,
+          "height": 2048,
+          "channels": 3,
+          "orientation": 1
+        },
+        "bytes": 719138,
+        "sha256": "767576afd531d03ef3a09534c86df3b0babb4b9dcfd4fdde875a922443661678",
+        "metadata": {
+          "icc": null,
+          "exif": {
+            "bytes": 186,
+            "sha256": "39fa6ca3c41742f0c109edb869f10d540098b2f37efa07b491f742faf3191a3b"
+          },
+          "iptc": null,
+          "xmp": {
+            "bytes": 3380,
+            "sha256": "0687c09d5c663dba93a8b3c647253643b1c07b28891dc24f2865869df409bfb7"
+          }
+        }
+      },
+      "byte_exact": false,
+      "pixel_comparison": {
+        "samples": 9142272,
+        "changed_channels": 396,
+        "changed_pixels": 132,
+        "maximum": 2,
+        "mean": 4.8893754200268814e-05,
+        "rms": 0.007749239849557358,
+        "decoded_exact": false
+      },
+      "independently_viewed_both_actual_files": true,
+      "visual_result": "accepted",
+      "visual_finding": "Complete painting and borders retained, with readable face, hand, shawl and fine patterned detail; no conspicuous quality problem observed.",
+      "limits": "Pixels differ as measured. No encoding cause, pixel identity or unchanged metadata beyond the measured fields is inferred."
+    }
+  ],
+  "whole_page_differences": {
+    "method": "Exact HTML token and attribute comparison; no broad normalization.",
+    "all_five_routes": "Existing conditional analytics configuration and cookie-choice scaffold, matching unchanged Analytics.astro. Route canonical, title and allowed-path values checked.",
+    "sikharchandi": "One related Gupteswar 960 responsive filename substitution, independently fetched, measured and visually accepted.",
+    "explore": "Exactly 55 image tags differ only in srcset attributes; the Sikharchandi card is byte-exact. Unrelated image URLs are retained as classified differences, without blanket visual or image-delivery acceptance.",
+    "other_authored_text_link_or_attribute_differences": 0,
+    "analytics_limit": "This classifies existing build-dependent markup; it is not a runtime consent or analytics behaviour audit."
+  },
+  "visual_review": {
+    "independently_viewed_capture_count": 18,
+    "scoped_accepted_captures": 17,
+    "retained_attempts": 1,
+    "captures": [
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-header.png",
+        "sha256": "df53f0dabb94a3f024ef123b2ce8ee38c4495f712d98e8e81bfe24995786b9e7",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-photo-credit.png",
+        "sha256": "5f4d08c19b59af37f63c0d5f2c1dab5960df1917c0f6a973cfc53681b9b3d515",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-sources.png",
+        "sha256": "4889a775f15053086219656dad981e786583bbc4edaee0a24f48d3671f0eb61c",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-header.png",
+        "sha256": "f256f974ad3cf4df13d4a30b9e3081be916066816ef1536873463b47fc463b82",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-photo-credit.png",
+        "sha256": "8c959c66312a117d5d195dd25daa88210b650c007f7fe741ed400459c38fdea3",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-source3.png",
+        "sha256": "b040e23193646a862d0f2581a40926de28e58ae19d4c8930be1173fb56fe3a29",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-full-photo.png",
+        "sha256": "20430ffb6ba2b041d4905d56e3a156938f34d757153b499124680fea28d3f1ca",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-hills-preview.png",
+        "sha256": "340e427e9febe01b25cda6c700a37a48a7cd164646d17f75c1fccde9f06b38a2",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-destinations-preview.png",
+        "sha256": "3db87f6c801b38ba9146092e0cf260174011d02cdc6d4971c7d73507fe8e7b09",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-explore-preview.png",
+        "sha256": "d0a08cf0be4fcedb7a2a5d350b4f3ecc4bb3fd9beb5454601ca5fc12505f377f",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-explore-preview.png",
+        "sha256": "a027501d90267453d2762a3cf8a7cb45b7af6765245582d62c81d2a3010f6ede",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-destinations-preview.png",
+        "sha256": "2f665ad33ba1fba45ac207fcc74ce8322dff403457eaa71dcf87827d282843ff",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-hills-preview.png",
+        "sha256": "ac8689b2103671b4b59f2ac216410d71ebbd5e3c68207704afaa45048b10acc5",
+        "independently_viewed": true,
+        "scope": "Retained root attempt; settled capture used for acceptance."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-preview-credit.png",
+        "sha256": "c8bbb32f5fbee5aab69f755d88f4052fd48819330c052b4ff71171d81debf79f",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-hills-preview-settled.png",
+        "sha256": "ac8689b2103671b4b59f2ac216410d71ebbd5e3c68207704afaa45048b10acc5",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-full-photo.png",
+        "sha256": "ea6d48d8fcb0ca49c6dc3cd7a1cf7bdbacfb5490e8204a389e592747dc73316b",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/desktop-painting.png",
+        "sha256": "a4d1969fdd32338fd92b7d5f7806ec7d75388c647c3a0bb83e0a8514c78de039",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      },
+      {
+        "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/mobile-painting.png",
+        "sha256": "6c9d72bcfe77fcef3abada2a58f1ec3d5189f44acf8d7ee01c1dd1ed035792c0",
+        "independently_viewed": true,
+        "scope": "Accepted for the visible area; manifest framing limits apply."
+      }
+    ],
+    "findings": "Readable desktop and mobile title, article, source notes and captions. Complete temple portrait and credit are shown in the later full-photo captures. All three preview cards show recognizable courtyard images, title and summary. Complete Abhisarika painting and caption are visible at both widths. No blocking layout issue observed.",
+    "framing_limits": [
+      "Viewport captures only; not exhaustive site/device/accessibility testing.",
+      "desktop-photo-credit and mobile-photo-credit clip the top of the image; later full-photo captures show complete frames.",
+      "desktop-sources starts at note1 with heading above; mobile-source3 shows notes3–4 and related cards only.",
+      "desktop-hills-preview is a retained attempt whose title text was not visible; desktop-hills-preview-settled shows full card text after repeat navigation. No cause inferred.",
+      "Initial browser kernel expired; existing tab reacquired before live work. One exact-heading check corrected an unsupported level filter after the click succeeded."
+    ],
+    "attempt_note": "The retained desktop Hills file currently has visible title text on independent inspection; acceptance uses the explicitly settled replacement. The root historical observation and attempt designation remain unchanged.",
+    "interaction_attribution": "Root operated all six incoming card clicks, desktop source 1 and mobile source 3 clicks with Enter returns, credit disclosure and viewport checks. Drishti independently inspected screenshots and fetched HTML; Drishti did not operate the browser.",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "root_evidence_separate_scope": {
+    "routes": 5,
+    "images": 4,
+    "checks": 501,
+    "raw_status": "REVIEW_DIFFERENCES",
+    "raw_status_preserved": true,
+    "root_separate_pair_acceptance": "live/root-image-acceptance.json"
+  },
+  "preservation": {
+    "status": "pass",
+    "publication_merge": "266fa962e746902875aa4ba1b5e211709f79adef",
+    "reviewed_candidate": "e0f486cda623b3807bed74068696a0a990aa677d",
+    "tree": "de9c343bca975661acb64ae7ab01dfcbd34538d6",
+    "current_head": "266fa962e746902875aa4ba1b5e211709f79adef",
+    "frozen_inputs": 23,
+    "protected_files": 141,
+    "foreign_fields": [
+      "current_task",
+      "handoff_home",
+      "current_preparation"
+    ],
+    "public_source_diff_against_merge": [],
+    "original_photo_and_painting_hashes_verified": true
+  },
+  "evidence": [
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/http-verification.json",
+      "sha256": "f7e54905d2b85cea08875e539b1db71578efea476d7227952f787b65565dbfeb"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/image-measurements.json",
+      "sha256": "59e29db8e60a285735b829374d5d937d72e806664f6c129e54083603cda8ba9e"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/page-difference-classification.json",
+      "sha256": "14dc1c00e29a821f95d02afc09ccec4313073e6daa2d839e3d9e346a816c897f"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/preservation.json",
+      "sha256": "ccba6ac53fddb06f6d3e9452444b44cec9c4c01d3149f789186b8c60d987c47c"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fresh-ci.json",
+      "sha256": "6598834a5eb6979f11e5b885dc974d26d79ff73d3e390c4ef7d4d89e274ceb7b"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fresh-deployment.json",
+      "sha256": "822f09f02c08039b8686336d6eedbd54a9a5ae92452db1dca9079573ec720919"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/fresh-pr.json",
+      "sha256": "3575a6b59068fd80f8f7095b2e6a726af476c89f80bf975412cebb0128fab3ca"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/browser-live/manifest.json",
+      "sha256": "ac60e8fe21be1719e47a4ee820c896b5415c80f9a2c7e4983739e46f40ce017d"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/live-verification.json",
+      "sha256": "a35ee272aa55c7d1acd8450167f44ef7417cbd5f4aee6deb19c65c56cf7257a9"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/live/root-image-acceptance.json",
+      "sha256": "e7c6be3a855cfe22fedf38064c632f99c821f60a9b3fe280fa6cc7c179a973e4"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/release/publication-ci.log",
+      "sha256": "6bac44106b954e47066a617821fa0338fbf73549a98fa4acdf576a39ea8da9cd"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/release/deployment.log",
+      "sha256": "1c618599a2e53697cf33b1dc42cc635065c600edaca09227892c793f832057d3"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/final-review.json",
+      "sha256": "623558cffffb84616b3bc8cf5e0a6ead8074f9e6b3ea0abe9cb31065131fef41"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/source-review.json",
+      "sha256": "a1c4b2c0ca675a8b06afb79a70d98518edca82a5c6c7dbe1b9528bef439d33dc"
+    },
+    {
+      "path": "outputs/sikharchandi-publication-2026-11-28/review/media-capacity-review.json",
+      "sha256": "5d1c401bc2fb3d34be2b7c3d80b80d54ab621383c5d5c2bd5fe1af6a65bc6f7f"
+    }
+  ],
+  "blockers": [],
+  "limits": [
+    "AI desk, source, file, HTTP and screenshot review; no human or field inspection claim.",
+    "The photograph is dated 2018 and does not establish present access or conditions. Existing source qualifications remain intact.",
+    "No claim of exhaustive device, keyboard or accessibility testing; root interactions are attributed separately.",
+    "Ten image pairs are byte-exact; two are expressly not pixel-identical. No encoding cause is asserted.",
+    "Unrelated Explore responsive variants outside the twelve-image scope were not visually approved.",
+    "No programme credit, next article authorization, receipt merge or scope release is granted by this delivery verdict. Integrated receipt review and actual reviewed receipt merge remain pending."
+  ]
+}
