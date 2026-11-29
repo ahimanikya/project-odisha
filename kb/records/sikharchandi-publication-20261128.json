@@ -1,5 +1,5 @@
 {
-  "status": "in_progress",
+  "status": "completed",
   "article_id": "POD-EDIT-SIKHARCHANDI-20261128",
   "route": "/destinations/sikharchandi/",
   "owner": "Disha",
@@ -63,7 +63,7 @@
         "outputs/sikharchandi-publication-2026-11-28/review"
       ],
       "task": "Separate source/media/candidate/rendered/delivery review when assigned; no shared files or publishing.",
-      "status": "exact_commit_review_pending"
+      "status": "delivery_review_completed_receipt_review_pending"
     }
   },
   "foreign_ownership": {
@@ -96,14 +96,20 @@
     "last_combined_receipt_bytes": 999965773,
     "files": 3818,
     "remaining_bytes": 34227,
-    "status": "One reviewed Abhisarika q88 delivery change and selected800px photo integrated. Actual local package passed999096168bytes3822files; hosted Linux measurement remains pending.",
+    "status": "Actual publication CI and deployment independently recorded the same Linux payload. One bounded existing Abhisarika q95 to q88 delivery change; original, full frame, geometry and credit preserved, metadata limits retained in capacity review. No further optimization.",
     "proposal": "outputs/sikharchandi-publication-2026-11-28/capacity/proposal.json",
     "selected_photo_projection": "outputs/sikharchandi-publication-2026-11-28/media/800-payload-projection.json",
     "review": "outputs/sikharchandi-publication-2026-11-28/review/media-capacity-review.json",
     "projected_headroom_before_HTML": 73156,
-    "local_payload_evidence": "outputs/sikharchandi-publication-2026-11-28/release/local-payload.json"
+    "local_payload_evidence": "outputs/sikharchandi-publication-2026-11-28/release/local-payload.json",
+    "current_bytes": 999955055,
+    "current_files": 3822,
+    "current_remaining_bytes": 44945,
+    "hosted_payload_evidence": "outputs/sikharchandi-publication-2026-11-28/release/publication-payload.json",
+    "deployment_payload_evidence": "outputs/sikharchandi-publication-2026-11-28/release/deployment-payload.json",
+    "historical_baseline_note": "last_combined_receipt_bytes/files/remaining_bytes are the inherited Chakulia baseline, not the current Sikharchandi payload."
   },
-  "next_action": "Commit exact reviewed candidate, obtain separate exact-commit review and required hosted checks, then publish and freshly verify delivery. Slot remains held through actual final receipt merge.",
+  "next_action": "Obtain separate integrated and exact-commit receipt reviews, run required hosted checks, merge the actual reviewed receipt and explicitly return the reserved preparation-only slot.",
   "research": {
     "manuscript": "research/places/sikharchandi-article.md",
     "source_dossier": "outputs/sikharchandi-publication-2026-11-28/research/source-manifest.json",
@@ -121,7 +127,7 @@
     "report": "outputs/sikharchandi-publication-2026-11-28/implementation/report.json",
     "review": "outputs/sikharchandi-publication-2026-11-28/review/implementation-review.json",
     "status": "static_pass",
-    "limits": "Static review passed; its then-pending helper corrections are resolved by helper-review.json and actual468-check local verification. Root rendered review completed; separate final integrated review and hosted/live checks remain.",
+    "limits": "Historical static/helper review limits are retained in their original reports. Corrected helpers, final local package, exact committed candidate, hosted checks and independent live delivery review subsequently passed with the explicit delivery limits below.",
     "helper_review": "outputs/sikharchandi-publication-2026-11-28/review/helper-review.json"
   },
   "local_validation": {
@@ -142,7 +148,7 @@
       "status": "pass",
       "scope": "Reviewed local checkpoint; this final record integration receives separate exact-commit review."
     },
-    "hosted_linux_capacity": "pending"
+    "hosted_linux_capacity": "Passed; actual999955055 bytes/3822 files, distinct from historical local999096168 bytes."
   },
   "next_reservation": {
     "chat": "01a1fb2f-f551-7330-b96b-507aaed53178",
@@ -150,5 +156,210 @@
     "effective_after": "Sikharchandi actual reviewed publication receipt merge and explicit completed handoff.",
     "basis": "Other chat relayed its direct human instruction under standing coordination permission; no publication inferred."
   },
-  "review_id": "POD-REV-2026112891"
+  "review_id": "POD-REV-2026112891",
+  "completed_on": "2026-11-29",
+  "receipt_pending": true,
+  "release_condition": "The sole article slot returns only after this separately reviewed evidence-only receipt actually merges following required checks and an explicit handoff to the reserved preparation chat. No following hill is claimed.",
+  "release_id": "POD-REL-2026112891",
+  "pull_request": 916,
+  "live_url": "https://projectodisha.org/destinations/sikharchandi/",
+  "verified_routes": [
+    "/destinations/sikharchandi/",
+    "/destinations/hills/",
+    "/destinations/",
+    "/explore/",
+    "/stories/ashta-nayika/"
+  ],
+  "publication": {
+    "pull_request": 916,
+    "reviewed_head": "e0f486cda623b3807bed74068696a0a990aa677d",
+    "merge": "266fa962e746902875aa4ba1b5e211709f79adef",
+    "tree": "de9c343bca975661acb64ae7ab01dfcbd34538d6",
+    "status": "published_and_live_reviewed",
+    "exact_review": "outputs/sikharchandi-publication-2026-11-28/release/candidate-exact-review.json",
+    "merge_evidence": "outputs/sikharchandi-publication-2026-11-28/release/publication-pr-merged.json",
+    "required_ci": 46247518899,
+    "ci_attempt": 1,
+    "ci_conclusion": "success",
+    "ci_evidence": "outputs/sikharchandi-publication-2026-11-28/release/publication-ci.json",
+    "deployment": 46250127198
+  },
+  "deployment": {
+    "run": 46250127198,
+    "head": "266fa962e746902875aa4ba1b5e211709f79adef",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "bytes": 999955055,
+    "files": 3822,
+    "remaining_bytes": 44945,
+    "evidence": "outputs/sikharchandi-publication-2026-11-28/release/deployment.json",
+    "log": "outputs/sikharchandi-publication-2026-11-28/release/deployment.log",
+    "payload": "outputs/sikharchandi-publication-2026-11-28/release/deployment-payload.json"
+  },
+  "delivery": {
+    "review": "outputs/sikharchandi-publication-2026-11-28/review/delivery-review.json",
+    "review_sha256": "be09fef6ac2b2a1ed3ff9f40c077dd45d12c9b5c3b42c0c64c316d1fb1953a47",
+    "result": "pass",
+    "root_raw_verification": "outputs/sikharchandi-publication-2026-11-28/live-verification.json",
+    "root_raw_status": "REVIEW_DIFFERENCES, preserved unchanged; acceptance is recorded separately",
+    "root_image_acceptance": "outputs/sikharchandi-publication-2026-11-28/live/root-image-acceptance.json",
+    "browser": "outputs/sikharchandi-publication-2026-11-28/browser-live/manifest.json",
+    "routes": 5,
+    "images": 12,
+    "byte_exact_images": 10,
+    "accepted_differing_images": 2,
+    "new_photo_files_exact": 3,
+    "screenshots": 18,
+    "accepted_scoped_screenshots": 17,
+    "retained_attempts": 1,
+    "interactions": "Root operated desktop note1 and mobile note3 with keyboard returns, expanded preview credit and all three incoming cards at both widths. Scoped overflow and full-frame photograph/painting checks passed.",
+    "differences": [
+      {
+        "url": "/images/responsive/823ccaf027940bd9-960.webp",
+        "live_file": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/images/9.webp",
+        "local_file": "projects/site/dist-publish/images/responsive/1277c0a08d3b8fa1-960.webp",
+        "live": {
+          "geometry": {
+            "width": 960,
+            "height": 638,
+            "channels": 3,
+            "orientation": 1
+          },
+          "bytes": 69506,
+          "sha256": "823ccaf027940bd95fcb51980c5c3f76b648ad3e86299cb446bc83bbc532f4d2",
+          "metadata": {
+            "icc": null,
+            "exif": null,
+            "iptc": null,
+            "xmp": null
+          }
+        },
+        "local": {
+          "geometry": {
+            "width": 960,
+            "height": 638,
+            "channels": 3,
+            "orientation": 1
+          },
+          "bytes": 69544,
+          "sha256": "1277c0a08d3b8fa1cb44911baf7c1d5ca068767984ae497ba53f4da19243b086",
+          "metadata": {
+            "icc": null,
+            "exif": null,
+            "iptc": null,
+            "xmp": null
+          }
+        },
+        "byte_exact": false,
+        "pixel_comparison": {
+          "samples": 1837440,
+          "changed_channels": 733661,
+          "changed_pixels": 260802,
+          "maximum": 22,
+          "mean": 0.8495967215256008,
+          "rms": 1.6909417827585045,
+          "decoded_exact": false
+        },
+        "independently_viewed_both_actual_files": true,
+        "visual_result": "accepted",
+        "visual_finding": "Same full shrine frame and legible rock, lingam and foreground detail; no conspicuous quality problem observed.",
+        "limits": "Pixels differ as measured. No encoding cause, pixel identity or unchanged metadata beyond the measured fields is inferred."
+      },
+      {
+        "url": "/assets/ashta-nayika/abhisarika-met.jpg",
+        "live_file": "outputs/sikharchandi-publication-2026-11-28/review/live-independent/images/11.jpg",
+        "local_file": "projects/site/dist-publish/assets/ashta-nayika/abhisarika-met.jpg",
+        "live": {
+          "geometry": {
+            "width": 1488,
+            "height": 2048,
+            "channels": 3,
+            "orientation": 1
+          },
+          "bytes": 719174,
+          "sha256": "fb9ec2c1070d41b56bcb59188214f6ee93e82641e3b62cdd9d215db721af68ed",
+          "metadata": {
+            "icc": null,
+            "exif": {
+              "bytes": 186,
+              "sha256": "39fa6ca3c41742f0c109edb869f10d540098b2f37efa07b491f742faf3191a3b"
+            },
+            "iptc": null,
+            "xmp": {
+              "bytes": 3380,
+              "sha256": "0687c09d5c663dba93a8b3c647253643b1c07b28891dc24f2865869df409bfb7"
+            }
+          }
+        },
+        "local": {
+          "geometry": {
+            "width": 1488,
+            "height": 2048,
+            "channels": 3,
+            "orientation": 1
+          },
+          "bytes": 719138,
+          "sha256": "767576afd531d03ef3a09534c86df3b0babb4b9dcfd4fdde875a922443661678",
+          "metadata": {
+            "icc": null,
+            "exif": {
+              "bytes": 186,
+              "sha256": "39fa6ca3c41742f0c109edb869f10d540098b2f37efa07b491f742faf3191a3b"
+            },
+            "iptc": null,
+            "xmp": {
+              "bytes": 3380,
+              "sha256": "0687c09d5c663dba93a8b3c647253643b1c07b28891dc24f2865869df409bfb7"
+            }
+          }
+        },
+        "byte_exact": false,
+        "pixel_comparison": {
+          "samples": 9142272,
+          "changed_channels": 396,
+          "changed_pixels": 132,
+          "maximum": 2,
+          "mean": 4.8893754200268814e-05,
+          "rms": 0.007749239849557358,
+          "decoded_exact": false
+        },
+        "independently_viewed_both_actual_files": true,
+        "visual_result": "accepted",
+        "visual_finding": "Complete painting and borders retained, with readable face, hand, shawl and fine patterned detail; no conspicuous quality problem observed.",
+        "limits": "Pixels differ as measured. No encoding cause, pixel identity or unchanged metadata beyond the measured fields is inferred."
+      }
+    ],
+    "whole_page_differences": {
+      "method": "Exact HTML token and attribute comparison; no broad normalization.",
+      "all_five_routes": "Existing conditional analytics configuration and cookie-choice scaffold, matching unchanged Analytics.astro. Route canonical, title and allowed-path values checked.",
+      "sikharchandi": "One related Gupteswar 960 responsive filename substitution, independently fetched, measured and visually accepted.",
+      "explore": "Exactly 55 image tags differ only in srcset attributes; the Sikharchandi card is byte-exact. Unrelated image URLs are retained as classified differences, without blanket visual or image-delivery acceptance.",
+      "other_authored_text_link_or_attribute_differences": 0,
+      "analytics_limit": "This classifies existing build-dependent markup; it is not a runtime consent or analytics behaviour audit."
+    },
+    "limits": [
+      "AI desk, source, file, HTTP and screenshot review; no human or field inspection claim.",
+      "The photograph is dated 2018 and does not establish present access or conditions. Existing source qualifications remain intact.",
+      "No claim of exhaustive device, keyboard or accessibility testing; root interactions are attributed separately.",
+      "Ten image pairs are byte-exact; two are expressly not pixel-identical. No encoding cause is asserted.",
+      "Unrelated Explore responsive variants outside the twelve-image scope were not visually approved.",
+      "No programme credit, next article authorization, receipt merge or scope release is granted by this delivery verdict. Integrated receipt review and actual reviewed receipt merge remain pending."
+    ]
+  },
+  "runtime_evidence": {
+    "upload": "outputs/sikharchandi-publication-2026-11-28/release/publication-upload.json",
+    "ci_watch_interruption": "outputs/sikharchandi-publication-2026-11-28/release/ci-watch-interrupted.log",
+    "deployment_watch_interruption": "outputs/sikharchandi-publication-2026-11-28/release/deployment-watch-interrupted.log",
+    "interpretation": "Initial upload HTTP400 left remote absent; unchanged retry succeeded. Watcher connection failures were recovered by direct status and renewed watches; both actual hosted runs succeeded at attempt1. No run failure or underlying network cause inferred."
+  },
+  "receipt": {
+    "scope": "Evidence-only completion record; no public source changes or additional website deployment required.",
+    "review_status": "pending",
+    "required_checks": "pending",
+    "merge": "not yet performed",
+    "closing_evidence": "Actual final receipt head, CI and merge will be recorded in separate closing evidence and explicit handoff, not invented in this pre-merge record.",
+    "checks": "outputs/sikharchandi-publication-2026-11-28/release/receipt-checks.json",
+    "preservation": "outputs/sikharchandi-publication-2026-11-28/release/receipt-preservation.json"
+  }
 }

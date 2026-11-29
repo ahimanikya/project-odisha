@@ -1,0 +1,17 @@
+{
+  "protected_preparation_count": 141,
+  "protected_preparation_exact": true,
+  "foreign_fields": {
+    "current_task": true,
+    "handoff_home": true,
+    "current_preparation": true
+  },
+  "public_research_media_tools_tests_workflow_diff": [],
+  "raw_whitespace_exceptions": [
+    "outputs/sikharchandi-publication-2026-11-28/release/deployment.log",
+    "outputs/sikharchandi-publication-2026-11-28/release/publication-ci.log"
+  ],
+  "reason": "Actual downloaded hosted logs retain trailing whitespace; no captured historical bytes normalized. All other staged paths must pass git diff --check before commit.",
+  "scope_released": false,
+  "receipt_merge_pending": true
+}
