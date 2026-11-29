@@ -162,10 +162,14 @@ test('Hindola delivery retains the complete painting, museum credit and source w
  await mkdir(path.dirname(path.join(dir,page)),{recursive:true});await writeFile(path.join(dir,page),html);
  const result=await optimizePublicationJPEGs(pathToFileURL(dir+'/'));
  assert.equal(result.files.length,1);assert.equal(result.files[0].status,'resized-and-compressed');assert.ok(result.saved_bytes>1000000);
- const actual=await sharp(await readFile(path.join(dir,asset))).metadata(),original=await sharp(source).metadata();
- assert.equal(actual.width,1517);assert.equal(actual.height,2048);assert.equal(actual.orientation??1,original.orientation??1);
+ assert.deepEqual(result.files[0].settings,{maximum_dimension:1408,quality:86,chromaSubsampling:'4:4:4',mozjpeg:true,preserve_metadata:true});
+ const delivered=await readFile(path.join(dir,asset));
+ const priorDelivery=await sharp(source).resize({width:2048,height:2048,fit:'inside',withoutEnlargement:true}).keepMetadata().jpeg({quality:90,chromaSubsampling:'4:4:4',mozjpeg:true}).toBuffer();
+ assert.ok(priorDelivery.length-delivered.length>650000,'Reviewed single-image change must recover meaningful capacity');
+ const actual=await sharp(delivered).metadata(),original=await sharp(source).metadata();
+ assert.equal(actual.width,1043);assert.equal(actual.height,1408);assert.equal(actual.orientation??1,original.orientation??1);
  for(const field of ['icc','iptc','xmp'])assert.deepEqual(actual[field],original[field]);
- assert.equal(await readFile(path.join(dir,page),'utf8'),html.replace('Image released under CC0.','Image released under CC0. Full frame, resized and compressed for web delivery.').replace('property="og:image:width" content="2519"','property="og:image:width" content="1517"').replace('property="og:image:height" content="3400"','property="og:image:height" content="2048"'));
+ assert.equal(await readFile(path.join(dir,page),'utf8'),html.replace('Image released under CC0.','Image released under CC0. Full frame, resized and compressed for web delivery.').replace('property="og:image:width" content="2519"','property="og:image:width" content="1043"').replace('property="og:image:height" content="3400"','property="og:image:height" content="1408"'));
  assert.ok((await readFile(sourceURL)).equals(source));
  }finally{await rm(dir,{recursive:true,force:true});}
 });

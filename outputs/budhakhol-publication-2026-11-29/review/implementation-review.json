@@ -1,0 +1,158 @@
+{
+  "reviewer": "Drishti (separate AI review)",
+  "reviewed_at": "2026-11-29T12:07:15.176247+00:00",
+  "result": "pass",
+  "scope": "Static source, implementation and helper review only; rendered artifacts, release pipeline, hosted checks and live delivery remain pending.",
+  "baseline": "a2de5ecc215bb2ba54144b20dad766c962fd6631",
+  "contract": {
+    "path": "outputs/budhakhol-publication-2026-11-29/reviewed-article-contract.json",
+    "sha256": "3db8625a7b38605f81d0937866839d11e1e0efbb2fe523a66529fe1d9eca2378"
+  },
+  "implementation_report": {
+    "path": "outputs/budhakhol-publication-2026-11-29/implementation/report.json",
+    "sha256": "284af96c2247aee9acff5df26f77dbf228b6dfb3c373a26f9d19851a649c69e9"
+  },
+  "source_review": {
+    "path": "outputs/budhakhol-publication-2026-11-29/review/source-review.json",
+    "sha256": "829cc86841f5f0cc181e4d3fe2912a1d2f844cddc05692ea6c4c5274924e65cd"
+  },
+  "media_capacity_review": {
+    "path": "outputs/budhakhol-publication-2026-11-29/review/media-capacity-review.json",
+    "sha256": "689844ef17f909e9428e99ca904b7e3c29b2043c0a5c9e3a0fc707cc43d309bf"
+  },
+  "manuscript": {
+    "path": "kb/research/places/budhakhol-article.md",
+    "sha256": "83daf30b5aebe108578dc206b60dc5aa59933ec78139491c478476d8d4ee8376"
+  },
+  "reviewed_file_manifest": [
+    {
+      "path": "projects/site/src/pages/destinations/budhakhol.astro",
+      "sha256": "6a568aeb57cbb8851fef20625f6f6e6a38cfcdb1e097cc23974e610dfeda8971"
+    },
+    {
+      "path": "projects/site/src/data/hill-destinations.ts",
+      "sha256": "2f2d8fc01653b2a6d98463e49247b28ee9a0b6664815373990b29dbc649d4353"
+    },
+    {
+      "path": "projects/site/editions/coast.json",
+      "sha256": "4ecf87c7290d783908cc65cefb6be8cb224549821641d23c892a2251fbf2dc6e"
+    },
+    {
+      "path": "kb/reference/public-website-routes.json",
+      "sha256": "caeba0d704de501fef7551137426b47983e812f6787dce2651c44af93d5d8b2f"
+    },
+    {
+      "path": "projects/site/editions/search-candidate.json",
+      "sha256": "b533577fd8af30f56aae51180483d678d516d104d0685acce375935d2ce26f7b"
+    },
+    {
+      "path": "projects/site/editions/responsive-images.json",
+      "sha256": "2e20e1f3bcfffc1b5830e99953e17151fbfea2d78435f64091962a7ab64bb168"
+    },
+    {
+      "path": "projects/site/tools/nimuhi-footnote-heading.mjs",
+      "sha256": "c4798098e48022edc9c52458ace5117cfce4b848e8e40d6643a02c8088f2c2c4"
+    },
+    {
+      "path": "projects/site/tests/build.test.mjs",
+      "sha256": "e39b9d3e516870a8bae8b700caaf7dcc362c0888ebfa41dd85dea004876c5d86"
+    },
+    {
+      "path": "projects/site/tests-coast/edition.test.mjs",
+      "sha256": "f82d6e38eb4d95bf6317ba8d6cda004301dd7b77b60760ac52eb8309a2e410e1"
+    },
+    {
+      "path": "projects/site/tests-coast/discovery-flow.test.mjs",
+      "sha256": "6385351718ae5483060e5953b4b57db59801c044e861f956b9bf5dc72916f427"
+    },
+    {
+      "path": "projects/site/tools/optimize-publication-jpeg.mjs",
+      "sha256": "9a1e60729bc0f36cfac8dd42c8dab5f8ac7a708bb071be483e5f14dee4a67d07"
+    },
+    {
+      "path": "projects/site/tests/publication-jpeg.test.mjs",
+      "sha256": "28db0c57084c445d9c55e8bbd3ef8560894f45f194709d37bc2482293afdf39a"
+    },
+    {
+      "path": "kb/research/places/budhakhol-image.json",
+      "sha256": "d1b66e2d0916745ef6d4f4a89454fd331d8dbe44d06120cf49da5309fba69c1b"
+    },
+    {
+      "path": "projects/site/public/images/destinations/budhakhol-habitat.webp",
+      "sha256": "4c2fd233006cf546ac73bb88d58dfdbaaae001fc733e029dfff81b4691c571f4"
+    }
+  ],
+  "frozen_source_hashes": {
+    "kb/reference/public-website-routes.json": "caeba0d704de501fef7551137426b47983e812f6787dce2651c44af93d5d8b2f",
+    "kb/research/media/jhulana/hindola-raga.jpg": "68f51f38c4a37a169f832d367e4230c6b0031cb2d35099cc1fa69f059700ecbc",
+    "kb/research/places/budhakhol-article.md": "83daf30b5aebe108578dc206b60dc5aa59933ec78139491c478476d8d4ee8376",
+    "kb/research/places/budhakhol-image.json": "d1b66e2d0916745ef6d4f4a89454fd331d8dbe44d06120cf49da5309fba69c1b",
+    "projects/odia-dhaga/pdf-delivery.json": "54729ef67725de7f864551624bdbcda4b0da604be0d17d76ad3483ed8d1eb068",
+    "projects/site/editions/coast.json": "4ecf87c7290d783908cc65cefb6be8cb224549821641d23c892a2251fbf2dc6e",
+    "projects/site/editions/responsive-images.json": "2e20e1f3bcfffc1b5830e99953e17151fbfea2d78435f64091962a7ab64bb168",
+    "projects/site/editions/search-candidate.json": "b533577fd8af30f56aae51180483d678d516d104d0685acce375935d2ce26f7b",
+    "projects/site/public/assets/jhulana-in-odisha/hindola-raga.jpg": "68f51f38c4a37a169f832d367e4230c6b0031cb2d35099cc1fa69f059700ecbc",
+    "projects/site/public/images/destinations/budhakhol-habitat.webp": "4c2fd233006cf546ac73bb88d58dfdbaaae001fc733e029dfff81b4691c571f4",
+    "projects/site/src/components/DestinationCards.astro": "3956f2a8e87e1ccbf1c703583f9eddbe82a4f3f9e1d1e7be3e7cde268dc7ebb9",
+    "projects/site/src/data/hill-destinations.ts": "2f2d8fc01653b2a6d98463e49247b28ee9a0b6664815373990b29dbc649d4353",
+    "projects/site/src/pages/destinations/budhakhol.astro": "6a568aeb57cbb8851fef20625f6f6e6a38cfcdb1e097cc23974e610dfeda8971",
+    "projects/site/src/pages/destinations/hills.astro": "959c2567da4caa442910d5fc1bf20280002dc04e47ccd77c543a73430939d85b",
+    "projects/site/src/pages/destinations/index.astro": "ad694b40cf402acd7c19d583d43b805578b3776a034448769c14669740222988",
+    "projects/site/src/pages/explore.astro": "0912a03ca95d0771a3039c2f9a783298bce0aa96d45c30893bee482e87aa2c92",
+    "projects/site/tests-coast/discovery-flow.test.mjs": "6385351718ae5483060e5953b4b57db59801c044e861f956b9bf5dc72916f427",
+    "projects/site/tests-coast/edition.test.mjs": "f82d6e38eb4d95bf6317ba8d6cda004301dd7b77b60760ac52eb8309a2e410e1",
+    "projects/site/tests/build.test.mjs": "e39b9d3e516870a8bae8b700caaf7dcc362c0888ebfa41dd85dea004876c5d86",
+    "projects/site/tests/publication-jpeg.test.mjs": "28db0c57084c445d9c55e8bbd3ef8560894f45f194709d37bc2482293afdf39a",
+    "projects/site/tools/build-publication.mjs": "6433899cd39cf420e19556b5819e33194ef5b69e5c48a66ae3e879eeb3e8c48b",
+    "projects/site/tools/nimuhi-footnote-heading.mjs": "c4798098e48022edc9c52458ace5117cfce4b848e8e40d6643a02c8088f2c2c4",
+    "projects/site/tools/optimize-publication-jpeg.mjs": "9a1e60729bc0f36cfac8dd42c8dab5f8ac7a708bb071be483e5f14dee4a67d07",
+    "projects/site/tools/prepare-search-review.mjs": "a13da9fa3cf2947539bb161d9588ed49d172bf3b382855f0c49f9eda18636281",
+    "projects/site/tools/storage-copy.mjs": "a3d42748f64451ce10f8e59d03e28e942883cff2506df4cb3dfa093c063db4dd"
+  },
+  "findings": [],
+  "accepted_scope": [
+    "Actual new page retains the reviewed manuscript with one heading, shared Founder byline, native figure and complete panel B image, full eight-author copyright attribution, linked paper and CC BY 4.0 licence, truthful extraction/compression disclosure and article-specific update link.",
+    "Four source markers and two definitions match the unchanged manuscript. Exact filename registration supplies existing native source-heading behavior; rendered counts and keyboard behavior remain untested here.",
+    "One guide row supplies the same title, summary, image and credit to Hills, Destinations and Explore. Sharing uses the same selected photo. Existing reading-path summaries introduce no new Budhakhol claims.",
+    "Route, responsive source and held search registrations are additive. Full addend 217→218 and coastal discovery 190→191 track the single new article. No search approval, global style or shared component change is introduced.",
+    "Optimizer diff changes only existing Hindola settings from 2048/q90 to 1408/q86. Other ten entries and optimization algorithm remain unchanged. Reviewed originals, source credits and truthful lossy-delivery disclosure remain intact.",
+    "Image provenance change after media acceptance is internal installation/review status only. Public strings and selected image bytes remain reviewed. Full Figure 7 is retained privately; no sole photographer, exact shrine or capture-date claim is added."
+  ],
+  "source_allocation": {
+    "district_and_gazetteer_combined": 191,
+    "paper_including_media_and_wrapper_allowance": 177,
+    "basis": "Actual final title, description, guide summary, caption, alt, eight-author credit, licence and modification strings match the independently reviewed allocation. Copyright symbol adds no factual prose. No new factual wording in the wrapper."
+  },
+  "preservation": {
+    "frozen_inputs_exact": 25,
+    "protected_files_exact": 173,
+    "foreign_fields_exact": [
+      "current_task",
+      "handoff_home",
+      "current_preparation"
+    ],
+    "protected_manifest": {
+      "path": "outputs/budhakhol-publication-2026-11-29/protected-preparation.json",
+      "sha256": "28500dca2229dad84f4c4b93f466a6f29f0e90d691f823385ed9232aaf59b10c"
+    },
+    "ownership_manifest": {
+      "path": "outputs/budhakhol-publication-2026-11-29/protected-ownership.json",
+      "sha256": "59463236d5345520ee037a4d1735c13656022124101eabd156cd970d52186049"
+    }
+  },
+  "actual_independent_test": {
+    "command": "Node 25.8.1 --test tests/publication-jpeg.test.mjs",
+    "cwd": "projects/site",
+    "passed": 11,
+    "failed": 0,
+    "exit_code": 0,
+    "duration_ms": 17421.568583,
+    "scope": "Actual-source delivery regressions include exact Hindola settings, full-frame geometry, source/credit/metadata preservation, permitted caption and sharing changes, and material incremental byte recovery."
+  },
+  "limits": [
+    "No full, coastal or publication build or browser interaction performed by this review. Existing source/media reviews retain their original access and image-viewing limitations.",
+    "Projected capacity is not actual local or Linux capacity. Final package, rendered desktop/mobile checks, exact committed candidate, required hosted checks and live delivery remain necessary.",
+    "Private preparation exclusion is a pending actual artifact check, not inferred from static route selection.",
+    "No human or field review and no programme credit are claimed."
+  ]
+}

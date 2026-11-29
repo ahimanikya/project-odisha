@@ -1,0 +1,123 @@
+{
+  "status": "implementation_ready_for_independent_code_review",
+  "changed_files": [
+    {
+      "path": "projects/site/src/pages/destinations/budhakhol.astro",
+      "sha256": "6a568aeb57cbb8851fef20625f6f6e6a38cfcdb1e097cc23974e610dfeda8971"
+    },
+    {
+      "path": "projects/site/src/data/hill-destinations.ts",
+      "sha256": "2f2d8fc01653b2a6d98463e49247b28ee9a0b6664815373990b29dbc649d4353"
+    },
+    {
+      "path": "projects/site/editions/coast.json",
+      "sha256": "4ecf87c7290d783908cc65cefb6be8cb224549821641d23c892a2251fbf2dc6e"
+    },
+    {
+      "path": "kb/reference/public-website-routes.json",
+      "sha256": "caeba0d704de501fef7551137426b47983e812f6787dce2651c44af93d5d8b2f"
+    },
+    {
+      "path": "projects/site/editions/search-candidate.json",
+      "sha256": "b533577fd8af30f56aae51180483d678d516d104d0685acce375935d2ce26f7b"
+    },
+    {
+      "path": "projects/site/editions/responsive-images.json",
+      "sha256": "2e20e1f3bcfffc1b5830e99953e17151fbfea2d78435f64091962a7ab64bb168"
+    },
+    {
+      "path": "projects/site/tools/nimuhi-footnote-heading.mjs",
+      "sha256": "c4798098e48022edc9c52458ace5117cfce4b848e8e40d6643a02c8088f2c2c4"
+    },
+    {
+      "path": "projects/site/tests/build.test.mjs",
+      "sha256": "e39b9d3e516870a8bae8b700caaf7dcc362c0888ebfa41dd85dea004876c5d86"
+    },
+    {
+      "path": "projects/site/tests-coast/edition.test.mjs",
+      "sha256": "f82d6e38eb4d95bf6317ba8d6cda004301dd7b77b60760ac52eb8309a2e410e1"
+    },
+    {
+      "path": "projects/site/tests-coast/discovery-flow.test.mjs",
+      "sha256": "6385351718ae5483060e5953b4b57db59801c044e861f956b9bf5dc72916f427"
+    },
+    {
+      "path": "projects/site/tools/optimize-publication-jpeg.mjs",
+      "sha256": "9a1e60729bc0f36cfac8dd42c8dab5f8ac7a708bb071be483e5f14dee4a67d07"
+    },
+    {
+      "path": "projects/site/tests/publication-jpeg.test.mjs",
+      "sha256": "28db0c57084c445d9c55e8bbd3ef8560894f45f194709d37bc2482293afdf39a"
+    },
+    {
+      "path": "kb/research/places/budhakhol-image.json",
+      "sha256": "d1b66e2d0916745ef6d4f4a89454fd331d8dbe44d06120cf49da5309fba69c1b"
+    },
+    {
+      "path": "projects/site/public/images/destinations/budhakhol-habitat.webp",
+      "sha256": "4c2fd233006cf546ac73bb88d58dfdbaaae001fc733e029dfff81b4691c571f4"
+    }
+  ],
+  "manuscript": {
+    "path": "kb/research/places/budhakhol-article.md",
+    "sha256": "83daf30b5aebe108578dc206b60dc5aa59933ec78139491c478476d8d4ee8376",
+    "unchanged": true
+  },
+  "semantics": {
+    "route": "/destinations/budhakhol/",
+    "hero": "Full lower panelB at960x679; native figure/figcaption, eager high-priority ResponsiveImage; no crop or portrait restriction.",
+    "attribution": "Copyright symbol plus eight named copyright authors, linked paper and CC BY4.0. No individual photographer claim. Existing generic hub credits retain all eight names and licence without Photograph by wording.",
+    "byline_notes": "Shared Founder byline; two visible native footnotes, four markers and return links expected from unchanged Markdown and registered footnote heading tool. Rendered count pending root build.",
+    "incoming_previews": [
+      "/destinations/hills/",
+      "/destinations/",
+      "/explore/"
+    ],
+    "preview_integration": "One guide with exact frozen summary and image object flows through existing hub mappings; no hub/component edits necessary.",
+    "sharing": "Shell shareImage uses same photo metadata.",
+    "reading_paths": [
+      "/destinations/kalinga-ghati/",
+      "/destinations/taptapani/",
+      "/destinations/hills/"
+    ],
+    "reading_descriptions": "Existing article summaries reused; no added Budhakhol claims.",
+    "registration": "Coast and portable routes1425→1426; new search-candidate hold only; responsive source139→140. No automatic search-index approval.",
+    "counts": "Existing full addend217→218; coast discovery190→191 in three assertions.",
+    "capacity": "Exactly one optimizer line: existing Hindola2048/q90→1408/q86. Other ten entries, caption guard, ICC/IPTC/XMP guards and matching OG geometry logic unchanged."
+  },
+  "source_allocation": {
+    "district_gazetteer_conservative": 191,
+    "paper_conservative": 177,
+    "media_words": 50,
+    "wrapper_allowance": 2,
+    "basis": "Independent source review allocation; title/dek/preview/caption/alt/authorcredit/licence/changes unchanged. Copyright symbol introduces no factual words."
+  },
+  "checks": {
+    "astro_compiler_rs_parse": "PASS; AST produced, no diagnostics",
+    "node_syntax": "PASS optimizer and native-footnote tool",
+    "publication_jpeg_tests": {
+      "passed": 11,
+      "failed": 0,
+      "duration_ms": 17419.639375,
+      "meaningful_Hindola_assertions": "Approved settings, reduced geometry1043x1408, >650000 incremental bytes recovered from previous2048/q90, exact frame orientation/ICC/IPTC/XMP, unchanged source bytes and exact permitted caption/OG HTML transformation."
+    },
+    "diff_whitespace": "PASS",
+    "registration_unions": "PASS; exact prior arrays retained plus one addition; unrelated config fields preserved.",
+    "optimizer_scope": "PASS; one changed line, exact selected settings only.",
+    "public_photo": "PASS; APFS clone onefile/zero fullcopies; bytes equal reviewed4c2fd233006cf546ac73bb88d58dfdbaaae001fc733e029dfff81b4691c571f4",
+    "protected_files_exact": 173,
+    "foreign_fields_exact": 3
+  },
+  "export_boundary": {
+    "changes": "No selector or export filter changes. Only Budhakhol public route/photo added.",
+    "observed": "select-content.mjs explicitly selects five existing research notes; neither Puchi nor Kaincha is selected. No new import of either internal manuscript/media.",
+    "required_actual_validation": "Root artifact verifier must scan actual coastal/publication package paths/body/hash for private Puchi and Kaincha originals/captures. Static absence is not a completed package exclusion claim."
+  },
+  "guidance": "Read installed skill and root-retrieved html/responsive-design guidance at outputs/budhakhol-publication-2026-11-29/web-guidance.md. Reused existing Baseline-compatible native semantics, intrinsic geometry and hero priority. No downloader retry, new dependency or platform feature.",
+  "limits": [
+    "No full/coastal/publication build launched.",
+    "No browser or live rendering approval claimed.",
+    "Final actual Linux capacity remains required; measured projection is not a publication pass.",
+    "No shared registers, maps, ownership or Git mutations."
+  ]
+}

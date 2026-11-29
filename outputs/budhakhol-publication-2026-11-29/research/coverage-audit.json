@@ -1,0 +1,22 @@
+{
+  "input_head": "a2de5ecc215bb2ba54144b20dad766c962fd6631",
+  "commands": [
+    {
+      "command": "python3 tools/research/query_research.py Budhakhol",
+      "result": "Datedinventorywarningonly; noentry"
+    },
+    {
+      "command": "rg -l -i 'Budhakhol|Buddhakhol|Buddha.?khol' kb/research/places projects/site/src --glob '*.md' --glob '*.astro' --glob '*.ts'",
+      "result": "No dedicatedmatches beforedraftcreation."
+    }
+  ],
+  "reuse": [
+    "research-map introductorymethod",
+    "RES014regionalpointers",
+    "RES023trip-planningmethod",
+    "outputs/kalinga-ghati-publication-2026-11-23/research/findings.md",
+    "priorhillcoverageaudit,onlyscreeningnotnewsourceevidence"
+  ],
+  "decision": "Budhakholhill/shrinesdistinctfromKalingaGhati;rootselected. Dumuriputnotrevisited.",
+  "limit": "Boundedactualcorpusquery,noexhaustivestatewideclaim."
+}

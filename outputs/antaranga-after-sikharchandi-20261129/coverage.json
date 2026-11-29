@@ -1,0 +1,32 @@
+{
+  "status": "SCOPED_NOVELTY_CHECK",
+  "base": "af7aac860edd27a394288a7dbd64ec4e1e4e2fc7",
+  "queries": [
+    {
+      "command": [
+        "python3",
+        "tools/research/query_research.py",
+        "Puchi"
+      ],
+      "stdout": "Dated inventory; verify scope and freshness before reuse.\n",
+      "exit_code": 0
+    },
+    {
+      "command": "rg scoped Puchi/puchhi/Odia across culture, Raja dossier and site pages",
+      "stdout": "kb/research/references/data/raja-research.json:190:      \"claim\": \"Several-day unspoilt storage and physiological explanation of puchi\",\nkb/research/culture/osha/raja-parba.md:44:Mahanti describes swings hung from mango or banyan trees, groups singing Raja ballads, puchi games and visits among friends and relations. Food sharing belongs to this setting of sociability. His recollection of improvised footwear made from areca-palm material is a remembered detail, not a date for the festival’s beginning. The account’s general claim that Raja is fading has no supporting survey here; the later food-service and news records likewise cannot measure whether participation is growing or declining.\n",
+      "exit_code": 0
+    }
+  ],
+  "discovery": {
+    "url": "https://antarangakalinga.org/ପୁଚିଖେଳ/",
+    "title": "ପୁଚିଖେଳ",
+    "author": "Dev Tripathy",
+    "date": "2021-06-10",
+    "role": "Discovery only. No text, song lyrics, images, structure or factual citation reused."
+  },
+  "finding": "Existing Raja narrative briefly mentions Puchi; cultural-book school-framework paragraph also lists Puchi. No dedicated Puchi narrative found. New scope is game/song/classroom descriptions, not a Raja rewrite.",
+  "limitations": [
+    "Scoped corpus and research-map search, not exhaustive semantic deduplication.",
+    "No social post copied or outreach performed."
+  ]
+}

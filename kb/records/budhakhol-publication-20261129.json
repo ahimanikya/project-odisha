@@ -1,0 +1,140 @@
+{
+  "status": "in_progress",
+  "article_id": "POD-EDIT-BUDHAKHOL-20261129",
+  "route": "/destinations/budhakhol/",
+  "owner": "Disha",
+  "started_on": "2026-11-29",
+  "authorization": "POD-DEC-2026112991",
+  "authorization_quote": "Once the other chat returns the slot, continue with the next uncovered hill destination—research, review and publish it with a high-quality credited image in the article and preview.",
+  "work_id": "POD-WORK-2026112991",
+  "programme_credit": 0,
+  "scope_released": false,
+  "input_head": "a2de5ecc215bb2ba54144b20dad766c962fd6631",
+  "prior_handoff": {
+    "preparation_record": "records/antaranga-after-sikharchandi-preparation-20261129.json",
+    "local_commit": "a2de5ecc215bb2ba54144b20dad766c962fd6631",
+    "explicit_return_received": true,
+    "reviewed_delivery_hashes": 30,
+    "completion_review_sha256": "20c474d59ce487baa123a1547d9451a9b2cac1cd36991dec03587fedae56ffef"
+  },
+  "foreign_ownership": {
+    "current_task": {
+      "kind": "article_receipt",
+      "owner": "Disha",
+      "status": "receipt_integration",
+      "article_id": "POD-EDIT-133",
+      "handoff": "records/kala-bhoomi-editorial-2026-11-11.json",
+      "scope_released": false
+    },
+    "handoff_home": "records/kala-bhoomi-editorial-2026-11-11.json",
+    "current_preparation": {
+      "id": "POD-EDIT-PUCHI-20261129",
+      "owner": "Disha",
+      "phase": "preparation",
+      "handoff": "records/antaranga-after-sikharchandi-preparation-20261129.json",
+      "scope_released": true,
+      "status": "prepared_reviewed",
+      "topic": "Puchi: A Game of Movement and Song",
+      "release_condition": "Effective after separately reviewed local preparation commit and explicit return to coordinating hill chat."
+    }
+  },
+  "protected_preparation": {
+    "manifest": "outputs/budhakhol-publication-2026-11-29/protected-preparation.json",
+    "count": 173,
+    "checked_exact": true
+  },
+  "reuse_before_research": {
+    "pointers": [
+      "research/methods/research-map.md",
+      "research/methods/trip-planning-content.md",
+      "research/references/data/research-queue.json:RES-014",
+      "research/references/data/research-queue.json:RES-023",
+      "outputs/kalinga-ghati-publication-2026-11-23/research/findings.md",
+      "outputs/sikharchandi-publication-2026-11-28/research/coverage-audit.json"
+    ],
+    "finding": "Fresh map query and scoped KB/site search find no dedicated Budhakhol article. Existing Kalinga Ghati scientific source and Figure7B identify a separate Budhakhol locality; reuse before new research. Dumuriput remains deferred because hill classification is unverified."
+  },
+  "assignments": {
+    "Anvesha": {
+      "scope": [
+        "outputs/budhakhol-publication-2026-11-29/research",
+        "kb/research/places/budhakhol-article.md"
+      ],
+      "task": "Bounded independent source research, original narrative and source allocations. No shared/site writes.",
+      "status": "completed"
+    },
+    "Samanta": {
+      "scope": [
+        "outputs/budhakhol-publication-2026-11-29/media",
+        "outputs/budhakhol-publication-2026-11-29/capacity",
+        "kb/media/budhakhol",
+        "kb/research/places/budhakhol-image.json",
+        "outputs/budhakhol-publication-2026-11-29/implementation",
+        "projects/site/src/pages/destinations/budhakhol.astro",
+        "projects/site/src/data/hill-destinations.ts",
+        "projects/site/src/pages/destinations/hills.astro",
+        "projects/site/src/pages/destinations/index.astro",
+        "projects/site/src/pages/explore.astro",
+        "projects/site/src/components/DestinationCards.astro (credit integration only if necessary)",
+        "projects/site/public/images/destinations/budhakhol-habitat.webp",
+        "projects/site/editions/coast.json (one route)",
+        "projects/site/editions/search-candidate.json (one hold route)",
+        "projects/site/editions/responsive-images.json (one photo)",
+        "kb/reference/public-website-routes.json (one route)",
+        "projects/site/tools/nimuhi-footnote-heading.mjs (one manuscript)",
+        "projects/site/tools/optimize-publication-jpeg.mjs (existing Hindola settings only)",
+        "projects/site/tests/publication-jpeg.test.mjs (dependent expectation)",
+        "projects/site/tests/build.test.mjs and tests-coast/edition.test.mjs and tests-coast/discovery-flow.test.mjs (directly dependent count/registration expectations only)"
+      ],
+      "task": "Reuse licensed original Figure7B if suitable; verify image identity/rights, propose reviewed derivative and bounded capacity solution. No public implementation before review.",
+      "status": "implementation_completed"
+    },
+    "Drishti": {
+      "scope": [
+        "outputs/budhakhol-publication-2026-11-29/review"
+      ],
+      "task": "Separate source/media/implementation/rendered/delivery review on assignment.",
+      "status": "static_source_media_implementation_helper_reviews_completed"
+    }
+  },
+  "capacity": {
+    "last_combined_receipt_bytes": 999955055,
+    "files": 3822,
+    "remaining_bytes": 44945,
+    "status": "Selected960px photo and one bounded Hindola1408/q86 delivery change separately reviewed. Original and ICC/IPTC/XMP retained; EXIF dimension rewrites and lossy differences explicit. Actual package/Linux gate pending.",
+    "proposal": "outputs/budhakhol-publication-2026-11-29/capacity/final-proposal.json",
+    "review": "outputs/budhakhol-publication-2026-11-29/review/media-capacity-review.json"
+  },
+  "next_action": "Submit unchanged frozen source candidate for required checks while local build/rendered verification finishes. Merge and publish only after separate final candidate review and all required gates pass; retain slot through actual reviewed receipt merge.",
+  "research": {
+    "manuscript": "research/places/budhakhol-article.md",
+    "dossier": "outputs/budhakhol-publication-2026-11-29/research/source-manifest.json",
+    "allocation": "outputs/budhakhol-publication-2026-11-29/research/draft-source-allocation.json",
+    "status": "source_review_pass",
+    "review": "outputs/budhakhol-publication-2026-11-29/review/source-review.json"
+  },
+  "image": {
+    "provenance": "research/places/budhakhol-image.json",
+    "selected": "outputs/budhakhol-publication-2026-11-29/media/budhakhol-habitat-960.webp",
+    "status": "separately_reviewed",
+    "review": "outputs/budhakhol-publication-2026-11-29/review/media-capacity-review.json"
+  },
+  "implementation": {
+    "report": "outputs/budhakhol-publication-2026-11-29/implementation/report.json",
+    "review": "outputs/budhakhol-publication-2026-11-29/review/implementation-review.json",
+    "status": "static_pass",
+    "helper_initial_review": "outputs/budhakhol-publication-2026-11-29/review/helper-review.json",
+    "helper_corrected_review": "outputs/budhakhol-publication-2026-11-29/review/helper-review-corrected.json",
+    "limits": "Six initial artifact-helper gaps corrected and separately reviewed; actual build/rendered/local-package/hosted/live gates still pending."
+  },
+  "review_id": "POD-REV-2026112991",
+  "candidate": {
+    "contract": "outputs/budhakhol-publication-2026-11-29/reviewed-article-contract.json",
+    "frozen_inputs": 25,
+    "local_pipeline": "running",
+    "required_hosted": "pending",
+    "publication": "not yet performed",
+    "source_scope": "Reviewed source/media/static implementation; no delivery or rendering pass inferred.",
+    "record_checks": "outputs/budhakhol-publication-2026-11-29/release/candidate-record-checks.json"
+  }
+}
