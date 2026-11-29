@@ -1,0 +1,92 @@
+{
+  "result": "corrections_required",
+  "reviewer": "Drishti, separate AI reviewer",
+  "recorded_utc": "2026-11-29T12:02:05.639356+00:00",
+  "scope": "Static review only of new Budhakhol runner/verifier before the final contract exists or execution. No build or artifact PASS inferred.",
+  "reviewed_files": [
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/run-builds.py",
+      "sha256": "db16159d55e82ae0b384738d329a81376514cacf96f5dff845a173ca3a747f85"
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/verify-local.py",
+      "sha256": "016a8190100a968d253ffb8844b541951314aade7c44d0a0f19fcaf2d4963e3c"
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/build-plan.json",
+      "sha256": "cfbfe14f9ef5b56d011b73a4f61775d32e575bb06733e4c30cb680e93694fbc9"
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/capacity/jhulana-baseline.json",
+      "sha256": "55f40393d15573262c95890aead271b870b1b490ed49b24ccabab0cebf31e341"
+    }
+  ],
+  "findings": [
+    {
+      "id": "BH-H1",
+      "severity": "blocking before verifier acceptance",
+      "file": "verify-local.py",
+      "finding": "The same image_set function is required for all incoming cards. Actual DestinationCards.astro emits plain lazy img without srcset for Hills and Destinations, so a correct build would fail.",
+      "required_correction": "For Hills/Destinations assert exact src, alt, width, height, loading=lazy and absent srcset. Require the exact responsive map and sizes for Explore. Do not change website templates merely to satisfy this checker."
+    },
+    {
+      "id": "BH-H2",
+      "severity": "blocking coverage gap",
+      "file": "verify-local.py",
+      "finding": "Private sources are selected only when their path contains puchi or kaincha. This excludes most Puchi captures and source notes under outputs/antaranga-after-sikharchandi-20261129, including ignou-p21.png, ncert-p66.png and article.md. Current title-only text markers also miss exported body prose with a changed or omitted title.",
+      "required_correction": "Use explicit complete private preparation roots/manifests for Puchi and Kaincha, including source/media/capture files. Add exact distinctive opening prose markers: In Puchi, the song belongs to the play.; Golden grass takes its name from the lustre of the dried material. Preserve aggregated size/hash scanning in both dedicated public editions."
+    },
+    {
+      "id": "BH-H3",
+      "severity": "blocking evidence gap",
+      "file": "verify-local.py",
+      "finding": "The generated responsive report is treated as the expected variant set without independently pinning width/count. Missing variants could be consistently accepted by markup and file checks.",
+      "required_correction": "Pin exactly480/960 widths with expected480×340 and960×679 geometry, two unique file paths, hash-prefix agreement and actual decoded dimensions; preserve base960×679 exact hash."
+    },
+    {
+      "id": "BH-H4",
+      "severity": "blocking preservation gap",
+      "file": "run-builds.py and verify-local.py",
+      "finding": "No actual Dhaga PDF hash/size guard is present. Freezing the descriptor alone would not detect a stale ignored local PDF or wrong copied artifact.",
+      "required_correction": "Bind the reviewed descriptor and actual PDF identity before/after stages, then verify the exact descriptor-named PDF bytes in all three editions. Keep any stage failure and correction truthfully scoped."
+    },
+    {
+      "id": "BH-H5",
+      "severity": "blocking original-preservation gap",
+      "file": "verify-local.py",
+      "finding": "Hindola public and emitted originals are hashed, but the retained KB original is not among this explicit artifact check.",
+      "required_correction": "Hash kb/research/media/jhulana/hindola-raga.jpg to the reviewed original SHA and verify relevant unchanged manuscript/wrapper inputs through the final frozen contract."
+    },
+    {
+      "id": "BH-H6",
+      "severity": "required native-return check",
+      "file": "verify-local.py",
+      "finding": "Return count and target existence do not reject duplicate returns all pointing to one existing reference.",
+      "required_correction": "Require one unique return target for each actual reference ID, and ensure the set equals the reference IDs with no missing or duplicate mapping."
+    }
+  ],
+  "positive_findings": [
+    "Runner checks all frozen source hashes before and after every stage, records actual exit codes and stops on source drift or failed stage.",
+    "Verifier requires all thirteen stage names and successful exits, matching source hashes, all173 protected files and each foreign field.",
+    "Original photograph and actual emitted base/variant hashes are checked; Sharp decodes actual files rather than trusting HTML geometry.",
+    "Reviewed paragraphs, source links, byline, visible source/reading sections, specific contribution link, sharing image and rights/caption fields receive meaningful checks.",
+    "Existing Hindola article fragment is compared exactly to the saved per-edition baseline; source credit, candidate/source hashes, sharing geometry and delivery disclosure are checked.",
+    "Dedicated public artifacts receive aggregated content/filename/size+hash exclusion scans; extend their selection as identified above.",
+    "Existing build-publication.mjs itself enforces the strict decimal1GB final artifact limit. A separate measured payload report still needs to bind exact bytes/files and link policy at package acceptance."
+  ],
+  "contract_requirements": [
+    "Freeze actual reviewed article/image/card fields and original aliases without changing provenance.",
+    "Include all relevant public build inputs, explicit expected responsive widths, actual source-note/reference counts, protected manifests and pinned PDF descriptor.",
+    "Bind the final reviewed helper/build-plan hashes in evidence; do not describe these pre-correction helper bytes as the executed final version."
+  ],
+  "validation_performed": [
+    "AST syntax parsing for both helpers succeeded.",
+    "Read actual DestinationCards and Explore implementations, current PDF descriptor, preparation manifest paths, exact draft opening prose and current publication size gate.",
+    "Read saved Jhulana baseline and selected capacity proposal; no artifact execution or baseline regeneration."
+  ],
+  "limits": [
+    "Final contract not yet frozen; no implementation, build, runtime, image or publication approval is conferred by this helper review.",
+    "Only assigned review file written. Root owns corrections and actual execution."
+  ],
+  "next_step": "Preserve this initial finding record; separately review corrected helpers and then actual execution evidence."
+}

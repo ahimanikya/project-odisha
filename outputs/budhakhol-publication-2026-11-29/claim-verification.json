@@ -1,0 +1,54 @@
+{
+  "recorded_at": "2026-11-29T11:45:54.306309+00:00",
+  "preparation_commit": "a2de5ecc215bb2ba54144b20dad766c962fd6631",
+  "preparation_delivery_files": 30,
+  "completion_review_exact": true,
+  "protected_count": 173,
+  "scope": "One hill article; Puchi and all prior internal preparation remain unpublished/export excluded.",
+  "correction": "Initial work readiness value in_progress rejected by register validator; replaced with supported draft and regenerated. No authority or delivery change.",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tools/research/query_research.py",
+        "Budhakhol",
+        "--json"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"snapshot\": \"ef4cbe1496256430874c50cd49e0c56f85d4a7ca\",\n  \"scope\": \"Source research concepts plus committed project concepts and selected structured narrative/planning records. Not an exhaustive claim-level semantic equivalence proof or fresh source verification.\",\n  \"records\": [],\n  \"tasks\": [],\n  \"shared_publications\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "af7aac860",
+        "a2de5ecc2",
+        "--",
+        "projects/site"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_team_assignments.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\"result\": \"PASS\", \"errors\": [], \"scope\": \"Record consistency, not distributed locking, actual authorization or independent review.\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_autonomous_program.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS: autonomous program count and linked delivery records\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -54,7 +54,15 @@
     "The ownership record detects conflicts; it is not an atomic lock across separate worktrees.",
     "Stop affected work on a newer Founder stop instruction; preserve handoff and do not self-restart."
   ],
-  "current_article": null,
+  "current_article": {
+    "id": "POD-EDIT-BUDHAKHOL-20261129",
+    "route": "/destinations/budhakhol/",
+    "owner": "Disha",
+    "phase": "release_candidate",
+    "handoff": "records/budhakhol-publication-20261129.json",
+    "scope_released": false,
+    "status": "in_progress"
+  },
   "project_identity": "reference/project-identity.md",
   "current_task": {
     "kind": "article_receipt",
@@ -896,7 +904,8 @@
       "next_action": "Separately review and merge the evidence-only receipt after required checks, then return the slot explicitly.",
       "receipt_pending": true,
       "release_condition": "The sole article slot returns only after this separately reviewed evidence-only receipt actually merges following required checks and an explicit handoff to the coordinating hill chat. No next topic is claimed."
-    }
+    },
+    null
   ],
   "next_article_coordination": {
     "status": "preparation_complete_pending_local_commit_handoff",

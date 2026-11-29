@@ -1,3 +1,4 @@
+import budhakholImage from '../../../../kb/research/places/budhakhol-image.json';
 import {allowsPage} from './edition';
 import deomaliImage from '../../../../kb/research/destinations/deomali-image.json';
 import daringbadiImage from '../../../../kb/research/destinations/daringbadi-image.json';
@@ -242,4 +243,14 @@ export const sikharchandiGuide = {
  aliases: [],
 };
 
-export const hillDestinationGuides = [deomaliGuide,daringbadiGuide,putsilGuide,mandasaruGuide,mahendragiriGuide,taptapaniGuide,jirangChandragiriGuide,panchalingeswarGuide,kapilashGuide,gandhamardanGuide,belgharTumudibandhaGuide,kalingaGhatiGuide,tensaGuide,saptasajyaGuide,malayagiriGuide,gonasikaGuide,baruneiGuide,olasuniGuide,mahavinayakGuide,devagiriGuide,gupteswarGuide,sikharchandiGuide].filter(guide => allowsPage(guide.href));
+export const budhakholGuide = {
+ title: 'Budhakhol',
+ odia: '',
+ summary: 'Five hilltop shrines, a waterfall and a habitat among rocks and trees.',
+ href: '/destinations/budhakhol/',
+ photo: budhakholImage,
+ regions: ['Ganjam'],
+ aliases: [],
+};
+
+export const hillDestinationGuides = [deomaliGuide,daringbadiGuide,putsilGuide,mandasaruGuide,mahendragiriGuide,taptapaniGuide,jirangChandragiriGuide,panchalingeswarGuide,kapilashGuide,gandhamardanGuide,belgharTumudibandhaGuide,kalingaGhatiGuide,tensaGuide,saptasajyaGuide,malayagiriGuide,gonasikaGuide,baruneiGuide,olasuniGuide,mahavinayakGuide,devagiriGuide,gupteswarGuide,sikharchandiGuide,budhakholGuide].filter(guide => allowsPage(guide.href));

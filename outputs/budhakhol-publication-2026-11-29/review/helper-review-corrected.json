@@ -1,0 +1,80 @@
+{
+  "reviewer": "Drishti (separate AI review)",
+  "reviewed_at": "2026-11-29T12:07:15.176247+00:00",
+  "result": "pass",
+  "scope": "Static source, implementation and helper review only; rendered artifacts, release pipeline, hosted checks and live delivery remain pending.",
+  "baseline": "a2de5ecc215bb2ba54144b20dad766c962fd6631",
+  "contract": {
+    "path": "outputs/budhakhol-publication-2026-11-29/reviewed-article-contract.json",
+    "sha256": "3db8625a7b38605f81d0937866839d11e1e0efbb2fe523a66529fe1d9eca2378"
+  },
+  "supersedes_findings_not_evidence": {
+    "path": "outputs/budhakhol-publication-2026-11-29/review/helper-review.json",
+    "sha256": "895184464bad362bb31efe1b83789ff8b08fe45155f4e8221b70c01868e6c7a1"
+  },
+  "reviewed_helpers": [
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/run-builds.py",
+      "sha256": "7e1fd2f6ca529bce25b56b914ded1dbaac57203e821b062212cb4d46356eeb6a"
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/verify-local.py",
+      "sha256": "a5a7d3f5f9ad808d8e94bc19ab581baed7e36efd96bc185f4363cc932c5f67ec"
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/build-plan.json",
+      "sha256": "cfbfe14f9ef5b56d011b73a4f61775d32e575bb06733e4c30cb680e93694fbc9"
+    }
+  ],
+  "corrections": [
+    {
+      "finding": "BH-H1",
+      "result": "closed",
+      "evidence": "Hills and Destinations require the existing plain base image; Explore alone requires responsive srcset and sizes. All three assert exact alt, intrinsic geometry and lazy loading."
+    },
+    {
+      "finding": "BH-H2",
+      "result": "closed",
+      "evidence": "Entire Puchi preparation directory joins the private size/hash reference set; exact Puchi and Kaincha opening prose markers supplement filenames and private source/media/capture hashes in both dedicated public editions."
+    },
+    {
+      "finding": "BH-H3",
+      "result": "closed",
+      "evidence": "Actual responsive report must contain exactly two unique paths at 480×340 and 960×679; emitted bytes must match report hashes and Sharp decodes all edition base/variant geometries."
+    },
+    {
+      "finding": "BH-H4",
+      "result": "closed",
+      "evidence": "Runner verifies actual pinned Dhaga PDF size and hash before and after each stage; final verifier checks actual PDF bytes in all three editions."
+    },
+    {
+      "finding": "BH-H5",
+      "result": "closed",
+      "evidence": "Final verifier checks both repository public and KB Hindola originals, reviewed candidate bytes and dimensions, existing complete article fragment baseline, credit and sharing geometry."
+    },
+    {
+      "finding": "BH-H6",
+      "result": "closed",
+      "evidence": "Four unique return targets are required alongside four citations, two unique note targets, globally unique IDs and resolving fragment targets."
+    }
+  ],
+  "checks": {
+    "helper_ast_parse": "pass",
+    "frozen_inputs_exact": 25,
+    "protected_files_exact": 173,
+    "foreign_fields_exact": [
+      "current_task",
+      "handoff_home",
+      "current_preparation"
+    ],
+    "actual_pinned_pdf": {
+      "bytes": 190011210,
+      "sha256": "1fb2688a7b2841f69103d9121efd0fdf11ddfada78a4e21b2076d782c38b3373"
+    }
+  },
+  "limitations": [
+    "Neither release runner nor artifact verifier was executed by this review. Static guard correctness does not establish artifact acceptance.",
+    "Original findings remain unchanged and retained. Contract alias normalization preserves original provenance bytes; original.path aliases original.file and public aliases web_derivative.",
+    "Final package must demonstrate actual dedicated-public exclusions, decoded assets, native notes, credits, strict payload size and edition parity."
+  ]
+}
