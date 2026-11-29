@@ -1,0 +1,50 @@
+{
+  "result": "pass",
+  "scope": "Prepared live-capture and offline image-measurement helpers only; no delivery or publication acceptance.",
+  "reviewer": "Drishti, separate AI reviewer",
+  "reviewed_at": "2026-11-29T12:21:15.007710+00:00",
+  "source_candidate": "775086f2a1a9f2cb24a5ca0c8cc64b23c04bfda0",
+  "reviewed_files": {
+    "outputs/budhakhol-publication-2026-11-29/live-tools/verify-live.py": "b4d04882c3a99fdd64ba829920885ec1644e1a734d3cb27bc65819b4bdb11b3f",
+    "outputs/budhakhol-publication-2026-11-29/live-tools/measure-images.mjs": "cb2fcc0da9a8976437a155284b074687353f18c75c72937943862ed9a94905e5",
+    "outputs/budhakhol-publication-2026-11-29/live-tools/README.md": "345f00bd06ae0f6b3b3efb79e21886bc3053ec151084637c29e4ae8f1b723306",
+    "outputs/budhakhol-publication-2026-11-29/reviewed-article-contract.json": "3db8625a7b38605f81d0937866839d11e1e0efbb2fe523a66529fe1d9eca2378"
+  },
+  "blocking_findings": [],
+  "assessment": [
+    "Before the first HTTP request, supplied successful deployment run/head and merged PR evidence must agree with the explicit full commit. Git object checks reject replacements and require regular-file contract/source blobs to match all 25 frozen hashes. Local PASS, 13 ordered successful stages and actual photo/candidate hashes are also required.",
+    "Exactly five named public routes are fetched. Budhakhol title, paragraphs, four source markers, two notes, four distinct resolving returns, reading links, byline, scoped copyright credit and shared image geometry are checked against reviewed local bytes and contract.",
+    "All three previews retain exact title, summary, source, alt, dimensions and lazy loading. Only Explore requires the two responsive widths. Credit selection uses both source URL and caption, avoiding the same-paper Kalinga credit collision.",
+    "The new base photo and both variants are paired with their actual local URLs. The affected Hindola base and any actual painting-article image/variants are paired without inventing an unrelated image. Content-addressed filenames are checked against fetched bytes, and all captured images undergo actual Sharp geometry decoding.",
+    "Raw HTML, extracted fragments, unified differences and allowlisted HTTP metadata remain available. Parsed text-node sequences and ordered links are exact; only observed image URL substitutions receive a separate classification, never silent acceptance. Unknown differences and analytics remain visible.",
+    "Offline measurement requires a completed capture report, exact five-route coverage, required base images and confined actual pair paths. It rechecks hashes, decodes bytes, records embedded metadata and reports compatible-geometry channel differences. Full-frame contact sheets are viewing aids; status stays MEASURED_REVIEW_REQUIRED."
+  ],
+  "actual_static_probes": {
+    "syntax": "pass",
+    "positive_git_blob_binding": {
+      "head": "775086f2a1a9f2cb24a5ca0c8cc64b23c04bfda0",
+      "tree": "e7be60426043d4454259e5fafe8026f1ed9319c1",
+      "source_count": 25
+    },
+    "negative_probes": [
+      "reject https://example.com/x",
+      "reject //example.com/x",
+      "reject /../x",
+      "reject /x?q=1",
+      "reject malformed/duplicate srcset",
+      "reject malformed/duplicate srcset",
+      "reject wrong committed source hash"
+    ],
+    "text_node_boundary_probe": "pass",
+    "no_http_or_main_execution": true
+  },
+  "node_syntax": "Node 25.8.1 --check measure-images.mjs passed; no measurement execution.",
+  "limitations": [
+    "GitHub JSON authenticity and freshness require independent coordinator verification. Local JSON consistency and Git object binding do not authenticate remote release state.",
+    "No helper main function, network fetch, build or live image measurement was executed. Positive commit binding is an offline probe using the existing source candidate, not a claim that it is merged or deployed.",
+    "Related-reading image URL differences on Budhakhol are retained but outside the bounded image-fetch inventory. If observed, separate delivery review must inspect and classify them; no blanket visual acceptance follows.",
+    "Five HTTP routes do not establish exhaustive private export exclusion, protected-file preservation, global capacity or interactive keyboard behavior; those remain separate artifact, receipt and browser gates.",
+    "Preflight failures before a capture directory exists are written only to the convenience report; retain that file before retry if such a failure occurs. Network-stage failures retain a timestamped raw report.",
+    "RGB/channel comparison applies to decoded buffers with matching geometry and orientation. Resized contact sheets are lossy viewing aids and do not establish full-resolution identity or an encoding cause."
+  ]
+}

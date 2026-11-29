@@ -1,0 +1,43 @@
+{
+  "result": "pass",
+  "raw_check_exit": 2,
+  "exceptions": [
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/checks/coast-build.log",
+      "sha256": "2ed189c643f8e3c85973f50ee1a1cccae3a69b6be9a489158b0fe82e963fd549",
+      "reason": "Original build/hosted log output retained byte-exact; trailing whitespace not rewritten."
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/checks/full-build.log",
+      "sha256": "79749040edcabb54bb15550d6c403e4b30ca071babefc1355c0c4915d0cca92c",
+      "reason": "Original build/hosted log output retained byte-exact; trailing whitespace not rewritten."
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/release/ci.log",
+      "sha256": "148044246110e1944dd77702929428bb0bbc2d6fb006cccdc70a2451f519e286",
+      "reason": "Original build/hosted log output retained byte-exact; trailing whitespace not rewritten."
+    },
+    {
+      "path": "outputs/budhakhol-publication-2026-11-29/release/deployment.log",
+      "sha256": "4a8b6e628e0ae2b1c24202d426d20ea5da4c82b9ffc09656a4f60d30e0029550",
+      "reason": "Original build/hosted log output retained byte-exact; trailing whitespace not rewritten."
+    }
+  ],
+  "bounded_check": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)outputs/budhakhol-publication-2026-11-29/checks/coast-build.log",
+      ":(exclude)outputs/budhakhol-publication-2026-11-29/checks/full-build.log",
+      ":(exclude)outputs/budhakhol-publication-2026-11-29/release/ci.log",
+      ":(exclude)outputs/budhakhol-publication-2026-11-29/release/deployment.log"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
