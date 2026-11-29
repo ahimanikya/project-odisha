@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1440. blocked: 1, completed: 285, excluded: 873, queued: 281.
+Route inventory: 1441. blocked: 1, completed: 285, excluded: 873, queued: 282.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1464,3 +1464,4 @@ Route inventory: 1440. blocked: 1, completed: 285, excluded: 873, queued: 281.
 | POD-EDIT-MANIKAPATNA-ANCHOR-20261127 | [What a stone anchor at Manikapatna tells us about Odisha and Gujarat](https://projectodisha.org/knowledge/manikapatna-anchor/) | queued | article |
 | POD-EDIT-SIKHARCHANDI-20261128 | [Sikharchandi: A Hill Shrine at the City’s Edge](https://projectodisha.org/destinations/sikharchandi/) | completed | One original hill-and-shrine destination article with credited photograph and previews; zero programme credit. |
 | POD-EDIT-BUDHAKHOL-20261129 | [Budhakhol: Five Shrines on a Wooded Hill](https://projectodisha.org/destinations/budhakhol/) | completed | One original hill destination with credited photograph and previews; zero programme credit. |
+| POD-EDIT-CHILIKA-RESTORATION-20261130 | [How Chilika found its way back to the sea](https://projectodisha.org/knowledge/chilika-restoration/) | queued | article |
