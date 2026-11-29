@@ -1,0 +1,123 @@
+{
+  "audit_date": "2026-11-28",
+  "agent": "Anvesha",
+  "checkout": "/Users/ahimanikya/.codex/worktrees/odisha-hill-destinations/publication-checkout",
+  "input_head": "7ff68b48e3b7a4552f04ff665b7ddf3d0e186831",
+  "scope": "Read-only coverage audit; no new web research, article claim, or shared/public edits.",
+  "instructions_read": [
+    "AGENTS.md",
+    "kb/index.md (opening context)",
+    "kb/research/methods/research-map.md (opening method)",
+    "kb/TEAM-CHARTER.md (opening roles)",
+    "kb/reference/article-editorial-standard.md (opening editorial requirements)",
+    "kb/team/assignments.json (Anvesha assignment)",
+    "kb/team/operations.json (coordination and single-article scope)"
+  ],
+  "reuse_reviewed": {
+    "series": "kb/records/destination-series-20261122.json",
+    "queue": [
+      "RES-013 district coverage",
+      "RES-014 western/southern coverage",
+      "RES-023 trip-planning methods"
+    ],
+    "limitation": "Methods and district context do not verify new destination facts."
+  },
+  "observations": [
+    {
+      "command": "python3 tools/research/query_research.py Sikharchandi",
+      "result": "Only dated inventory warning; no source records returned."
+    },
+    {
+      "command": "rg -l -i 'Sikharchandi|Sikhar.?chandi|Shikhar.?chandi|Budhakhol|Raisil' kb/research/places projects/site/src --glob '*.md' --glob '*.astro' --glob '*.ts'",
+      "result": "No matching files; exit 1."
+    },
+    {
+      "method": "Case-insensitive Sikharchandi/Sikhar.?chandi/Shikhar.?chandi text scan of complete files",
+      "files": [
+        "kb/records/destination-series-20261122.json",
+        "kb/records/article-editorial-rollout.json",
+        "kb/reference/public-website-routes.json",
+        "projects/site/editions/coast.json",
+        "projects/site/editions/search-candidate.json"
+      ],
+      "result": "Zero matches in each file."
+    },
+    {
+      "method": "List actual projects/site/src/pages/destinations/*.astro",
+      "result": "21 dedicated destination articles plus hills/index/dynamic route; no Sikharchandi route."
+    },
+    {
+      "command": "python3 tools/research/query_research.py Dumuriput; same query separately for Raisil and Budhakhol",
+      "result": "Each returned dated inventory warning only, no records."
+    },
+    {
+      "command": "rg -n -i 'Dumuriput|Dumuri.?put|Raisil|Rayasil|Budhakhol|Budha.?khol' kb/research/places kb/research/stories kb/research/culture projects/site/src --glob '*.md' --glob '*.astro' --glob '*.ts'",
+      "result": "Only Dumuriput coffee farmer mention in kb/research/stories/independent-features/food/koraput-coffee.md:31; no dedicated destination."
+    }
+  ],
+  "completed_series": [
+    "deomali",
+    "daringbadi",
+    "putsil",
+    "mandasaru",
+    "mahendragiri",
+    "taptapani",
+    "jirang-chandragiri",
+    "panchalingeswar",
+    "kapilash",
+    "gandhamardan",
+    "belghar-tumudibandha",
+    "kalinga-ghati",
+    "tensa",
+    "saptasajya",
+    "malayagiri",
+    "gonasika",
+    "barunei",
+    "olasuni",
+    "mahavinayak",
+    "devagiri",
+    "gupteswar"
+  ],
+  "candidate_assessment": {
+    "Sikharchandi": {
+      "coverage": "No duplicate blocker in bounded audited coverage.",
+      "recommendation": "Select as next hill destination, subject to source verification; classify as hill/shrine rather than hill station.",
+      "source_leads_provenance": "Parent reports leads; this audit did not browse or independently verify them.",
+      "source_leads": [
+        "Commons Category:Sikharchandi",
+        "NGT Committee Report in OA 65/2023 EZ",
+        "Documentation of medicinal plants in Sikharchandi Hills (original journal to recover)",
+        "Odisha State Archaeology temple67 institutional provenance to verify"
+      ],
+      "missing_work": [
+        "Verify exact place identity and original source dates/limits.",
+        "Separate temple tradition from documented history.",
+        "Use committee findings as dated observations, without extrapolating current legal status.",
+        "Inspect and verify authentic photograph identity, licence and attribution.",
+        "Verify practical visitor claims separately; no current service/access assurance from old sources."
+      ]
+    },
+    "Dumuriput": {
+      "coverage": "No dedicated narrative found.",
+      "classification_limit": "Earlier candidate screen establishes religious roadside destination, not a verified hill destination.",
+      "reuse": "outputs/next-hill-after-kula-20261126/research/candidate-screen.md",
+      "recommendation": "Defer; do not force hill-series fit."
+    },
+    "Budhakhol": {
+      "coverage": "No dedicated narrative in scoped places/site search.",
+      "reuse_lead": "Existing Kalinga Ghati scientific-source/image evidence mentions Budhakhol; not inspected further because parent prioritized Sikharchandi.",
+      "recommendation": "Potential later gap, not claimed."
+    },
+    "Raisil": {
+      "coverage": "No query record or scoped dedicated narrative found.",
+      "recommendation": "Potential later gap; identity and suitability not verified in this audit."
+    }
+  },
+  "decision": "Recommend Sikharchandi for parent selection. No duplicate blocker found in bounded corpus/site/rollout audit.",
+  "limitations": [
+    "Not an exhaustive statewide destination inventory.",
+    "Research map is dated and cannot alone prove absence; scoped actual routes and rollout were checked as well.",
+    "No new web research performed by this agent.",
+    "No public readiness or factual source-review claim."
+  ]
+}

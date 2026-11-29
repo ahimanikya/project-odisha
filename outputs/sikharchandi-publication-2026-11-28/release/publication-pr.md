@@ -1,0 +1,5 @@
+Adds the missing Sikharchandi destination article, distinguishing the older Durga image from the later temple building and presenting dated botanical and landscape evidence with four source notes. Hemant_sahu_Raj’s credited CC BY-SA 4.0 courtyard photograph appears full-frame in the article and in previews on Hills, Destinations and Explore.
+
+One separately reviewed Abhisarika delivery JPEG setting changes from quality 95 to 88 to provide space. The original, full frame, geometry, museum credit and alteration disclosure are preserved. Prior preparation files and foreign ownership remain unchanged; this article earns no autonomous-programme credit.
+
+Validation: 853 full tests, 605 coastal tests, 5,700 page checks, all 13 local build stages and 468 focused artifact checks pass. Local payload: 999,096,168 bytes across 3,822 files. Desktop/mobile article, full photograph, notes and all three incoming links were exercised; screenshot framing limits are retained. Hosted Linux capacity and live delivery verification are required before completion. Canonical evidence: `kb/records/sikharchandi-publication-20261128.json`.
