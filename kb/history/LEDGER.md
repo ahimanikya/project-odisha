@@ -1770,3 +1770,11 @@ Prepared “A poet, in her own right” from Ahimanikya Satapathy’s approved a
 Published the updated founder profile, How a Website Became Two Books, and the linked personal-writing collection with a thirteen-topic documentation roadmap. The separately reviewed Narmada account joined the same explicitly authorized release. Verified live author/editor credits, requested Shri honorifics, text, reciprocal links, source notes and exact original hosted images. The contributor-payment proposal is attributed to Ahimanikya, with Shri Pradeep Biswal and Shri Paresh Patnaik credited for accepting it. Other roadmap articles remain future documentation; programme credit is zero. A bounded exact-CSS sharing change preserves all existing content and artwork while meeting the hosting limit.
 
 [Personal writing publication](../records/personal-writing-20261206.json) · [Narmada publication](../records/narmada-personal-story-20261206.json).
+
+## POD-HIS-PAYMENT-STORY-20261206 · Publish the contributor-payment proposal account
+
+**Founder direction · 6 December 2026 · publication pending**
+
+Founder explicitly requested review and publication of his ₹500 proposal for Kabita Live and the Toshali Anthology, crediting Shri Pradeep Biswal and Shri Paresh Patnaik for supporting it. Preserve the approximate October date, personal-testimony basis and distinction from separate Toshali financial support. Prior joint article receipt PR925 is merged; this is the sole active article. Publication remains pending; programme credit is zero.
+
+[Scoped article record](../records/contributor-payment-story-20261206.json).

@@ -55,21 +55,15 @@
     "Stop affected work on a newer Founder stop instruction; preserve handoff and do not self-restart."
   ],
   "current_article": {
-    "id": "POD-EDIT-TWOBOOKS-20261206",
-    "route": "/stories/how-a-website-became-two-books/",
+    "id": "POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206",
+    "route": "/stories/paying-contributors-kabita-live-toshali/",
     "owner": "Disha",
-    "phase": "receipt_integrated",
-    "handoff": "records/personal-writing-20261206.json",
-    "scope_released": true,
-    "status": "completed",
-    "receipt_pending": false,
-    "release_condition": "Scope release takes effect only after this separately reviewed evidence-only receipt merges following required checks. No next article is claimed.",
-    "joint_release": {
-      "authorization_quote": "Yes, coordinate and publish together",
-      "companion_article": "POD-EDIT-NARMADA-20261206",
-      "deployment": 47655098773,
-      "single_deployment_owner": "Disha in profile-update task"
-    }
+    "phase": "integration_review",
+    "handoff": "records/contributor-payment-story-20261206.json",
+    "scope_released": false,
+    "status": "in_progress",
+    "receipt_pending": true,
+    "release_condition": "Release only after reviewed publication, live verification and receipt integration. No following article is claimed."
   },
   "project_identity": "reference/project-identity.md",
   "current_task": {
@@ -934,7 +928,25 @@
       "receipt_pending": true,
       "release_condition": "The sole article slot returns only after this separately reviewed evidence-only receipt actually merges following required checks and an explicit handoff to the coordinating hill chat. No next topic is claimed."
     },
-    null
+    null,
+    {
+      "id": "POD-EDIT-TWOBOOKS-20261206",
+      "route": "/stories/how-a-website-became-two-books/",
+      "owner": "Disha",
+      "phase": "receipt_integrated",
+      "handoff": "records/personal-writing-20261206.json",
+      "scope_released": true,
+      "status": "completed",
+      "receipt_pending": false,
+      "release_condition": "Scope release takes effect only after this separately reviewed evidence-only receipt merges following required checks. No next article is claimed.",
+      "joint_release": {
+        "authorization_quote": "Yes, coordinate and publish together",
+        "companion_article": "POD-EDIT-NARMADA-20261206",
+        "deployment": 47655098773,
+        "single_deployment_owner": "Disha in profile-update task"
+      },
+      "receipt_merge": "e50329f31876cd785fe1ac148540e64311b8ae07"
+    }
   ],
   "next_article_coordination": {
     "status": "preparation_complete_pending_local_commit_handoff",
