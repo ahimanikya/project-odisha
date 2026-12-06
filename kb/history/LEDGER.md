@@ -1744,3 +1744,11 @@ Before publication, Ahimanikya requested a dedicated section on his editing work
 Founder requested separate personal articles, a roadmap and historical contribution records for magazines, editing, illustration, poet websites, writing tools, workshop planning, Heritage mock, own writing and literary support. Preserve his specific contributions alongside original authors and supporters. A two-book editing essay and linked collection are prepared; further stories remain documentation work. Selected private source versions were inventoried without exposing correspondence or manuscripts.
 
 [Personal writing record](../records/personal-writing-20261206.json) · [Contribution roadmap](../records/personal-work-roadmap-20261206.json).
+
+## POD-HIS-CONTRIBUTOR-PAYMENTS-20261206 · Record the contributor-payment initiative and shared credit
+
+**Founder clarification · 6 December 2026**
+
+Ahimanikya states that around October2026 he proposed paying contributors. He clarified that the ₹500 initiative covers Kabita Live and the Toshali Anthology, was accepted by Shri Pradeep Biswal and Shri Paresh Patnaik, and has been implemented. Preserve his role as proposer and the editors’ support; do not infer payment frequency, funding split or who handles payments. Separate Toshali financial support remains a distinct contribution. Founder requests Shri before both editors’ names.
+
+[Contribution record](../records/personal-writing-20261206.json).

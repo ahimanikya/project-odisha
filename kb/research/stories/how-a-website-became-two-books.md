@@ -51,5 +51,5 @@ Editing these books brought together several kinds of work I care about: reading
 The credit “Edited by Ahimanikya Satapathy” records that work. The writing is Shri Biswal’s. My part was to help the pieces take their place beside one another, and to carry them carefully into the form of two books.[^credits]
 
 [^account]: Ahimanikya Satapathy’s personal recollections, supplied for this article on 6 December 2026. This is his account of the editorial and design process.
-[^books]: [Pradeep Biswal · Books](https://pradeepbiswal.in/book.html). The public catalogue identifies *Missing Memories — People, Places and Perspectives in Life* and *Odisha at the Crossroads — Society, Economy and the Common Good*, both by Pradeep Biswal and edited by Ahimanikya Satapathy.
-[^credits]: [Pradeep Biswal · Credits](https://pradeepbiswal.in/credits.html). Public credits for the author website and the work presented there. The book-specific editing credit appears in the linked book catalogue.
+[^books]: [Shri Pradeep Biswal · Books](https://pradeepbiswal.in/book.html). The public catalogue identifies *Missing Memories — People, Places and Perspectives in Life* and *Odisha at the Crossroads — Society, Economy and the Common Good*, both by Shri Pradeep Biswal and edited by Ahimanikya Satapathy.
+[^credits]: [Shri Pradeep Biswal · Credits](https://pradeepbiswal.in/credits.html). Public credits for the author website and the work presented there. The book-specific editing credit appears in the linked book catalogue.
