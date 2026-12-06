@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote,urljoin
 import json,hashlib,xml.etree.ElementTree as ET
+from social_images import valid_social_image, REVIEWED_IMAGES
 site=Path(__file__).resolve().parents[1];origin='https://projectodisha.org'
 selection=json.loads((site/'editions/search-candidate.json').read_text());selected=[p['route'] for p in selection['pages'] if p['decision']=='proposed']
 class Page(HTMLParser):
@@ -34,7 +35,10 @@ for route in selected:
  require(d.h1==1,'one main heading');require(d.canonical==[origin+route],'canonical URL');require(d.value('og:url')==origin+route,'social URL');require(d.meta.get('robots')==['index, follow'],'indexable tag')
  require(len(d.meta.get('description',[]))==1 and 50<=len(d.value('description'))<=250,'unique descriptive summary');require(d.value('og:description')==d.value('description'),'matching social description');require(d.value('og:title') in [d.title,d.title.split(' | ')[0]],'matching social title')
  image=urlsplit(d.value('og:image'));image_path=site/'dist-coast'/unquote(image.path).lstrip('/')
- require(image.netloc=='projectodisha.org' and image_path.is_file(),'local sharing image');require(bool(d.value('og:image:alt')),'image description');require(all(d.value(k).isdigit() and int(d.value(k))>0 for k in ['og:image:width','og:image:height']),'image dimensions')
+ local_image=image.scheme=='https' and image.netloc=='projectodisha.org' and image_path.is_file()
+ valid_image=valid_social_image(route,d.value('og:image'),d.value('og:image:width'),d.value('og:image:height'),site/'dist-coast')
+ reviewed_image=next((entry for entry in REVIEWED_IMAGES if entry['src']==d.value('og:image')),None) if valid_image and not local_image else None
+ require(valid_image,'local or exactly reviewed sharing image');require(bool(d.value('og:image:alt')),'image description');require(all(d.value(k).isdigit() and int(d.value(k))>0 for k in ['og:image:width','og:image:height']),'image dimensions')
  linked=[]
  for href in d.links:
   u=urlsplit(urljoin(origin+route,href))
@@ -43,7 +47,7 @@ for route in selected:
   require(f.is_file(),'missing local link '+href)
   if target in selected:linked.append(target)
   if u.fragment and target in parsed and not u.fragment.startswith('photo='):require(unquote(u.fragment) in parsed[target].ids,'missing fragment '+href)
- rows.append({'route':route,'title':d.title,'description':d.value('description'),'sharing_image':d.value('og:image'),'sharing_alt':d.value('og:image:alt'),'sharing_sha256':hashlib.sha256(image_path.read_bytes()).hexdigest() if image_path.is_file() else None,'links_to_shortlist':sorted(set(linked)),'errors':local});errors += [route+': '+v for v in local]
+ rows.append({'route':route,'title':d.title,'description':d.value('description'),'sharing_image':d.value('og:image'),'sharing_alt':d.value('og:image:alt'),'sharing_sha256':hashlib.sha256(image_path.read_bytes()).hexdigest() if local_image else None,'sharing_reviewed_sha256':reviewed_image['sha256'] if reviewed_image else None,'sharing_reviewed_on':reviewed_image['verified_on'] if reviewed_image else None,'links_to_shortlist':sorted(set(linked)),'errors':local});errors += [route+': '+v for v in local]
 for field in ['title','description']:
  if len({r[field] for r in rows})!=len(rows):errors.append('Duplicate shortlist '+field)
 reached={'/'}
