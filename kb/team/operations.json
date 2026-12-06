@@ -54,17 +54,7 @@
     "The ownership record detects conflicts; it is not an atomic lock across separate worktrees.",
     "Stop affected work on a newer Founder stop instruction; preserve handoff and do not self-restart."
   ],
-  "current_article": {
-    "id": "POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206",
-    "route": "/stories/paying-contributors-kabita-live-toshali/",
-    "owner": "Disha",
-    "phase": "integration_review",
-    "handoff": "records/contributor-payment-story-20261206.json",
-    "scope_released": false,
-    "status": "in_progress",
-    "receipt_pending": true,
-    "release_condition": "Release only after reviewed publication, live verification and receipt integration. No following article is claimed."
-  },
+  "current_article": null,
   "project_identity": "reference/project-identity.md",
   "current_task": {
     "kind": "article_receipt",
@@ -946,6 +936,17 @@
         "single_deployment_owner": "Disha in profile-update task"
       },
       "receipt_merge": "e50329f31876cd785fe1ac148540e64311b8ae07"
+    },
+    {
+      "id": "POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206",
+      "route": "/stories/paying-contributors-kabita-live-toshali/",
+      "owner": "Disha",
+      "phase": "founder_review_hold",
+      "handoff": "records/contributor-payment-story-20261206.json",
+      "scope_released": false,
+      "status": "blocked",
+      "receipt_pending": false,
+      "release_condition": "Founder has held further articles for thorough review. Do not publish or automatically resume without renewed explicit authorization. Existing two-book and Narmada articles stay live."
     }
   ],
   "next_article_coordination": {
@@ -989,5 +990,25 @@
       },
       "evidence": "records/antaranga-after-sikharchandi-preparation-20261129.json"
     }
-  ]
+  ],
+  "publication_hold": {
+    "status": "held_by_founder",
+    "requested_on": "2026-12-06",
+    "instruction": "Don’t publish these articles - we have to review them thoroughly",
+    "clarification": "Leave them live; hold further articles",
+    "held_article": {
+      "id": "POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206",
+      "route": "/stories/paying-contributors-kabita-live-toshali/",
+      "owner": "Disha",
+      "phase": "founder_review_hold",
+      "handoff": "records/contributor-payment-story-20261206.json",
+      "scope_released": false,
+      "status": "blocked",
+      "receipt_pending": false,
+      "release_condition": "Founder has held further articles for thorough review. Do not publish or automatically resume without renewed explicit authorization. Existing two-book and Narmada articles stay live."
+    },
+    "profile_correction": "Various parts of Odisha; preview correction awaits review and publication authorization.",
+    "existing_live_articles": "Two-book editing account and Narmada account remain live.",
+    "resume_condition": "Thorough human review and renewed explicit publication authorization; no automatic resume."
+  }
 }
