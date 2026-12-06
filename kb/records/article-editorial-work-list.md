@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1442. blocked: 1, completed: 285, excluded: 873, queued: 283.
+Route inventory: 1443. blocked: 1, completed: 285, excluded: 873, queued: 284.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1466,3 +1466,4 @@ Route inventory: 1442. blocked: 1, completed: 285, excluded: 873, queued: 283.
 | POD-EDIT-BUDHAKHOL-20261129 | [Budhakhol: Five Shrines on a Wooded Hill](https://projectodisha.org/destinations/budhakhol/) | completed | One original hill destination with credited photograph and previews; zero programme credit. |
 | POD-EDIT-CHILIKA-RESTORATION-20261130 | [How Chilika found its way back to the sea](https://projectodisha.org/knowledge/chilika-restoration/) | queued | article |
 | POD-EDIT-NILADRI-BIJE | [Niladri Bije: A Rasagola for Lakshmi](https://projectodisha.org/stories/niladri-bije/) | queued | article |
+| POD-EDIT-NARMADA-20261206 | [A poet, in her own right](https://projectodisha.org/stories/narmada-nilotpala-a-poet-in-her-own-right/) | queued | article |
