@@ -1,0 +1,65 @@
+---
+import Shell from '../layouts/Shell.astro';
+import ArticleReadingPath from '../components/ArticleReadingPath.astro';
+import '../styles/article-reading.css';
+import {discoveryEntries} from '../data/discovery';
+import workRecord from '../../../../kb/records/personal-work-roadmap-20261206.json';
+
+const title = 'Personal writing and creative work';
+const description = 'Ahimanikya Satapathy’s personal accounts, contribution history and documentation roadmap for writing, editing, magazines, illustration and work with poets.';
+const accounts = discoveryEntries.filter(entry => entry.category === 'Personal').map(entry => ({
+  href: entry.href,
+  title: entry.label,
+  description: entry.dek,
+  image: entry.image?.src,
+  imageNote: entry.href === '/stories/how-a-website-became-two-books/' ? 'Book-cover presentation mockup.' : undefined,
+}));
+const datedMilestones = new Set(['kabita-live', 'sishu-archive', 'poet-studio', 'heritage-magazine', 'contributor-payments']);
+
+---
+<Shell title={title} description={description} active="explore" related={false}
+  shareImage={{src: 'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp', alt: 'Artistic portrait of Ahimanikya Satapathy', width: 600, height: 600}}>
+  <article class="article-reading">
+    <header>
+      <p class="eyebrow">Ahimanikya Satapathy · Work beyond Project Odisha</p>
+      <h1>{title}</h1>
+    </header>
+    <p>Personal accounts of working with writers, books and literary projects: how the work began, the choices it involved, and what I learned along the way.</p>
+    <p>This collection brings together my personal writing and the creative work I want to document: editing, magazines, illustrations, websites for poets, the Poet Studio, a poetry workshop and the Heritage magazine mock-up.</p>
+    <p><a href="#work-roadmap">Explore the documentation roadmap →</a></p>
+    <ArticleReadingPath heading="Read the accounts" links={accounts} compact uniformImages containImages/>
+
+    <section id="documenting-the-work" aria-labelledby="record-heading">
+      <h2 id="record-heading">Documenting the work</h2>
+      <p>I want to preserve the work behind these projects: close reading, artistic decisions, technical development, repeated corrections and the patience they require. The accounts will record my contribution and give the original authors, editors, supporters and others their own credit.</p>
+      <p>The record began on <time datetime={workRecord.recorded_on}>6 December 2026</time>. Where earlier dates are known, they are kept with the work below. New accounts will add the examples, decisions and people behind each project.</p>
+    </section>
+
+    <section id="work-roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">Documentation roadmap</h2>
+      <p>Some work is available to read now; other entries still need a fuller account. Each next step concerns documenting what happened or clarifying the work still in progress.</p>
+      {workRecord.topics.map(topic => <section class="work-entry" id={topic.id}>
+        <h3>{topic.title}</h3>
+        <p>{topic.summary}</p>
+        <p class="work-status">{topic.status}</p>
+        <p class="work-next"><strong>Next:</strong> {topic.next_step}</p>
+        {datedMilestones.has(topic.id) && topic.date_note && <p class="work-date">{topic.date_note}</p>}
+        {topic.links.length > 0 && <ul class="work-links">
+          {topic.links.map(link => <li><a href={link.url}>{link.label} <span aria-hidden="true">→</span></a></li>)}
+        </ul>}
+      </section>)}
+    </section>
+    <p class="profile-link"><a href="/founder/">About Ahimanikya Satapathy →</a></p>
+  </article>
+</Shell>
+<style>
+  .profile-link { margin-top: 3rem; }
+  .work-entry { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .work-entry h3 { margin-top: 0; }
+  .work-entry p { margin-bottom: .8rem; }
+  .work-status, .work-date { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+  .work-status { font-weight: 600; }
+  .work-next { font-size: 1rem; }
+  .work-entry .work-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; margin: 1rem 0 0; padding: 0; font-size: .95rem; }
+  .work-links li { margin: 0; padding: 0; }
+</style>

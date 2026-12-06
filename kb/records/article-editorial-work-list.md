@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1443. blocked: 1, completed: 285, excluded: 873, queued: 284.
+Route inventory: 1445. blocked: 1, completed: 285, excluded: 874, in_progress: 1, queued: 284.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Route inventory: 1443. blocked: 1, completed: 285, excluded: 873, queued: 284.
 | POD-EDIT-015 | [My Odisha Journey](https://projectodisha.org/journey/) | excluded | personal_planning_utility |
 | POD-EDIT-016 | [Journey starters](https://projectodisha.org/journey-starters/) | completed | Journey starters collection and embedded Stone, sea and makers narrative: credit Founder-directed trail, map geographic/craft passages to visible numbered notes, improve natural reading, retain image rights and planner behavior, and keep downloadable references concise. Acceptance: individual source/image review, isolated shared-component opt-in, full/coastal tests, mobile/desktop review, merged PR, approved deployment and live receipt. No substantive500 count. |
 | POD-EDIT-017 | [Our purpose](https://projectodisha.org/about/) | excluded | institutional_purpose |
-| POD-EDIT-018 | [Ahimanikya Satapathy · Founder](https://projectodisha.org/founder/) | excluded | institutional_founder_identity |
+| POD-EDIT-018 | [Ahimanikya Satapathy · Founder](https://projectodisha.org/founder/) | excluded | institutional_founder_profile |
 | POD-EDIT-019 | [Be part of the story](https://projectodisha.org/contribute/) | excluded | contribution_workflow_utility |
 | POD-EDIT-020 | [How to use Project Odisha](https://projectodisha.org/how-to-use/) | excluded | product_help_and_privacy |
 | POD-EDIT-021 | [Chilika Lake · Birds, boats &amp; local stories](https://projectodisha.org/knowledge/chilika/) | completed | Chilika lagoon article, poetry and listening, dated ecological evidence, cultural legend, practical notebook and portable reading. Inspect sources and existing photographs individually; add Founder byline and visible mapped notes, natural reading and restrained source attribution. Acceptance: source/image review, exact footnote returns, shared Konark regression checks, responsive review, tested PR, approved deployment and actual live receipt. No substantive500 count. |
@@ -1466,4 +1466,6 @@ Route inventory: 1443. blocked: 1, completed: 285, excluded: 873, queued: 284.
 | POD-EDIT-BUDHAKHOL-20261129 | [Budhakhol: Five Shrines on a Wooded Hill](https://projectodisha.org/destinations/budhakhol/) | completed | One original hill destination with credited photograph and previews; zero programme credit. |
 | POD-EDIT-CHILIKA-RESTORATION-20261130 | [How Chilika found its way back to the sea](https://projectodisha.org/knowledge/chilika-restoration/) | queued | article |
 | POD-EDIT-NILADRI-BIJE | [Niladri Bije: A Rasagola for Lakshmi](https://projectodisha.org/stories/niladri-bije/) | queued | article |
+| POD-EDIT-TWOBOOKS-20261206 | [How a Website Became Two Books](https://projectodisha.org/stories/how-a-website-became-two-books/) | in_progress | Founder-directed personal account of editing two books by Pradeep Biswal, linked to founder profile and personal-writing collection; zero programme credit. |
+| POD-EDIT-PERSONAL-HUB-20261206 | [Personal writing and creative work](https://projectodisha.org/personal-writing/) | excluded | Collection navigation, contribution record and documentation roadmap. |
 | POD-EDIT-NARMADA-20261206 | [A poet, in her own right](https://projectodisha.org/stories/narmada-nilotpala-a-poet-in-her-own-right/) | queued | article |

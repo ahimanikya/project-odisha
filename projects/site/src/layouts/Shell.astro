@@ -30,7 +30,7 @@ if(redirectTo!==undefined&&redirectTo!=='https://store.projectodisha.org/kabi-jh
 const canonical=new URL(canonicalPath??pagePath,Astro.site).href;
 const pageTitle=(isCoastalEdition&&pageDescriptions.titles?.[pagePath])||(title.endsWith(' · Project Odisha')?title:title+' · Project Odisha');
 const discoveryEntry=discoveryEntries.find(entry=>entry.href===pagePath);
-const sharePhoto=sharingImage(shareImage ?? (pagePath==='/' ? homeSharingImage : discoveryEntry?.image));
+const sharePhoto=sharingImage(shareImage ?? (pagePath==='/' ? homeSharingImage : discoveryEntry?.image),pagePath);
 const socialImage=new URL(sharePhoto.src,Astro.site).href;
 ---
 <!doctype html><html lang="en"><head>

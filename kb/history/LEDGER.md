@@ -1729,6 +1729,30 @@ Founder authorized corrections142386504 and improvements288497 plus website/book
 
 Gupteswar’s cave-shrine and forest article is published with the credited Indopaedia photograph and three incoming previews. PR909 and deployment45926477622 succeeded; separate live review retains image differences, parser diagnosis and screenshot limits. [Publication evidence](../records/gupteswar-publication-20261127.json) records zero programme credit. Final receipt review/checks/merge remain required before the reserved Chakulia Panda handoff.
 
+## 6 December 2026 · Founder profile refresh prepared
+
+Ahimanikya requested an update using his latest profiles. The founder page now has a sourced biographical draft, the corrected early Odia web chronology, literary project links and his existing authorized portrait. Separate source review completed; rendering and publication checks remain pending. [Scoped record](../records/founder-profile-20261206.json). No programme credit or changes to other work ownership.
+
+## 6 December 2026 · Editing credits and support for writers
+
+Before publication, Ahimanikya requested a dedicated section on his editing work, ongoing writer/poet Studio work and invitation to help writers build websites. He clarified the credit: he edited two books by Pradeep Biswal. The public book page confirms both titles and editor credit. [Scoped record](../records/founder-profile-20261206.json). Expanded candidate review and publication remain pending.
+
+## POD-HIS-PERSONAL-WORK-20261206 · Document creative work beyond Project Odisha
+
+**Founder direction · 6 December 2026 · prepared, not yet published**
+
+Founder requested separate personal articles, a roadmap and historical contribution records for magazines, editing, illustration, poet websites, writing tools, workshop planning, Heritage mock, own writing and literary support. Preserve his specific contributions alongside original authors and supporters. A two-book editing essay and linked collection are prepared; further stories remain documentation work. Selected private source versions were inventoried without exposing correspondence or manuscripts.
+
+[Personal writing record](../records/personal-writing-20261206.json) · [Contribution roadmap](../records/personal-work-roadmap-20261206.json).
+
+## POD-HIS-CONTRIBUTOR-PAYMENTS-20261206 · Record the contributor-payment initiative and shared credit
+
+**Founder clarification · 6 December 2026**
+
+Ahimanikya states that around October2026 he proposed paying contributors. He clarified that the ₹500 initiative covers Kabita Live and the Toshali Anthology, was accepted by Shri Pradeep Biswal and Shri Paresh Patnaik, and has been implemented. Preserve his role as proposer and the editors’ support; do not infer payment frequency, funding split or who handles payments. Separate Toshali financial support remains a distinct contribution. Founder requests Shri before both editors’ names.
+
+[Contribution record](../records/personal-writing-20261206.json).
+
 ### 6 December 2026 — Narmada personal essay approved
 
 Prepared “A poet, in her own right” from Ahimanikya Satapathy’s approved account, using Kabi Pravakar Satapathy and Kabi Pradeep Biswal. Separate source and content reviews passed; desktop and mobile rendering checked. Publication and personal Facebook/Instagram sharing are authorized and pending sequential release. [Scoped record](../records/narmada-personal-story-20261206.json). Zero programme credit.
