@@ -14,7 +14,8 @@ export function pageContext(path, title) {
 }
 // A page's existing, credited image is preferred. A script SVG is not converted
 // into a social image, and a missing portrait never receives a substitute face.
+const reviewedExternalSharingImages = new Set(['https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp', 'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp']);
 export function sharingImage(image) {
- if (image?.src?.startsWith('/') && /\.(?:png|jpe?g|webp)$/i.test(image.src) && image.alt && image.width && image.height) return image;
+ if ((image?.src?.startsWith('/') || reviewedExternalSharingImages.has(image?.src)) && /\.(?:png|jpe?g|webp)$/i.test(image.src) && image.alt && image.width && image.height) return image;
  return {src:'/assets/coast-natural-fallback-v2.png',alt:'Project Odisha brand illustration: two people tending a wooden boat on an imagined Odisha-inspired shore, not a documentary view of this subject.',width:1536,height:1024};
 }

@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1442. blocked: 1, completed: 285, excluded: 873, queued: 283.
+Route inventory: 1444. blocked: 1, completed: 285, excluded: 874, in_progress: 1, queued: 283.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1466,3 +1466,5 @@ Route inventory: 1442. blocked: 1, completed: 285, excluded: 873, queued: 283.
 | POD-EDIT-BUDHAKHOL-20261129 | [Budhakhol: Five Shrines on a Wooded Hill](https://projectodisha.org/destinations/budhakhol/) | completed | One original hill destination with credited photograph and previews; zero programme credit. |
 | POD-EDIT-CHILIKA-RESTORATION-20261130 | [How Chilika found its way back to the sea](https://projectodisha.org/knowledge/chilika-restoration/) | queued | article |
 | POD-EDIT-NILADRI-BIJE | [Niladri Bije: A Rasagola for Lakshmi](https://projectodisha.org/stories/niladri-bije/) | queued | article |
+| POD-EDIT-TWOBOOKS-20261206 | [How a Website Became Two Books](https://projectodisha.org/stories/how-a-website-became-two-books/) | in_progress | Founder-directed personal account of editing two books by Pradeep Biswal, linked to founder profile and personal-writing collection; zero programme credit. |
+| POD-EDIT-PERSONAL-HUB-20261206 | [Personal writing and creative work](https://projectodisha.org/personal-writing/) | excluded | Collection navigation, contribution record and documentation roadmap. |

@@ -1,0 +1,48 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import '../../styles/article-reading.css';
+import { compiledContent } from '../../../../../kb/research/stories/how-a-website-became-two-books.md';
+
+const title = 'How a Website Became Two Books';
+const description = 'Ahimanikya Satapathy on finding, arranging and editing Pradeep Biswal’s essays into Missing Memories and Odisha at the Crossroads.';
+const route = '/stories/how-a-website-became-two-books/';
+const shareImage = {src: 'https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp', alt: 'Presentation mockup of Missing Memories and Odisha at the Crossroads by Pradeep Biswal.', width: 1536, height: 1024};
+let articleHtml = await compiledContent();
+if (typeof articleHtml !== 'string') throw new Error('The two-books personal essay must compile to HTML text.');
+articleHtml = articleHtml.replace(/<h2\b[^>]*id="footnote-label"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="footnote-label">Footnotes &amp; Sources</h2>')
+  .replace(/<section([^>]*data-footnotes[^>]*)>/, (_, attributes) => {
+    const styled = /class="[^"]*"/.test(attributes)
+      ? attributes.replace(/class="([^"]*)"/, 'class="$1 article-footnotes"')
+      : attributes + ' class="article-footnotes"';
+    return '<section' + styled + '>';
+  });
+const furtherReading = [
+  {href: '/personal-writing/', title: 'Personal writing and creative work', description: 'More personal accounts, the contribution record and the documentation roadmap.'},
+  {href: '/founder/', title: 'Ahimanikya Satapathy', description: 'The founder’s writing, editorial work and projects for Odia literature and culture.'},
+  {href: '/stories/when-odisha-became-a-homepage/', title: 'When Odisha Became a Homepage', description: 'An earlier story of bringing Odia writing and community onto the web.'},
+  {href: 'https://pradeepbiswal.in/book.html', title: 'Pradeep Biswal’s books', description: 'The author’s catalogue, including Missing Memories and Odisha at the Crossroads.'},
+];
+---
+<Shell title={title} description={description} shareImage={shareImage} active="explore" wide related={false}>
+  <article class="article-reading editing-memoir">
+    <header>
+      <p class="eyebrow">Personal writing</p>
+      <h1>{title}</h1>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+      <p class="publication-date"><time datetime="2026-12-06">6 December 2026</time></p>
+    </header>
+    <figure>
+      <img src="https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp" alt="Presentation mockup of the two books Missing Memories and Odisha at the Crossroads by Pradeep Biswal." width="1536" height="1024" fetchpriority="high" decoding="async"/>
+      <figcaption>Book-cover presentation mockup from <a href="https://pradeepbiswal.in/book.html">Pradeep Biswal’s website</a>, not a photograph of printed copies.</figcaption>
+    </figure>
+    <div id="personal-essay" set:html={articleHtml}/>
+    <ArticleReadingPath heading="Further reading" links={furtherReading}/>
+    <p class="reader-update"><a href={`/contribute/?page=${encodeURIComponent(route)}`}>Suggest an update</a>. GitHub submissions are public; omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+<style>
+  .editing-memoir .publication-date { margin: -1.2rem 0 2rem; color: var(--muted); font: normal .9rem/1.65 system-ui, sans-serif; }
+  .editing-memoir .reader-update { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.75; }
+</style>

@@ -1,12 +1,12 @@
 {
   "id": "POD-FOUNDER-20261206",
   "type": "Founder profile update",
-  "status": "prepared_pending_validation",
+  "status": "reviewed_pending_publication",
   "date": "2026-12-06",
   "route": "/founder/",
   "authorization_quote": "My own Ahimanikya profile. Update the Project Odisha founder page using the latest details from my other profiles.",
   "input_head": "19eab8996b37427d6cc5353cf7cc9e436b15d469",
-  "scope": "Update the existing founder profile and its page description using current published profiles. No other person profile, article queue or programme ownership changed.",
+  "scope": "Update founder biography and editing credits, linked personal articles and collection; related personal article uses its own single-article reservation.",
   "programme_credit": 0,
   "sources": [
     {
@@ -43,7 +43,6 @@
     }
   ],
   "portrait": {
-    "file": "projects/site/public/assets/ahimanikya-satapathy-earth-voice-v1.webp",
     "dimensions": [
       600,
       600
@@ -52,7 +51,8 @@
     "source": "Kabita Live published Ahimanikya profile; existing portrait.json provenance",
     "rights": "User supplied the identified source photograph and authorized artistic treatment and use on his profile. Photographer not separately identified.",
     "description": "Existing artistic portrait reused unchanged; no claim of documentary photograph or new likeness approval.",
-    "storage": "Independent APFS clone; full content and metadata verified by clone-aware copier."
+    "storage": "Reuse exact already-hosted portrait; task-created duplicate removed after publication budget check. Original Kabita Live artwork and historical records untouched.",
+    "url": "https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp"
   },
   "assignments": {
     "Anvesha": "Separate read-only comparison of current public profiles and source records",
@@ -63,8 +63,10 @@
   "checks": {
     "source_review": "Original candidate passed separate review. New title/editor credits checked against public author site; Sishu contribution, Studio and invitation follow explicit Founder account.",
     "implementation": "Samanta changed only founder page; coordinator changed page metadata and scoped records.",
-    "responsive": "First candidate passed desktop1280x720/mobile390x844; expanded editing section awaits recheck.",
-    "website_release_checks": "pending"
+    "responsive": "PASS desktop1157px/mobile390x844; actual screenshots and navigation checks.",
+    "website_release_checks": "Earlier candidate passed content checks but exceeded 1 GB publication limit by 41,685 bytes. Reuse hosted portrait to remove 110,822 duplicate bytes; expanded exact-head check pending.",
+    "separate_review": "Drishti PASS: factual attribution/privacy and desktop/mobile responsive checks; evidence limits retained.",
+    "rendered_disclosure": "PASS four pages"
   },
   "publication": {
     "status": "pending"
@@ -81,6 +83,7 @@
   "additional_authorization": {
     "requested_additions": "Editing work on Sishu Kishore and Kabita Live; two edited books by Pradeep Biswal; writer/poet Studio work in progress; own book writing; invitation to help writers and poets build websites.",
     "credit_correction_quote": "Not with Pradeep Biswal, I edited two of his book",
-    "source": "Founder’s instructions in the current conversation, 6 December 2026"
+    "source": "Founder’s instructions in the current conversation, 6 December 2026",
+    "collection": "Personal writing section linked to profile; broader record of work outside Project Odisha and a roadmap."
   }
 }

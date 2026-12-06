@@ -2,6 +2,7 @@
 import Shell from '../layouts/Shell.astro';
 import ArticleFootnote from '../components/ArticleFootnote.astro';
 import ArticleFootnotes from '../components/ArticleFootnotes.astro';
+import ArticleReadingPath from '../components/ArticleReadingPath.astro';
 import '../styles/article-reading.css';
 
 const sources = [
@@ -56,14 +57,14 @@ const passages = [
   title="Ahimanikya Satapathy · Founder"
   description="Meet Ahimanikya Satapathy, Project Odisha’s founder: his Odia web history, poetry, editorial work and connection with Odisha."
   active="about"
-  shareImage={{src: '/assets/ahimanikya-satapathy-earth-voice-v1.webp', alt: 'Artistic portrait of Ahimanikya Satapathy', width: 600, height: 600}}
+  shareImage={{src: 'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp', alt: 'Artistic portrait of Ahimanikya Satapathy', width: 600, height: 600}}
 >
   <article class="wrap">
     <header class="page-head">
       <p class="eyebrow">Founder &amp; Editor-in-Chief</p>
       <h1>Ahimanikya<br/><em class="highlight">Satapathy.</em></h1>
       <p class="lead">Poetry, technology and a lasting connection to Odisha.</p>
-      <img class="founder-portrait" src="/assets/ahimanikya-satapathy-earth-voice-v1.webp" alt="Artistic portrait of Ahimanikya Satapathy" width="600" height="600" fetchpriority="high"/>
+      <img class="founder-portrait" src="https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp" alt="Artistic portrait of Ahimanikya Satapathy" width="600" height="600" fetchpriority="high"/>
     </header>
 
     <div class="article-reading founder-reading">
@@ -77,7 +78,8 @@ const passages = [
       <p>His interest in bringing Odia language and culture online reaches back to the early web. He began following the Oriya Homepage in September 1996, joined Debasmita Misra as a co-host in January 1998, and worked on their joint redesign that March. The site later appeared through odiya.org. His essay, <a href="/stories/when-odisha-became-a-homepage/">When Odisha Became a Homepage</a>, recalls that collaboration through correspondence, images and archive references.<ArticleFootnote ids={['odia-web']} sources={sources} passage="homepage"/></p>
 
       <h2 id="editing-work">Editing and supporting writers</h2>
-      <p>Ahimanikya’s editorial work includes <a href="https://shishukishora.com/">Sishu Kishore</a> and <a href="https://kabitalive.com/ahimanikya-satapathy.html">Kabita Live</a>. At Kabita Live, he is Creative Editor and has shaped the renewed website’s typography, artwork and reading experience.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="editor"/></p>
+      <p>Ahimanikya’s editorial work includes <a href="https://shishukishora.com/">Sishu Kishore</a> and <a href="https://kabitalive.com/ahimanikya-satapathy.html">Kabita Live</a>. His work includes renewing the preceding five years of Kabita Live issues. As Creative Editor, he has shaped the renewed website’s typography, artwork and reading experience.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="editor"/> His work has also included illustrations for earlier Sishu Kishore issues, page layouts, covers and cartoon books.</p>
+      <p>He has built poet websites, including those for <a href="https://pradeepbiswal.in/">Pradeep Biswal</a>, his father <a href="https://singhasan.kabitawithoutborders.org/">Pravakar Satapathy through Singhasan</a>, and <a href="https://narmada.kabitawithoutborders.org/">Narmada Nilotpala</a>.</p>
       <p>He edited two books by Pradeep Biswal: <cite>Missing Memories</cite> and <cite>Odisha at the Crossroads</cite>.<ArticleFootnote ids={['pradeep-books']} sources={sources} passage="edited-books"/> Biswal’s wider writing also includes books for children.</p>
       <p>Alongside writing books of his own, Ahimanikya is developing a Studio for poets and writers. The Studio is a project in progress, extending his work with authors, journals and online reading spaces.</p>
       <p>He is open to helping any writer or poet build a website: a place to introduce their work, bring their books and poems together, and make it easier for readers to find them. Writers can <a href="https://www.linkedin.com/in/ahimanikya/">connect with Ahimanikya on LinkedIn</a> to begin a conversation.</p>
@@ -90,8 +92,15 @@ const passages = [
       <p>At Project Odisha, Ahimanikya directs the editorial work and the project’s development. His aim is a resource that grows through thoughtful contributions, credits the people and sources behind it, and leaves room for questions and corrections.</p>
       <p>He also hopes to establish a literature fund to support writers and help their work reach readers. It remains a future ambition, rather than an operating grant programme.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="literature-fund"/></p>
 
+      <ArticleReadingPath heading="Personal writing" id="personal-writing" intro="Personal accounts of his editing, books, magazines and work with writers beyond Project Odisha." links={[
+        {href: '/stories/how-a-website-became-two-books/', title: 'How a Website Became Two Books', description: 'Finding and editing Pradeep Biswal’s writing into Missing Memories and Odisha at the Crossroads.', image: 'https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp', imageNote: 'Book-cover presentation mockup.'},
+        {href: '/stories/when-odisha-became-a-homepage/', title: 'When Odisha Became a Homepage', description: 'Remembering the Oriya Homepage and its 1998 redesign with Debasmita Misra.'},
+      ]}/>
+
+      <p><a href="/personal-writing/">Browse personal writing and creative work →</a></p>
+
       <ArticleFootnotes sources={sources} passages={passages}>
-        <p>His editorial work with Sishu Kishore, books in progress, Studio development and invitation to writers are described from Ahimanikya’s own account, updated 6 December 2026.</p>
+        <p>His renewal of the preceding five years of Kabita Live issues, editorial and illustration work with Sishu Kishore, layouts, covers, cartoon books, poet websites, books in progress, Studio development and invitation to writers are described from Ahimanikya’s own account, updated 6 December 2026.</p>
       </ArticleFootnotes>
       <div class="actions">
         <a class="button utk-button" href="/explore/">Explore the collection ↗</a>

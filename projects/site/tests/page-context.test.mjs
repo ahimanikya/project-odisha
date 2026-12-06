@@ -21,3 +21,11 @@ test('share previews keep subject provenance and use an honest fallback for miss
   const fallback=sharingImage(value);assert.match(fallback.alt,/not a documentary view/);assert.ok(fallback.width>0);
  }
 });
+
+test('reviewed author-hosted book artwork remains the social preview',()=>{
+ const image={src:'https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp',alt:'Presentation mockup of two books by Pradeep Biswal',width:1536,height:1024};
+ assert.equal(sharingImage(image),image);
+ for (const src of ['http://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp','https://other.test/assets/books/upcoming/two-books-3d.webp','https://pradeepbiswal.in/assets/books/upcoming/unreviewed.webp']) {
+  assert.notEqual(sharingImage({...image,src}).src,src);
+ }
+});

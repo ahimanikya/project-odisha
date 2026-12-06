@@ -1736,3 +1736,11 @@ Ahimanikya requested an update using his latest profiles. The founder page now h
 ## 6 December 2026 · Editing credits and support for writers
 
 Before publication, Ahimanikya requested a dedicated section on his editing work, ongoing writer/poet Studio work and invitation to help writers build websites. He clarified the credit: he edited two books by Pradeep Biswal. The public book page confirms both titles and editor credit. [Scoped record](../records/founder-profile-20261206.json). Expanded candidate review and publication remain pending.
+
+## POD-HIS-PERSONAL-WORK-20261206 · Document creative work beyond Project Odisha
+
+**Founder direction · 6 December 2026 · prepared, not yet published**
+
+Founder requested separate personal articles, a roadmap and historical contribution records for magazines, editing, illustration, poet websites, writing tools, workshop planning, Heritage mock, own writing and literary support. Preserve his specific contributions alongside original authors and supporters. A two-book editing essay and linked collection are prepared; further stories remain documentation work. Selected private source versions were inventoried without exposing correspondence or manuscripts.
+
+[Personal writing record](../records/personal-writing-20261206.json) · [Contribution roadmap](../records/personal-work-roadmap-20261206.json).
