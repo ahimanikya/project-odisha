@@ -1,7 +1,7 @@
 {
   "id": "POD-EDIT-NARMADA-20261206",
   "route": "/stories/narmada-nilotpala-a-poet-in-her-own-right/",
-  "status": "preparation_pending_publication_slot",
+  "status": "completed",
   "author": "Ahimanikya Satapathy",
   "date": "2026-12-06",
   "authorization": "Yes, use Kabi for my father and Pradeep Biswal. Let’s publish the article on Project Odisha and then share it on my personal Facebook and Instagram with the link.",
@@ -25,9 +25,9 @@
     "source_review": "Anvesha: three live author links returned HTTP 200; user’s recollections, reported ten-book count and literary authorship boundaries reviewed. No new independent bibliography total claimed.",
     "independent_review": "Drishti: separate read-only content and structure review PASS. No rendered/build claim by reviewer.",
     "responsive": "Disha: rendered desktop 1280px and mobile390px checked. No mobile horizontal overflow. Portrait loaded, full text, sources and three links present. Social metadata uses1200x630 portrait card.",
-    "publication": "Pending preceding release, build checks and live deployment."
+    "publication": "PASS exact reviewed hosted checks, joint deployment and live delivery comparison with reviewed article text, links, images and metadata."
   },
-  "scope_released": false,
+  "scope_released": true,
   "media": {
     "portrait": "https://narmada.kabitawithoutborders.org/assets/narmada-ink-pencil-portrait-v1.jpg",
     "sharing_card": "https://narmada.kabitawithoutborders.org/assets/brand/narmada-social-v1.png",
@@ -39,7 +39,85 @@
     "Include passion beyond professional role and offer free help",
     "Include working on the flight to Chicago",
     "Include her cost question and assumption that Ahimanikya was an IT consultant, supplied by Founder during release preparation.",
-    "Founder clarified “I am an IT consultant”; include that professional role and distinguish this voluntary literary project from paid consulting.",
+    "Superseded interpretation: the message “I am an IT consultant” was initially read as a profession correction; the Founder’s following clarification explicitly rejected that interpretation.",
     "Founder clarified the preceding message corrected tense in her impression, not his professional identity. Restore entrepreneur, technocrat and businessman; describe IT consultant solely as her assumption, using present-tense do."
-  ]
+  ],
+  "pull_request": 923,
+  "publication": {
+    "pull_request": 923,
+    "reviewed_head": "ad586244d07edcb4b099bb1e5b80b42990c5fcb3",
+    "merge": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "status": "published_and_live_verified",
+    "required_ci": 47651906990,
+    "ci_conclusion": "success",
+    "deployment": 47655098773
+  },
+  "deployment": {
+    "run": 47655098773,
+    "head": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/47655098773",
+    "bytes": 999737195,
+    "files": 3832,
+    "remaining_bytes": 262805
+  },
+  "verified_routes": [
+    "/stories/narmada-nilotpala-a-poet-in-her-own-right/",
+    "/personal-writing/"
+  ],
+  "release_condition": "Scope release takes effect only after this separately reviewed evidence-only receipt merges following required checks. No next article is claimed.",
+  "joint_publication": {
+    "authorization_quote": "Yes, coordinate and publish together",
+    "pull_requests": [
+      922,
+      923
+    ],
+    "narmada_reviewed_head": "ad586244d07edcb4b099bb1e5b80b42990c5fcb3",
+    "narmada_merge": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "combined_required_ci": 47651906990,
+    "deployment_head": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "scope": "One authorized publication of the founder profile, editing account and collection alongside the separately reviewed Narmada account. Individual authorship and review records retained."
+  },
+  "live_verification": {
+    "verified_at_utc": "2026-12-06T14:01:08.384347+00:00",
+    "result": "PASS",
+    "article": {
+      "route": "/stories/narmada-nilotpala-a-poet-in-her-own-right/",
+      "exact_reviewed_text_links_images": true,
+      "canonical_and_metadata": true,
+      "footnote_references": 3,
+      "return_links": 3,
+      "unique_ids": true,
+      "sha256": "40e429c0a0a56e3105536df5be5ec68219fe52ab9f59d3a713f88b96c0ef9605"
+    },
+    "media_sha256": {
+      "https://narmada.kabitawithoutborders.org/assets/narmada-ink-pencil-portrait-v1.jpg": "81ef4532860e0446033b7edcf1189f9bbc02d2ed74b2ec3cbac2e492d4674370",
+      "https://narmada.kabitawithoutborders.org/assets/brand/narmada-social-v1.png": "5851258b0d390a11d5a2342f979084ba334cb212cd3082b2a20b2e2092b728dc"
+    },
+    "collection_incoming_link": true
+  },
+  "delivery_capacity": {
+    "scope": "Exact duplicate head styles on restaurant-detail pages only; existing sharing algorithm and 4096-byte minimum retained. No content, media or size-limit changes.",
+    "pages": 61,
+    "css_bytes": 4799,
+    "css_sha256": "cde0883985bd7dd6b9c21045ae84d6d8572cf9e70436c7c515ea3adc9b693804",
+    "net_saved_bytes": 281474,
+    "focused_tests": 9,
+    "actual_combined_publication_bytes": 999737195,
+    "independent_review": "Separate profile-task Samanta verified actual 61-page byte restoration, unchanged inputs and style order. Narmada task independently reviewed code and transformed desktop/mobile rendering.",
+    "live_verification": {
+      "url": "https://projectodisha.org/assets/reading-style-cde0883985bd7dd6b9c21045ae84d6d8572cf9e70436c7c515ea3adc9b693804.css",
+      "exact_sha256": "cde0883985bd7dd6b9c21045ae84d6d8572cf9e70436c7c515ea3adc9b693804",
+      "routes_checked": [
+        "/food/restaurants/odraa/",
+        "/food/restaurants/domino-s-pizza/"
+      ],
+      "style_order_preserved": true
+    }
+  },
+  "social_delivery": {
+    "status": "tracked_separately",
+    "scope": "Personal social publication is handled in the originating workflow. This website receipt does not assert social publication or expose private account/audience details."
+  }
 }
