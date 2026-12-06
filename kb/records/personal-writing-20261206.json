@@ -1,6 +1,6 @@
 {
   "id": "POD-EDIT-TWOBOOKS-20261206",
-  "status": "reviewed_pending_publication",
+  "status": "completed",
   "recorded_on": "2026-12-06",
   "route": "/stories/how-a-website-became-two-books/",
   "collection_route": "/personal-writing/",
@@ -45,13 +45,13 @@
   },
   "checks": {
     "factual_review": "Drishti PASS for two-book account, attribution, privacy, founder and 13-topic collection against retained evidence. Actual desktop/mobile rendering and source-note navigation passed; Heritage page count relies on retained receipt rather than a new PDF recount.",
-    "publication": "pending",
+    "publication": "PASS exact reviewed hosted checks, deployment and live text, links, images, metadata and footnote verification.",
     "separate_review": "Drishti PASS: factual attribution/privacy and desktop/mobile responsive checks; evidence limits retained.",
     "responsive": "PASS desktop1157px/mobile390x844; actual screenshots and navigation checks.",
     "rendered_disclosure": "PASS four pages"
   },
   "future_articles": "Prepared as separate subjects in the personal-work contribution record; no future article is claimed as published or complete.",
-  "scope_released": false,
+  "scope_released": true,
   "historical_evidence": {
     "recorded_on": "2026-12-06",
     "private_inventory_sha256": "f33ccd4cfe9ee8a1c6781760d3f3ea5c82a021ee6da0d88c86278058913f69dc",
@@ -77,5 +77,107 @@
     "status": "implemented, per Founder’s direct account",
     "limits": "No per-poem/per-issue frequency, funding split or operational role inferred. Separate Toshali financial contribution is not conflated.",
     "honorific_direction": "Also add Shri as prefix for their name"
+  },
+  "pull_request": 922,
+  "publication": {
+    "pull_request": 922,
+    "reviewed_head": "9606fc5a09b365ee3b5b710bb462ab0a4be8a37b",
+    "merge": "762c638c73fab6153bc7bbe5fe03d3e13467be24",
+    "status": "published_and_live_verified",
+    "required_ci": 47648180318,
+    "ci_conclusion": "success",
+    "deployment": 47655098773
+  },
+  "deployment": {
+    "run": 47655098773,
+    "head": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/47655098773",
+    "bytes": 999737195,
+    "files": 3832,
+    "remaining_bytes": 262805
+  },
+  "verified_routes": [
+    "/founder/",
+    "/personal-writing/",
+    "/stories/how-a-website-became-two-books/",
+    "/stories/narmada-nilotpala-a-poet-in-her-own-right/"
+  ],
+  "release_condition": "Scope release takes effect only after this separately reviewed evidence-only receipt merges following required checks. No next article is claimed.",
+  "joint_publication": {
+    "authorization_quote": "Yes, coordinate and publish together",
+    "pull_requests": [
+      922,
+      923
+    ],
+    "narmada_reviewed_head": "ad586244d07edcb4b099bb1e5b80b42990c5fcb3",
+    "narmada_merge": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "combined_required_ci": 47651906990,
+    "deployment_head": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "scope": "One authorized publication of the founder profile, editing account and collection alongside the separately reviewed Narmada account. Individual authorship and review records retained."
+  },
+  "live_verification": {
+    "verified_at_utc": "2026-12-06T14:01:08.384347+00:00",
+    "result": "PASS",
+    "pages": [
+      {
+        "route": "/founder/",
+        "exact_reviewed_text_links_images": true,
+        "canonical_and_metadata": true,
+        "footnote_references": 7,
+        "return_links": 7,
+        "unique_ids": true,
+        "sha256": "ae5313836fc5a12eb69e6313c7c3e49ee740c0f48953a8832f2e6aef36227092"
+      },
+      {
+        "route": "/personal-writing/",
+        "exact_reviewed_text_links_images": true,
+        "canonical_and_metadata": true,
+        "footnote_references": 0,
+        "return_links": 0,
+        "unique_ids": true,
+        "sha256": "2e19342d1d21899b94318a5630b17953699dbcb8ea54f51396985acd0f752374"
+      },
+      {
+        "route": "/stories/how-a-website-became-two-books/",
+        "exact_reviewed_text_links_images": true,
+        "canonical_and_metadata": true,
+        "footnote_references": 3,
+        "return_links": 3,
+        "unique_ids": true,
+        "sha256": "078c36a80ae0522d6ec0c2d68fb282e247f45e38a0c995704afecad5a80ac6c5"
+      },
+      {
+        "route": "/stories/narmada-nilotpala-a-poet-in-her-own-right/",
+        "exact_reviewed_text_links_images": true,
+        "canonical_and_metadata": true,
+        "footnote_references": 3,
+        "return_links": 3,
+        "unique_ids": true,
+        "sha256": "40e429c0a0a56e3105536df5be5ec68219fe52ab9f59d3a713f88b96c0ef9605"
+      }
+    ],
+    "portrait_exact_sha256": "9ee4d9ee191d7cc79fec69532f39938705e870fc4babc5b328dc93a2086a2daa",
+    "book_exact_sha256": "65f3053df46b8443a3fea91d8312e9f30a5fa270b98f4b391c1c8989ab423a07"
+  },
+  "delivery_capacity": {
+    "scope": "Exact duplicate head styles on restaurant-detail pages only; existing sharing algorithm and 4096-byte minimum retained. No content, media or size-limit changes.",
+    "pages": 61,
+    "css_bytes": 4799,
+    "css_sha256": "cde0883985bd7dd6b9c21045ae84d6d8572cf9e70436c7c515ea3adc9b693804",
+    "net_saved_bytes": 281474,
+    "focused_tests": 9,
+    "actual_combined_publication_bytes": 999737195,
+    "independent_review": "Separate profile-task Samanta verified actual 61-page byte restoration, unchanged inputs and style order. Narmada task independently reviewed code and transformed desktop/mobile rendering.",
+    "live_verification": {
+      "url": "https://projectodisha.org/assets/reading-style-cde0883985bd7dd6b9c21045ae84d6d8572cf9e70436c7c515ea3adc9b693804.css",
+      "exact_sha256": "cde0883985bd7dd6b9c21045ae84d6d8572cf9e70436c7c515ea3adc9b693804",
+      "routes_checked": [
+        "/food/restaurants/odraa/",
+        "/food/restaurants/domino-s-pizza/"
+      ],
+      "style_order_preserved": true
+    }
   }
 }

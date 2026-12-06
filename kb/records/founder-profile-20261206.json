@@ -1,7 +1,7 @@
 {
   "id": "POD-FOUNDER-20261206",
   "type": "Founder profile update",
-  "status": "reviewed_pending_publication",
+  "status": "completed",
   "date": "2026-12-06",
   "route": "/founder/",
   "authorization_quote": "My own Ahimanikya profile. Update the Project Odisha founder page using the latest details from my other profiles.",
@@ -68,13 +68,19 @@
     "source_review": "Original candidate passed separate review. New title/editor credits checked against public author site; Sishu contribution, Studio and invitation follow explicit Founder account.",
     "implementation": "Samanta implemented founder page, personal essay, discovery entry and collection hub. Disha integrated scoped records, routes, metadata and narrowly reviewed external sharing images.",
     "responsive": "PASS desktop1157px/mobile390x844; actual screenshots and navigation checks.",
-    "website_release_checks": "Earlier candidate passed content checks but exceeded 1 GB publication limit by 41,685 bytes. Reuse hosted portrait to remove 110,822 duplicate bytes; expanded exact-head check pending.",
+    "website_release_checks": "PASS exact reviewed candidate, joint deployment and live verification.",
     "separate_review": "Drishti PASS: factual attribution/privacy and desktop/mobile responsive checks; evidence limits retained.",
     "rendered_disclosure": "PASS four pages",
-    "sharing_images": "Exact reviewed remote URLs are restricted to named routes and source dimensions through one shared policy; all other social images retain local-file validation. Hosted final check pending."
+    "sharing_images": "PASS exact reviewed route, image and dimension policy; live images match reviewed SHA256 values."
   },
   "publication": {
-    "status": "pending"
+    "pull_request": 922,
+    "reviewed_head": "9606fc5a09b365ee3b5b710bb462ab0a4be8a37b",
+    "merge": "762c638c73fab6153bc7bbe5fe03d3e13467be24",
+    "status": "published_and_live_verified",
+    "required_ci": 47648180318,
+    "ci_conclusion": "success",
+    "deployment": 47655098773
   },
   "limits": [
     "Published first-person project profiles are accounts of the subject, not independent corroboration.",
@@ -90,5 +96,34 @@
     "credit_correction_quote": "Not with Pradeep Biswal, I edited two of his book",
     "source": "Founder’s instructions in the current conversation, 6 December 2026",
     "collection": "Personal writing section linked to profile; broader record of work outside Project Odisha and a roadmap."
+  },
+  "pull_request": 922,
+  "deployment": {
+    "run": 47655098773,
+    "head": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/47655098773",
+    "bytes": 999737195,
+    "files": 3832,
+    "remaining_bytes": 262805
+  },
+  "verified_routes": [
+    "/founder/",
+    "/personal-writing/",
+    "/stories/how-a-website-became-two-books/",
+    "/stories/narmada-nilotpala-a-poet-in-her-own-right/"
+  ],
+  "joint_publication": {
+    "authorization_quote": "Yes, coordinate and publish together",
+    "pull_requests": [
+      922,
+      923
+    ],
+    "narmada_reviewed_head": "ad586244d07edcb4b099bb1e5b80b42990c5fcb3",
+    "narmada_merge": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "combined_required_ci": 47651906990,
+    "deployment_head": "c7bc2a3871a5ecf3cdd25fd5e8cb0f0f8cab865e",
+    "scope": "One authorized publication of the founder profile, editing account and collection alongside the separately reviewed Narmada account. Individual authorship and review records retained."
   }
 }

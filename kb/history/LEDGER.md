@@ -1762,3 +1762,11 @@ Ahimanikya requested the four existing AI members and their roles on the public 
 ### 6 December 2026 — Narmada personal essay approved
 
 Prepared “A poet, in her own right” from Ahimanikya Satapathy’s approved account, using Kabi Pravakar Satapathy and Kabi Pradeep Biswal. Separate source and content reviews passed; desktop and mobile rendering checked. Publication and personal Facebook/Instagram sharing are authorized and pending sequential release. [Scoped record](../records/narmada-personal-story-20261206.json). Zero programme credit.
+
+## POD-HIS-PERSONAL-PUBLISHED-20261206 · Publish founder profile, personal accounts and contribution roadmap
+
+**Published and live verified · 6 December 2026**
+
+Published the updated founder profile, How a Website Became Two Books, and the linked personal-writing collection with a thirteen-topic documentation roadmap. The separately reviewed Narmada account joined the same explicitly authorized release. Verified live author/editor credits, requested Shri honorifics, text, reciprocal links, source notes and exact original hosted images. The contributor-payment proposal is attributed to Ahimanikya, with Shri Pradeep Biswal and Shri Paresh Patnaik credited for accepting it. Other roadmap articles remain future documentation; programme credit is zero. A bounded exact-CSS sharing change preserves all existing content and artwork while meeting the hosting limit.
+
+[Personal writing publication](../records/personal-writing-20261206.json) · [Narmada publication](../records/narmada-personal-story-20261206.json).
