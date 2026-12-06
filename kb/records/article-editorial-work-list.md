@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1446. blocked: 1, completed: 287, excluded: 874, in_progress: 1, queued: 283.
+Route inventory: 1446. blocked: 2, completed: 287, excluded: 874, queued: 283.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1469,4 +1469,4 @@ Route inventory: 1446. blocked: 1, completed: 287, excluded: 874, in_progress: 1
 | POD-EDIT-TWOBOOKS-20261206 | [How a Website Became Two Books](https://projectodisha.org/stories/how-a-website-became-two-books/) | completed | Founder-directed personal account of editing two books by Pradeep Biswal, linked to founder profile and personal-writing collection; zero programme credit. |
 | POD-EDIT-PERSONAL-HUB-20261206 | [Personal writing and creative work](https://projectodisha.org/personal-writing/) | excluded | Collection navigation, contribution record and documentation roadmap. |
 | POD-EDIT-NARMADA-20261206 | [A poet, in her own right](https://projectodisha.org/stories/narmada-nilotpala-a-poet-in-her-own-right/) | completed | article |
-| POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206 | [Paying Contributors to Kabita Live and the Toshali Anthology](https://projectodisha.org/stories/paying-contributors-kabita-live-toshali/) | in_progress | article |
+| POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206 | [Paying Contributors to Kabita Live and the Toshali Anthology](https://projectodisha.org/stories/paying-contributors-kabita-live-toshali/) | blocked | article |
