@@ -1728,3 +1728,7 @@ Founder authorized corrections142386504 and improvements288497 plus website/book
 ### 27 November 2026 — Gupteswar published and live-reviewed
 
 Gupteswar’s cave-shrine and forest article is published with the credited Indopaedia photograph and three incoming previews. PR909 and deployment45926477622 succeeded; separate live review retains image differences, parser diagnosis and screenshot limits. [Publication evidence](../records/gupteswar-publication-20261127.json) records zero programme credit. Final receipt review/checks/merge remain required before the reserved Chakulia Panda handoff.
+
+### 6 December 2026 — Narmada personal essay approved
+
+Prepared “A poet, in her own right” from Ahimanikya Satapathy’s approved account, using Kabi Pravakar Satapathy and Kabi Pradeep Biswal. Separate source and content reviews passed; desktop and mobile rendering checked. Publication and personal Facebook/Instagram sharing are authorized and pending sequential release. [Scoped record](../records/narmada-personal-story-20261206.json). Zero programme credit.
