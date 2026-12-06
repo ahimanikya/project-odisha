@@ -1758,3 +1758,7 @@ Ahimanikya states that around October2026 he proposed paying contributors. He cl
 **Founder direction · 6 December 2026 · implementation, publication pending**
 
 Ahimanikya requested the four existing AI members and their roles on the public About page. Their names and concise responsibilities are presented under his editorial direction. This is a narrow update to public disclosure placement; assignments, access and human authority remain unchanged. [Scoped record](../records/about-ai-members-20261206.json).
+
+### 6 December 2026 — Narmada personal essay approved
+
+Prepared “A poet, in her own right” from Ahimanikya Satapathy’s approved account, using Kabi Pravakar Satapathy and Kabi Pradeep Biswal. Separate source and content reviews passed; desktop and mobile rendering checked. Publication and personal Facebook/Instagram sharing are authorized and pending sequential release. [Scoped record](../records/narmada-personal-story-20261206.json). Zero programme credit.

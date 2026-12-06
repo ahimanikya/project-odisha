@@ -1,0 +1,55 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleFootnotes from '../../components/ArticleFootnotes.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import {markdownToHtml} from 'satteri';
+import '../../styles/article-reading.css';
+import source from '../../../../../kb/research/culture/narmada-nilotpala-a-poet-in-her-own-right.md?raw';
+
+const title='A poet, in her own right';
+const description='Ahimanikya Satapathy on meeting Shrimati Narmada Nilotpala and creating a personal website for her poetry, books and literary life.';
+const route='/stories/narmada-nilotpala-a-poet-in-her-own-right/';
+const shareImage={src:'https://narmada.kabitawithoutborders.org/assets/brand/narmada-social-v1.png',alt:'Artistic portrait of Shrimati Narmada Nilotpala beside her name on an ivory and peach background.',width:1200,height:630};
+const markdown=source.replace(/^---\n[\s\S]*?\n---\n/,'').replace(/^# .+\n/m,'');
+const parts=markdown.split('<!-- portrait -->');
+if(parts.length!==2)throw Error('Personal essay portrait position changed');
+const [opening,body]=parts.map(part=>markdownToHtml(part).html);
+const sources=[
+  {id:'narmada',title:'Shrimati Narmada Nilotpala’s website',url:'https://narmada.kabitawithoutborders.org/',note:'Poems, books, portraits and literary life.'},
+  {id:'singhasan',title:'Singhasan — Kabi Pravakar Satapathy',url:'https://singhasan.kabitawithoutborders.org/',note:'The online reading edition and the story of its creation.'},
+  {id:'pradeep',title:'Kabi Pradeep Biswal’s website',url:'https://pradeepbiswal.in/',note:'Poetry, books, memories and literary work.'},
+];
+const passages=[{id:'website',source_ids:['narmada']},{id:'literary-homes',source_ids:['singhasan','pradeep']}];
+const reading=[
+  {href:'/stories/when-odisha-became-a-homepage/',title:'When Odisha Became a Homepage',description:'An earlier chapter in making a home for Odia words online.',image:'/images/stories/odia-homepage/image3.jpg'},
+  {href:'/founder/',title:'About Ahimanikya Satapathy',description:'The person behind Project Odisha.'},
+];
+---
+<Shell title={title} description={description} shareImage={shareImage} active="explore" wide related={false}>
+  <article class="article-reading narmada-essay">
+    <header>
+      <p class="essay-kicker">Personal writing · Shrimati Narmada Nilotpala</p>
+      <h1>{title}</h1>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+      <p class="essay-date"><time datetime="2026-12-06">6 December 2026</time></p>
+    </header>
+    <div class="essay-prose" set:html={opening}/>
+    <figure class="poet-portrait">
+      <img src="https://narmada.kabitawithoutborders.org/assets/narmada-ink-pencil-portrait-v1.jpg" width="1254" height="1254" alt="Artistic portrait of Shrimati Narmada Nilotpala" fetchpriority="high" decoding="async"/>
+      <figcaption>Shrimati Narmada Nilotpala · Poet and storyteller.</figcaption>
+    </figure>
+    <div class="essay-prose" set:html={body}/>
+    <ArticleFootnotes sources={sources} passages={passages}/>
+    <ArticleReadingPath heading="Continue reading" links={reading}/>
+    <p><a href={`/contribute/?page=${encodeURIComponent(route)}`}>Suggest an update</a>. GitHub submissions are public; omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+<style>
+  .narmada-essay h1{font-size:clamp(2.2rem,1.2rem + 4vw,3.6rem)}
+  .essay-kicker{font-size:.9rem;color:var(--muted)}
+  .essay-date{font-size:.9rem;color:var(--muted);margin-top:-1.4rem;margin-bottom:2rem}
+  .poet-portrait{max-width:25rem;margin:2rem auto}
+  .poet-portrait img{display:block;width:100%;height:auto;object-fit:contain}
+  .essay-prose :global(p){text-wrap:pretty}
+</style>
