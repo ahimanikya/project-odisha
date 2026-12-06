@@ -1,6 +1,7 @@
 // Additional discovery entries include the Mirgan and Kotpad book collection and Odia Bibhaba personal visit.
 const reviewedArticleCount=JSON.parse(readFileSync('src/data/reviewed-culture.json','utf8')).length;
 const independentFeatureEntryCount=1+JSON.parse(readFileSync('../../kb/research/stories/independent-features/collection.json','utf8')).articles.length;
+const personalEditingRoutes=['/stories/how-a-website-became-two-books/'];
 const pioneerCount=JSON.parse(readFileSync('../../kb/research/pioneers/series.json','utf8')).included_profiles.length;
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,14 +36,15 @@ for(const slug of ['mandasaru','belghar-tumudibandha']) test(`${slug} illustrati
 
 test('published Explore connects topic counts and removable filters while keeping the no-script collection',()=>{
  const html=readFileSync('dist-coast/explore/index.html','utf8');
+ for(const route of personalEditingRoutes)assert.equal([...html.matchAll(/<article\b[^>]*data-entry=[^>]*>[\s\S]*?<\/article>/g)].filter(([card])=>card.includes(`href="${route}"`)).length,1,route);
  const topics=[...html.matchAll(/<a\b[^>]*data-topic="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.ok(topics.length>1);
  for(const [,topic,content] of topics)assert.match(content,/<span data-topic-count[^>]*>\(\d+\)<\/span>/,topic);
- assert.ok(topics.find(t=>t[1]==='All')[2].includes(`(${independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount})`));
+ assert.ok(topics.find(t=>t[1]==='All')[2].includes(`(${independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount+personalEditingRoutes.length})`));
  for(const key of ['q','topic','region'])assert.match(html,new RegExp('<button[^>]*type="button"[^>]*data-remove-filter="'+key+'"[^>]*hidden'));
  assert.match(html,/<div id="active-filters"[^>]*aria-label="Remove individual filters"[^>]*hidden/);
  assert.match(html,/<noscript>[\s\S]*All entries are shown below/);
- assert.equal([...html.matchAll(/data-entry=/g)].length,independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount);
+ assert.equal([...html.matchAll(/data-entry=/g)].length,independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount+personalEditingRoutes.length);
  assert.match(html,/id="result-count"[^>]*role="status"[^>]*aria-live="polite"/);
  assert.match(html,/id="clear-filters"/);
  // The controller is actually delivered by the build, not only tested as a module.

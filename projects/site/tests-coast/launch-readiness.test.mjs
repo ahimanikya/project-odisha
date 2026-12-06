@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 const read=p=>readFileSync(`dist-coast${p==='/'?'/index.html':p.endsWith('/')?p+'index.html':p}`,'utf8');
 const routes=JSON.parse(readFileSync('editions/coast.json','utf8')).routes;
+const reviewedSharingImages=JSON.parse(readFileSync('editions/reviewed-sharing-images.json','utf8')).images;
 const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
 test('responsive image choices resolve in the shipped edition with alt, dimensions and sizes',()=>{
  let responsive=0;
@@ -104,6 +105,16 @@ test('Explore offers responsive photographs while keeping the original SVG scrip
   const a=attributes(match[0]);if(!a.class?.includes('explore-photo'))continue;
   assert.equal(a.loading,'lazy');assert.ok(a.alt);assert.ok(+a.width>0&&+a.height>0);
   if(a.src.endsWith('.svg')){svg++;assert.equal(a.srcset,undefined);assert.ok(existsSync('dist-coast'+a.src));}
+  else if(a.src.startsWith('https://')){
+   raster++;
+   const start=html.lastIndexOf('<article',match.index),end=html.indexOf('</article>',match.index);
+   assert.ok(start>=0&&end>match.index,'remote preview belongs to an entry card');
+   const card=html.slice(start,end);
+   const reviewed=reviewedSharingImages.find(image=>image.src===a.src&&image.routes.some(route=>card.includes(`href="${route}"`)));
+   assert.ok(reviewed,'remote preview must match an exact reviewed image and its linked article');
+   assert.equal(+a.width,reviewed.width);assert.equal(+a.height,reviewed.height);
+   assert.equal(a.srcset,undefined,'the reviewed remote original has no local variants');
+  }
   else{raster++;assert.ok(a.srcset,a.src);assert.match(a.sizes,/650px/);assert.ok(existsSync('dist-coast'+a.src),'original fallback retained');}
  }
  assert.ok(raster>0);assert.ok(svg>0);
