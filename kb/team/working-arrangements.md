@@ -46,3 +46,7 @@ Load this brief and the current handoff when resuming. Disha reserves exact work
 ## Web engineering standard · 24 October 2026
 
 Use [the adopted Modern Web standard](../reference/modern-web-standard.md) for website engineering. Consult the project-installed official skill before relevant implementation, document browser support and fallbacks, and report actual checks separately from unmeasured quality goals. This adoption changes our development workflow; it is not a claim of site-wide accessibility or performance certification.
+
+## Public About roster · 6 December 2026
+
+The Founder explicitly requested: “Can we add the four AI members and their roles to the public About page?” This authorizes a concise named AI-collaborator roster on `/about/`, under his editorial direction, as a narrow update to the 24 October central-only disclosure placement. The fuller explanation remains at `/about/editorial-process/`; routine production labels across other pages remain excluded. Existing assignments, authority and access do not change. See [the scoped implementation and publication record](../records/about-ai-members-20261206.json).

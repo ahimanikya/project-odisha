@@ -1,0 +1,32 @@
+{
+  "id": "POD-ABOUT-AI-MEMBERS-20261206",
+  "recorded_on": "2026-12-06",
+  "status": "reviewed_pending_publication",
+  "route": "/about/",
+  "authorization": {
+    "human": "Ahimanikya Satapathy",
+    "request": "Can we add the four AI members and their roles to the public About page?"
+  },
+  "scope": "Add the existing four named AI personas and concise responsibilities to About under the Founder’s human direction. No role, membership, access or article-programme ownership changes.",
+  "disclosure_policy": "The current explicit Founder request supersedes the 24 October central-only rule solely for this About-page roster. The fuller explanation remains at /about/editorial-process/; routine production labels elsewhere remain unchanged.",
+  "sources": [
+    "team/assignments.json",
+    "team/roles.md",
+    "team/working-arrangements.md"
+  ],
+  "assignments": {
+    "Disha": "Coordination, shared records, integration and authorized publication",
+    "Samanta": "Only projects/site/src/pages/about.astro implementation",
+    "Drishti": "Read-only separate integrated review"
+  },
+  "checks": {
+    "separate_review": "Drishti PASS: approved names and roles, explicit AI status and human authority, semantic section/list, unique anchor; removing new section reproduces old About byte-for-byte. Source/diff review only.",
+    "records": "registers --check, catalog --check, check_bundle, check_team_assignments and git diff --check passed.",
+    "modern_web_guidance": "Retrieved HTML guide; native list and sequential heading hierarchy applied. No new browser APIs, CSS or JavaScript.",
+    "rendering": "Chrome desktop 1157px and mobile 390x844 visually checked; all four roles readable and no horizontal overflow. Rendered About and editorial-process disclosure audit: 2 pages, zero violations. Existing disclosure tests: 2 passed.",
+    "hosted_validation": "pending",
+    "exact_head_review": "Drishti PASS for 98ff6932648314b64a76acdc069679d18a704c9b; later integration retains the same About implementation."
+  },
+  "publication": "pending",
+  "programme_credit": 0
+}
