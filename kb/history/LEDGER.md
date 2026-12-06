@@ -1778,3 +1778,11 @@ Published the updated founder profile, How a Website Became Two Books, and the l
 Founder explicitly requested review and publication of his ₹500 proposal for Kabita Live and the Toshali Anthology, crediting Shri Pradeep Biswal and Shri Paresh Patnaik for supporting it. Preserve the approximate October date, personal-testimony basis and distinction from separate Toshali financial support. Prior joint article receipt PR925 is merged; this is the sole active article. Publication remains pending; programme credit is zero.
 
 [Scoped article record](../records/contributor-payment-story-20261206.json).
+
+## POD-HIS-PAYMENT-REVIEW-HOLD-20261206 · Hold further personal articles for thorough review
+
+**Founder hold · 6 December 2026**
+
+Founder stopped publication and clarified that the previously published two-book and Narmada accounts should remain live. Cancelled contributor-payment publication run47682165514 before deployment; its route returned404. Preserve the draft and reviews while excluding it from the public edition and incoming publication links. Further articles await thorough Founder review and renewed authorization; no automatic resume.
+
+[Hold record](../records/contributor-payment-story-20261206.json).
