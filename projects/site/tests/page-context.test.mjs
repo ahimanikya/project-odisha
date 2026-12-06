@@ -25,7 +25,7 @@ test('share previews keep subject provenance and use an honest fallback for miss
 test('reviewed remote sharing images are restricted to exact routes, URLs and dimensions',()=>{
  const cases=[
   {image:{src:'https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp',alt:'Presentation mockup of two books by Pradeep Biswal',width:1536,height:1024},routes:['/stories/how-a-website-became-two-books/']},
-  {image:{src:'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp',alt:'Artistic portrait of Ahimanikya Satapathy',width:600,height:600},routes:['/founder/','/personal-writing/']},
+  {image:{src:'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp',alt:'Artistic portrait of Ahimanikya Satapathy',width:600,height:600},routes:['/founder/','/personal-writing/','/stories/paying-contributors-kabita-live-toshali/']},
  ];
  for(const {image,routes} of cases){
   for(const route of routes)assert.equal(sharingImage(image,route),image);

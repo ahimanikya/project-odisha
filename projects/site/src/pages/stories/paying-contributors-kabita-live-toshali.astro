@@ -1,0 +1,50 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import '../../styles/article-reading.css';
+import { compiledContent } from '../../../../../kb/research/stories/paying-contributors-kabita-live-toshali.md';
+
+const title = 'Paying Contributors to Kabita Live and the Toshali Anthology';
+const description = 'Ahimanikya Satapathy records his contributor-payment proposal, the support of Shri Pradeep Biswal and Shri Paresh Patnaik, and its implementation.';
+const route = '/stories/paying-contributors-kabita-live-toshali/';
+const shareImage = {src: 'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp', alt: 'Artistic portrait of Ahimanikya Satapathy', width: 600, height: 600};
+let articleHtml = await compiledContent();
+if (typeof articleHtml !== 'string') throw new Error('The contributor-payment note must compile to HTML text.');
+articleHtml = articleHtml.replace(/<h2\b[^>]*id="footnote-label"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="footnote-label">Footnotes &amp; Sources</h2>')
+  .replace(/<section([^>]*data-footnotes[^>]*)>/, (_, attributes) => {
+    const styled = /class="[^"]*"/.test(attributes)
+      ? attributes.replace(/class="([^"]*)"/, 'class="$1 article-footnotes"')
+      : attributes + ' class="article-footnotes"';
+    return '<section' + styled + '>';
+  });
+const furtherReading = [
+  {href: '/personal-writing/', title: 'Personal writing and creative work', description: 'The collection of personal accounts and the contribution record.'},
+  {href: '/founder/', title: 'Ahimanikya Satapathy', description: 'Writing, editing and projects for Odia literature and culture.'},
+  {href: '/stories/how-a-website-became-two-books/', title: 'How a Website Became Two Books', description: 'A personal account of editing two books by Shri Pradeep Biswal.'},
+  {href: 'https://kabitalive.com/', title: 'Kabita Live'},
+  {href: 'https://toshaliliterature.org/', title: 'Toshali Literature Trust'},
+];
+---
+<Shell title={title} description={description} shareImage={shareImage} active="explore" wide related={false}>
+  <article class="article-reading contributor-note">
+    <header>
+      <p class="eyebrow">Personal writing</p>
+      <h1>{title}</h1>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+      <p class="publication-date"><time datetime="2026-12-06">6 December 2026</time></p>
+    </header>
+    <figure class="author-portrait">
+      <img src={shareImage.src} alt={shareImage.alt} width={shareImage.width} height={shareImage.height} fetchpriority="high" decoding="async"/>
+      <figcaption>Ahimanikya Satapathy</figcaption>
+    </figure>
+    <div id="personal-note" set:html={articleHtml}/>
+    <ArticleReadingPath heading="Further reading" links={furtherReading}/>
+    <p class="reader-update"><a href={`/contribute/?page=${encodeURIComponent(route)}`}>Suggest an update</a>. GitHub submissions are public; omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+<style>
+  .contributor-note .publication-date { margin: -1.2rem 0 2rem; color: var(--muted); font: normal .9rem/1.65 system-ui, sans-serif; }
+  .contributor-note .author-portrait { width: min(100%, 320px); margin: 2rem 0; }
+  .contributor-note .reader-update { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.75; }
+</style>

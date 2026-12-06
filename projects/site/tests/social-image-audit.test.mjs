@@ -18,6 +18,8 @@ test('discovery audit accepts only reviewed remote tuples and still requires loc
    ['/stories/how-a-website-became-two-books/',book,'1536','1024',true],
    ['/founder/',portrait,'600','600',true],
    ['/personal-writing/',portrait,'600','600',true],
+   ['/stories/paying-contributors-kabita-live-toshali/',portrait,'600','600',true],
+   ['/stories/paying-contributors-kabita-live-toshali/',book,'1536','1024',false],
    ['/',book,'1536','1024',false],
    ['/founder/',book,'1536','1024',false],
    ['/stories/how-a-website-became-two-books/',portrait,'600','600',false],
