@@ -5,6 +5,9 @@ const readingPage = path => /^reading-room\/[^?#]+\.html$/.test(path) &&
 // Festival series pages share smaller head styles across many articles.
 function minimumSharedBytes(page) {
  if (readingPage(page.path)) return 4096;
+ // Restaurant detail pages repeat the same substantial, scoped head styles.
+ // Keep index, nested, encoded and traversal paths outside this cohort.
+ if (/^food\/restaurants\/[a-z0-9-]+\/index\.html$/.test(page.path)) return 4096;
  const seriesHeader = '<article class="article-reading"><header><a href="/stories/the-year-that-feeds-us/">';
  if (/^stories\/[a-z0-9-]+\/index\.html$/.test(page.path) && page.html.includes(seriesHeader)) return 1024;
  return Infinity;

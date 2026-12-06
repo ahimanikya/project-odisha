@@ -1752,3 +1752,7 @@ Founder requested separate personal articles, a roadmap and historical contribut
 Ahimanikya states that around October2026 he proposed paying contributors. He clarified that the ₹500 initiative covers Kabita Live and the Toshali Anthology, was accepted by Shri Pradeep Biswal and Shri Paresh Patnaik, and has been implemented. Preserve his role as proposer and the editors’ support; do not infer payment frequency, funding split or who handles payments. Separate Toshali financial support remains a distinct contribution. Founder requests Shri before both editors’ names.
 
 [Contribution record](../records/personal-writing-20261206.json).
+
+### 6 December 2026 — Narmada personal essay approved
+
+Prepared “A poet, in her own right” from Ahimanikya Satapathy’s approved account, using Kabi Pravakar Satapathy and Kabi Pradeep Biswal. Separate source and content reviews passed; desktop and mobile rendering checked. Publication and personal Facebook/Instagram sharing are authorized and pending sequential release. [Scoped record](../records/narmada-personal-story-20261206.json). Zero programme credit.
