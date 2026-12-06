@@ -1732,3 +1732,7 @@ Gupteswar’s cave-shrine and forest article is published with the credited Indo
 ## 6 December 2026 · Founder profile refresh prepared
 
 Ahimanikya requested an update using his latest profiles. The founder page now has a sourced biographical draft, the corrected early Odia web chronology, literary project links and his existing authorized portrait. Separate source review completed; rendering and publication checks remain pending. [Scoped record](../records/founder-profile-20261206.json). No programme credit or changes to other work ownership.
+
+## 6 December 2026 · Editing credits and support for writers
+
+Before publication, Ahimanikya requested a dedicated section on his editing work, ongoing writer/poet Studio work and invitation to help writers build websites. He clarified the credit: he edited two books by Pradeep Biswal. The public book page confirms both titles and editor credit. [Scoped record](../records/founder-profile-20261206.json). Expanded candidate review and publication remain pending.

@@ -35,11 +35,18 @@ const sources = [
     url: 'https://singhasan.kabitawithoutborders.org/our-story.html',
     note: 'The online edition credits the poems to Pravakar Satapathy and its reimagining, design and artistic direction to Ahimanikya Satapathy.',
   },
+  {
+    id: 'pradeep-books',
+    title: 'Pradeep Biswal · Books',
+    url: 'https://pradeepbiswal.in/book.html',
+    note: 'The book catalogue lists Missing Memories — People, Places and Perspectives in Life and Odisha at the Crossroads — Society, Economy and the Common Good. Both are by Pradeep Biswal and edited by Ahimanikya Satapathy.',
+  },
 ];
 const passages = [
   { id: 'background', source_ids: ['early-life'] },
   { id: 'homepage', source_ids: ['odia-web'] },
   { id: 'editor', source_ids: ['kabita-live'] },
+  { id: 'edited-books', source_ids: ['pradeep-books'] },
   { id: 'poetry', source_ids: ['poem'] },
   { id: 'father', source_ids: ['singhasan'] },
   { id: 'literature-fund', source_ids: ['kabita-live'] },
@@ -69,8 +76,13 @@ const passages = [
       <h2>A connection through the early Odia web</h2>
       <p>His interest in bringing Odia language and culture online reaches back to the early web. He began following the Oriya Homepage in September 1996, joined Debasmita Misra as a co-host in January 1998, and worked on their joint redesign that March. The site later appeared through odiya.org. His essay, <a href="/stories/when-odisha-became-a-homepage/">When Odisha Became a Homepage</a>, recalls that collaboration through correspondence, images and archive references.<ArticleFootnote ids={['odia-web']} sources={sources} passage="homepage"/></p>
 
+      <h2 id="editing-work">Editing and supporting writers</h2>
+      <p>Ahimanikya’s editorial work includes <a href="https://shishukishora.com/">Sishu Kishore</a> and <a href="https://kabitalive.com/ahimanikya-satapathy.html">Kabita Live</a>. At Kabita Live, he is Creative Editor and has shaped the renewed website’s typography, artwork and reading experience.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="editor"/></p>
+      <p>He edited two books by Pradeep Biswal: <cite>Missing Memories</cite> and <cite>Odisha at the Crossroads</cite>.<ArticleFootnote ids={['pradeep-books']} sources={sources} passage="edited-books"/> Biswal’s wider writing also includes books for children.</p>
+      <p>Alongside writing books of his own, Ahimanikya is developing a Studio for poets and writers. The Studio is a project in progress, extending his work with authors, journals and online reading spaces.</p>
+      <p>He is open to helping any writer or poet build a website: a place to introduce their work, bring their books and poems together, and make it easier for readers to find them. Writers can <a href="https://www.linkedin.com/in/ahimanikya/">connect with Ahimanikya on LinkedIn</a> to begin a conversation.</p>
+
       <h2>Poems and the places that hold them</h2>
-      <p>At <a href="https://kabitalive.com/ahimanikya-satapathy.html">Kabita Live</a>, Ahimanikya is Creative Editor. His work on the journal’s renewed website brings typography, artwork and page design together around the experience of reading poetry.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="editor"/></p>
       <p><a href="https://kabitawithoutborders.org/">A Poem Without Borders</a> begins with his own Odia poem, <cite>I Am Free to Dream</cite>, written during his college years. The project lets that poem travel through language adaptations, music and visual art, inviting others to bring their own voices to it.<ArticleFootnote ids={['poem']} sources={sources} passage="poetry"/></p>
       <p>He has also reimagined the online edition of <a href="https://singhasan.kabitawithoutborders.org/"><cite>Singhasan</cite></a>, a poetry collection by his father, Pravakar Satapathy. Ahimanikya shaped its design, artistic direction and reading experience; the poems remain his father’s work.<ArticleFootnote ids={['singhasan']} sources={sources} passage="father"/></p>
 
@@ -78,7 +90,9 @@ const passages = [
       <p>At Project Odisha, Ahimanikya directs the editorial work and the project’s development. His aim is a resource that grows through thoughtful contributions, credits the people and sources behind it, and leaves room for questions and corrections.</p>
       <p>He also hopes to establish a literature fund to support writers and help their work reach readers. It remains a future ambition, rather than an operating grant programme.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="literature-fund"/></p>
 
-      <ArticleFootnotes sources={sources} passages={passages}/>
+      <ArticleFootnotes sources={sources} passages={passages}>
+        <p>His editorial work with Sishu Kishore, books in progress, Studio development and invitation to writers are described from Ahimanikya’s own account, updated 6 December 2026.</p>
+      </ArticleFootnotes>
       <div class="actions">
         <a class="button utk-button" href="/explore/">Explore the collection ↗</a>
         <a class="text-link" href="/contribute/">Be part of the story →</a>
