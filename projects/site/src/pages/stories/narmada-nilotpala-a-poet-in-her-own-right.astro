@@ -10,7 +10,7 @@ import source from '../../../../../kb/research/culture/narmada-nilotpala-a-poet-
 const title='A poet, in her own right';
 const description='Ahimanikya Satapathy on meeting Shrimati Narmada Nilotpala and creating a personal website for her poetry, books and literary life.';
 const route='/stories/narmada-nilotpala-a-poet-in-her-own-right/';
-const shareImage={src:'/images/stories/narmada-nilotpala/sharing-card.png',alt:'Artistic portrait of Shrimati Narmada Nilotpala beside her name on an ivory and peach background.',width:1200,height:630};
+const shareImage={src:'https://narmada.kabitawithoutborders.org/assets/brand/narmada-social-v1.png',alt:'Artistic portrait of Shrimati Narmada Nilotpala beside her name on an ivory and peach background.',width:1200,height:630};
 const markdown=source.replace(/^---\n[\s\S]*?\n---\n/,'').replace(/^# .+\n/m,'');
 const parts=markdown.split('<!-- portrait -->');
 if(parts.length!==2)throw Error('Personal essay portrait position changed');
@@ -36,7 +36,7 @@ const reading=[
     </header>
     <div class="essay-prose" set:html={opening}/>
     <figure class="poet-portrait">
-      <img src="/images/stories/narmada-nilotpala/portrait.jpg" width="1254" height="1254" alt="Artistic portrait of Shrimati Narmada Nilotpala" fetchpriority="high" decoding="async"/>
+      <img src="https://narmada.kabitawithoutborders.org/assets/narmada-ink-pencil-portrait-v1.jpg" width="1254" height="1254" alt="Artistic portrait of Shrimati Narmada Nilotpala" fetchpriority="high" decoding="async"/>
       <figcaption>Shrimati Narmada Nilotpala · Poet and storyteller.</figcaption>
     </figure>
     <div class="essay-prose" set:html={body}/>

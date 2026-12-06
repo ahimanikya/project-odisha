@@ -32,6 +32,8 @@ The identity was already hers. My pleasure was helping give it a place online.
 
 I have done similar work for my father, [Kabi Pravakar Satapathy’s *Singhasan*](https://singhasan.kabitawithoutborders.org/), and for [Kabi Pradeep Biswal](https://pradeepbiswal.in/). Each project grows from the writer’s own work and personality. What connects them is a simple wish: to make their writing easier to discover, read, and return to.<sup><a id="ref-literary-homes-singhasan" href="#note-singhasan" data-footnote-ref aria-label="Footnote 2: Singhasan">2</a></sup><sup><a id="ref-literary-homes-pradeep" href="#note-pradeep" data-footnote-ref aria-label="Footnote 3: Kabi Pradeep Biswal’s website">3</a></sup>
 
+She also asked how much it would cost her. She had assumed I was an IT consultant doing this professionally. Her candid question made me smile.
+
 Professionally, I wear different hats—as an entrepreneur, technocrat, and businessman. Building these literary websites is something I am doing out of passion. It brings together my love of literature, art, technology, and Odisha, and gives me a very personal way to contribute through Project Odisha.
 
 And I’m working on this while in the air, on a flight to Chicago! A laptop, an internet connection, and a few uninterrupted hours can make room for something close to the heart.
