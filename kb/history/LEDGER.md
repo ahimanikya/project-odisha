@@ -1752,3 +1752,9 @@ Founder requested separate personal articles, a roadmap and historical contribut
 Ahimanikya states that around October2026 he proposed paying contributors. He clarified that the ₹500 initiative covers Kabita Live and the Toshali Anthology, was accepted by Shri Pradeep Biswal and Shri Paresh Patnaik, and has been implemented. Preserve his role as proposer and the editors’ support; do not infer payment frequency, funding split or who handles payments. Separate Toshali financial support remains a distinct contribution. Founder requests Shri before both editors’ names.
 
 [Contribution record](../records/personal-writing-20261206.json).
+
+## POD-HIS-ABOUT-AI-MEMBERS-20261206 · Name the four AI collaborators on About
+
+**Founder direction · 6 December 2026 · implementation, publication pending**
+
+Ahimanikya requested the four existing AI members and their roles on the public About page. Their names and concise responsibilities are presented under his editorial direction. This is a narrow update to public disclosure placement; assignments, access and human authority remain unchanged. [Scoped record](../records/about-ai-members-20261206.json).
