@@ -1,4 +1,93 @@
 ---
 import Shell from '../layouts/Shell.astro';
+import ArticleFootnote from '../components/ArticleFootnote.astro';
+import ArticleFootnotes from '../components/ArticleFootnotes.astro';
+import '../styles/article-reading.css';
+
+const sources = [
+  {
+    id: 'early-life',
+    title: 'YourStory · Ahimanikya Satapathy',
+    url: 'https://yourstory.com/2014/10/techie-tuesdays-ahimanikya-satapathy',
+    note: 'Aditya Bhushan Dwivedi, 8 October 2014. A historical account of his upbringing, art, technology career and entrepreneurial communities; the roles described are not presented as current appointments.',
+  },
+  {
+    id: 'odia-web',
+    title: 'When Odisha Became a Homepage',
+    url: '/stories/when-odisha-became-a-homepage/',
+    note: 'Ahimanikya’s personal account, with correspondence and archive references. It distinguishes following the earlier Oriya Homepage in 1996 from joining Debasmita Misra and redesigning it together in 1998.',
+  },
+  {
+    id: 'kabita-live',
+    title: 'Kabita Live · Ahimanikya Satapathy',
+    url: 'https://kabitalive.com/ahimanikya-satapathy.html',
+    note: 'His Creative Editor profile and account of his cultural work. The proposed literature fund remains an aspiration.',
+  },
+  {
+    id: 'poem',
+    title: 'A Poem Without Borders · The story',
+    url: 'https://kabitawithoutborders.org/#story',
+    note: 'The author’s account of his college-era Odia poem and its continuing adaptations through language, music and visual art.',
+  },
+  {
+    id: 'singhasan',
+    title: 'Singhasan · Our story',
+    url: 'https://singhasan.kabitawithoutborders.org/our-story.html',
+    note: 'The online edition credits the poems to Pravakar Satapathy and its reimagining, design and artistic direction to Ahimanikya Satapathy.',
+  },
+];
+const passages = [
+  { id: 'background', source_ids: ['early-life'] },
+  { id: 'homepage', source_ids: ['odia-web'] },
+  { id: 'editor', source_ids: ['kabita-live'] },
+  { id: 'poetry', source_ids: ['poem'] },
+  { id: 'father', source_ids: ['singhasan'] },
+  { id: 'literature-fund', source_ids: ['kabita-live'] },
+];
 ---
-<Shell title="Ahimanikya Satapathy · Founder"><div class="wrap"><div class="page-head"><p class="eyebrow">Founder & Editor-in-Chief</p><h1>Ahimanikya<br/><em class="highlight">Satapathy.</em></h1><p class="lead">Rediscovering the stories of a place.<br/>Reimagining what they can make possible.</p></div><div class="prose section" style="padding-top:0"><p>Ahimanikya founded Project Odisha with an ambition to make Odisha’s people, places, culture and knowledge easier to discover—and to connect that understanding with opportunities for the state.</p><p>The project brings together research, photographs, local knowledge and stories that can be explored, questioned and enriched over time. It welcomes a connection with Odisha whether you live there, trace your roots there or are discovering it for the first time.</p><h2>A living project.</h2><p>As Founder & Editor-in-Chief, Ahimanikya shapes the direction of the project and its editorial work. His ambition is a shared resource that grows through thoughtful contributions and gives credit to the people and sources behind it.</p><h2>From the early Odia web</h2><p><a href="/stories/when-odisha-became-a-homepage/">When Odisha Became a Homepage</a> — a personal account of working with Debasmita Misra on the Oriya Homepage and its 1998 redesign.</p><div class="actions"><a class="button utk-button" href="/explore/">Explore the collection ↗</a><a class="text-link" href="/contribute/">Be part of the story →</a></div></div></div></Shell>
+<Shell
+  title="Ahimanikya Satapathy · Founder"
+  description="Meet Ahimanikya Satapathy, Project Odisha’s founder: his Odia web history, poetry, editorial work and connection with Odisha."
+  active="about"
+  shareImage={{src: '/assets/ahimanikya-satapathy-earth-voice-v1.webp', alt: 'Artistic portrait of Ahimanikya Satapathy', width: 600, height: 600}}
+>
+  <article class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Founder &amp; Editor-in-Chief</p>
+      <h1>Ahimanikya<br/><em class="highlight">Satapathy.</em></h1>
+      <p class="lead">Poetry, technology and a lasting connection to Odisha.</p>
+      <img class="founder-portrait" src="/assets/ahimanikya-satapathy-earth-voice-v1.webp" alt="Artistic portrait of Ahimanikya Satapathy" width="600" height="600" fetchpriority="high"/>
+    </header>
+
+    <div class="article-reading founder-reading">
+      <p>Ahimanikya Satapathy is an entrepreneur, technologist, poet and artist. As Founder &amp; Editor-in-Chief of Project Odisha, he brings those interests together in a growing collection about Odisha’s people, places, culture and knowledge.</p>
+      <p>He founded the project to make that knowledge easier to discover and to connect it with possibilities for Odisha. Research, photographs, local knowledge and personal stories all have a place here. The invitation extends to people who live in Odisha, those who carry a connection to it across the world, and anyone encountering it for the first time.</p>
+
+      <h2>From art to technology</h2>
+      <p>Ahimanikya grew up in Bhubaneswar, in a family where literature and his father’s printing press were part of everyday life. He explored painting and sculpture before a computer-science book led him towards software. His subsequent work took him to IIT Bombay and the United States, then back to India. Alongside building technology, he helped create places for entrepreneurs to meet and learn, including Bangalore Alpha Labs and Bootstrap at Breakfast.<ArticleFootnote ids={['early-life']} sources={sources} passage="background"/></p>
+
+      <h2>A connection through the early Odia web</h2>
+      <p>His interest in bringing Odia language and culture online reaches back to the early web. He began following the Oriya Homepage in September 1996, joined Debasmita Misra as a co-host in January 1998, and worked on their joint redesign that March. The site later appeared through odiya.org. His essay, <a href="/stories/when-odisha-became-a-homepage/">When Odisha Became a Homepage</a>, recalls that collaboration through correspondence, images and archive references.<ArticleFootnote ids={['odia-web']} sources={sources} passage="homepage"/></p>
+
+      <h2>Poems and the places that hold them</h2>
+      <p>At <a href="https://kabitalive.com/ahimanikya-satapathy.html">Kabita Live</a>, Ahimanikya is Creative Editor. His work on the journal’s renewed website brings typography, artwork and page design together around the experience of reading poetry.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="editor"/></p>
+      <p><a href="https://kabitawithoutborders.org/">A Poem Without Borders</a> begins with his own Odia poem, <cite>I Am Free to Dream</cite>, written during his college years. The project lets that poem travel through language adaptations, music and visual art, inviting others to bring their own voices to it.<ArticleFootnote ids={['poem']} sources={sources} passage="poetry"/></p>
+      <p>He has also reimagined the online edition of <a href="https://singhasan.kabitawithoutborders.org/"><cite>Singhasan</cite></a>, a poetry collection by his father, Pravakar Satapathy. Ahimanikya shaped its design, artistic direction and reading experience; the poems remain his father’s work.<ArticleFootnote ids={['singhasan']} sources={sources} passage="father"/></p>
+
+      <h2>A shared resource, built with care</h2>
+      <p>At Project Odisha, Ahimanikya directs the editorial work and the project’s development. His aim is a resource that grows through thoughtful contributions, credits the people and sources behind it, and leaves room for questions and corrections.</p>
+      <p>He also hopes to establish a literature fund to support writers and help their work reach readers. It remains a future ambition, rather than an operating grant programme.<ArticleFootnote ids={['kabita-live']} sources={sources} passage="literature-fund"/></p>
+
+      <ArticleFootnotes sources={sources} passages={passages}/>
+      <div class="actions">
+        <a class="button utk-button" href="/explore/">Explore the collection ↗</a>
+        <a class="text-link" href="/contribute/">Be part of the story →</a>
+      </div>
+    </div>
+  </article>
+</Shell>
+
+<style>
+  .founder-reading { margin: 0 0 5rem; padding: 0; }
+  .founder-portrait { width: min(100%, 320px); height: auto; margin-top: 2rem; }
+</style>

@@ -1728,3 +1728,7 @@ Founder authorized corrections142386504 and improvements288497 plus website/book
 ### 27 November 2026 — Gupteswar published and live-reviewed
 
 Gupteswar’s cave-shrine and forest article is published with the credited Indopaedia photograph and three incoming previews. PR909 and deployment45926477622 succeeded; separate live review retains image differences, parser diagnosis and screenshot limits. [Publication evidence](../records/gupteswar-publication-20261127.json) records zero programme credit. Final receipt review/checks/merge remain required before the reserved Chakulia Panda handoff.
+
+## 6 December 2026 · Founder profile refresh prepared
+
+Ahimanikya requested an update using his latest profiles. The founder page now has a sourced biographical draft, the corrected early Odia web chronology, literary project links and his existing authorized portrait. Separate source review completed; rendering and publication checks remain pending. [Scoped record](../records/founder-profile-20261206.json). No programme credit or changes to other work ownership.
