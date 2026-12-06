@@ -21,3 +21,20 @@ test('share previews keep subject provenance and use an honest fallback for miss
   const fallback=sharingImage(value);assert.match(fallback.alt,/not a documentary view/);assert.ok(fallback.width>0);
  }
 });
+
+test('reviewed remote sharing images are restricted to exact routes, URLs and dimensions',()=>{
+ const cases=[
+  {image:{src:'https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp',alt:'Presentation mockup of two books by Pradeep Biswal',width:1536,height:1024},routes:['/stories/how-a-website-became-two-books/']},
+  {image:{src:'https://kabitalive.com/assets/writers/ahimanikya-satapathy-earth-voice-v1.webp',alt:'Artistic portrait of Ahimanikya Satapathy',width:600,height:600},routes:['/founder/','/personal-writing/']},
+ ];
+ for(const {image,routes} of cases){
+  for(const route of routes)assert.equal(sharingImage(image,route),image);
+  for(const route of [undefined,'/','/unreviewed/',...cases.flatMap(c=>c.routes).filter(r=>!routes.includes(r))])assert.notEqual(sharingImage(image,route).src,image.src);
+  for(const changes of [{width:1},{height:1},{width:String(image.width)},{alt:''},
+   {src:image.src.replace('https:','http:')},{src:image.src.replace('https://','//')},
+   {src:image.src+'?copy=1'},{src:image.src+'#copy'},{src:image.src.replace('.webp','-other.webp')},
+   {src:'https://other.test/asset.webp'},{src:'/\\other.test/asset.webp'}]){
+   assert.equal(sharingImage({...image,...changes},routes[0]).src,'/assets/coast-natural-fallback-v2.png');
+  }
+ }
+});

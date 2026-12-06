@@ -3,9 +3,10 @@
 This does not enable indexing, submit to a search engine, or approve any route.
 """
 from cinema_redirects import expected_canonical, REDIRECTS
+from social_images import valid_social_image
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit
 from collections import Counter
 import argparse, json, xml.etree.ElementTree as ET
 SITE=Path(__file__).resolve().parents[1]
@@ -34,10 +35,10 @@ for route in scope['routes']:
  if not (1 if route in standalone else 50)<=len(m.get('description',''))<=250:errors.append('description')
  if m.get('og:description')!=m.get('description'):errors.append('social_description')
  if not doc.title or m.get('og:title') not in [doc.title,doc.title.split(' | ')[0]]:errors.append('title')
- if share.netloc!='projectodisha.org' or not (SITE/'dist-coast'/unquote(share.path).lstrip('/')).is_file():errors.append('missing_social_image')
+ if not valid_social_image(route,m.get('og:image',''),m.get('og:image:width'),m.get('og:image:height'),SITE/'dist-coast'):errors.append('missing_social_image')
  if not m.get('og:image:alt') or not all(m.get(k,'').isdigit() for k in ['og:image:width','og:image:height']):errors.append('image_description_or_dimensions')
  if 'noindex' not in m.get('robots',''):errors.append('preview_boundary')
- rows.append(dict(route=route,title=doc.title,description=m.get('description'),social_image=m.get('og:image'),social_alt=m.get('og:image:alt'),image_on_page=share.path in doc.images,errors=errors))
+ rows.append(dict(route=route,title=doc.title,description=m.get('description'),social_image=m.get('og:image'),social_alt=m.get('og:image:alt'),image_on_page=share.path in doc.images or m.get('og:image') in doc.images,errors=errors))
 for key in ['title','description']:
  # Preserved, non-indexed archive versions may share a title/summary; canonical URLs remain unique.
  counts=Counter(row[key] for row in rows if row['route'] not in standalone)
