@@ -37,6 +37,30 @@
   "checks": {
     "browser": "Desktop 1280px and narrow 320px; chapter navigation, citation opening, expand all (7/7), search (13 Baliyatra passages), map rendering and no desktop overflow verified.",
     "rendered": "Full Astro build and Dhaga export completed with exact verified release PDF. Nine Books/Cuttack tests pass; all 18 book pages checked for headings, links, IDs and assets. Site disclosure gate passes.",
-    "hosted": "Required review pending; explicit book-route classification, route counts, search holds and generated workbench updated. Separate source review passed at 956f7630746470429a93221e4a2b54eb1f0166b4."
+    "hosted": "Full draft, coast, source, design and discovery checks passed at 0f89ec2e972379360afd84f5bf6b059e5a977829. Final publication size was 1012511490 bytes, above existing 1000000000-byte limit; bounded delivery optimization pending verification."
+  },
+  "delivery_optimization": {
+    "map_sources": {
+      "method": "Five new Cuttack provenance downloads use deterministic gzip; original source files retained unchanged. Map guide identifies compressed downloads.",
+      "files": [
+        "osm-bazaars-source.xml",
+        "osm-bazaars-source.json",
+        "cuttack-bazaars-data.geojson",
+        "cuttack-neighbourhoods-data.geojson",
+        "osm-source.json"
+      ],
+      "saved_bytes": 8063807,
+      "review": "Drishti verified exact decompressed bytes and bounded map-guide link/label edits."
+    },
+    "gallery": {
+      "status": "reviewed_pending_hosted_publication_build",
+      "scope": "Existing Bhubaneswar fresco gallery JPEG delivery only; same URLs, dimensions and full frames. Original repository and coast files retained.",
+      "method": "JPEG quality 85, 4:2:0, mozjpeg, metadata retained; this is not lossless compression.",
+      "measured_saved_bytes": 10104757,
+      "metadata": "Original JPEG APP/COM segments restored byte-for-byte; exact source hash, dimensions, orientation, density, colorspace and channels checked across all 166 photographs.",
+      "review": "Drishti independently checked code and three original/output image pairs: same frames and colours, acceptable mild detail softening, no distracting artifacts. Four scoped tests independently pass. Compression is lossy and disclosed in delivery caption and controls."
+    },
+    "projected_bytes": 994342926,
+    "downloads": "Existing PDF routes and exact bytes remain unchanged."
   }
 }

@@ -41,3 +41,20 @@ test('every book route has its own rendered search description',{skip:!existsSyn
  });
  assert.equal(new Set(descriptions).size,routes.length,'Each chapter and companion needs a distinct description');
 });
+
+test('compressed map provenance downloads restore every original byte',async()=>{
+ const {gunzipSync}=await import('node:zlib');
+ const names=['osm-bazaars-source.xml','osm-bazaars-source.json','osm-source.json','cuttack-bazaars-data.geojson','cuttack-neighbourhoods-data.geojson'];
+ const guide=book.pages.find(p=>p.slug==='map-guide');
+ let saved=0;
+ for(const name of names){
+  const path='/assets/cuttack-chronicles/'+name;
+  const source=readFileSync('public'+path),packed=readFileSync('public'+path+'.gz');
+  assert.deepEqual(gunzipSync(packed),source,name);
+  assert.ok(scope.downloads.includes(path+'.gz'),name);assert.ok(!scope.downloads.includes(path),name);
+  assert.ok(guide.html.includes(`href="${path}.gz"`),name);
+  saved+=source.length-packed.length;
+ }
+ assert.ok(saved>8_000_000,'Expected bounded payload saving from five reversible source archives');
+ assert.match(guide.html,/gzip download/);
+});

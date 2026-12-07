@@ -1,3 +1,4 @@
+import {eligibleFrescoDelivery,optimizeFrescoDelivery} from './optimize-fresco-delivery.mjs';
 import {shareJourneyData} from './shared-journey-data.mjs';
 import {shareReadingStyles} from './shared-reading-styles.mjs';
 import {shareDhagaStyles} from './shared-dhaga-styles.mjs';
@@ -8,7 +9,7 @@ import {deliveryJPEGs,optimizePublicationJPEGs} from './optimize-publication-jpe
 import {eligiblePNG,optimizePublicationPNGs} from './optimize-publication-png.mjs';
 import {fileURLToPath} from 'node:url';
 import {publicationPlan,publicationPage,publicationCrawlerFiles} from '../src/lib/search-publication.mjs';
-export const eligiblePublicationOptimization=path=>eligiblePNG(path)||deliveryJPEGs.includes(path);
+export const eligiblePublicationOptimization=path=>eligiblePNG(path)||deliveryJPEGs.includes(path)||eligibleFrescoDelivery(path);
 export function projectedNonOptimizableBytes(sizes,replacements){
  let total=0;
  for(const [path,size] of sizes)if(!replacements.has(path)&&!eligiblePublicationOptimization(path))total+=size;
@@ -74,6 +75,8 @@ export async function buildPublication(site){
  await writeFile(new URL('.astro/publication-png-optimization.json',site),JSON.stringify(optimization,null,2)+'\n');
  const jpegOptimization=await optimizePublicationJPEGs(output);
  await writeFile(new URL('.astro/publication-jpeg-optimization.json',site),JSON.stringify(jpegOptimization,null,2)+'\n');
+ const frescoOptimization=await optimizeFrescoDelivery(output,{selected:scope.routes.includes('/stories/bhubaneswar-fresco/')});
+ await writeFile(new URL('.astro/publication-fresco-optimization.json',site),JSON.stringify(frescoOptimization,null,2)+'\n');
  let publicationBytes=0;
  async function total(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const url=new URL(entry.name+(entry.isDirectory()?'/':''),dir);if(entry.isDirectory())await total(url);else publicationBytes+=(await lstat(url)).size;}}
  await total(output);
