@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1448. blocked: 2, completed: 287, excluded: 874, queued: 285.
+Route inventory: 1449. blocked: 2, completed: 287, excluded: 874, queued: 286.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1472,3 +1472,4 @@ Route inventory: 1448. blocked: 2, completed: 287, excluded: 874, queued: 285.
 | POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206 | [Paying Contributors to Kabita Live and the Toshali Anthology](https://projectodisha.org/stories/paying-contributors-kabita-live-toshali/) | blocked | article |
 | POD-EDIT-CAPITAL-BUDGET-20261206 | [What Odisha’s ₹72,100 crore capital outlay could build](https://projectodisha.org/knowledge/odisha-capital-budget/) | queued | article |
 | POD-EDIT-HANDLOOM-WORKFORCE-20261207 | [Who makes Odisha’s handloom cloth?](https://projectodisha.org/knowledge/odisha-handloom-workforce/) | queued | article |
+| POD-EDIT-KONARK-WHEELS-20261207 | [Why does the Sun Temple at Konark have 24 wheels?](https://projectodisha.org/knowledge/konark-chariot-wheels/) | queued | article |
