@@ -16,12 +16,12 @@ const dhagaTitle = `${dhaga.cover.title_english} — ${dhaga.cover.title_odia}`;
 const dhagaCover = '/dhaga/' + dhaga.cover.src.replace(/\.png$/, '.webp');
 const dongriaCover = dongriaReading.cover.at(-1)!;
 ---
-<Shell title="Books" description="Explore five books about Odisha’s culture, communities, textiles, cinema and sayings. Read each book online at your own pace." active="books" related={false} shareImage={{src:dongriaCover.src,alt:dongriaReading.cover_alt,width:dongriaCover.width,height:dongriaCover.height}}>
+<Shell title="Books" description="Explore six books about Odisha’s culture, communities, textiles, cinema and sayings. Read each book online at your own pace." active="books" related={false} shareImage={{src:dongriaCover.src,alt:dongriaReading.cover_alt,width:dongriaCover.width,height:dongriaCover.height}}>
 <div class="books-page">
   <header class="books-intro">
     <p class="eyebrow">Project Odisha · The reading collection</p>
     <h1>Books</h1>
-    <p>Five books about culture, people, cloth, cinema and the words we carry in Odisha. Each has its own reading path and sources.</p>
+    <p>Six books about culture, people, cloth, cinema and the words we carry in Odisha. Each has its own reading path and sources.</p>
     <p>Choose a book and follow its chapters at your own pace.</p>
   </header>
   <div class="book-grid">
@@ -94,6 +94,12 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       <footer class="book-actions">
         <a href="/dhaga/" aria-label={`Read online: ${dhagaTitle}`}>Read online →</a>
       </footer>
+    </article>
+    <article class="book-card" data-book="cuttack" aria-labelledby="cuttack-title">
+      <BookCover title="Cuttack Chronicles" author="Ahimanikya Satapathy" ratio={2/3} spineColor="#203d42" spineTitle="Cuttack Chronicles" frontSrc="/assets/cuttack-chronicles/cover.svg"><img src="/assets/cuttack-chronicles/cover.svg" width="600" height="900" alt="Cuttack Chronicles, a typographic book cover" loading="lazy" decoding="async"/></BookCover>
+      <header><p class="eyebrow">A city and its people · Review edition</p><h2 id="cuttack-title"><a href="/books/cuttack-chronicles/">Cuttack Chronicles</a></h2></header>
+      <div class="book-description"><p>Between rivers, through neighbourhoods and bazaars, presses and schools, kitchens and workplaces: twelve connected chapters follow the people and relationships that made Cuttack.</p><p class="book-details">12 chapters · Introduction · 3 maps · 446 source notes</p></div>
+      <footer class="book-actions"><a href="/books/cuttack-chronicles/" aria-label="Read online: Cuttack Chronicles">Read online →</a></footer>
     </article>
   </div>
   <section class="books-next" aria-labelledby="books-next-title">

@@ -1,0 +1,24 @@
+---
+import Shell from '../layouts/Shell.astro';
+import book from '../data/cuttack-chronicles.json';
+import '../styles/cuttack-chronicles.css';
+const {title=book.title,reading=false}=Astro.props;
+const route=Astro.url.pathname;
+const description=title===book.title
+  ? "Cuttack Chronicles by Ahimanikya Satapathy: read the city's history in twelve chapters, with maps and source notes."
+  : reading
+    ? `Read ${title} in Cuttack Chronicles by Ahimanikya Satapathy, with historical sources and chapter navigation.`
+    : `${title} for Cuttack Chronicles: a reading companion to Ahimanikya Satapathy’s history of the city and its people.`;
+const shareImage={src:'/assets/cuttack-chronicles/cuttack-locator.png',alt:'Map of selected places in Cuttack',width:2400,height:1800};
+---
+<Shell title={title===book.title?title:`${title} — ${book.title}`} description={description} active="books" related={false} shareImage={shareImage}>
+<div class:list={['cc-book',{'cc-reading':reading}]} data-page={route}>
+<nav class="cc-breadcrumbs" aria-label="Breadcrumbs"><a href="/books/">Books</a><span aria-hidden="true"> / </span><a href={book.route} aria-current={route===book.route?'page':undefined}>Cuttack Chronicles</a></nav>
+<details class="cc-navigation"><summary>Chapters and reading companions</summary><nav aria-label="Book contents"><ol>{book.chapters.map(c=><li><a href={`${book.route}${c.slug}/`} aria-current={route===`${book.route}${c.slug}/`?'page':undefined}>{c.label==='Introduction'?'Introduction':`${c.label} · ${c.title}`}</a></li>)}</ol><ul><li><a href={`${book.route}maps/`}>Maps</a></li><li><a href={`${book.route}references/`}>Chronology, glossary and bibliography</a></li><li><a href={`${book.route}edition-note/`}>About this edition</a></li></ul></nav></details>
+<slot/>
+<p class="cc-edition">{book.edition} · <a href={`${book.route}edition-note/`}>Edition notes</a></p>
+<p class="cc-return"><a href="/books/">Explore the other books</a></p>
+</div>
+<script>import '../scripts/cuttack-chronicles.js';</script>
+<script is:inline type="application/json" id="gallery-assets" set:html={JSON.stringify([{src:'/assets/cuttack-chronicles/search.json'}])}/>
+</Shell>

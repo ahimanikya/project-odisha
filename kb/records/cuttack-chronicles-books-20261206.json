@@ -1,0 +1,68 @@
+{
+  "id": "POD-BOOK-CUTTACK-20261206",
+  "status": "reviewed_pending_publication",
+  "authorization": [
+    "It should be inside books directory Project Odisha - how we have other books. I don\u2019t like anything in the chatgpt site",
+    "Public with the other books"
+  ],
+  "scope": "Integrate existing manuscript under /books/cuttack-chronicles/; no new historical claims; retire ChatGPT-hosted reader. Explicit book authorization does not lift other article holds.",
+  "reservations": {
+    "Samanta": [
+      "projects/site/src/pages/books/cuttack-chronicles/",
+      "projects/site/src/data/cuttack-chronicles*",
+      "projects/site/public/assets/cuttack-chronicles/",
+      "projects/site/src/pages/books.astro",
+      "projects/site/editions/coast.json",
+      "projects/site/tests/cuttack-chronicles.test.mjs"
+    ],
+    "Disha": [
+      "shared records",
+      "publication",
+      "source notes verification"
+    ],
+    "Drishti": [
+      "read-only integrated review"
+    ]
+  },
+  "source_edition": "full-book-20261126, pass26, 51626 words, 446 notes",
+  "review": {
+    "reviewer": "Drishti, separate AI agent",
+    "result": "No remaining blocking source findings; corrected nested Books card. All 13 narrative bodies and 446 note texts match original. Internal links/IDs/routes/assets checked.",
+    "limitations": "No new historical fact-check or human proofread was performed during migration; existing manuscript qualifications remain."
+  },
+  "old_host": {
+    "status": "retired",
+    "details": "Replaced deployed manuscript and assets with a retirement notice; historical source retained. Platform tools do not expose unpublish/delete."
+  },
+  "checks": {
+    "browser": "Desktop 1280px and narrow 320px; chapter navigation, citation opening, expand all (7/7), search (13 Baliyatra passages), map rendering and no desktop overflow verified.",
+    "rendered": "Full Astro build and Dhaga export completed with exact verified release PDF. Nine Books/Cuttack tests pass; all 18 book pages checked for headings, links, IDs and assets. Site disclosure gate passes.",
+    "hosted": "All required checks passed at e9f58f67d531355fad93886ae40b3409587532ff (run47815956602), including final payload 994343209 bytes. Latest published Konark page is being merged; combined-head verification pending."
+  },
+  "delivery_optimization": {
+    "map_sources": {
+      "method": "Five new Cuttack provenance downloads use deterministic gzip; original source files retained unchanged. Map guide identifies compressed downloads.",
+      "files": [
+        "osm-bazaars-source.xml",
+        "osm-bazaars-source.json",
+        "cuttack-bazaars-data.geojson",
+        "cuttack-neighbourhoods-data.geojson",
+        "osm-source.json"
+      ],
+      "saved_bytes": 8063807,
+      "review": "Drishti verified exact decompressed bytes and bounded map-guide link/label edits."
+    },
+    "gallery": {
+      "status": "reviewed_pending_hosted_publication_build",
+      "scope": "Existing Bhubaneswar fresco gallery JPEG delivery only; same URLs, dimensions and full frames. Original repository and coast files retained.",
+      "method": "JPEG quality 85, 4:2:0, mozjpeg, metadata retained; this is not lossless compression.",
+      "measured_saved_bytes": 10104757,
+      "metadata": "Original JPEG APP/COM segments restored byte-for-byte; exact source hash, dimensions, orientation, density, colorspace and channels checked across all 166 photographs.",
+      "review": "Drishti independently checked code and three original/output image pairs: same frames and colours, acceptable mild detail softening, no distracting artifacts. Four scoped tests independently pass. Compression is lossy and disclosed in delivery caption and controls."
+    },
+    "projected_bytes": 994342926,
+    "downloads": "Existing PDF routes and exact bytes remain unchanged.",
+    "verified_payload_bytes": 994343209,
+    "verified_run": 47815956602
+  }
+}

@@ -1,0 +1,7 @@
+---
+import CuttackBook from '../../../components/CuttackBook.astro';
+import book from '../../../data/cuttack-chronicles.json';
+export function getStaticPaths(){return book.pages.map(page=>({params:{chapter:page.slug},props:{page}}));}
+const {page}=Astro.props;
+---
+<CuttackBook title={page.title} reading={page.reading}><Fragment set:html={page.html}/></CuttackBook>

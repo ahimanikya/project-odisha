@@ -5,7 +5,7 @@ title: "Project Odisha dashboard"
 
 # Project Odisha · dashboard
 
-Generated from `records.json` and `activity.jsonl`. Source SHA-256: `9b772bf6f57458ce4306161134b57897d534085e887429cc7585b62def65a190`.
+Generated from `records.json` and `activity.jsonl`. Source SHA-256: `9d201374391a40b57c7a75e52f339e26fec31c71a0bd2bbbae8e608557beccf6`.
 
 Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports records; it grants no authority.
 
@@ -446,6 +446,7 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-WORK-2026112891 · Research, review and publish Sikharchandi | completed | published | Ahimanikya Satapathy | Obtain separate integrated and exact-commit receipt reviews, run required hosted checks, merge the actual reviewed receipt and explicitly return the reserved preparation-only slot. | — |
 | POD-WORK-20261129310 · Prepare original Puchi article and credited image | completed | reviewed | Ahimanikya Satapathy | Reviewed original draft and credited illustration prepared; return slot after reviewed local commit. No website publication authorized. | — |
 | POD-WORK-2026112991 · Research, review and publish Budhakhol | completed | published | Ahimanikya Satapathy | Obtain separate integrated and exact-commit receipt reviews, pass required hosted checks, merge the actual reviewed receipt, then release the single-article slot. No next hill is claimed. | — |
+| POD-WORK-2026120691 · Integrate Cuttack Chronicles into the books collection | in_progress | draft | Ahimanikya Satapathy | Complete migration, preservation checks, separate review and publication. | — |
 
 ## Pending human review and decisions
 
@@ -820,6 +821,7 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-DEC-2026112891 · Apply standing sequential hill-publication direction after Chakulia return | recorded_direction | Ahimanikya Satapathy | Standing human instruction applied to the next uncovered hill: Sikharchandi, with credited article/preview photograph, separate review and publication. No new human message or approval fabricated. |
 | POD-DEC-20261129310 · Prepare next original Antaranga lead after Sikharchandi release | recorded_direction | Ahimanikya Satapathy | One independently researched original Puchi article and credited image; preparation only. |
 | POD-DEC-2026112991 · Apply standing sequential hill publication direction after Puchi return | recorded_direction | Ahimanikya Satapathy | Standing user instruction applied to uncovered Budhakhol, with independent research/review and credited image in article and preview. No new approval invented. |
+| POD-DEC-2026120691 · Publish Cuttack Chronicles with the Project Odisha books | recorded_direction | Ahimanikya Satapathy | Move the complete existing manuscript into the Project Odisha books directory and publish publicly. Retire the ChatGPT-hosted reader. Other publication holds remain unchanged. |
 
 ## Reviews
 
@@ -1605,7 +1607,6 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 
 | Event | Recorded at | Summary | Next action |
 |---|---|---|---|
-| POD-EVT-20261127410 | 2026-11-27T18:20:25.160250+00:00 | Verified Gupteswar receipt PR911 actual merge3db513ae and required checks; explicit sole-slot return accepted. Integrating prepared original article and credited photograph. Capacity solution requires separate review; zero programme credit. | — |
 | POD-EVT-20261127411 | 2026-11-27T20:23:41.913249+00:00 | PR914 merged after required checks; deployment46057881170 attempt2 passed unchanged after retained anonymous API HTTP403. Fresh separate delivery and12root desktop/mobile captures pass with three measured image differences. Evidence-only receipt and actual merge remain before explicit slot return; zero programme credit. | — |
 | POD-EVT-2026112891 | 2026-11-27T21:03:17.237772+00:00 | Verified Chakulia receipt915 and explicit return; selected uncovered Sikharchandi hill after scoped reuse check. Research and licensed-image review assigned; no publication yet, zero programme credit. | — |
 | POD-EVT-2026112892 | 2026-11-29T09:24:42.119519+00:00 | Separate final review passed468artifact checks,853full/605coastal tests,5700pagechecks and20rootcaptures with4attempts retained. Actual local package999096168bytes3822files. Hosted checks, publication and live receipt remain; no completion or programme credit. | — |
@@ -1615,6 +1616,7 @@ Accountable human: **Ahimanikya Satapathy**. Model 1.0.0. This view reports reco
 | POD-EVT-2026112991 | 2026-11-29T11:43:48.413173+00:00 | Reconciled reviewed Puchi local preparation a2de5ecc2; delivery and inherited hashes exact. Budhakhol chosen after scoped reuse check; one active hill, no Puchi publication inferred, zero programme credit. | — |
 | POD-EVT-2026112992 | 2026-11-29T12:10:00.902133+00:00 | Independent source/media/code and corrected-helper reviews pass for25 frozen inputs. Selected960px photo and one Hindola1408/q86 delivery change; original preserved. Local pipeline running; final rendering/package/hosted checks and publication remain, zero programme credit. | — |
 | POD-EVT-2026112993 | 2026-11-29T18:48:36.253596+00:00 | PR918 exact reviewed candidate and required CI passed; deployment46293519063 succeeded from verified merge. Separate live delivery review passed with actual image/shell/framing limits retained. Credited photo and all three incoming previews verified. Final receipt review/checks/merge pending; zero programme credit. | — |
+| POD-EVT-2026120691 | 2026-12-07T05:14:49.669512+00:00 | Founder explicitly chose public Project Odisha Books placement; existing manuscript conversion only, no new historical research or substantive programme credit. Isolated from other held article work. | — |
 
 ## Deferred extensions
 

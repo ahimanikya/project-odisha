@@ -1,0 +1,6 @@
+[out:json][timeout:45];(
+way[waterway~"^(river|canal)$"](20.42,85.78,20.52,85.96);
+way[natural=water][water=river](20.42,85.78,20.52,85.96);
+relation[natural=water][water=river](20.42,85.78,20.52,85.96);
+nwr[name~"Barabati|Chandi|Ravenshaw|Ravenshaw|Shailabala|Sailabala|Netaji|Maritime|High Court|High court|SCB|S.C.B|Baliyatra|Bali Yatra|Malgodown|Chhatra|Buxi|Choudhury|Printing Museum|Cuttack Junction|Cuttack Railway",i](20.42,85.78,20.52,85.96);
+);out center geom;

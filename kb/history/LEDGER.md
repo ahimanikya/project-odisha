@@ -1786,3 +1786,7 @@ Founder explicitly requested review and publication of his ₹500 proposal for K
 Founder stopped publication and clarified that the previously published two-book and Narmada accounts should remain live. Cancelled contributor-payment publication run47682165514 before deployment; its route returned404. Preserve the draft and reviews while excluding it from the public edition and incoming publication links. Further articles await thorough Founder review and renewed authorization; no automatic resume.
 
 [Hold record](../records/contributor-payment-story-20261206.json).
+
+## Cuttack Chronicles joins the book collection
+
+The Founder corrected the initial ChatGPT-hosted placement and explicitly chose public publication with the other Project Odisha books. The migration preserves the existing manuscript, maps and source notes, and changes the reading location and presentation. Implementation and publication evidence: [book migration record](../records/cuttack-chronicles-books-20261206.json).

@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1449. blocked: 2, completed: 287, excluded: 874, queued: 286.
+Route inventory: 1467. blocked: 2, completed: 287, excluded: 892, queued: 286.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1471,5 +1471,23 @@ Route inventory: 1449. blocked: 2, completed: 287, excluded: 874, queued: 286.
 | POD-EDIT-NARMADA-20261206 | [A poet, in her own right](https://projectodisha.org/stories/narmada-nilotpala-a-poet-in-her-own-right/) | completed | article |
 | POD-EDIT-CONTRIBUTOR-PAYMENTS-20261206 | [Paying Contributors to Kabita Live and the Toshali Anthology](https://projectodisha.org/stories/paying-contributors-kabita-live-toshali/) | blocked | article |
 | POD-EDIT-CAPITAL-BUDGET-20261206 | [What Odisha’s ₹72,100 crore capital outlay could build](https://projectodisha.org/knowledge/odisha-capital-budget/) | queued | article |
+| POD-EDIT-CUTTACK-BOOK-00-20261206 | [Cuttack Chronicles](https://projectodisha.org/books/cuttack-chronicles/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-01-20261206 | [Cuttack locator map](https://projectodisha.org/books/cuttack-chronicles/map-guide/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-02-20261206 | [Maps of Cuttack](https://projectodisha.org/books/cuttack-chronicles/maps/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-03-20261206 | [Between Two Rivers](https://projectodisha.org/books/cuttack-chronicles/chapter-01/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-04-20261206 | [The Fort and the Founding Stories](https://projectodisha.org/books/cuttack-chronicles/chapter-02/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-05-20261206 | [The City of Sahis and Bazars](https://projectodisha.org/books/cuttack-chronicles/chapter-03/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-06-20261206 | [Faith in the Neighbourhood](https://projectodisha.org/books/cuttack-chronicles/chapter-04/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-07-20261206 | [A City in Print](https://projectodisha.org/books/cuttack-chronicles/chapter-05/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-08-20261206 | [Learning to Become Modern](https://projectodisha.org/books/cuttack-chronicles/chapter-06/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-09-20261206 | [The Working City](https://projectodisha.org/books/cuttack-chronicles/chapter-07/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-10-20261206 | [Kitchens, Stalls and Markets](https://projectodisha.org/books/cuttack-chronicles/chapter-08/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-11-20261206 | [The Public City](https://projectodisha.org/books/cuttack-chronicles/chapter-09/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-12-20261206 | [Stages, Screens and Playing Fields](https://projectodisha.org/books/cuttack-chronicles/chapter-10/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-13-20261206 | [When the Capital Moved](https://projectodisha.org/books/cuttack-chronicles/chapter-11/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-14-20261206 | [What Remains, What Changes](https://projectodisha.org/books/cuttack-chronicles/chapter-12/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-15-20261206 | [Introduction](https://projectodisha.org/books/cuttack-chronicles/introduction/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-16-20261206 | [Reader’s reference material](https://projectodisha.org/books/cuttack-chronicles/references/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-17-20261206 | [About this edition](https://projectodisha.org/books/cuttack-chronicles/edition-note/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-HANDLOOM-WORKFORCE-20261207 | [Who makes Odisha’s handloom cloth?](https://projectodisha.org/knowledge/odisha-handloom-workforce/) | queued | article |
 | POD-EDIT-KONARK-WHEELS-20261207 | [Why does the Sun Temple at Konark have 24 wheels?](https://projectodisha.org/knowledge/konark-chariot-wheels/) | queued | article |
