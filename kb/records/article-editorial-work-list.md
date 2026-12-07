@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1467. blocked: 2, completed: 287, excluded: 892, queued: 286.
+Route inventory: 1468. blocked: 2, completed: 287, excluded: 892, queued: 287.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1491,3 +1491,4 @@ Route inventory: 1467. blocked: 2, completed: 287, excluded: 892, queued: 286.
 | POD-EDIT-CUTTACK-BOOK-17-20261206 | [About this edition](https://projectodisha.org/books/cuttack-chronicles/edition-note/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-HANDLOOM-WORKFORCE-20261207 | [Who makes Odisha’s handloom cloth?](https://projectodisha.org/knowledge/odisha-handloom-workforce/) | queued | article |
 | POD-EDIT-KONARK-WHEELS-20261207 | [Why does the Sun Temple at Konark have 24 wheels?](https://projectodisha.org/knowledge/konark-chariot-wheels/) | queued | article |
+| POD-EDIT-GRAMA-PANCHAYAT-SEATS-20261207 | [What does a reserved seat mean in an Odisha village election?](https://projectodisha.org/knowledge/odisha-women-grama-panchayat-seats/) | queued | article |
