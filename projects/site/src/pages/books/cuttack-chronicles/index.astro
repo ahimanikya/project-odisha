@@ -1,0 +1,11 @@
+---
+import CuttackBook from '../../../components/CuttackBook.astro';
+import book from '../../../data/cuttack-chronicles.json';
+---
+<CuttackBook>
+<header class="cc-intro"><p class="eyebrow">A city and its people · Twelve chapters</p><h1>Cuttack Chronicles</h1><p class="cc-byline">By {book.author}</p><p class="standfirst">A city between rivers. A history made through the lives of its people.</p></header>
+<div class="cc-opening"><img src="/assets/cuttack-chronicles/cover.svg" width="600" height="900" alt="Cuttack Chronicles, a typographic book cover" fetchpriority="high"/><div><p>Follow Cuttack through its neighbourhoods and bazaars, temples and institutions, presses and schools, kitchens and workplaces. These connected chapters bring the city's public history together with the ordinary arrangements of a life.</p><p>Read the introduction and all twelve chapters, follow places on three maps, and open the source notes behind each passage.</p><p><a href={`${book.route}introduction/`}>Begin reading</a> · <a href="#contents">Browse the chapters</a></p><div id="resume" hidden></div></div></div>
+<section id="contents" class="cc-contents"><h2>Read the book online</h2><ol>{book.chapters.map(c=><li><a href={`${book.route}${c.slug}/`}><span>{c.label}</span><strong>{c.title}</strong></a></li>)}</ol></section>
+<section class="cc-companions"><h2>Alongside the chapters</h2><ul><li><a href={`${book.route}maps/`}>Maps of places, bazaars and neighbourhoods</a></li><li><a href={`${book.route}references/`}>Regional place guide, chronology, glossary and bibliography</a></li><li><a href={`${book.route}edition-note/`}>About this review edition</a></li></ul></section>
+<section class="search-section"><h2>Find a passage</h2><search><form id="search-form"><label for="query">Search the manuscript</label><div class="search-row"><input type="search" id="query" name="q" placeholder="A person, place or phrase" required/><button type="submit">Search</button></div></form></search><p id="search-status" role="status"></p><ul id="search-results"></ul></section>
+</CuttackBook>

@@ -1,0 +1,37 @@
+{
+  "id": "POD-BOOK-CUTTACK-20261206",
+  "status": "source_reviewed_pending_render_and_publication",
+  "authorization": [
+    "It should be inside books directory Project Odisha - how we have other books. I don\u2019t like anything in the chatgpt site",
+    "Public with the other books"
+  ],
+  "scope": "Integrate existing manuscript under /books/cuttack-chronicles/; no new historical claims; retire ChatGPT-hosted reader. Explicit book authorization does not lift other article holds.",
+  "reservations": {
+    "Samanta": [
+      "projects/site/src/pages/books/cuttack-chronicles/",
+      "projects/site/src/data/cuttack-chronicles*",
+      "projects/site/public/assets/cuttack-chronicles/",
+      "projects/site/src/pages/books.astro",
+      "projects/site/editions/coast.json",
+      "projects/site/tests/cuttack-chronicles.test.mjs"
+    ],
+    "Disha": [
+      "shared records",
+      "publication",
+      "source notes verification"
+    ],
+    "Drishti": [
+      "read-only integrated review"
+    ]
+  },
+  "source_edition": "full-book-20261126, pass26, 51626 words, 446 notes",
+  "review": {
+    "reviewer": "Drishti, separate AI agent",
+    "result": "No remaining blocking source findings; corrected nested Books card. All 13 narrative bodies and 446 note texts match original. Internal links/IDs/routes/assets checked.",
+    "limitations": "Browser and rendered checks pending."
+  },
+  "old_host": {
+    "status": "retired",
+    "details": "Replaced deployed manuscript and assets with a retirement notice; historical source retained. Platform tools do not expose unpublish/delete."
+  }
+}

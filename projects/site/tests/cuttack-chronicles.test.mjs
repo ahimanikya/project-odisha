@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+const read=p=>readFileSync(p,'utf8');
+const book=JSON.parse(read('src/data/cuttack-chronicles.json'));
+const scope=JSON.parse(read('editions/coast.json'));
+const route=p=>book.route+p.slug+'/';
+test('Cuttack retains thirteen narrative sections and all 446 uniquely numbered notes',()=>{
+ assert.equal(book.chapters.length,13);
+ const notes=book.pages.flatMap(p=>[...p.html.matchAll(/class="source-note" id="note-(\d+)"/g)].map(m=>Number(m[1])));
+ assert.equal(notes.length,446);assert.equal(new Set(notes).size,446);
+ assert.deepEqual(notes.sort((a,b)=>a-b),Array.from({length:446},(_,i)=>i+1));
+ assert.ok(scope.routes.includes(book.route));
+ for(const p of book.pages){assert.ok(scope.routes.includes(route(p)));assert.doesNotMatch(p.html,/href="\/(?:read|maps\.html|references\.html)|chatgpt\.site|Private review edition/i);}
+});
+test('all migrated internal links resolve within the book and map assets',()=>{
+ const ids=new Map(book.pages.map(p=>[route(p),new Set([...p.html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))]));
+ for(const p of book.pages)for(const m of p.html.matchAll(/(?:href|src)="([^"]+)"/g)){
+  const u=m[1];if(/^https?:/.test(u))continue;
+  const [path,fragment]=u.split('#');const target=path||route(p);
+  if(target.startsWith('/assets/cuttack-chronicles/')){assert.ok(existsSync('public'+target),u);continue;}
+  if(target===book.route)continue;
+  assert.ok(ids.has(target),u);if(fragment)assert.ok(ids.get(target).has(fragment),u);
+ }
+});
+test('native reader emits complete chapter text and notes inside Project Odisha Shell',{skip:!existsSync('dist'+book.route+'index.html')},()=>{
+ for(const p of book.pages){const path='dist'+route(p)+'index.html';const html=read(path);
+  assert.match(html,/utkal-design-system/);assert.match(html,/href="\/books\/"/);
+  assert.equal((html.match(/class="source-note"/g)||[]).length,(p.html.match(/class="source-note"/g)||[]).length);
+ }
+});
