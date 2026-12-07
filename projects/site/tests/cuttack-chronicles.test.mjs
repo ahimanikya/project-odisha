@@ -29,3 +29,15 @@ test('native reader emits complete chapter text and notes inside Project Odisha 
   assert.equal((html.match(/class="source-note"/g)||[]).length,(p.html.match(/class="source-note"/g)||[]).length);
  }
 });
+
+test('every book route has its own rendered search description',{skip:!existsSync('dist'+book.route+'index.html')},()=>{
+ const routes=[book.route,...book.pages.map(route)];
+ const descriptions=routes.map(path=>{
+  const html=read('dist'+path+'index.html');
+  const description=html.match(/<meta name="description" content="([^"]+)"/);
+  assert.ok(description,path+': missing description');
+  assert.ok(description[1].length>=70,path+': uninformative description');
+  return description[1];
+ });
+ assert.equal(new Set(descriptions).size,routes.length,'Each chapter and companion needs a distinct description');
+});
