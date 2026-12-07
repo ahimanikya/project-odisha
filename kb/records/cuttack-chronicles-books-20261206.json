@@ -37,7 +37,7 @@
   "checks": {
     "browser": "Desktop 1280px and narrow 320px; chapter navigation, citation opening, expand all (7/7), search (13 Baliyatra passages), map rendering and no desktop overflow verified.",
     "rendered": "Full Astro build and Dhaga export completed with exact verified release PDF. Nine Books/Cuttack tests pass; all 18 book pages checked for headings, links, IDs and assets. Site disclosure gate passes.",
-    "hosted": "Full draft, coast, source, design and discovery checks passed at 0f89ec2e972379360afd84f5bf6b059e5a977829. Final publication size was 1012511490 bytes, above existing 1000000000-byte limit; bounded delivery optimization pending verification."
+    "hosted": "All required checks passed at e9f58f67d531355fad93886ae40b3409587532ff (run47815956602), including final payload 994343209 bytes. Latest published Konark page is being merged; combined-head verification pending."
   },
   "delivery_optimization": {
     "map_sources": {
@@ -61,6 +61,8 @@
       "review": "Drishti independently checked code and three original/output image pairs: same frames and colours, acceptable mild detail softening, no distracting artifacts. Four scoped tests independently pass. Compression is lossy and disclosed in delivery caption and controls."
     },
     "projected_bytes": 994342926,
-    "downloads": "Existing PDF routes and exact bytes remain unchanged."
+    "downloads": "Existing PDF routes and exact bytes remain unchanged.",
+    "verified_payload_bytes": 994343209,
+    "verified_run": 47815956602
   }
 }
