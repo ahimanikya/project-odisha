@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1465. blocked: 2, completed: 287, excluded: 892, queued: 284.
+Route inventory: 1466. blocked: 2, completed: 287, excluded: 892, queued: 285.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1489,3 +1489,4 @@ Route inventory: 1465. blocked: 2, completed: 287, excluded: 892, queued: 284.
 | POD-EDIT-CUTTACK-BOOK-15-20261206 | [Introduction](https://projectodisha.org/books/cuttack-chronicles/introduction/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-16-20261206 | [Reader’s reference material](https://projectodisha.org/books/cuttack-chronicles/references/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-17-20261206 | [About this edition](https://projectodisha.org/books/cuttack-chronicles/edition-note/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-HANDLOOM-WORKFORCE-20261207 | [Who makes Odisha’s handloom cloth?](https://projectodisha.org/knowledge/odisha-handloom-workforce/) | queued | article |
