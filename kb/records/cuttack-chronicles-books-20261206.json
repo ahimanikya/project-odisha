@@ -1,6 +1,6 @@
 {
   "id": "POD-BOOK-CUTTACK-20261206",
-  "status": "source_reviewed_pending_render_and_publication",
+  "status": "reviewed_pending_publication",
   "authorization": [
     "It should be inside books directory Project Odisha - how we have other books. I don\u2019t like anything in the chatgpt site",
     "Public with the other books"
@@ -28,7 +28,7 @@
   "review": {
     "reviewer": "Drishti, separate AI agent",
     "result": "No remaining blocking source findings; corrected nested Books card. All 13 narrative bodies and 446 note texts match original. Internal links/IDs/routes/assets checked.",
-    "limitations": "Browser and rendered checks pending."
+    "limitations": "No new historical fact-check or human proofread was performed during migration; existing manuscript qualifications remain."
   },
   "old_host": {
     "status": "retired",
@@ -36,7 +36,7 @@
   },
   "checks": {
     "browser": "Desktop 1280px and narrow 320px; chapter navigation, citation opening, expand all (7/7), search (13 Baliyatra passages), map rendering and no desktop overflow verified.",
-    "rendered": "781 Astro pages built; Cuttack rendered test passes, existing Dhaga export missing local release PDF, hydrating official exact artifact.",
-    "hosted": "First CI caught missing explicit book-route classification; fixed without article completion credit."
+    "rendered": "Full Astro build and Dhaga export completed with exact verified release PDF. Nine Books/Cuttack tests pass; all 18 book pages checked for headings, links, IDs and assets. Site disclosure gate passes.",
+    "hosted": "Required review pending; explicit book-route classification, route counts, search holds and generated workbench updated. Separate source review passed at 956f7630746470429a93221e4a2b54eb1f0166b4."
   }
 }
