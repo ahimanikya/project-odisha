@@ -22,7 +22,7 @@ Next time you see a photograph of Bhitarkanika, trace one creek with your finger
 
 ## Footnotes & Sources
 
-1. <span id="area-source">Convention on Wetlands, <a href="https://www.ramsar.org/sites/default/files/2023-08/sitelist.pdf">List of Wetlands of International Importance</a>, India, Bhitarkanika Mangroves. One square kilometre equals 100 hectares.</span> <a href="#area-ref">Return to the area</a>.
+1. <span id="area-source">Convention on Wetlands, <a href="https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-India.pdf#page=11">Annotated List of Wetlands of International Importance in India</a>, India, Bhitarkanika Mangroves. One square kilometre equals 100 hectares.</span> <a href="#area-ref">Return to the area</a>.
 2. <span id="delta-source">Zoological Survey of India, <a href="https://static.pib.gov.in/WriteReadData/userfiles/Faunal_Diversity_of_Ramsar_Wetlands_of_India_E_verion_02.02.2021.pdf#page=61">Faunal Diversity of Ramsar Wetlands of India</a>, Bhitarkanika profile, on the delta, creeks and intertidal habitats.</span> <a href="#delta-ref">Return to the delta</a>.
 3. <span id="fish-source">Government of India, <a href="https://rsis.ramsar.org/RISapp/files/RISrep/IN1205RIS.pdf">Bhitarkanika Mangroves information sheet</a>, 2002, on nursery habitat for brackish-water and estuarine fish.</span> <a href="#fish-ref">Return to nursery habitat</a>.
 
