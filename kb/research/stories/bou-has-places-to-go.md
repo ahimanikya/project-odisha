@@ -9,7 +9,7 @@ I’ve been visiting Odisha more often lately—meeting people, reconnecting wit
 
 Then Bou, my mother, sent these photographs. She had planned a temple outing with Bapa without any assistance from me. Seeing them out together was a lovely surprise.
 
-Much of the credit goes to my wife, Asha Satapathy, for empowering my mother and encouraging her independence. Thank you, Asha. It means a great deal to see Bou confidently making her own plans.
+Much of the credit goes to my wife, Asha Satapathy, for empowering my mother and encouraging her independence. It means a great deal to see Bou confidently making her own plans.
 
 ![Bou at Maa Sarala Temple, Jhankad.](https://projectodisha.org/assets/bou-has-places-to-go/photo-1.jpg)
 
