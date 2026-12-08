@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/hirakud-dam-and-dykes.md';
+
+const poster = {
+  src: '/images/weekly/hirakud-dam-and-dykes.png',
+  alt: 'Project Odisha poster comparing the 4.8 km main dam with 21 km of earthen dykes at Hirakud. Together they measure 25.8 km.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="How long is Hirakud Dam?" description="Follow Hirakud across the Mahanadi near Sambalpur to see how its 4.8-kilometre main dam and 21 kilometres of earthen dykes hold the reservoir." active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

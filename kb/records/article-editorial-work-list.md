@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1471. blocked: 2, completed: 288, excluded: 892, queued: 289.
+Route inventory: 1472. blocked: 2, completed: 288, excluded: 892, queued: 290.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1495,3 +1495,4 @@ Route inventory: 1471. blocked: 2, completed: 288, excluded: 892, queued: 289.
 | POD-EDIT-BHITARKANIKA-RAMSAR-20261207 | [A creek counts too. Reading Bhitarkanika’s 65,000 hectares](https://projectodisha.org/knowledge/bhitarkanika-ramsar-wetland/) | queued | article |
 | POD-EDIT-BOU-PERSONAL-20261208 | [Bou Has Places to Go](https://projectodisha.org/stories/bou-has-places-to-go/) | completed | Personal family photo essay; no autonomous programme credit. |
 | POD-EDIT-CHHAU-THREE-STYLES-20261208 | [How to watch Mayurbhanj Chhau](https://projectodisha.org/knowledge/mayurbhanj-chhau-three-styles/) | queued | article |
+| POD-EDIT-HIRAKUD-DYKES-20261208 | [How long is Hirakud Dam?](https://projectodisha.org/knowledge/hirakud-dam-and-dykes/) | queued | article |
