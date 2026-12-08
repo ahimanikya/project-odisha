@@ -26419,7 +26419,7 @@
       "id": "POD-EDIT-BOOTSTRAP-20261208",
       "route": "/stories/bootstrap-bangalore-and-effectuation/",
       "title": "Bootstrap Bangalore and Learning Effectuation",
-      "status": "queued",
+      "status": "in_progress",
       "owner": "Disha",
       "scope": "Founder-approved personal history with two recovered photographs; no autonomous programme credit.",
       "source_template": "projects/site/src/pages/stories/bootstrap-bangalore-and-effectuation.astro",
@@ -26447,14 +26447,23 @@
       "id": "POD-EDIT-MYCALNET-MONKEYS-20261208",
       "route": "/stories/the-monkeys-in-the-mycalnet-family-album/",
       "title": "The Monkeys in the MyCalnet Family Album",
-      "status": "in_progress",
+      "status": "completed",
       "scope": "Approved first-person essay for Personal; original newsletter graphic and three source notes.",
       "source_template": "projects/site/src/pages/stories/the-monkeys-in-the-mycalnet-family-album.astro",
-      "checks": {},
+      "checks": {
+        "authorship": true,
+        "language": true,
+        "formatting": true,
+        "footnotes": true,
+        "images": true,
+        "kb_alignment": true,
+        "responsive": true
+      },
       "evidence": [
         "records/mycalnet-monkeys-personal-20261208.json"
       ],
-      "blocker": null
+      "blocker": null,
+      "publication_receipt": "records/mycalnet-monkeys-personal-20261208.json"
     }
   ]
 }

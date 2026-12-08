@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-08",
+  "reviewer": "Drishti, separate AI reviewer",
+  "result": "PASS_SOURCE_INTEGRATION_AND_OWNERSHIP",
+  "reviewed_head": "387e13b5403a9df08506865b26c40358880815e1",
+  "merge_head": "67db825bae98858db5cfe175d974faf7f29c31e4",
+  "imported_main": "d405ebb418e602ab631dd95caaf6732dbdc23efc",
+  "previous_reviewed_head": "de6e1496fb5e6f2be2011ac6fa40bc7a9bb3cad5",
+  "scope": "Read-only source, merge preservation, ownership and saved-evidence review. No builds or new rendered/browser checks requested or performed. Only this review artifact written.",
+  "blocking_findings": [],
+  "preservation": {
+    "mycalnet_exact_from_main": [
+      "projects/site/src/pages/stories/the-monkeys-in-the-mycalnet-family-album.astro",
+      "kb/research/stories/the-monkeys-in-the-mycalnet-family-album.md",
+      "projects/site/public/assets/mycalnet-family-album/smile2.jpg",
+      "kb/records/mycalnet-monkeys-personal-20261208.json",
+      "kb/team/operations.json",
+      "projects/site/editions/responsive-images.json"
+    ],
+    "all_imported_main_entries_preserved": [
+      "projects/site/editions/coast.json",
+      "kb/reference/public-website-routes.json",
+      "projects/site/editions/search-candidate.json",
+      "kb/records/article-editorial-rollout.json",
+      "kb/catalog.json"
+    ],
+    "bootstrap_unchanged_from_prior_review": [
+      "projects/site/src/pages/stories/bootstrap-bangalore-and-effectuation.astro",
+      "kb/research/culture/bootstrap-bangalore-and-effectuation.md",
+      "projects/site/editions/reviewed-sharing-images.json",
+      "projects/site/src/lib/page-context.mjs"
+    ],
+    "bootstrap_manuscript_sha256": "7c9f67e3b53f3fb75bd96c1b2ccb60bc6cf28186981d43375e5f8d8293f3f2a2"
+  },
+  "integration_checks": [
+    "Discovery and each of the three inventory assertions retain MyCalnet and add Bootstrap once.",
+    "Bootstrap discovery and founder preview now use the previously approved full P02 archive JPEG at original dimensions 2000x740; caption/alt semantics unchanged.",
+    "Only the unpublished Bootstrap 480px local preview and its pipeline registration are removed. MyCalnet responsive configuration equals imported main exactly.",
+    "ResponsiveImage passes remote src through when no local responsive manifest entry exists. Existing exact sharing-image route/URL/dimension guard remains unchanged.",
+    "Current operations record is byte-identical to MyCalnet main: active MyCalnet publication ownership and handoff remain in place, not taken over.",
+    "Bootstrap rollout status is queued and own record is reviewed_waiting_release_slot. Coordination text explicitly waits for foreign publication and receipt completion.",
+    "Saved archive-live-verification records HTTP200 and the two approved SHA256 values after archive deployment48164955737. This is coordinator-provided actual-fetch evidence, not a new independent network fetch.",
+    "Historical preview and prior validation/payload records remain labelled as previous or superseded rather than evidence for this new combined head."
+  ],
+  "resolved_finding": {
+    "initial": "67db825ba image_delivery.originals incorrectly said a local preview remained in the main site.",
+    "correction": "387e13b54 changes only that JSON string to state original archive P02 supplies discovery/founder previews and no local Bootstrap derivative remains."
+  },
+  "release_conditions": [
+    "Preserve MyCalnet active ownership until its actual publication and receipt are completed and explicitly released.",
+    "Required hosted checks must pass for this reconciled head. Prior de6e1496f CI success is not current-head validation.",
+    "Actual combined payload must meet the hosting limit; the approximately999995222-byte figure is an estimate, not a measured pass.",
+    "Current rendered discovery/founder image delivery and final article/navigation/live delivery require coordinator checks before completion."
+  ],
+  "limitations": [
+    "No new build, payload measurement, browser check, deployment observation or live network fetch by this reviewer.",
+    "No final CI/deployment success or image-rights clearance claimed.",
+    "This is a separate AI review, not human or specialist approval."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "article_id": "POD-EDIT-BOOTSTRAP-20261208",
-  "status": "reviewed_waiting_release_slot",
+  "status": "release_candidate",
   "route": "/stories/bootstrap-bangalore-and-effectuation/",
   "owner": "Disha",
   "authorization_quote": "This looks good. Please publish the article with these photos in the Personal section of Project Odisha, update the publication log, and share the link.",
@@ -82,5 +82,12 @@
       "combined_estimate_before_preview_change": 1000051858,
       "preview_decision": "Use the already-published approved P02 original for discovery and founder previews. Remove only this unpublished local derivative and its responsive variant from main package; source originals remain intact. Existing exact route/image guard applies without relaxation. Actual combined CI payload must pass."
     }
+  },
+  "release_preconditions": {
+    "prior_receipt_pr": 941,
+    "prior_receipt_head": "83cf0e4fe4c30d18fb99d82a876acb1c4b8ea276",
+    "require_prior_receipt_merged": true,
+    "require_no_active_publication": true,
+    "coordination": "Pending MyCalnet evidence-only receipt integrated for preparation. Its claim releases only on its actual reviewed merge. Bootstrap claim becomes effective when this candidate is merged after that release; no current foreign ownership is taken."
   }
 }

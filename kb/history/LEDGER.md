@@ -1798,3 +1798,5 @@ The Founder corrected the initial ChatGPT-hosted placement and explicitly chose 
 - 2026-12-08 — Founder approved **Bootstrap Bangalore and Learning Effectuation** with the two reviewed recovered photographs for the existing Personal section. Exact narrative, captions and provenance notes preserved; preparation and release verification underway. [Publication record](../records/bootstrap-publication-20261208.json). No publication or image-rights clearance claimed at this stage; zero programme credit.
 
 - 2026-12-08 — Ahimanikya approved “The Monkeys in the MyCalnet Family Album” for Personal. The article preserves the five approved paragraphs, original MyCalnet newsletter illustration and three source notes. [Publication record](../records/mycalnet-monkeys-personal-20261208.json).
+
+- 2026-12-08 — Published “The Monkeys in the MyCalnet Family Album” in Personal through PR 938 and deployment 48170196192. Verified the live article, Personal listing, original image digest and three source notes. [Publication record](../records/mycalnet-monkeys-personal-20261208.json).
