@@ -1,6 +1,6 @@
 {
   "article_id": "POD-EDIT-BOOTSTRAP-20261208",
-  "status": "release_candidate",
+  "status": "published_verified",
   "route": "/stories/bootstrap-bangalore-and-effectuation/",
   "owner": "Disha",
   "authorization_quote": "This looks good. Please publish the article with these photos in the Personal section of Project Odisha, update the publication log, and share the link.",
@@ -59,7 +59,8 @@
     "originals": "Two unchanged approved JPEGs on the existing archive host. The approved original P02 also supplies discovery and Founder previews; no Bootstrap local preview derivative remains in the main package.",
     "reason": "Concurrent approved Chhau release changed main; combined hosted payload would exceed1GB. Preserve full originals using same established archive delivery as homepage article.",
     "live_verification": "PASS",
-    "evidence": "outputs/bootstrap-publication-20261208/archive-live-verification.json"
+    "evidence": "outputs/bootstrap-publication-20261208/archive-live-verification.json",
+    "deployment_run": 48164955737
   },
   "integration_history": {
     "previous_reviewed_head": "2f109776f710c6c098ce00ad28aa81d580cdb56a",
@@ -89,5 +90,63 @@
     "require_prior_receipt_merged": true,
     "require_no_active_publication": true,
     "coordination": "Pending MyCalnet evidence-only receipt integrated for preparation. Its claim releases only on its actual reviewed merge. Bootstrap claim becomes effective when this candidate is merged after that release; no current foreign ownership is taken."
+  },
+  "pull_request": "https://github.com/ahimanikya/project-odisha/pull/937",
+  "reviewed_head": "4f605fc0cc8ab1ac8bf037d9a290f2942ef57206",
+  "publication": {
+    "url": "https://projectodisha.org/stories/bootstrap-bangalore-and-effectuation/",
+    "collection": "https://projectodisha.org/personal-writing/",
+    "verified_at": "2026-12-08T23:33:07.243727+00:00",
+    "merge_commit": "740b99b7529ac03e54fbd1600157a54aaeb952a5"
+  },
+  "deployment": {
+    "run_id": 48181729484,
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48181729484",
+    "head_sha": "740b99b7529ac03e54fbd1600157a54aaeb952a5",
+    "conclusion": "success",
+    "payload_bytes": 999996461,
+    "payload_evidence": "outputs/bootstrap-publication-20261208/deployment-payload.json"
+  },
+  "verified_routes": [
+    "/stories/bootstrap-bangalore-and-effectuation/",
+    "/personal-writing/",
+    "/explore/",
+    "/founder/"
+  ],
+  "delivery_evidence": "outputs/bootstrap-publication-20261208/live-verification.json",
+  "publication_log_updated": true,
+  "receipt_integration": {
+    "evidence_only": true,
+    "deployment_required": false,
+    "reason": "Records the actual successful article publication and live verification; no public article or image changes.",
+    "status": "complete_on_reviewed_merge",
+    "release_condition": "This publication scope releases only when this evidence-only receipt has passed separate review and required checks and is merged. No further public website deployment is needed."
+  },
+  "final_validation": {
+    "run_id": 48176561720,
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48176561720",
+    "head_sha": "4f605fc0cc8ab1ac8bf037d9a290f2942ef57206",
+    "conclusion": "success",
+    "evidence": "outputs/bootstrap-publication-20261208/final-hosted-validation.json"
+  },
+  "final_quality_reviews": [
+    "outputs/bootstrap-publication-20261208/mycalnet-integration-review.json",
+    "outputs/bootstrap-publication-20261208/receipt-handoff-review.json",
+    "outputs/bootstrap-publication-20261208/final-delivery-review.json"
+  ],
+  "live_browser_review": "outputs/bootstrap-publication-20261208/live-browser-review.json",
+  "prior_handoff_completion": {
+    "pull_request": 941,
+    "merge_commit": "8cf1e7b95c7452b3793f377906470c15a54adb4b",
+    "review": "outputs/bootstrap-publication-20261208/pr941-handoff-review.json",
+    "live_recheck": "outputs/bootstrap-publication-20261208/pr941-live-recheck.json",
+    "scope": "Completed the existing evidence-only MyCalnet receipt after originating work had finished, releasing its prior claim; no public edits or deployment."
+  },
+  "publication_queue": {
+    "workflow_serialization": "github-pages concurrency, cancel-in-progress false",
+    "preceding_run": 48178702220,
+    "preceding_result": "success",
+    "own_run": 48181729484,
+    "note": "Approved merge queued while prior deployment ran; own build/deployment executed after it completed. Both actual successful runs are saved."
   }
 }

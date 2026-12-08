@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1473. blocked: 2, completed: 289, excluded: 892, in_progress: 1, queued: 289.
+Route inventory: 1473. blocked: 2, completed: 290, excluded: 892, queued: 289.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1494,6 +1494,6 @@ Route inventory: 1473. blocked: 2, completed: 289, excluded: 892, in_progress: 1
 | POD-EDIT-GRAMA-PANCHAYAT-SEATS-20261207 | [What does a reserved seat mean in an Odisha village election?](https://projectodisha.org/knowledge/odisha-women-grama-panchayat-seats/) | queued | article |
 | POD-EDIT-BHITARKANIKA-RAMSAR-20261207 | [A creek counts too. Reading Bhitarkanika’s 65,000 hectares](https://projectodisha.org/knowledge/bhitarkanika-ramsar-wetland/) | queued | article |
 | POD-EDIT-BOU-PERSONAL-20261208 | [Bou Has Places to Go](https://projectodisha.org/stories/bou-has-places-to-go/) | completed | Personal family photo essay; no autonomous programme credit. |
-| POD-EDIT-BOOTSTRAP-20261208 | [Bootstrap Bangalore and Learning Effectuation](https://projectodisha.org/stories/bootstrap-bangalore-and-effectuation/) | in_progress | Founder-approved personal history with two recovered photographs; no autonomous programme credit. |
+| POD-EDIT-BOOTSTRAP-20261208 | [Bootstrap Bangalore and Learning Effectuation](https://projectodisha.org/stories/bootstrap-bangalore-and-effectuation/) | completed | Founder-approved personal history with two recovered photographs; no autonomous programme credit. |
 | POD-EDIT-CHHAU-THREE-STYLES-20261208 | [How to watch Mayurbhanj Chhau](https://projectodisha.org/knowledge/mayurbhanj-chhau-three-styles/) | queued | article |
 | POD-EDIT-MYCALNET-MONKEYS-20261208 | [The Monkeys in the MyCalnet Family Album](https://projectodisha.org/stories/the-monkeys-in-the-mycalnet-family-album/) | completed | Approved first-person essay for Personal; original newsletter graphic and three source notes. |

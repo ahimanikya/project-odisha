@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-08",
+  "reviewer": "Drishti, separate AI reviewer",
+  "result": "PASS_FINAL_DELIVERY_AND_EVIDENCE_ONLY_RECEIPT",
+  "receipt_base": "740b99b7529ac03e54fbd1600157a54aaeb952a5",
+  "receipt_status": "Working candidate reviewed; separate review link, required checks and actual receipt merge still to follow.",
+  "blocking_findings": [],
+  "actual_delivery": {
+    "pull_request": 937,
+    "merge_commit": "740b99b7529ac03e54fbd1600157a54aaeb952a5",
+    "deployment_run": 48181729484,
+    "deployment_result": "success",
+    "deployment_head_matches_merge": true,
+    "required_ci_run": 48176561720,
+    "required_ci_head_matches_reviewed_pr": true,
+    "payload_bytes": 999996461,
+    "payload_limit": 1000000000,
+    "payload_pass": true,
+    "live_url": "https://projectodisha.org/stories/bootstrap-bangalore-and-effectuation/",
+    "verified_at": "2026-12-08T23:33:07.243727+00:00"
+  },
+  "independent_saved_live_html_review": {
+    "captured_sha256": "11be8ed6cd2e319ad1cd53689e519ad10e62fbba186313f5ddb56278e2437b6c",
+    "matches_live_record_hash": true,
+    "approved_source_sha256": "afdffa9a56df6cd50c7ddb511d8ef52fbf8a599c2e740783ab872569a7fd2b81",
+    "approved_narrative_paragraphs": 14,
+    "all_narrative_preserved": true,
+    "all_13_source_note_texts_preserved": true,
+    "normalization": "Whitespace, rendered Markdown markup and the previously observed straight-to-curly apostrophe only.",
+    "source_links": 15,
+    "source_links_exact_order": true,
+    "references": 27,
+    "backrefs": 27,
+    "all_reference_targets_resolve": true,
+    "semantic_figures": 2
+  },
+  "saved_delivery_evidence_review": [
+    "Saved workflow API evidence shows successful build and deployment of exact merge740b99b7529ac03e54fbd1600157a54aaeb952a5.",
+    "Successful exact PR-head CI48176561720 is distinct from later merge deployment; actual merge payload999996461 passed its upload gate.",
+    "Saved live verifier fetched four routes and two archive JPEGs, asserted incoming article links and exact original photo hashes, and captured the article HTML reviewed here.",
+    "Both recorded live photo hashes equal the approved originals; no rights clearance is inferred.",
+    "Coordinator live-browser record reports both original photos fully loaded, captions inspected and documentwidth1280 equal to viewportwidth1280. Earlier responsive preview evidence is separately scoped; no new live-mobile or other-engine test is claimed.",
+    "PR941 receipt merged before PR937. Prior Bou deploy completed at23:04:04Z; Bootstrap build started23:04:06Z and completed successful deployment later. Saved queue chronology supports serialization."
+  ],
+  "receipt_review": [
+    "Only five existing KB records/views plus task-owned evidence files change; no public/source/media edits in receipt delta.",
+    "Canonical record identifies actual publication, exact deployment and payload, required validation and live evidence while preserving initial failure history and superseded preview decisions.",
+    "Own rollout changes to completed; generated work list matches1473routes:290completed,892excluded,289queued,2blocked.",
+    "Ledger appends the actual publication event and no programme credit.",
+    "Operations clears only Bootstrap current_article and appends one matching completed_scope_reconciliations entry. Removing that scoped delta yields exact prior operations object, including unchanged foreigncurrent_task and holds.",
+    "Scope release explicitly becomes effective only on separate-reviewed, checked receipt merge. No next article claimed; no new website deployment needed for this evidence-only receipt.",
+    "Local archive publication record/README now record the live article while retaining historical drafting stages; approved local source hash remains unchanged."
+  ],
+  "readonly_checks": {
+    "check_team_assignments": "PASS",
+    "check_autonomous_program": "PASS"
+  },
+  "remaining_receipt_steps": [
+    "Coordinator adds this final delivery-review pointer to canonical record.",
+    "Run required receipt checks and merge the evidence-only receipt; do not describe that merge as already complete."
+  ],
+  "limits": [
+    "No second independent live network fetch or browser session. This review independently parses saved live article bytes and checks saved workflow/verification evidence; HTTP and visual observations remain coordinator evidence.",
+    "No cross-engine, screen-reader or new live-mobile review claimed.",
+    "This is a separate AI review, not human or specialist approval or photo licensing clearance.",
+    "Passing record checks establishes consistency, not actual live behaviour by itself."
+  ],
+  "reviewed_receipt_file_sha256": {
+    "kb/history/LEDGER.md": "ce98d4f434159a207909455674d1b0c70b7a54263e21e977eb2a3772c2526b9e",
+    "kb/records/article-editorial-rollout.json": "ed2f6e6b595e7af38b7812f28ff61472dae1f667e9197292c359fc3b74213d27",
+    "kb/records/article-editorial-work-list.md": "1d49b3d9fd8f15fa570183f745312b18f0e5bc56f4e910318ff0c7dc56ed53f6",
+    "kb/records/bootstrap-publication-20261208.json": "ca8aa6b12302c9e2b5716e7e1dc199b0dc9ca7afb15228aa6d62896c4395c018",
+    "kb/team/operations.json": "4e8ff770538aa6a9d4bd8f464832a8b0f641ee9e3a6899cd205b36df1c93ee63"
+  }
+}
