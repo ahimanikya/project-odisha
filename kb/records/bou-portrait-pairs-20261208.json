@@ -3,7 +3,7 @@
   "id": "POD-LAYOUT-BOU-20261208",
   "article_id": "POD-EDIT-BOU-PERSONAL-20261208",
   "date": "2026-12-08",
-  "status": "implementation",
+  "status": "reviewed_awaiting_integrated_validation",
   "route": "/stories/bou-has-places-to-go/",
   "authorization": {
     "owner": "Ahimanikya Satapathy",
@@ -31,28 +31,81 @@
       "scope": [
         "projects/site/src/pages/stories/bou-has-places-to-go.astro"
       ],
-      "status": "reserved"
+      "status": "completed_scope_released"
     },
     "Drishti": {
       "scope": "Independent read-only review of integrated candidate",
-      "status": "pending"
+      "status": "independent_exact_head_review_passed"
     }
   },
   "checks": {
-    "ownership": "pass",
-    "programme_records": "pass",
-    "modern_web_guidance": {
-      "guides": [
-        "css-layout",
-        "responsive-design"
-      ],
-      "target": "Baseline Widely available",
-      "implementation": "Static semantic figures and Flexbox; media query matches existing article viewport layout; no JavaScript or new dependency."
+    "head": "c34ec1f06457b48a64d3e119c134d95903b253cc",
+    "build": "pass",
+    "review": {
+      "reviewer": "Drishti, independent separate agent",
+      "result": "pass",
+      "blockers": []
     },
-    "build": "running",
-    "browser": "pending production-build preview; development preview scoped styles did not apply",
-    "independent_review": "in_progress"
+    "browser": {
+      "engine": "Chrome",
+      "route": "http://127.0.0.1:8771/stories/bou-has-places-to-go/",
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "viewports": [
+        320,
+        390,
+        640,
+        641,
+        740,
+        1157
+      ],
+      "horizontal_overflow": false,
+      "mobile": "Single column through640px;351.61pxphotos at390viewport",
+      "desktop": "Paired338pxphotos;420pxstandalone;695.20pxwidegroups",
+      "photos": 9,
+      "footnotes": 5,
+      "full_frames": true,
+      "visual_inspection": "Desktop gateway/banyan pair and mobile portrait withcaptions inspected",
+      "limitations": [
+        "Firefox and WebKit not tested",
+        "No performance score claimed"
+      ]
+    },
+    "earlier_test_attempt": "Two broad build tests started before export completion failed on incomplete generated routes; completed-build rerun passed all29.",
+    "assets_and_manuscript": "Unchanged",
+    "tests": {
+      "result": "pass",
+      "count": 29,
+      "failed": 0,
+      "suites": [
+        "build",
+        "responsive-story-images",
+        "shared-reading-styles"
+      ]
+    },
+    "required_validation": {
+      "run": 48166890072,
+      "result": "success",
+      "head": "c34ec1f06457b48a64d3e119c134d95903b253cc"
+    }
   },
   "programme_credit": 0,
-  "scope_released": false
+  "scope_released": false,
+  "coordination": {
+    "main_integration": "d405ebb418e602ab631dd95caaf6732dbdc23efc",
+    "reason": "MyCalnet article merged while this presentation correction awaited CI. Preserve its current_article and unrelated current_task/publication_hold exactly. Bou original article remains completed with its existing publication receipt; this bounded layout revision remains separately pending until live verification. No new substantive article or programme credit.",
+    "publication": "Wait for existing website publication before dispatching this update; preserve all approved main content."
+  }
 }
