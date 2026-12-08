@@ -19,6 +19,10 @@ Hirakud was commissioned in 1957.<sup id="note-2-1"><a href="#source-2" aria-lab
 
 There is a useful way to read a view of Hirakud. Find where the river passes between the hills. Then look sideways, towards the lower ground beyond them. More than four-fifths of the combined length is earthen dyke. Once you know where to look, the less conspicuous part of the engineering accounts for most of the distance.
 
+## Further reading
+
+[Explore Sambalpur and Bargarh in the Project Odisha reading room](/reading-room/places/sambalpur-bargarh/).
+
 ## Footnotes & Sources
 
 1. <span id="source-1"></span>[Odisha Hydro Power Corporation, Hirakud project features, on the hills, dykes, lengths and purposes](https://www.ohpc.co.in/project/projects-overview/hirakud-hydro-electric-project-burla/project-features/). Return to <a href="#note-1-1" aria-label="Return to main dam length">main dam length</a>, <a href="#note-1-2" aria-label="Return to earthen dykes">earthen dykes</a>, <a href="#note-1-3" aria-label="Return to project purposes">project purposes</a>.
