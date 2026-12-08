@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "POD-EDIT-BOU-PERSONAL-20261208",
+  "title": "Bou Has Places to Go",
+  "date": "2026-12-08",
+  "route": "/stories/bou-has-places-to-go/",
+  "category": "Personal",
+  "status": "reviewed_candidate",
+  "authorization": {
+    "owner": "Ahimanikya Satapathy",
+    "instruction": "I wnat to post in personal section of Project Odisha",
+    "scope": "Publish this specific reviewed family article on the existing Project Odisha website; replace the standalone ChatGPT Site URL in the prepared social drafts. Existing unrelated publication holds remain unchanged."
+  },
+  "scope": [
+    "Personal article with nine user-supplied family photographs",
+    "Gorakhnath and Maa Sarala historical and cultural context with numbered sources",
+    "Credit Asha Satapathy; Bou means mother; use Bapa; Puri and Biraja remain future plans",
+    "Personal discovery entry and normal public edition inclusion"
+  ],
+  "team": {
+    "coordinator": "Disha in parent chat",
+    "research_review": "Anvesha, separate read-only source-review agent",
+    "implementation": "Samanta, separate agent with article/assets/discovery scope",
+    "quality_review": "Drishti, separate integrated source and rendered-HTML review passed"
+  },
+  "research_review": {
+    "result": "passed with dating refinement",
+    "dating_refinement": "Do not imply a proven eighth-century foundation and later rebuild; distinguish the two accounts without claiming their relationship is established.",
+    "sources": [
+      "https://hinduendowments.odisha.gov.in/temples/gorakhnath-temple/",
+      "https://hinduendowments.odisha.gov.in/temples/maa-sarala-temple/",
+      "https://rtiodisha.gov.in/Pages/printAllManual/office_id:268/lang:",
+      "https://sanchika.ciil.org/items/c87265fb-0903-4d39-8411-1da6abb12e7e"
+    ]
+  },
+  "media": {
+    "count": 9,
+    "credit": "Family photographs shared by Bou.",
+    "photographer": "Not identified; no photographer credit inferred.",
+    "publication_basis": "Founder supplied and explicitly requested publication of these family photographs with the article.",
+    "unidentified_adult": "No relationship, driver identity or photographer attribution inferred for accompanying adult in two photographs.",
+    "copy_verification": "Clone-aware helper reported nine cloned files, zero full copies."
+  },
+  "checks": {
+    "independent_source_review": "pass with incorporated dating clarification",
+    "independent_quality_review": "pass; nine original-photo hashes match, valid numbered footnotes and Personal listing",
+    "browser_desktop": "pass; normal Project Odisha layout inspected",
+    "browser_mobile": "pass at 390 x 844; document width 390, all nine article images present, full portrait framing inspected",
+    "build": "Astro build passed; verified Dhaga PDF restored and export completion in progress",
+    "public_edition": "build and tests in progress",
+    "publication": "not yet published"
+  },
+  "publication": null,
+  "programme_credit": 0
+}

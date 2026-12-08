@@ -1790,3 +1790,5 @@ Founder stopped publication and clarified that the previously published two-book
 ## Cuttack Chronicles joins the book collection
 
 The Founder corrected the initial ChatGPT-hosted placement and explicitly chose public publication with the other Project Odisha books. The migration preserves the existing manuscript, maps and source notes, and changes the reading location and presentation. Implementation and publication evidence: [book migration record](../records/cuttack-chronicles-books-20261206.json).
+
+- 2026-12-08 — Prepared “Bou Has Places to Go” for the Personal collection at the Founder’s explicit request. Nine supplied family photographs, Asha Satapathy’s credit and researched temple context retained. This bounded authorization does not resume held contributor-payment articles. Publication pending reviewed build and live verification; no autonomous programme credit.
