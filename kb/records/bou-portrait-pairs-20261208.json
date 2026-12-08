@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "POD-LAYOUT-BOU-20261208",
+  "article_id": "POD-EDIT-BOU-PERSONAL-20261208",
+  "date": "2026-12-08",
+  "status": "implementation",
+  "route": "/stories/bou-has-places-to-go/",
+  "authorization": {
+    "owner": "Ahimanikya Satapathy",
+    "instruction": "Can the tall picture we can use two in a row where possible, what do you think?",
+    "scope": "Pair adjacent portrait photographs in this already published article, within its existing Project Odisha publication authorization. No social reposting or new hosting."
+  },
+  "prior_publication": "records/bou-personal-story-20261208.json",
+  "scope": [
+    "Pair consecutive portraits 1+2, 3+4 and 8+9 on wider screens; stack on phones.",
+    "Keep photo 5 centered, landscape group photos full reading width, all frames and individual captions intact.",
+    "Preserve prose, nine source assets, order, footnotes and social posts."
+  ],
+  "team": {
+    "Disha": {
+      "scope": [
+        "kb/team/operations.json",
+        "kb/records/article-editorial-rollout.json",
+        "kb/records/bou-portrait-pairs-20261208.json",
+        "generated editorial worklist",
+        "Git integration and publication"
+      ],
+      "status": "active"
+    },
+    "Samanta": {
+      "scope": [
+        "projects/site/src/pages/stories/bou-has-places-to-go.astro"
+      ],
+      "status": "reserved"
+    },
+    "Drishti": {
+      "scope": "Independent read-only review of integrated candidate",
+      "status": "pending"
+    }
+  },
+  "checks": {
+    "ownership": "pass",
+    "programme_records": "pass",
+    "modern_web_guidance": {
+      "guides": [
+        "css-layout",
+        "responsive-design"
+      ],
+      "target": "Baseline Widely available",
+      "implementation": "Static semantic figures and Flexbox; media query matches existing article viewport layout; no JavaScript or new dependency."
+    },
+    "build": "running",
+    "browser": "pending production-build preview; development preview scoped styles did not apply",
+    "independent_review": "in_progress"
+  },
+  "programme_credit": 0,
+  "scope_released": false
+}
