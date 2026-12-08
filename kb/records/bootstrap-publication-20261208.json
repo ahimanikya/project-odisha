@@ -31,7 +31,18 @@
     "footnotes": 13,
     "photos": "Two unchanged originals, independent APFS clones, 309487 bytes total",
     "source_scope_released": true,
-    "preview_delivery": "BAL original retained; responsive preview derivatives added through the existing image pipeline to satisfy collection delivery checks."
+    "preview_delivery": {
+      "source": "bal-group-discussion.jpg",
+      "path": "/images/stories/bootstrap-effectuation/bal-group-discussion-preview-480.webp",
+      "dimensions": [
+        480,
+        178
+      ],
+      "bytes": 28722,
+      "sha256": "6f9c3b363f09500fd043573672a6df9513afe2fee18dd945500109712e57d2ed",
+      "transform": "Sharp aspect-preserving resize to480px, auto-orient, WebP quality82 effort5; no crop. Existing responsive pipeline capped at this intrinsic width. Original article JPEGs and share image unchanged.",
+      "reason": "Existing responsive-preview requirement and current1GB hosting budget."
+    }
   },
   "quality_review": "outputs/bootstrap-publication-20261208/review.json",
   "browser_review": "outputs/bootstrap-publication-20261208/browser-review.json",
