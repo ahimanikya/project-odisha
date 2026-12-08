@@ -11,11 +11,11 @@ Then Bou, my mother, sent these photographs. She had planned a temple outing wit
 
 Much of the credit goes to my wife, Asha Satapathy, for empowering my mother and encouraging her independence. It means a great deal to see Bou confidently making her own plans.
 
-![Bou at Maa Sarala Temple, Jhankad.](https://projectodisha.org/assets/bou-has-places-to-go/photo-1.jpg)
+![Bou at Maa Sarala Temple, Jhankad.](https://projectodisha.org/assets/bou-has-places-to-go/photo-1.webp)
 
 *Bou at Maa Sarala Temple, Jhankad.*
 
-![Bou and Bapa at Gorakhnath.](https://projectodisha.org/assets/bou-has-places-to-go/photo-2.jpg)
+![Bou and Bapa at Gorakhnath.](https://projectodisha.org/assets/bou-has-places-to-go/photo-2.webp)
 
 *Bou and Bapa at Gorakhnath.*
 
@@ -27,21 +27,21 @@ Gorakhnath Temple belongs to the Nath tradition, associated with yoga, meditatio
 
 The banyan in Bou’s photographs has a story of its own. According to the temple tradition recorded by the Commission, Gorakhnath meditated beneath a banyan here; another legend tells of an anthill growing around him while he remained absorbed in meditation. Devotees tie sacred threads to the tree as offerings. These are accounts of faith, and knowing them makes me look again at the red and gold offerings behind my parents. The tree is part of what people come here to honour.[^gorakhnath]
 
-![Outside Gorakhnath’s sculpted gateway.](https://projectodisha.org/assets/bou-has-places-to-go/photo-3.jpg)
+![Outside Gorakhnath’s sculpted gateway.](https://projectodisha.org/assets/bou-has-places-to-go/photo-3.webp)
 
 *Outside Gorakhnath’s sculpted gateway.*
 
-![Beneath the banyan at Gorakhnath.](https://projectodisha.org/assets/bou-has-places-to-go/photo-4.jpg)
+![Beneath the banyan at Gorakhnath.](https://projectodisha.org/assets/bou-has-places-to-go/photo-4.webp)
 
 *Beneath the banyan at Gorakhnath.*
 
 Chandrakanta Biswal, a younger friend of my father, has been helping them, and our dependable taxi driver, Narayan, plays a big role in making these outings possible. With their support, Bou can make her own plans without waiting for me to be free.
 
-![Bou and Bapa at the Gorakhnath entrance.](https://projectodisha.org/assets/bou-has-places-to-go/photo-5.jpg)
+![Bou and Bapa at the Gorakhnath entrance.](https://projectodisha.org/assets/bou-has-places-to-go/photo-5.webp)
 
 *Bou and Bapa at the Gorakhnath entrance.*
 
-![A selfie from the outing at Gorakhnath.](https://projectodisha.org/assets/bou-has-places-to-go/photo-6.jpg)
+![A selfie from the outing at Gorakhnath.](https://projectodisha.org/assets/bou-has-places-to-go/photo-6.webp)
 
 *A selfie from the outing at Gorakhnath.*
 
@@ -49,7 +49,7 @@ I keep coming back to these pictures. They are a reminder that my parents have p
 
 ## Maa Sarala, faith and Odia literature
 
-![Bou and Bapa together at Maa Sarala Temple, Jhankad.](https://projectodisha.org/assets/bou-has-places-to-go/photo-7.jpg)
+![Bou and Bapa together at Maa Sarala Temple, Jhankad.](https://projectodisha.org/assets/bou-has-places-to-go/photo-7.webp)
 
 *A photograph together at Maa Sarala Temple, Jhankad.*
 
@@ -65,11 +65,11 @@ The Central Institute of Indian Languages’ account of the Sarala Mahabharata h
 
 That is the part of this visit I find especially moving. While I have been returning to Odisha to reconnect with people and literature, Bou has sent me photographs from a shrine closely associated with a poet who made a great epic speak in our own language. Her outing gives me another way to return to those roots.
 
-![Bou at the lamp stands of Maa Sarala Temple.](https://projectodisha.org/assets/bou-has-places-to-go/photo-8.jpg)
+![Bou at the lamp stands of Maa Sarala Temple.](https://projectodisha.org/assets/bou-has-places-to-go/photo-8.webp)
 
 *Bou at the lamp stands of Maa Sarala Temple.*
 
-![A quieter moment from the same visit.](https://projectodisha.org/assets/bou-has-places-to-go/photo-9.jpg)
+![A quieter moment from the same visit.](https://projectodisha.org/assets/bou-has-places-to-go/photo-9.webp)
 
 *A quieter moment from the same visit.*
 
