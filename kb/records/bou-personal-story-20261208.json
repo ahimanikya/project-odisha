@@ -5,7 +5,7 @@
   "date": "2026-12-08",
   "route": "/stories/bou-has-places-to-go/",
   "category": "Personal",
-  "status": "reviewed_candidate",
+  "status": "published_verified",
   "authorization": {
     "owner": "Ahimanikya Satapathy",
     "instruction": "I wnat to post in personal section of Project Odisha",
@@ -38,22 +38,106 @@
     "credit": "Family photographs shared by Bou.",
     "photographer": "Not identified; no photographer credit inferred.",
     "publication_basis": "Founder supplied and explicitly requested publication of these family photographs with the article.",
-    "unidentified_adult": "No relationship, driver identity or photographer attribution inferred for accompanying adult in two photographs.",
     "copy_verification": "Clone-aware helper reported nine cloned files, zero full copies.",
     "originals": "research/stories/bou-has-places-to-go-originals/",
     "delivery_manifest": "research/stories/bou-has-places-to-go-originals/delivery-manifest.json",
-    "delivery": "Nine uncropped WebP derivatives; exact JPEG originals retained outside the public asset tree. Photo plus responsive-variant bytes reduced by 4,048,068 to fit the existing publication budget."
+    "delivery": "Nine uncropped WebP derivatives; exact JPEG originals retained outside the public asset tree. Photo plus responsive-variant bytes reduced by 4,048,068 to fit the existing publication budget.",
+    "confirmed_person": "Ahimanikya confirmed that the man in the blue shirt at left in the two group photographs is Chandrakanta Biswal, a younger friend of his father. No photographer identity inferred."
   },
   "checks": {
     "independent_source_review": "pass with incorporated dating clarification",
     "independent_quality_review": "pass; nine original-photo hashes match, valid numbered footnotes and Personal listing",
     "browser_desktop": "pass; normal Project Odisha layout inspected",
     "browser_mobile": "pass at 390 x 844; document width 390, all nine article images present, full portrait framing inspected",
-    "build": "Full Astro build and PDF export passed before final wording and bounded image-delivery changes; final hosted validation pending.",
-    "public_edition": "Targeted full-build and coastal discovery tests passed; final hosted validation pending.",
-    "publication": "not yet published",
-    "payload": "Initial publication exceeded 1GB by 2,702,601 bytes. Bounded nine-photo optimization projects 998,654,533 bytes; final publication build must confirm."
+    "build": "pass; hosted publication full site suite 869 tests, zero failures",
+    "public_edition": "pass; 605 tests, zero failures; disclosure gates passed for full, coastal and publication builds",
+    "publication": "pass; successful Pages deployment, live article and Personal index verified, all nine delivered photos matched manifest SHA256",
+    "payload": {
+      "result": "pass",
+      "regular_file_bytes": 999546498,
+      "exclusive_limit": 1000000000
+    },
+    "browser_live": "pass; live article title, nine photos and final Chandrakanta/Narayan wording verified in Chrome",
+    "required_pr_validation": {
+      "run_id": 48032158554,
+      "conclusion": "success"
+    }
   },
-  "publication": null,
-  "programme_credit": 0
+  "publication": {
+    "url": "https://projectodisha.org/stories/bou-has-places-to-go/",
+    "collection": "https://projectodisha.org/personal-writing/",
+    "verified_at": "2026-12-08T10:39:17.131862+00:00"
+  },
+  "programme_credit": 0,
+  "pull_request": 934,
+  "pull_request_url": "https://github.com/ahimanikya/project-odisha/pull/934",
+  "reviewed_head": "6827549c32eb7c7e75003150538efb8b5d001b74",
+  "merge_commit": "2784ba44bc8d367f6861d85d32e276e87ed37b74",
+  "deployment": {
+    "run_id": 48037030579,
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48037030579",
+    "conclusion": "success",
+    "head_sha": "2784ba44bc8d367f6861d85d32e276e87ed37b74",
+    "completed_at": "2026-12-08T10:38:46Z"
+  },
+  "verified_routes": [
+    "/stories/bou-has-places-to-go/",
+    "/personal-writing/"
+  ],
+  "live_verification": {
+    "checked_at": "2026-12-08T10:39:17.131862+00:00",
+    "verified_routes": [
+      "/stories/bou-has-places-to-go/",
+      "/personal-writing/"
+    ],
+    "photos": [
+      {
+        "route": "/assets/bou-has-places-to-go/photo-1.webp",
+        "bytes": 207572,
+        "sha256": "f741f2a1abc86760892b7e72b75e1339d91aba88a064481dff41329b44d7b367"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-2.webp",
+        "bytes": 149384,
+        "sha256": "3138aaba6b5511e01c61072b375f597c9687ae76fca04b61addb8b8b572762f7"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-3.webp",
+        "bytes": 211002,
+        "sha256": "f2349ef3548b56334d917af0b9b3a21e432fff03c62b47d08e1a1e512a9adf7f"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-4.webp",
+        "bytes": 440826,
+        "sha256": "0a02c96abe2cbc9add699a215ef9485399c45310c7fe451336b7a5fe9a39f5d9"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-5.webp",
+        "bytes": 301350,
+        "sha256": "a7c018a53bc4f7eeb8540d71838330018d2e6672683fa94821f26da88c0b1087"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-6.webp",
+        "bytes": 169074,
+        "sha256": "72ac98d6761406063ddcf8f060a4c73c4cd1e1eca629c2e4a111157288518b4e"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-7.webp",
+        "bytes": 138224,
+        "sha256": "fe543e3976201b6ecb34c8452982ccac91fb8592315c9e55d66b27d0a2581c1b"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-8.webp",
+        "bytes": 207720,
+        "sha256": "9ff59946fa37e3544cb4d5a49029e8fd274a7603409247cba4a508357e1d51c7"
+      },
+      {
+        "route": "/assets/bou-has-places-to-go/photo-9.webp",
+        "bytes": 362208,
+        "sha256": "882eff22ab0dae3fde059e06447457160832cad060a8ca8d2e030c9042f5a13d"
+      }
+    ],
+    "result": "pass"
+  },
+  "receipt_integration": "Evidence-only completion record; no additional website deployment required. Article scope releases only when this independently reviewed receipt merges after required checks."
 }

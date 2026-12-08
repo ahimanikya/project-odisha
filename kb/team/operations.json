@@ -54,15 +54,7 @@
     "The ownership record detects conflicts; it is not an atomic lock across separate worktrees.",
     "Stop affected work on a newer Founder stop instruction; preserve handoff and do not self-restart."
   ],
-  "current_article": {
-    "id": "POD-EDIT-BOU-PERSONAL-20261208",
-    "route": "/stories/bou-has-places-to-go/",
-    "owner": "Disha",
-    "phase": "preparation",
-    "handoff": "records/bou-personal-story-20261208.json",
-    "scope_released": false,
-    "authorization": "Founder explicitly requested this personal article on Project Odisha on 8 December 2026. Unrelated publication_hold and current_task preserved."
-  },
+  "current_article": null,
   "project_identity": "reference/project-identity.md",
   "current_task": {
     "kind": "article_receipt",
@@ -955,6 +947,16 @@
       "status": "blocked",
       "receipt_pending": false,
       "release_condition": "Founder has held further articles for thorough review. Do not publish or automatically resume without renewed explicit authorization. Existing two-book and Narmada articles stay live."
+    },
+    {
+      "id": "POD-EDIT-BOU-PERSONAL-20261208",
+      "route": "/stories/bou-has-places-to-go/",
+      "owner": "Disha",
+      "phase": "receipt_integrated",
+      "handoff": "records/bou-personal-story-20261208.json",
+      "scope_released": true,
+      "authorization": "Founder explicitly requested this personal article on Project Odisha on 8 December 2026. Unrelated publication_hold and current_task preserved.",
+      "release_condition": "Effective only after independently reviewed evidence-only receipt merges following required checks. No other article is claimed; unrelated publication holds and current_task remain unchanged."
     }
   ],
   "next_article_coordination": {

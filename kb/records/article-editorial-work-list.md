@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1470. blocked: 2, completed: 287, excluded: 892, in_progress: 1, queued: 288.
+Route inventory: 1470. blocked: 2, completed: 288, excluded: 892, queued: 288.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1493,4 +1493,4 @@ Route inventory: 1470. blocked: 2, completed: 287, excluded: 892, in_progress: 1
 | POD-EDIT-KONARK-WHEELS-20261207 | [Why does the Sun Temple at Konark have 24 wheels?](https://projectodisha.org/knowledge/konark-chariot-wheels/) | queued | article |
 | POD-EDIT-GRAMA-PANCHAYAT-SEATS-20261207 | [What does a reserved seat mean in an Odisha village election?](https://projectodisha.org/knowledge/odisha-women-grama-panchayat-seats/) | queued | article |
 | POD-EDIT-BHITARKANIKA-RAMSAR-20261207 | [A creek counts too. Reading Bhitarkanika’s 65,000 hectares](https://projectodisha.org/knowledge/bhitarkanika-ramsar-wetland/) | queued | article |
-| POD-EDIT-BOU-PERSONAL-20261208 | [Bou Has Places to Go](https://projectodisha.org/stories/bou-has-places-to-go/) | in_progress | Personal family photo essay; no autonomous programme credit. |
+| POD-EDIT-BOU-PERSONAL-20261208 | [Bou Has Places to Go](https://projectodisha.org/stories/bou-has-places-to-go/) | completed | Personal family photo essay; no autonomous programme credit. |
