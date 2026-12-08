@@ -56,7 +56,12 @@ export const additionalDeliveryPNGs=[
   "assets/odissi-abhinaya/abhinaya-reading.png",
   "assets/odissi-tala-and-changing-cycles/tala-counts.png",
   "assets/balakati-metalcraft/process-overview.png",
-  "assets/abana-rasataranga/abana-script.png"
+  "assets/abana-rasataranga/abana-script.png",
+  "assets/cuttack-chronicles/cuttack-neighbourhoods.png",
+  "assets/cuttack-chronicles/cuttack-bazaars.png",
+  "assets/cuttack-chronicles/cuttack-locator.png",
+  "assets/bhanita-and-poet-signatures/voices-and-signature.png",
+  "assets/alankara-and-bhanja/alankara-reading.png"
 ];
 export const eligiblePNG=p=>additionalDeliveryPNGs.includes(p)||/^(?:characters\/|images\/poetry-jhula\/|images\/stories\/).+\.png$/.test(p);
 function chunks(bytes){
@@ -82,7 +87,9 @@ const originalFilterDigests=new Set([
   "e2f4a6275a5e905c934d4b492f073fb673ed36b861dfcb9a637ae50a1d9bc6b6",
   "62e42e08701daf2f3599ef34ce1434cdf9c27624d2989911fcca6f0ce0e580c0",
   "5be90d29432377855e22dd7660a3a7808649edfbf537a3699f182ac69616b4a8",
-  "bd18ccbd8ab9840e7b5a3c8d86f646e1c6f19d26e0433042f397729da7b994b4"
+  "bd18ccbd8ab9840e7b5a3c8d86f646e1c6f19d26e0433042f397729da7b994b4",
+  "e2805850b9ea25bb00b60578e3e429c18c41ec1409f2097a63693ad003ee8b3e",
+  "0c157985a73fc96b03063285c58ab756d7e9a25514b04d44da75ea0316675e14"
 ]);
 export async function losslessPNG(input, sourceHash=hash(input)){
  if(!input.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))return {bytes:input,status:'non-png-content-skipped'};
