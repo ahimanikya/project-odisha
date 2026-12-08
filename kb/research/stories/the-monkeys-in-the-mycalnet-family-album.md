@@ -19,12 +19,12 @@ The January 2002 newsletter let everyone in on the joke. We even had advice for 
 
 As I remember it, the idea worked to a large degree. Families uploaded pictures of their own. I like that we can still tell this story without opening a single member's photograph. The one picture we need is the one Subrat and I hoped everybody would replace.[^2]
 
-[^1]: The April 10, 2001 homepage explains the reason for collecting photographs and describes them as visible only to members. [Archived MyCalnet homepage](https://web.archive.org/web/20010410224031/http://www.mycalnet.org/home/calnet.asp) · [Local reading edition at Project Odisha](https://archive.projectodisha.org/mycalnet.org/)
+[^1]: The April 10, 2001 homepage explains the reason for collecting photographs and describes them as visible only to members. [Archived MyCalnet homepage](https://web.archive.org/web/20010410224031/http://www.mycalnet.org/home/calnet.asp) · [Project Odisha archive copy](https://archive.projectodisha.org/mycalnet.org/)
 
 [^2]: My recollection of devising the idea with Subrat Mahapatra and of the response, recorded December 8, 2026. The saved viewer names `smile2.jpg` as the substitute shown to another member when a family's picture was missing. The directory code calls it the “Default Monkey.”
 
     <details id="directory-source"><summary>MyCalnet directory files</summary><p>The family-photo viewer (<code>home/familyphoto.asp</code>) names <code>/photo/smile2.jpg</code> for the missing photograph. The directory template (<code>list/baoriya.asp</code>) labels an available family picture “No Default Monkey See Family Photo”.</p></details>
 
-[^3]: The January 2002 newsletter preserves the invitation, the smiley and the picture itself. [Original MyCalnet graphic](/assets/mycalnet-family-album/smile2.jpg)
+[^3]: The January 2002 newsletter preserves the invitation, the smiley and the picture itself. [Original MyCalnet graphic](https://projectodisha.org/assets/mycalnet-family-album/smile2.jpg)
 
     <details id="newsletter-source"><summary>January 2002 newsletter excerpt</summary><p>The newsletter (<code>newsletter/newsletter_jan2002.html</code>) leads into the monkey picture with these words:</p><blockquote><p>And if you do not upload your photo, you and your family will appear like this</p></blockquote></details>
