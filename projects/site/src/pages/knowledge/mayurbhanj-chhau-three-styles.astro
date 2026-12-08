@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/mayurbhanj-chhau-three-styles.md';
+
+const poster = {
+  src: '/images/weekly/mayurbhanj-chhau-three-styles.png',
+  alt: 'Project Odisha poster comparing the unmasked Mayurbhanj style of Chhau with the masked Seraikella and Purulia styles.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="How to watch Mayurbhanj Chhau" description="Watch the feet and shoulders in Odisha’s unmasked Chhau style, with a closer look at the six dancers credited in Natraj." active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

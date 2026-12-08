@@ -24,7 +24,7 @@ For some people, an office was another obstacle. They could not afford the depos
 
 I ran BAL for almost seven years, with spaces in JP Nagar and Koramangala. In the early months, we offered a full membership at ₹3,000 a month. An entrepreneur could come to work without first having to take on an office of their own.[^4][^5] I thought of BAL as a startup playground and a support system. We also welcomed weekend gatherings: if an event was free for participants, we offered the space without charge.[^6]
 
-![People seated around a table with laptops during a group discussion.](https://projectodisha.org/images/stories/bootstrap-effectuation/bal-group-discussion.jpg)
+![People seated around a table with laptops during a group discussion.](https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/bal-group-discussion.jpg)
 
 *A group discussion pictured on the Bangalore Alpha Lab website.*[^7]
 
@@ -34,7 +34,7 @@ With the IoT Lab, we extended this shared space to people building connected dev
 
 I made about 1,000 square feet available to the community free of cost. People used that space for several years before we closed it.[^4] Alongside a place to work, the lab offered access to development kits, sensors, microcontrollers and tools to help people build a first working prototype.[^9] I could contribute space, and others could contribute equipment and knowledge. We could begin with what we had between us.[^8]
 
-![Three people working around a table with laptops and electronic equipment.](https://projectodisha.org/images/stories/bootstrap-effectuation/iot-lab-launch.jpg)
+![Three people working around a table with laptops and electronic equipment.](https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/iot-lab-launch.jpg)
 
 *Ahimanikya (left), Nihal (centre) and Vinay (right), pictured in YourStory’s April 2014 report on the IoT Lab launch.*[^10]
 

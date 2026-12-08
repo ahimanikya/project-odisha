@@ -8,7 +8,7 @@ import { compiledContent } from '../../../../../kb/research/culture/bootstrap-ba
 const title = 'Bootstrap Bangalore and Learning Effectuation';
 const description = 'Learning with other founders through Bootstrap Bangalore, Bangalore Alpha Lab, the IoT Lab and effectuation.';
 const route = '/stories/bootstrap-bangalore-and-effectuation/';
-const imageBase = '/images/stories/bootstrap-effectuation/';
+const imageBase = 'https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/';
 const shareImage = {src: imageBase + 'bal-group-discussion.jpg', alt: 'People seated around a table with laptops during a group discussion.', width: 2000, height: 740};
 const dimensions: Record<string, {width: number; height: number}> = {
   'bal-group-discussion.jpg': {width: 2000, height: 740},
@@ -29,7 +29,7 @@ articleHtml = articleHtml.replace(sourceHeader, '')
     return '<section' + styled + '>';
   });
 let imageCount = 0;
-articleHtml = articleHtml.replace(/<img\b([^>]*?)src="https:\/\/projectodisha.org\/images\/stories\/bootstrap-effectuation\/([^"]+)"([^>]*)>/g, (_whole, before, name, after) => {
+articleHtml = articleHtml.replace(/<img\b([^>]*?)src="https:\/\/archive\.projectodisha\.org\/article-media\/bootstrap-bangalore-and-effectuation\/([^"]+)"([^>]*)>/g, (_whole, before, name, after) => {
   const size = dimensions[name];
   if (!size) throw new Error('Unmapped approved Bootstrap photo: ' + name);
   imageCount++;

@@ -25,7 +25,7 @@
     "limits": "BAL pages state Copyrights Bangalore Alpha Lab 2013, All Rights Reserved; Terms pages say Content Coming Soon. No photo-specific licence found. YourStory metadata grants no licence. Author publication direction preserved separately from rights evidence."
   },
   "implementation": {
-    "source_sha256": "e016ba0809dfd2e19c59810563ebe48dd56c2c62887f71c7eb019bb46901a740",
+    "source_sha256": "7c9f67e3b53f3fb75bd96c1b2ccb60bc6cf28186981d43375e5f8d8293f3f2a2",
     "reviewer": "Samanta, separate implementation agent",
     "source_fidelity": "Exact approved body after reversing two public image URL substitutions and removing added frontmatter",
     "footnotes": 13,
@@ -49,5 +49,24 @@
   "validation_history": [
     "Initial local full build rendered article but failed Dhaga export because ignored local PDF belonged to prior branch edition. Old file preserved at /tmp/bootstrap-dhaga-before-20261208.pdf; exact current descriptor PDF reused from existing project checkout with native clone, SHA256 1fb2688a7b2841f69103d9121efd0fdf11ddfada78a4e21b2076d782c38b3373. No tracked book or source changes. First test run consequently had missing/stale Dhaga outputs; rerun after export required.",
     "After local PDF correction, full suite passed868/869 with one new-route inventory expectation; corrected inventory and focused17-test suite passed. Coastal first run602/605: new discovery count corrected, responsive preview source added, and fixture cache permission requires existing dependency-cache access."
-  ]
+  ],
+  "image_delivery": {
+    "base_url": "https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/",
+    "repository": "ahimanikya/odia-website-archive",
+    "commit": "a4baa07951f9fc3f3f836906e95329048b4ebfe5",
+    "originals": "Two unchanged approved JPEGs on existing archive host; local preview remains in main site.",
+    "reason": "Concurrent approved Chhau release changed main; combined hosted payload would exceed1GB. Preserve full originals using same established archive delivery as homepage article.",
+    "live_verification": "pending"
+  },
+  "integration_history": {
+    "previous_reviewed_head": "2f109776f710c6c098ce00ad28aa81d580cdb56a",
+    "previous_hosted_validation": {
+      "run_id": 48146438317,
+      "result": "success",
+      "payload_bytes": 999950485
+    },
+    "new_main": "8c284e8fa915f699b0567890801e75259ae06e8c",
+    "new_main_live_payload_bytes": 999757256,
+    "merge_resolution": "Union of distinct route and editorial entries; regenerated workbench/list. Preserve weeklyChhau source and all unrelated records."
+  }
 }
