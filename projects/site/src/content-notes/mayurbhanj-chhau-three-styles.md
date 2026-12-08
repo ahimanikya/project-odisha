@@ -9,7 +9,7 @@ Watch a dancer cross the performance space twice. The first time, follow the fee
 When UNESCO inscribed Chhau on its Representative List of the Intangible Cultural Heritage of Humanity in 2010, it named three regional styles. Seraikella and Purulia dancers wear masks. Mayurbhanj, in Odisha, has an unmasked style. All three belong to the inscription. Their shared movement vocabulary draws on martial exercises, animal gaits and everyday work. If a performer evokes a bird, look for the instant a recognisable walk becomes a dance step.<sup id="note-1"><a href="#source-1" aria-label="Footnote 1">1</a></sup>
 
 <figure class="weekly-poster">
-  <a href="/images/weekly/mayurbhanj-chhau-three-styles.png" aria-label="Open the full-size Mayurbhanj Chhau poster"><img src="/images/weekly/mayurbhanj-chhau-three-styles.png" alt="How to watch Mayurbhanj Chhau. Three rows compare the regional styles in UNESCO’s 2010 Chhau inscription. Mayurbhanj is danced unmasked. Seraikella and Purulia are danced with masks. The poster invites viewers to follow the dancer’s feet and shoulders." width="1080" height="1350" decoding="async" /></a>
+  <img src="/images/weekly/mayurbhanj-chhau-three-styles.png" alt="How to watch Mayurbhanj Chhau. Three rows compare the regional styles in UNESCO’s 2010 Chhau inscription. Mayurbhanj is danced unmasked. Seraikella and Purulia are danced with masks. The poster invites viewers to follow the dancer’s feet and shoulders." width="1080" height="1350" decoding="async" />
   <figcaption>The three regional Chhau styles in UNESCO’s 2010 inscription. Graphic by Project Odisha.</figcaption>
 </figure>
 
