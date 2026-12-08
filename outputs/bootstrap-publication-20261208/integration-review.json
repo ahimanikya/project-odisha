@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-08",
+  "reviewer": "Drishti, separate AI reviewer",
+  "result": "PASS_INTEGRATED_SOURCE_AND_RENDERED_STRUCTURE",
+  "reviewed_head": "de6e1496fb5e6f2be2011ac6fa40bc7a9bb3cad5",
+  "merge_commit": "e12c7cd3d5c408053306cbcb94867b6d89dad612",
+  "imported_main": "8c284e8fa915f699b0567890801e75259ae06e8c",
+  "blocking_review_findings": [],
+  "integration_checks": [
+    "Chhau page, content note and artwork exactly match imported main.",
+    "All imported main entries remain present in coastal route set, public route catalogue, search-candidate decisions and editorial rollout.",
+    "Diff against imported main remains scoped to Bootstrap article, delivery, discovery, records and existing inventory assertions. Unrelated current_task and publication hold preserved.",
+    "Canonical manuscript equals approved afdffa9a56df6cd50c7ddb511d8ef52fbf8a599c2e740783ab872569a7fd2b81 draft after frontmatter removal and reversing only two archive-host image URLs.",
+    "Original JPEG files are removed from current main public tree; exact original hashes and archive commit a4baa07951f9fc3f3f836906e95329048b4ebfe5 are recorded. Main retains the unchanged approved 480px preview; founder preview path now resolves to it.",
+    "No new prose, captions, alt text or rights assertions. Existing archive host delivery is distinct from reuse permission; uncertainty preserved."
+  ],
+  "resolved_finding": {
+    "initial": "e12c7cd3d rendered social metadata fell back to the generic site illustration because external archive image was absent from reviewed-sharing-images.json.",
+    "correction": "de6e1496f added only the exact photo URL, article route, dimensions and hash. Shared guard unchanged.",
+    "rendered_recheck": "Current generated og:image now points to the approved full archive BAL photo."
+  },
+  "rendered_review": {
+    "html_sha256": "bb59f1995eca8cfd45fb3da58786c366b675cdb3eeff5d1b1788a68b08c3689e",
+    "figure_images": [
+      {
+        "src": "https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/bal-group-discussion.jpg",
+        "alt": "People seated around a table with laptops during a group discussion.",
+        "width": "2000",
+        "height": "740",
+        "loading": "lazy",
+        "decoding": "async"
+      },
+      {
+        "src": "https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/iot-lab-launch.jpg",
+        "alt": "Three people working around a table with laptops and electronic equipment.",
+        "width": "800",
+        "height": "533",
+        "loading": "lazy",
+        "decoding": "async"
+      }
+    ],
+    "captions": [
+      "A group discussion pictured on the Bangalore Alpha Lab website.",
+      "Ahimanikya (left), Nihal (centre) and Vinay (right), pictured in YourStory\u2019s April 2014 report on the IoT Lab launch."
+    ],
+    "all_14_narrative_paragraphs_match_after_smart_apostrophe": true,
+    "footnotes": 13,
+    "references": 27,
+    "backrefs": 27,
+    "all_footnote_targets_exist": true,
+    "og_image": [
+      {
+        "property": "og:image",
+        "content": "https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/bal-group-discussion.jpg"
+      }
+    ],
+    "og_image_matches_approved_archive_original": true,
+    "obsolete_local_original_paths_present": false
+  },
+  "release_conditions": [
+    "Archive deployment 48164955737 must succeed and both actual live JPEG bytes must match the approved hashes before main release.",
+    "Required main CI 48165883112 and combined publication payload capacity must pass for the reviewed head.",
+    "Actual main merge/deployment and live article/Personal navigation/photo checks remain required before delivery completion."
+  ],
+  "limitations": [
+    "No independent new network fetch or archive deployment observation in this review; archive-publication.json still records live verification pending.",
+    "No new browser layout test; existing coordinator browser observations cover earlier local-photo layout and are not proof of current remote-image fetch.",
+    "This review does not claim final CI, payload capacity, deployment, live delivery or photo licensing clearance.",
+    "Prior full/local validation history remains historical evidence and does not substitute for current-head checks."
+  ]
+}

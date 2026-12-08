@@ -1,6 +1,6 @@
 {
   "article_id": "POD-EDIT-BOOTSTRAP-20261208",
-  "status": "publication_preparation",
+  "status": "reviewed_waiting_release_slot",
   "route": "/stories/bootstrap-bangalore-and-effectuation/",
   "owner": "Disha",
   "authorization_quote": "This looks good. Please publish the article with these photos in the Personal section of Project Odisha, update the publication log, and share the link.",
@@ -41,7 +41,9 @@
       "bytes": 28722,
       "sha256": "6f9c3b363f09500fd043573672a6df9513afe2fee18dd945500109712e57d2ed",
       "transform": "Sharp aspect-preserving resize to480px, auto-orient, WebP quality82 effort5; no crop. Existing responsive pipeline capped at this intrinsic width. Original article JPEGs and share image unchanged.",
-      "reason": "Existing responsive-preview requirement and current1GB hosting budget."
+      "reason": "Existing responsive-preview requirement and current1GB hosting budget.",
+      "status": "superseded_before_publication",
+      "replacement": "Approved full original on existing archive host, also used by article and sharing metadata; no crop or transformation."
     }
   },
   "quality_review": "outputs/bootstrap-publication-20261208/review.json",
@@ -56,7 +58,8 @@
     "commit": "a4baa07951f9fc3f3f836906e95329048b4ebfe5",
     "originals": "Two unchanged approved JPEGs on existing archive host; local preview remains in main site.",
     "reason": "Concurrent approved Chhau release changed main; combined hosted payload would exceed1GB. Preserve full originals using same established archive delivery as homepage article.",
-    "live_verification": "pending"
+    "live_verification": "PASS",
+    "evidence": "outputs/bootstrap-publication-20261208/archive-live-verification.json"
   },
   "integration_history": {
     "previous_reviewed_head": "2f109776f710c6c098ce00ad28aa81d580cdb56a",
@@ -67,6 +70,17 @@
     },
     "new_main": "8c284e8fa915f699b0567890801e75259ae06e8c",
     "new_main_live_payload_bytes": 999757256,
-    "merge_resolution": "Union of distinct route and editorial entries; regenerated workbench/list. Preserve weeklyChhau source and all unrelated records."
+    "merge_resolution": "Union of distinct route and editorial entries; regenerated workbench/list. Preserve weeklyChhau source and all unrelated records.",
+    "concurrent_mycalnet": {
+      "main": "d405ebb418e602ab631dd95caaf6732dbdc23efc",
+      "publication_run": 48170196192,
+      "coordination": "Preserve active MyCalnet ownership and all new article files. Bootstrap remains queued for release until that active publication and receipt finish; current integration checks are preparation only.",
+      "prior_successful_validation": 48165883112,
+      "prior_payload_bytes": 999852043,
+      "mycalnet_successful_validation": 48164971880,
+      "mycalnet_payload_bytes": 999957071,
+      "combined_estimate_before_preview_change": 1000051858,
+      "preview_decision": "Use the already-published approved P02 original for discovery and founder previews. Remove only this unpublished local derivative and its responsive variant from main package; source originals remain intact. Existing exact route/image guard applies without relaxation. Actual combined CI payload must pass."
+    }
   }
 }
