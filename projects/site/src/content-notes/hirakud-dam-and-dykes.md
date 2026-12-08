@@ -9,7 +9,7 @@ Imagine drawing a pencil line across the Mahanadi near Sambalpur. Start at Laxmi
 A hill can form part of a reservoir’s edge. Beyond the hills at either end of the main dam, the ground dips again. To hold water across those lower stretches, the builders added long earthen embankments called dykes. Taken together, the dykes on the two sides measure 21 kilometres. Add their combined length to the 4.8-kilometre main dam and you get 25.8 kilometres. The larger figure measures these built structures. Tracing the reservoir’s shoreline would answer a different question.<sup id="note-1-2"><a href="#source-1" aria-label="Footnote 1">1</a></sup>
 
 <figure class="weekly-poster">
-  <img src="/images/weekly/hirakud-dam-and-dykes.png" alt="Hirakud measured two ways. A proportional bar shows the 4.8 km main dam and 21 km of earthen dykes, combined across both sides. Together they measure 25.8 km. The bar compares lengths and does not show the structures’ positions." width="1080" height="1350" decoding="async" />
+  <img src="/images/weekly/hirakud-dam-and-dykes.webp" alt="Hirakud measured two ways. A proportional bar shows the 4.8 km main dam and 21 km of earthen dykes, combined across both sides. Together they measure 25.8 km. The bar compares lengths and does not show the structures’ positions." width="720" height="900" decoding="async" />
   <figcaption>The main dam and the earthen dykes together measure 25.8 kilometres. Graphic by Project Odisha.</figcaption>
 </figure>
 
