@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-08",
+  "reviewer": "Drishti, separate AI reviewer",
+  "result": "PASS_SOURCE_AND_RENDERED_STRUCTURE",
+  "candidate_status": "Uncommitted candidate reviewed; release gates remain pending and exact committed head should retain these article files or have changes separately checked.",
+  "scope": "Independent integrated source and generated-HTML review against the approved local illustrated draft. No candidate edits, builds, browser layout tests, Git changes or publication performed by reviewer.",
+  "approved_source_sha256": "afdffa9a56df6cd50c7ddb511d8ef52fbf8a599c2e740783ab872569a7fd2b81",
+  "source_fidelity": {
+    "manuscript": "Exact approved text after stripping publication frontmatter and reversing only two public image URLs.",
+    "photos": "Both original JPEGs byte-identical; source/destination inodes distinct.",
+    "photo_sha256": {
+      "bal-group-discussion.jpg": "a1cdc14a52df5e333fc4e9716d0294baa17639a256af5cc4fd3573d07e40ce8a",
+      "iot-lab-launch.jpg": "4f14af31e9899a5854bbce9b570c0e1e3a28e2c751e99adc40dd51af3f9123fb"
+    },
+    "notes": "Native Markdown preserves all thirteen approved notes, multi-source notes and provenance caveats."
+  },
+  "rendered_results": {
+    "html_sha256": "c585c2213f71bac15debff48fd3053d87378c1c0bf22e6e4770fd69c8a0ba713",
+    "figures": [
+      {
+        "image": {
+          "src": "/images/stories/bootstrap-effectuation/bal-group-discussion.jpg",
+          "alt": "People seated around a table with laptops during a group discussion.",
+          "width": "2000",
+          "height": "740",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        "caption": "A group discussion pictured on the Bangalore Alpha Lab website.7"
+      },
+      {
+        "image": {
+          "src": "/images/stories/bootstrap-effectuation/iot-lab-launch.jpg",
+          "alt": "Three people working around a table with laptops and electronic equipment.",
+          "width": "800",
+          "height": "533",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        "caption": "Ahimanikya (left), Nihal (centre) and Vinay (right), pictured in YourStory\u2019s April 2014 report on the IoT Lab launch.10"
+      }
+    ],
+    "headings": [
+      [
+        "h1",
+        "Bootstrap Bangalore and Learning Effectuation"
+      ],
+      [
+        "h2",
+        "Footnotes and sources"
+      ],
+      [
+        "h2",
+        "Further reading"
+      ],
+      [
+        "h2",
+        "The project"
+      ],
+      [
+        "h2",
+        "Take part"
+      ],
+      [
+        "h2",
+        "Useful links"
+      ]
+    ],
+    "bylines": [
+      "By Ahimanikya Satapathy"
+    ],
+    "note_count": 13,
+    "reference_count": 27,
+    "backref_count": 27,
+    "all_ref_and_backref_targets_exist": true,
+    "canonical": [
+      "https://projectodisha.org/stories/bootstrap-bangalore-and-effectuation/"
+    ],
+    "robots": [
+      "noindex, nofollow"
+    ],
+    "approved_narrative_paragraphs": 14,
+    "all_narrative_paragraphs_exact": false,
+    "internal_labels_in_article": [],
+    "source_links_exact_order": true,
+    "source_links_count": 15,
+    "all_narrative_paragraphs_exact_after_smart_apostrophe_normalization": true,
+    "typography_difference": "One occurrence of founders' rendered as founders\u2019; source manuscript itself unchanged.",
+    "discovery_rendered_links": {
+      "personal-writing": {
+        "exists": true,
+        "article_link_present": true
+      },
+      "founder": {
+        "exists": true,
+        "article_link_present": true
+      },
+      "explore": {
+        "exists": true,
+        "article_link_present": true
+      }
+    }
+  },
+  "integration": [
+    "Personal discovery category, founder reading link and article further-reading links are correctly scoped.",
+    "Coast edition adds the article route; search-candidate hold preserves existing Personal noindex policy.",
+    "Semantic figures retain uncropped intrinsic proportions, approved alt text and captions, lazy loading and async decoding.",
+    "User publication authorization is recorded separately from source rights evidence. Photographer/licensing uncertainty retained; no rights clearance inferred.",
+    "Own preparation record, rollout and ledger describe publication as pending. Operations add only this current article; unrelated holds/current_task remain preserved.",
+    "No internal AI-production labels or reviewer names introduced into public article text. Original Adya credit and source-specific media caveats retained."
+  ],
+  "blocking_findings": [],
+  "release_conditions": [
+    "Coordinator full build and applicable checks must complete successfully.",
+    "Coordinator browser review must establish usable desktop/mobile layout and actual image loads.",
+    "Required CI, package capacity and exact-head review/merge remain release gates.",
+    "Actual deployment and live article/navigation/photo checks must be saved before completion is claimed."
+  ],
+  "limitations": [
+    "No new source-network research; this review builds on the separately reviewed approved draft and saved photo provenance.",
+    "No independent browser or assistive-technology test in this review.",
+    "This separate AI review is not human or specialist approval.",
+    "Generated HTML hash identifies this local build; no live deployment is inferred."
+  ],
+  "reviewed_candidate_file_sha256": {
+    "projects/site/src/pages/stories/bootstrap-bangalore-and-effectuation.astro": "8671d303ca92614022e2e283bc6f15ddd0593677237faf28cac6036560a51a0f",
+    "kb/research/culture/bootstrap-bangalore-and-effectuation.md": "e016ba0809dfd2e19c59810563ebe48dd56c2c62887f71c7eb019bb46901a740",
+    "projects/site/src/data/discovery.ts": "f220de5adf1c67e1436a75fdfbefad018303855a839046a3557af43b29fc9336",
+    "projects/site/src/pages/founder.astro": "ce81fe3427437f2a8d5bead28e3ef1c7c1ebf7922a1dda08edfe888093a23ed9",
+    "projects/site/editions/coast.json": "a4fea15b3a10163259c86bd12c280ee5f042eeb92bb9834cc15224772ed8862d",
+    "projects/site/editions/search-candidate.json": "4ab28e7ea1fc62cd5bc352f86a04290aa53d5fa09fdd18c1c32be89a0ee74500"
+  }
+}

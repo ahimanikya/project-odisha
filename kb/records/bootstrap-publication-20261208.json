@@ -1,0 +1,93 @@
+{
+  "article_id": "POD-EDIT-BOOTSTRAP-20261208",
+  "status": "release_candidate",
+  "route": "/stories/bootstrap-bangalore-and-effectuation/",
+  "owner": "Disha",
+  "authorization_quote": "This looks good. Please publish the article with these photos in the Personal section of Project Odisha, update the publication log, and share the link.",
+  "authorized_on": "2026-12-08",
+  "programme_credit": 0,
+  "approved_source_sha256": "afdffa9a56df6cd50c7ddb511d8ef52fbf8a599c2e740783ab872569a7fd2b81",
+  "scope": "Approved text, two photos and source notes in existing Personal category; publication and actual live receipt. No unrelated article edits.",
+  "assignments": {
+    "Anvesha": "Source and photo provenance check",
+    "Samanta": "Reserved article page, source markdown, media folder, discovery entry, founder link and responsive image pipeline entry only",
+    "Drishti": "Separate integrated review",
+    "Disha": "Shared records, release and delivery"
+  },
+  "foreign_ownership": "Current remote main has no current_article. Three open unrelated PRs and existing Kala Bhoomi receipt ownership preserved.",
+  "photo_rights": "User explicitly authorized publication of both selected photos after reviewing provenance caveats; photographer and independent reuse licence remain unknown. No rights clearance inferred.",
+  "guidance": "External npm guidance execution rejected by automatic approval review; reuse existing saved HTML/CSS guidance and MDN figure/img documentation.",
+  "source_review": {
+    "reviewer": "Anvesha, separate subagent",
+    "result": "Approved draft and both photo hashes verified",
+    "P02_sha256": "a1cdc14a52df5e333fc4e9716d0294baa17639a256af5cc4fd3573d07e40ce8a",
+    "P04_sha256": "4f14af31e9899a5854bbce9b570c0e1e3a28e2c751e99adc40dd51af3f9123fb",
+    "limits": "BAL pages state Copyrights Bangalore Alpha Lab 2013, All Rights Reserved; Terms pages say Content Coming Soon. No photo-specific licence found. YourStory metadata grants no licence. Author publication direction preserved separately from rights evidence."
+  },
+  "implementation": {
+    "source_sha256": "7c9f67e3b53f3fb75bd96c1b2ccb60bc6cf28186981d43375e5f8d8293f3f2a2",
+    "reviewer": "Samanta, separate implementation agent",
+    "source_fidelity": "Exact approved body after reversing two public image URL substitutions and removing added frontmatter",
+    "footnotes": 13,
+    "photos": "Two unchanged originals, independent APFS clones, 309487 bytes total",
+    "source_scope_released": true,
+    "preview_delivery": {
+      "source": "bal-group-discussion.jpg",
+      "path": "/images/stories/bootstrap-effectuation/bal-group-discussion-preview-480.webp",
+      "dimensions": [
+        480,
+        178
+      ],
+      "bytes": 28722,
+      "sha256": "6f9c3b363f09500fd043573672a6df9513afe2fee18dd945500109712e57d2ed",
+      "transform": "Sharp aspect-preserving resize to480px, auto-orient, WebP quality82 effort5; no crop. Existing responsive pipeline capped at this intrinsic width. Original article JPEGs and share image unchanged.",
+      "reason": "Existing responsive-preview requirement and current1GB hosting budget.",
+      "status": "superseded_before_publication",
+      "replacement": "Approved full original on existing archive host, also used by article and sharing metadata; no crop or transformation."
+    }
+  },
+  "quality_review": "outputs/bootstrap-publication-20261208/review.json",
+  "browser_review": "outputs/bootstrap-publication-20261208/browser-review.json",
+  "validation_history": [
+    "Initial local full build rendered article but failed Dhaga export because ignored local PDF belonged to prior branch edition. Old file preserved at /tmp/bootstrap-dhaga-before-20261208.pdf; exact current descriptor PDF reused from existing project checkout with native clone, SHA256 1fb2688a7b2841f69103d9121efd0fdf11ddfada78a4e21b2076d782c38b3373. No tracked book or source changes. First test run consequently had missing/stale Dhaga outputs; rerun after export required.",
+    "After local PDF correction, full suite passed868/869 with one new-route inventory expectation; corrected inventory and focused17-test suite passed. Coastal first run602/605: new discovery count corrected, responsive preview source added, and fixture cache permission requires existing dependency-cache access."
+  ],
+  "image_delivery": {
+    "base_url": "https://archive.projectodisha.org/article-media/bootstrap-bangalore-and-effectuation/",
+    "repository": "ahimanikya/odia-website-archive",
+    "commit": "a4baa07951f9fc3f3f836906e95329048b4ebfe5",
+    "originals": "Two unchanged approved JPEGs on the existing archive host. The approved original P02 also supplies discovery and Founder previews; no Bootstrap local preview derivative remains in the main package.",
+    "reason": "Concurrent approved Chhau release changed main; combined hosted payload would exceed1GB. Preserve full originals using same established archive delivery as homepage article.",
+    "live_verification": "PASS",
+    "evidence": "outputs/bootstrap-publication-20261208/archive-live-verification.json"
+  },
+  "integration_history": {
+    "previous_reviewed_head": "2f109776f710c6c098ce00ad28aa81d580cdb56a",
+    "previous_hosted_validation": {
+      "run_id": 48146438317,
+      "result": "success",
+      "payload_bytes": 999950485
+    },
+    "new_main": "8c284e8fa915f699b0567890801e75259ae06e8c",
+    "new_main_live_payload_bytes": 999757256,
+    "merge_resolution": "Union of distinct route and editorial entries; regenerated workbench/list. Preserve weeklyChhau source and all unrelated records.",
+    "concurrent_mycalnet": {
+      "main": "d405ebb418e602ab631dd95caaf6732dbdc23efc",
+      "publication_run": 48170196192,
+      "coordination": "Preserve active MyCalnet ownership and all new article files. Bootstrap remains queued for release until that active publication and receipt finish; current integration checks are preparation only.",
+      "prior_successful_validation": 48165883112,
+      "prior_payload_bytes": 999852043,
+      "mycalnet_successful_validation": 48164971880,
+      "mycalnet_payload_bytes": 999957071,
+      "combined_estimate_before_preview_change": 1000051858,
+      "preview_decision": "Use the already-published approved P02 original for discovery and founder previews. Remove only this unpublished local derivative and its responsive variant from main package; source originals remain intact. Existing exact route/image guard applies without relaxation. Actual combined CI payload must pass."
+    }
+  },
+  "release_preconditions": {
+    "prior_receipt_pr": 941,
+    "prior_receipt_head": "83cf0e4fe4c30d18fb99d82a876acb1c4b8ea276",
+    "require_prior_receipt_merged": true,
+    "require_no_active_publication": true,
+    "coordination": "Pending MyCalnet evidence-only receipt integrated for preparation. Its claim releases only on its actual reviewed merge. Bootstrap claim becomes effective when this candidate is merged after that release; no current foreign ownership is taken."
+  }
+}

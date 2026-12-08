@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-08",
+  "reviewer": "Drishti, separate AI reviewer",
+  "commit": "a989f9a601aaff21c844dd0769c26a675691423e",
+  "result": "PASS_EXACT_COMMITTED_CANDIDATE",
+  "blocking_findings": [],
+  "checks": [
+    "All six previously reviewed candidate text files match their reviewed SHA256 in the committed tree.",
+    "Both committed JPEGs match approved original photo SHA256 exactly.",
+    "Canonical manuscript remains the approved illustrated draft with publication frontmatter and image URL substitutions only.",
+    "Generated catalogue, route inventory and work-list changes add only this article; workbench change tracks the coast edition hash.",
+    "Own preparation record preserves explicit user publication direction separately from unresolved photo photographer/licence evidence.",
+    "Own rollout/current-article claim remains in progress; unrelated holds and current_task preserved.",
+    "Publication record accurately preserves the initial Dhaga-export/stale-local-output failure and requires rerun; it does not falsely claim successful tests, merge or deployment.",
+    "Coordinator browser record distinguishes requested dimensions from actual CSS widths 1066/325, reports loaded uncropped images and no overflow, and disclaims cross-engine/screen-reader coverage. Browser observations are coordinator evidence, not independent observations by this reviewer."
+  ],
+  "release_recommendation": "No review blockers to merging this exact candidate once required hosted and local gates pass. Any content/source/asset changes or materially different reconciled head require scoped reinspection.",
+  "pending_gates": [
+    "Successful rerun of applicable full/local tests after the documented ignored-PDF correction.",
+    "Required hosted CI and publication package capacity checks.",
+    "Actual merge/deployment and live article, Personal navigation and image verification before delivery is complete."
+  ],
+  "evidence": [
+    "review.json",
+    "rendered-review-check.json",
+    "browser-review.json"
+  ],
+  "limitations": [
+    "Read-only exact committed-diff review; no new tests, builds, browser observation, source refetch or deployment performed.",
+    "Local ignored Dhaga PDF fix is not a tracked candidate change and was not independently revalidated here; its validation belongs to the required rerun.",
+    "No human review or photo-rights clearance inferred."
+  ]
+}

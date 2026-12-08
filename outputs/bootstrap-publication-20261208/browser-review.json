@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "surface": "CUA in-app browser local preview",
+  "route": "http://127.0.0.1:8877/stories/bootstrap-bangalore-and-effectuation/",
+  "desktop": {
+    "requested_viewport": [
+      1280,
+      900
+    ],
+    "observed_css_width": 1066,
+    "document_width": 1066,
+    "photo_dimensions": [
+      [
+        695,
+        257
+      ],
+      [
+        695,
+        463
+      ]
+    ]
+  },
+  "mobile": {
+    "requested_viewport": [
+      390,
+      844
+    ],
+    "observed_css_width": 325,
+    "document_width": 325,
+    "photo_dimensions": [
+      [
+        287,
+        106
+      ],
+      [
+        287,
+        191
+      ]
+    ]
+  },
+  "observations": [
+    "Both original photographs visibly load, uncropped, at native aspect ratios",
+    "Captions and narrative readable at narrow width",
+    "No horizontal overflow",
+    "Temporary viewport override reset"
+  ],
+  "limits": "Current browser zoom changes effective CSS width. No screen-reader or cross-engine test claimed."
+}
