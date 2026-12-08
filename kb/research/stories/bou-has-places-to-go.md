@@ -35,7 +35,7 @@ The banyan in Bou’s photographs has a story of its own. According to the templ
 
 *Beneath the banyan at Gorakhnath.*
 
-Our regular taxi driver is very helpful and comes when needed. Having someone dependable to call makes these outings easier. Bou can decide where she wants to go and make the arrangements, instead of waiting for a day when I am free.
+Chandrakanta Biswal, a younger friend of Bapa’s, has been helping them, and our dependable taxi driver, Narayan, plays a big role in making these outings possible. With their support, Bou can make her own plans without waiting for me to be free.
 
 ![Bou and Bapa at the Gorakhnath entrance.](https://projectodisha.org/assets/bou-has-places-to-go/photo-5.jpg)
 
