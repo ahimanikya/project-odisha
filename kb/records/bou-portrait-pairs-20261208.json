@@ -3,7 +3,7 @@
   "id": "POD-LAYOUT-BOU-20261208",
   "article_id": "POD-EDIT-BOU-PERSONAL-20261208",
   "date": "2026-12-08",
-  "status": "reviewed_awaiting_integrated_validation",
+  "status": "published_verified",
   "route": "/stories/bou-has-places-to-go/",
   "authorization": {
     "owner": "Ahimanikya Satapathy",
@@ -25,7 +25,7 @@
         "generated editorial worklist",
         "Git integration and publication"
       ],
-      "status": "active"
+      "status": "published_verified_receipt_integration"
     },
     "Samanta": {
       "scope": [
@@ -35,7 +35,7 @@
     },
     "Drishti": {
       "scope": "Independent read-only review of integrated candidate",
-      "status": "independent_exact_head_review_passed"
+      "status": "source_and_integration_exact_head_reviews_passed"
     }
   },
   "checks": {
@@ -99,13 +99,54 @@
       "run": 48166890072,
       "result": "success",
       "head": "c34ec1f06457b48a64d3e119c134d95903b253cc"
-    }
+    },
+    "integrated_validation": {
+      "run": 48172845732,
+      "result": "success",
+      "head": "92d96da7934f541280f2b122c678a3f3bb5ebdea",
+      "full_tests": 869,
+      "coastal_tests": 605,
+      "failed": 0,
+      "regular_file_bytes": 999958571
+    },
+    "integration_review": "Drishti independently reviewed exact integrated head; no new blockers; operations preserved exactly."
   },
   "programme_credit": 0,
-  "scope_released": false,
+  "scope_released": true,
   "coordination": {
     "main_integration": "d405ebb418e602ab631dd95caaf6732dbdc23efc",
     "reason": "MyCalnet article merged while this presentation correction awaited CI. Preserve its current_article and unrelated current_task/publication_hold exactly. Bou original article remains completed with its existing publication receipt; this bounded layout revision remains separately pending until live verification. No new substantive article or programme credit.",
-    "publication": "Wait for existing website publication before dispatching this update; preserve all approved main content."
-  }
+    "publication": "MyCalnet publication48170196192 completed before this update was dispatched. This successful deployment preserves that article and all approved main content."
+  },
+  "pull_request": 940,
+  "reviewed_head": "92d96da7934f541280f2b122c678a3f3bb5ebdea",
+  "merge_commit": "cc88521106904cd7aeb2693bcf2054703c177e3d",
+  "deployment": {
+    "run_id": 48178702220,
+    "head_sha": "cc88521106904cd7aeb2693bcf2054703c177e3d",
+    "conclusion": "success",
+    "completed_at": "2026-12-08T23:04:04Z",
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48178702220"
+  },
+  "live_verification": {
+    "url": "https://projectodisha.org/stories/bou-has-places-to-go/",
+    "checked_at": "2026-12-08T23:06:00.387813+00:00",
+    "http_status": 200,
+    "html_sha256": "21a549d8690d9cab76ace1468de25f12c07e30d6d929d6a978945262957a97f2",
+    "portrait_pairs": 3,
+    "figures": 9,
+    "browser": {
+      "engine": "Chromium in-app browser",
+      "desktop_viewport": 1280,
+      "desktop_photo_width": 338,
+      "mobile_viewport": 390,
+      "mobile_photo_width": 351.609375,
+      "mobile_horizontal_overflow": false,
+      "all_three_pairs_stack": true,
+      "visible_first_pair": "Both full portraits and captions visually verified",
+      "footnotes": 5
+    }
+  },
+  "publication_url": "https://projectodisha.org/stories/bou-has-places-to-go/",
+  "receipt_integration": "Evidence-only receipt. Effective scope release after independently reviewed receipt merges following required checks; no additional website deployment required. Foreign article ownership remains untouched."
 }
