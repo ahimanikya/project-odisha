@@ -71,7 +71,12 @@ test('additional PNG delivery scope is an exact measured allowlist',()=>{
   "assets/odissi-abhinaya/abhinaya-reading.png",
   "assets/odissi-tala-and-changing-cycles/tala-counts.png",
   "assets/balakati-metalcraft/process-overview.png",
-  "assets/abana-rasataranga/abana-script.png"
+  "assets/abana-rasataranga/abana-script.png",
+  "assets/cuttack-chronicles/cuttack-neighbourhoods.png",
+  "assets/cuttack-chronicles/cuttack-bazaars.png",
+  "assets/cuttack-chronicles/cuttack-locator.png",
+  "assets/bhanita-and-poet-signatures/voices-and-signature.png",
+  "assets/alankara-and-bhanja/alankara-reading.png"
 ];
  assert.deepEqual(additionalDeliveryPNGs,expected);
  for(const p of expected){assert.ok(eligiblePNG(p));assert.ok(!eligiblePNG("../"+p));assert.ok(!eligiblePNG(p+".backup"));}
@@ -93,6 +98,25 @@ test('three line drawings preserve pixels and metadata and save at least 40 kB t
   "assets/balakati-metalcraft/process-overview.png",
   "assets/abana-rasataranga/abana-script.png"
 ]){
+  const input=await readFile(new URL('../public/'+path,import.meta.url));
+  const result=await losslessPNG(input);
+  assert.equal(result.status,'losslessly-recompressed');
+  assert.ok(result.pixel_sha256 && result.metadata_sha256);
+  saved+=input.length-result.bytes.length;
+ }
+ assert.ok(saved>=40000);
+});
+
+test('the delivery images selected for Hirakud retain their pixels and metadata',async()=>{
+ let saved=0;
+ const paths=[
+  "assets/cuttack-chronicles/cuttack-neighbourhoods.png",
+  "assets/cuttack-chronicles/cuttack-bazaars.png",
+  "assets/cuttack-chronicles/cuttack-locator.png",
+  "assets/bhanita-and-poet-signatures/voices-and-signature.png",
+  "assets/alankara-and-bhanja/alankara-reading.png"
+];
+ for(const path of paths){
   const input=await readFile(new URL('../public/'+path,import.meta.url));
   const result=await losslessPNG(input);
   assert.equal(result.status,'losslessly-recompressed');
