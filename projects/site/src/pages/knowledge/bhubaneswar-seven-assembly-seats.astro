@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/bhubaneswar-seven-assembly-seats.md';
+
+const poster = {
+  src: '/images/weekly/bhubaneswar-seven-assembly-seats.webp',
+  alt: 'Project Odisha poster listing the seven Assembly constituencies in the Bhubaneswar Lok Sabha constituency in 2024, from Jayadev to Khordha.',
+  width: 720,
+  height: 900,
+};
+---
+<Shell title="Why Jatani votes for a Bhubaneswar MP" description="In the 2024 elections, Jatani elected its own MLA and joined six other Assembly constituencies to elect the Bhubaneswar MP." active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

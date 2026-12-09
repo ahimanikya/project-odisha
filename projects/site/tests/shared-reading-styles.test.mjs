@@ -174,3 +174,18 @@ test('restaurant sharing ignores body and inert styles while retaining existing 
  assert.deepEqual(result.pages.slice(-preserved.length), preserved);
  assert.equal(result.stats.changedPages, baseline.stats.changedPages + 2);
 });
+
+test('shares repeated head CSS on Osha detail articles and preserves the index and other pages', () => {
+ const oshaCSS = '.osha{color:navy}'.repeat(236);
+ const at = path => ({...page('fixture', '<style>'+oshaCSS+'</style>'), path});
+ const input = [
+  at('culture/osha/skanda-sasthi-brata/index.html'),
+  at('culture/osha/bipattarini-brata/index.html'),
+  at('culture/osha/index.html'),
+  at('culture/oshani/skanda-sasthi-brata/index.html')
+ ];
+ const result = shareReadingStyles(input);
+ assert.deepEqual([...result.assets.values()], [oshaCSS]);
+ assert.equal(result.stats.changedPages, 2);
+ assert.deepEqual(result.pages.slice(2), input.slice(2));
+});

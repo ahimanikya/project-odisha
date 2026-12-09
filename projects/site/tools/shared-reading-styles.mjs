@@ -5,6 +5,8 @@ const readingPage = path => /^reading-room\/[^?#]+\.html$/.test(path) &&
 // Festival series pages share smaller head styles across many articles.
 function minimumSharedBytes(page) {
  if (readingPage(page.path)) return 4096;
+ // Osha detail articles share the same approximately 4 kB head stylesheet.
+ if (/^culture\/osha\/[a-z0-9-]+\/index\.html$/.test(page.path)) return 4000;
  // Restaurant detail pages repeat the same substantial, scoped head styles.
  // Keep index, nested, encoded and traversal paths outside this cohort.
  if (/^food\/restaurants\/[a-z0-9-]+\/index\.html$/.test(page.path)) return 4096;
