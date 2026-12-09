@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1473. blocked: 2, completed: 289, excluded: 892, in_progress: 1, queued: 289.
+Route inventory: 1474. blocked: 2, completed: 289, excluded: 892, in_progress: 1, queued: 290.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1497,3 +1497,4 @@ Route inventory: 1473. blocked: 2, completed: 289, excluded: 892, in_progress: 1
 | POD-EDIT-BOOTSTRAP-20261208 | [Bootstrap Bangalore and Learning Effectuation](https://projectodisha.org/stories/bootstrap-bangalore-and-effectuation/) | in_progress | Founder-approved personal history with two recovered photographs; no autonomous programme credit. |
 | POD-EDIT-CHHAU-THREE-STYLES-20261208 | [How to watch Mayurbhanj Chhau](https://projectodisha.org/knowledge/mayurbhanj-chhau-three-styles/) | queued | article |
 | POD-EDIT-MYCALNET-MONKEYS-20261208 | [The Monkeys in the MyCalnet Family Album](https://projectodisha.org/stories/the-monkeys-in-the-mycalnet-family-album/) | completed | Approved first-person essay for Personal; original newsletter graphic and three source notes. |
+| POD-EDIT-HIRAKUD-DYKES-20261208 | [How long is Hirakud Dam?](https://projectodisha.org/knowledge/hirakud-dam-and-dykes/) | queued | article |
