@@ -26507,15 +26507,24 @@
       "id": "POD-EDIT-SKETCHES-20261210",
       "route": "/stories/the-sketches-i-kept/",
       "title": "The Sketches I Kept",
-      "status": "in_progress",
+      "status": "completed",
       "owner": "Disha",
       "scope": "Founder-approved personal account with two original artworks; no autonomous programme credit.",
       "source_template": "projects/site/src/pages/stories/the-sketches-i-kept.astro",
-      "checks": {},
+      "checks": {
+        "authorship": true,
+        "language": true,
+        "formatting": true,
+        "footnotes": true,
+        "images": true,
+        "kb_alignment": true,
+        "responsive": true
+      },
       "evidence": [
         "records/sketches-publication-20261210.json"
       ],
-      "blocker": null
+      "blocker": null,
+      "publication_receipt": "records/sketches-publication-20261210.json"
     }
   ]
 }
