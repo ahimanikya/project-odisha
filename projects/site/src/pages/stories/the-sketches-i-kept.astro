@@ -1,0 +1,59 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import '../../styles/article-reading.css';
+import { compiledContent } from '../../../../../kb/research/stories/the-sketches-i-kept.md';
+
+const title = 'The Sketches I Kept';
+const description = 'Two artworks from 1993, kept after an unsuccessful application to Santiniketan and shared again years later.';
+const imageBase = '/assets/the-sketches-i-kept/';
+const shareImage = {src: imageBase + 'sketch-01.webp', alt: 'A dark profile study with grey highlights, signed and dated 1993.', width: 347, height: 640};
+const dimensions: Record<string, {width: number; height: number}> = {
+  'sketch-01.webp': {width: 347, height: 640},
+  'sketch-02.webp': {width: 361, height: 400},
+};
+let articleHtml = await compiledContent();
+if (typeof articleHtml !== 'string') throw new Error('The approved sketches essay must compile to HTML text.');
+const sourceHeader = /^\s*<h1\b[^>]*>The Sketches I Kept<\/h1>\s*<p>By Ahimanikya Satapathy<\/p>\s*/;
+if (!sourceHeader.test(articleHtml)) throw new Error('Approved sketches title or byline changed.');
+articleHtml = articleHtml.replace(sourceHeader, '')
+  .replace(/<h2\b[^>]*>Footnotes &amp; Sources<\/h2>\s*/, '')
+  .replace(/<h2\b[^>]*id="footnote-label"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="footnote-label">Footnotes &amp; Sources</h2>')
+  .replace('class="footnotes"', 'class="footnotes article-footnotes"');
+let imageCount = 0;
+articleHtml = articleHtml.replace(/<img\b([^>]*?)src="https:\/\/projectodisha\.org\/assets\/the-sketches-i-kept\/([^"]+)"([^>]*)>/g, (_whole, before, name, after) => {
+  const size = dimensions[name];
+  if (!size) throw new Error('Unmapped approved sketch: ' + name);
+  imageCount++;
+  return `<img${before}src="${imageBase + name}"${after} width="${size.width}" height="${size.height}" loading="${imageCount === 1 ? 'eager' : 'lazy'}" decoding="async">`;
+});
+let figureCount = 0;
+articleHtml = articleHtml.replace(/<p>(<img\b[^>]*>)<\/p>\s*<p><em>([\s\S]*?)<\/em><\/p>/g, (_whole, image, caption) => {
+  figureCount++;
+  const width = figureCount === 1 ? 347 : 361;
+  return `<figure style="max-width:${width}px">${image}<figcaption>${caption}</figcaption></figure>`;
+});
+if (imageCount !== 2 || figureCount !== 2) throw new Error('Approved sketch or caption count changed.');
+const readingLinks = [
+  {href: '/personal-writing/', title: 'Personal writing and creative work', description: 'More personal accounts by Ahimanikya Satapathy.'},
+  {href: '/founder/', title: 'Ahimanikya Satapathy', description: 'Writing, editorial work and projects for Odia literature and culture.'},
+];
+---
+<Shell title={title} description={description} shareImage={shareImage} active="explore" wide related={false}>
+  <article class="article-reading sketches-memoir">
+    <header>
+      <p class="eyebrow">Personal writing</p>
+      <h1>{title}</h1>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+    </header>
+    <div id="approved-article" set:html={articleHtml}/>
+    <ArticleReadingPath heading="Continue reading" links={readingLinks}/>
+    <p class="reader-update"><a href="/contribute/?page=%2Fstories%2Fthe-sketches-i-kept%2F">Suggest an update</a>. GitHub submissions are public; omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+<style>
+  .sketches-memoir :global(#approved-article figure) { width: 100%; margin: 2.5rem auto; }
+  .sketches-memoir :global(#approved-article figure img) { display: block; width: 100%; height: auto; object-fit: contain; }
+  .sketches-memoir .reader-update { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.75; }
+</style>

@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1475. blocked: 2, completed: 290, excluded: 892, queued: 291.
+Route inventory: 1476. blocked: 2, completed: 290, excluded: 892, in_progress: 1, queued: 291.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1499,3 +1499,4 @@ Route inventory: 1475. blocked: 2, completed: 290, excluded: 892, queued: 291.
 | POD-EDIT-MYCALNET-MONKEYS-20261208 | [The Monkeys in the MyCalnet Family Album](https://projectodisha.org/stories/the-monkeys-in-the-mycalnet-family-album/) | completed | Approved first-person essay for Personal; original newsletter graphic and three source notes. |
 | POD-EDIT-HIRAKUD-DYKES-20261208 | [How long is Hirakud Dam?](https://projectodisha.org/knowledge/hirakud-dam-and-dykes/) | queued | article |
 | POD-EDIT-JATANI-ASSEMBLY-20261208 | [Why Jatani votes for a Bhubaneswar MP](https://projectodisha.org/knowledge/bhubaneswar-seven-assembly-seats/) | queued | article |
+| POD-EDIT-SKETCHES-20261210 | [The Sketches I Kept](https://projectodisha.org/stories/the-sketches-i-kept/) | in_progress | Founder-approved personal account with two original artworks; no autonomous programme credit. |
