@@ -1,6 +1,6 @@
 {
   "article_id": "POD-EDIT-SKETCHES-20261210",
-  "status": "preparing_publication",
+  "status": "published_verified",
   "route": "/stories/the-sketches-i-kept/",
   "owner": "Disha",
   "authorization_quote": "This looks good. Please publish “The Sketches I Kept” with both sketches in the Personal section of Project Odisha, update the publication log, and share the link.",
@@ -20,7 +20,7 @@
     "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
     "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure"
   ],
-  "publication_performed": false,
+  "publication_performed": true,
   "source_review": {
     "reviewer": "Anvesha, separate subagent",
     "result": "PASS",
@@ -46,6 +46,51 @@
     "source_scope_released": true
   },
   "validation_history": [
-    "Initial local build encountered defaultNode10; rerun with installedNode25. Shared dependency-cache permission failed during Vite cleanup; rerunning authorized build with existing cache access."
-  ]
+    "Initial local build encountered defaultNode10; rerun with installedNode25. Shared dependency-cache permission failed during Vite cleanup; rerunning authorized build with existing cache access.",
+    "Completed full and coastal local builds; focused full 17/17 and coastal 8/8 tests; rendered disclosure gate passed. Hosted full validation succeeded. Local initial premature test output was superseded after export finished.",
+    "Deployment 48534344231 attempt 1 failed before site build: anonymous GitHub release metadata request for the existing reviewed Dhaga PDF returned HTTP 403. Retried the same approved commit with the standard workflow; no verification guards changed."
+  ],
+  "pull_request": "https://github.com/ahimanikya/project-odisha/pull/945",
+  "reviewed_head": "0a05c46cb2a80197b955c9167abf525936f951cb",
+  "quality_review": "outputs/sketches-publication-20261210/review.json",
+  "browser_review": "outputs/sketches-publication-20261210/browser-review.json",
+  "final_validation": {
+    "run_id": 48528888318,
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48528888318",
+    "conclusion": "success",
+    "payload_bytes": 999939617,
+    "evidence": "outputs/sketches-publication-20261210/hosted-validation.json"
+  },
+  "deployment": {
+    "run_id": 48534344231,
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48534344231",
+    "head_sha": "344b36b2c310b4aab9b61b76a9e1a2e9118d4129",
+    "status": "completed",
+    "attempt": 2,
+    "conclusion": "success",
+    "payload_bytes": 999939617,
+    "payload_evidence": "outputs/sketches-publication-20261210/deployment-payload.json"
+  },
+  "publication_log_updated": true,
+  "publication": {
+    "url": "https://projectodisha.org/stories/the-sketches-i-kept/",
+    "collection": "https://projectodisha.org/personal-writing/",
+    "verified_at": "2026-12-10T11:56:20.520536+00:00",
+    "merge_commit": "344b36b2c310b4aab9b61b76a9e1a2e9118d4129"
+  },
+  "verified_routes": [
+    "/stories/the-sketches-i-kept/",
+    "/personal-writing/",
+    "/founder/",
+    "/explore/"
+  ],
+  "delivery_evidence": "outputs/sketches-publication-20261210/live-verification.json",
+  "live_browser_review": "outputs/sketches-publication-20261210/live-browser-review.json",
+  "receipt_integration": {
+    "evidence_only": true,
+    "deployment_required": false,
+    "reason": "Records the actual successful publication and live verification; no public text or image changes.",
+    "status": "complete_on_reviewed_merge",
+    "release_condition": "Article scope releases only on actual merge of the separately reviewed evidence-only receipt after required checks."
+  }
 }
