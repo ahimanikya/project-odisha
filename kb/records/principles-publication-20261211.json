@@ -1,6 +1,6 @@
 {
   "article_id": "POD-EDIT-PRINCIPLES-20261211",
-  "status": "reviewed_pending_validation",
+  "status": "published_verified",
   "route": "/stories/three-principles-while-falling-in-love/",
   "owner": "Disha",
   "authorization_quote": "This looks good. Please publish “Three Principles While Falling in Love” with the high-resolution sketch in the Personal section of Project Odisha, update the publication log, and share the link.",
@@ -24,7 +24,7 @@
     "reason": "Use existing author-owned original delivery, preserving full resolution and local archival copy; established externally hosted image pattern avoids exceeding Pages capacity."
   },
   "guidance": "Previously retrieved project HTML/image guidance reused plus current MDN img documentation; no repeat of previously rejected external npm execution.",
-  "publication_performed": false,
+  "publication_performed": true,
   "source_review": {
     "reviewer": "Anvesha, separate subagent",
     "result": "PASS",
@@ -38,5 +38,49 @@
   },
   "quality_review": "outputs/principles-publication-20261211/review.json",
   "browser_review": "outputs/principles-publication-20261211/browser-review.json",
-  "live_source_image_hash_verified": true
+  "live_source_image_hash_verified": true,
+  "pull_request": "https://github.com/ahimanikya/project-odisha/pull/947",
+  "reviewed_head": "11953bb754fa9848577f26980c78e98502dcc89c",
+  "final_validation": {
+    "run_id": 48849506975,
+    "conclusion": "success",
+    "payload_bytes": 999961970,
+    "evidence": "outputs/principles-publication-20261211/hosted-validation.json"
+  },
+  "deployment": {
+    "attempt": 1,
+    "conclusion": "success",
+    "databaseId": 48853880744,
+    "headSha": "b74da24503fef7fb40641dff797a5bd73ee114d7",
+    "status": "completed",
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/48853880744",
+    "payload_bytes": 999961970,
+    "payload_evidence": "outputs/principles-publication-20261211/deployment-payload.json"
+  },
+  "validation_history": [
+    "Initial hosted validation48848711998 failed on stale generated editorial-workbench fingerprint; regenerated with one-line hash update. Updated head11953bb75 independently reviewed and required hosted validation48849506975 passed.",
+    "Full and coastal local builds passed, focused tests26+8 passed, all three disclosure gates clean; completed local payload999061462 and hosted payload999961970 below conservative1GBlimit."
+  ],
+  "publication_log_updated": true,
+  "publication": {
+    "url": "https://projectodisha.org/stories/three-principles-while-falling-in-love/",
+    "collection": "https://projectodisha.org/personal-writing/",
+    "verified_at": "2026-12-11T19:37:23.682497+00:00",
+    "merge_commit": "b74da24503fef7fb40641dff797a5bd73ee114d7"
+  },
+  "verified_routes": [
+    "/stories/three-principles-while-falling-in-love/",
+    "/personal-writing/",
+    "/founder/",
+    "/explore/"
+  ],
+  "delivery_evidence": "outputs/principles-publication-20261211/live-verification.json",
+  "receipt_integration": {
+    "evidence_only": true,
+    "deployment_required": false,
+    "reason": "Records completed deployment and live verification; no website changes.",
+    "status": "complete_on_reviewed_merge",
+    "release_condition": "Scope release takes effect on actual reviewed receipt merge after required checks."
+  },
+  "live_browser_review": "outputs/principles-publication-20261211/live-browser-review.json"
 }
