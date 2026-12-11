@@ -1,0 +1,58 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import '../../styles/article-reading.css';
+import { compiledContent } from '../../../../../kb/research/stories/three-principles-while-falling-in-love.md';
+
+const title = 'Three Principles While Falling in Love';
+const description = 'Growing through love: wait for none, compare nothing, and disrespect nobody.';
+const shareImage = {
+  src: 'https://kabitawithoutborders.org/media/artworks/art-28.jpg',
+  alt: 'A sketch of two figures holding one another, with sweeping shaded lines across the paper.',
+  width: 2402,
+  height: 3326,
+};
+let articleHtml = await compiledContent();
+if (typeof articleHtml !== 'string') throw new Error('The approved principles essay must compile to HTML text.');
+const sourceHeader = /^\s*<h1\b[^>]*>Three Principles While Falling in Love<\/h1>\s*<p>By Ahimanikya Satapathy<\/p>\s*/;
+if (!sourceHeader.test(articleHtml)) throw new Error('Approved principles title or byline changed.');
+articleHtml = articleHtml.replace(sourceHeader, '')
+  .replace(/<h2\b[^>]*>Footnotes &amp; Sources<\/h2>\s*/, '')
+  .replace(/<h2\b[^>]*id="footnote-label"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="footnote-label">Footnotes &amp; Sources</h2>')
+  .replace('class="footnotes"', 'class="footnotes article-footnotes"');
+let imageCount = 0;
+articleHtml = articleHtml.replace(/<img\b([^>]*?)src="https:\/\/kabitawithoutborders\.org\/media\/artworks\/art-28\.jpg"([^>]*)>/g, (_whole, before, after) => {
+  imageCount++;
+  return `<img${before}src="${shareImage.src}"${after} width="2402" height="3326" loading="eager" decoding="async">`;
+});
+let figureCount = 0;
+// The source marker follows the caption's emphasis; keep it inside the semantic caption.
+articleHtml = articleHtml.replace(/<p>(<img\b[^>]*>)<\/p>\s*<p>(<em>[\s\S]*?<\/em>(?:<sup>[\s\S]*?<\/sup>)?)<\/p>/g, (_whole, image, caption) => {
+  figureCount++;
+  return `<figure>${image}<figcaption>${caption}</figcaption></figure>`;
+});
+if (imageCount !== 1 || figureCount !== 1) throw new Error('Approved artwork or caption count changed.');
+const readingLinks = [
+  {href: '/stories/the-sketches-i-kept/', title: 'The Sketches I Kept', description: 'Two artworks from 1993 and the memories they kept alive.', image: '/assets/the-sketches-i-kept/sketch-01.webp'},
+  {href: '/personal-writing/', title: 'Personal writing and creative work', description: 'More personal accounts by Ahimanikya Satapathy.'},
+  {href: '/founder/', title: 'Ahimanikya Satapathy', description: 'Writing, editorial work and projects for Odia literature and culture.'},
+];
+---
+<Shell title={title} description={description} shareImage={shareImage} active="explore" wide related={false}>
+  <article class="article-reading principles-essay">
+    <header>
+      <p class="eyebrow">Personal writing</p>
+      <h1>{title}</h1>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+    </header>
+    <div id="approved-article" set:html={articleHtml}/>
+    <ArticleReadingPath heading="Continue reading" links={readingLinks}/>
+    <p class="reader-update"><a href="/contribute/?page=%2Fstories%2Fthree-principles-while-falling-in-love%2F">Suggest an update</a>. GitHub submissions are public; omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+<style>
+  .principles-essay :global(#approved-article figure) { width: 100%; max-width: 600px; margin: 2.5rem auto; }
+  .principles-essay :global(#approved-article figure img) { display: block; width: 100%; height: auto; object-fit: contain; }
+  .principles-essay .reader-update { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.75; }
+</style>
