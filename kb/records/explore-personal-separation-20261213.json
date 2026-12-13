@@ -1,0 +1,50 @@
+{
+  "id": "POD-EXPLORE-PERSONAL-20261213",
+  "status": "reviewed_pending_validation",
+  "owner": "Disha",
+  "authorized_on": "2026-12-13",
+  "authorization_quote": "Or remove my personal articles from the explore option in Project Odisha Explore page",
+  "scope": "Exclude Personal-category articles and the Personal topic from Explore, including its unfiltered cards, search/filter results, counts, area options and collection image credits. Keep Personal collection and all article URLs/content/assets unchanged.",
+  "supersedes": "Earlier ambiguous request to remove art-related articles is replaced by Explore-only removal; no article unpublication.",
+  "assignments": {
+    "Anvesha": "Read-only scope inventory",
+    "Samanta": "Explore page and focused regression tests",
+    "Drishti": "Separate read-only implementation and release review",
+    "Disha": "Coordination, records, validation, publication and live verification"
+  },
+  "foreign_ownership": "Current main10b8876dd, current_article null, no running publication observed. Existing unrelated receipt task and publication hold retained.",
+  "programme_credit": 0,
+  "guidance": "Existing saved semantic/static HTML guidance reused. Page-local data filtering keeps no-JavaScript behavior. No new browser APIs or dependencies; prior rejected external npm execution not retried.",
+  "publication_performed": false,
+  "scope_review": {
+    "reviewer": "Anvesha, separate subagent",
+    "result": "PASS",
+    "personal_entry_count": 12,
+    "routes": [
+      "/stories/three-principles-while-falling-in-love/",
+      "/stories/the-sketches-i-kept/",
+      "/stories/bootstrap-bangalore-and-effectuation/",
+      "/stories/the-monkeys-in-the-mycalnet-family-album/",
+      "/stories/bou-has-places-to-go/",
+      "/stories/narmada-nilotpala-a-poet-in-her-own-right/",
+      "/stories/how-a-website-became-two-books/",
+      "/stories/when-odisha-became-a-homepage/",
+      "/stories/watching-prahlad-natak/",
+      "/stories/bhubaneswar-week/",
+      "/stories/ekamra-evening/",
+      "/stories/odia-bibhaba-visit/"
+    ],
+    "boundary": "Existing Personal category; no removal of other first-person cultural articles inferred."
+  },
+  "implementation": {
+    "implementer": "Samanta, separate subagent",
+    "scope": "Explore page-local filtering plus matching CoastalHome count; shared discovery data and all article content untouched.",
+    "controller_tests_passed": 10
+  },
+  "quality_review": {
+    "reviewer": "Drishti, separate subagent",
+    "result": "PASS",
+    "scope": "Source review; rendered/browser/release checks pending",
+    "findings": "Server-rendered Personal exclusion applies to cards/topics/areas/counts/credits; no-JavaScript behavior retained; obsolete topic/area links fall back to All; Personal collection and articles preserved."
+  }
+}
