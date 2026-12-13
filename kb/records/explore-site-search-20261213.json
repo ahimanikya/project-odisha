@@ -1,24 +1,24 @@
 {
   "id": "POD-EXPLORE-SEARCH-20261213",
-  "status": "reviewed_pending_hosted_validation",
+  "status": "published_verified",
   "owner": "Disha",
   "authorization_quote": "In Explore, I don't find articles in series like books, Odia Identity, etc. The search should find anything the site has",
   "scope": "Extend Explore query search across all published site content, including books, chapters and series. Preserve the non-Personal default Explore listing; explicit queries may find all published pages including Personal. No unpublished content or crawler-policy changes.",
   "base": "0d4dccf485d3d6327a19eeded04d3b61504d4941",
   "assignments": {
     "Anvesha": "Read-only public content and coverage inventory",
-    "Samanta": "Read-only architecture planning pending exact implementation reservation",
+    "Samanta": "Search implementation; completed and separately reviewed",
     "Drishti": "Separate quality review after integration",
     "Disha": "Coordinator, release, evidence and shared records"
   },
   "guidance": "Prior external guidance package execution rejected; not retried. Saved project guidance reused and primary MDN fetch/textContent/DocumentFragment documentation checked. Use semantic controls, safe text rendering, bounded DOM, error recovery and baseline-compatible APIs.",
-  "foreign_ownership": "Existing article holds/current task preserved; no article claim or substantive programme credit. Prior Explore removal deployment49120092771 remains monitored by Disha.",
+  "foreign_ownership": "Existing article holds/current task preserved; no article claim or substantive programme credit. Prior Explore removal deployment 49120092771 succeeded and was live verified.",
   "programme_credit": 0,
-  "publication_performed": false,
+  "publication_performed": true,
   "implementation_plan": {
     "index": "Deterministic gzip JSON inverted token index derived only from selected public HTML; searchable complete body plus titles/headings/published bilingual attributes; no robots-policy changes.",
     "interface": "Query searches entire published site, default curated browse excludes Personal; bounded text-only result list, relevance then title ordering, clear query restores browse.",
-    "delivery": "~810KB measured index; share exact duplicate safe head CSS to stay within existing 1GB release limit; preserve all media originals/content.",
+    "delivery": "Final live gzip index 943,859 bytes; exact duplicate safe head CSS sharing keeps the final publication at 998,835,572 bytes, within the unchanged exclusive 1 GB limit. All article text and media preserved.",
     "compatibility": "DecompressionStream gzip is Baseline Widely available since May2023 per MDN; native form/link fallback and readable load error/retry."
   },
   "reserved_files": {
@@ -57,17 +57,15 @@
   "implementation": {
     "implementer": "Samanta, separate subagent; Disha for publication CSS sharing and cover fixture integration",
     "scope": "Allowlist-derived gzip inverted text index, query-only all-site search, safe paginated rendering, public aliases, own-entry Dhaga indexing; no article, media or crawler-policy changes.",
-    "tests": "7 Python extractor tests;885 full-site tests;25 focused/built-index tests pass. Coastal607 tests:606passed initially;the sole filesystem-cache permission failure passed on authorized targeted6-test recheck. Both full/coastal disclosure gates show zero violations. Final publication payload and hosted checks pending."
+    "tests": "7 Python extractor tests; 885 full-site tests; 25 focused/built-index tests pass. Coastal 607 tests: 606 passed initially; sole local cache permission failure passed on authorized targeted 6-test recheck. Required hosted validation and deployment passed. Full, coastal and final-publication disclosure gates report zero violations; actual final payload passed."
   },
   "quality_review": {
     "reviewer": "Drishti, separate read-only subagent",
     "result": "PASS",
-    "scope": "Source implementation, loader/boundary/alias/first-heading/Dhaga deltas; real-index tests before final Dhaga refinement",
-    "remaining": [
-      "Final regenerated index and coastal artifact",
-      "Publication payload",
-      "Hosted validation/deployment/live checks"
-    ]
+    "head": "9fe5db9627c9870dd55b7a53589c28e00e5a92c0",
+    "scope": "34-file final committed change, including final generated-index tests",
+    "evidence": "outputs/explore-site-search-20261213/exact-head-review.json",
+    "remaining": []
   },
   "browser_review": {
     "reviewer": "Disha",
@@ -81,7 +79,7 @@
       "Back restores prior query/results",
       "390pxviewport no horizontal overflow",
       "Browser successfully fetches and decompresses gzip index",
-      "Final Dhaga query \u0b13\u0b32\u0b41\u0b05 returns correct saying390 first, with distinct Odia title",
+      "Final Dhaga query ଓଲୁଅ returns correct saying390 first, with distinct Odia title",
       "Final desktop and390pxresultlayouts visually checked; no horizontal overflow"
     ],
     "limitations": [
@@ -101,5 +99,36 @@
     ],
     "sha256": "5e89cf91461143459f1ea6a0d96bbef177c5f5ca9dda2ea82729f92ba42cb410"
   },
-  "fixture_updates": "Finalizer integration fixtures now include its builder dependency and real main/title markup; publication boundaries remain strict."
+  "fixture_updates": "Finalizer integration fixtures now include its builder dependency and real main/title markup; publication boundaries remain strict.",
+  "local_publication": {
+    "payload_result": "PASS",
+    "regular_file_bytes": 998835572,
+    "file_count": 3960,
+    "evidence": "outputs/explore-site-search-20261213/local-payload.json",
+    "disclosure_violations": 0,
+    "browser_evidence": "outputs/explore-site-search-20261213/publication-browser-review.json"
+  },
+  "release": {
+    "pull_request": 951,
+    "merge_commit": "b94ee4130ec6df5d921c3ad89cbfcb1f27db3347",
+    "required_validation": 49123753316,
+    "validation_result": "success",
+    "deployment": 49126819550,
+    "deployment_result": "success",
+    "validation_evidence": "outputs/explore-site-search-20261213/validation.json",
+    "merge_evidence": "outputs/explore-site-search-20261213/merged.json",
+    "deployment_evidence": "outputs/explore-site-search-20261213/deployment.json"
+  },
+  "verified_at": "2026-12-13T15:41:16.640049+00:00",
+  "live_verification": {
+    "result": "PASS",
+    "url": "https://projectodisha.org/explore/",
+    "search_pages": 1459,
+    "default_browse_cards": 248,
+    "personal_browse_cards": 0,
+    "personal_routes_linked": 12,
+    "evidence": "outputs/explore-site-search-20261213/live-verification.json",
+    "browser_evidence": "outputs/explore-site-search-20261213/live-browser-review.json"
+  },
+  "record_storage": "Post-deployment receipt saved in the local canonical repository; no remote receipt integration claimed."
 }

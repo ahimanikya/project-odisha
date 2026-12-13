@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-13T16:47:16.291574+00:00",
+  "result": "PASS",
+  "build": "Full preview build succeeded after authorized dependency-cache permission recheck",
+  "tests": "14 focused rendered-collection, discovery-controller and generated search-index tests passed",
+  "earlier_attempts": [
+    "Initial build stopped at EPERM updating shared Vite dependency cache; authorized rerun passed",
+    "First generated-output test attempt ran before Dhaga export/index completion and failed on absent unfinished outputs; after build exit0 all14 passed without weakening assertions"
+  ],
+  "browser": {
+    "reviewer": "Disha",
+    "method": "CUA in-app browser",
+    "observed": [
+      "Six books with compact existing covers in desktop three-column layout",
+      "390px book and series layouts readable with no horizontal overflow",
+      "Odia Identity three essay links visible in original order",
+      "Native Books and Series anchor links navigate to sections",
+      "Odia Identity query returns main essay first and hides collections",
+      "Clear search restores collection links and keeps Personal out of article cards"
+    ],
+    "limits": [
+      "No Firefox/WebKit or screen-reader certification",
+      "No performance benchmark claimed"
+    ]
+  },
+  "source_review": {
+    "reviewer": "Drishti, separate agent",
+    "result": "PASS after span-to-div semantic correction",
+    "pending": "Final committed head, coastal artifact, hosted validation and live release"
+  }
+}

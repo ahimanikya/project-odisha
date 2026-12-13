@@ -23,7 +23,7 @@ function fixture(query='',siteSearch) {
  const removals=['q','topic','region'].map(removeFilter=>element({dataset:{removeFilter}}));
  const input=element(),region=element({options:['All','Puri','Chilika','Nayagarh'].map(value=>({value}))}),sort=element();
  const results=element({order:[...cards],moves:0,querySelectorAll:()=>cards,append(card){this.moves++;this.order=this.order.filter(c=>c!==card);this.order.push(card);}});
- const nodes={'#search':input,'#region':region,'#sort':sort,'#results':results,'#result-count':element(),'#empty-results':element(),'#active-filters':element(),'#search-form':element(),'#clear-filters':element()};
+ const nodes={'#browse-collections':element(),'#search':input,'#region':region,'#sort':sort,'#results':results,'#result-count':element(),'#empty-results':element(),'#active-filters':element(),'#search-form':element(),'#clear-filters':element()};
  const doc={querySelector:q=>nodes[q],querySelectorAll:q=>q==='[data-topic]'?topics:removals};
  const history=['/explore/'+query];let index=0;const events={};
  const win={location:new URL(history[0],'https://example.test'),addEventListener:(name,fn)=>events[name]=fn};
@@ -110,11 +110,11 @@ test('old Personal topic and Personal-only area links fall back to the available
 test('full-site query mode ignores curated filters, preserves URL history and returns to browsing',()=>{
  const calls=[];let clears=0;const siteSearch={show:(q,sort)=>calls.push({q,sort}),clear:()=>clears++};
  const f=fixture('?q=Odia%20Identity&topic=Food&region=Puri',siteSearch);
- assert.deepEqual(calls.at(-1),{q:'Odia Identity',sort:'collection'});assert.equal(f.results.hidden,true);assert.equal(f.region.disabled,true);
+ assert.deepEqual(calls.at(-1),{q:'Odia Identity',sort:'collection'});assert.equal(f.results.hidden,true);assert.equal(f.nodes['#browse-collections'].hidden,true);assert.equal(f.region.disabled,true);
  assert.ok(f.removals[1].hidden&&f.removals[2].hidden);
  f.input.value='book chapter';f.input.emit('input');assert.equal(new URLSearchParams(f.win.location.search).has('topic'),false);assert.equal(new URLSearchParams(f.win.location.search).has('region'),false);
- f.nodes['#clear-filters'].emit('click');assert.equal(f.results.hidden,false);assert.equal(f.region.disabled,false);assert.ok(clears>0);assert.equal(f.visible().length,4);
- f.back();assert.equal(f.results.hidden,true);assert.equal(calls.at(-1).q,'book chapter');
+ f.nodes['#clear-filters'].emit('click');assert.equal(f.results.hidden,false);assert.equal(f.nodes['#browse-collections'].hidden,false);assert.equal(f.region.disabled,false);assert.ok(clears>0);assert.equal(f.visible().length,4);
+ f.back();assert.equal(f.results.hidden,true);assert.equal(f.nodes['#browse-collections'].hidden,true);assert.equal(calls.at(-1).q,'book chapter');
  f.back();assert.equal(calls.at(-1).q,'Odia Identity');
 });
 test('full-site search waits for completed Odia composition and sort remains reversible',()=>{
