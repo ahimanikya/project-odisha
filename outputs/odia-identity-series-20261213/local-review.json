@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-13T18:10:47.740915+00:00",
+  "result": "PASS",
+  "full_build": "exit0; 1461 searchable pages",
+  "tests": "23 focused tests passed: all built links/assets/fragments and exact count, collections/hub order/return links, search, original responsive story images",
+  "disclosure_gate": "PASS, 1607 full-preview HTML pages, zero violations",
+  "source_inventory": "Anvesha separate read-only confirmation of exact original trio order/titles/summaries/intro",
+  "review": "Drishti separate source PASS; two gate corrections applied: explicit build inventory and crawler selection. Utility classification and generated workbench fingerprint also updated. Exact committed head review pending.",
+  "browser": {
+    "reviewer": "Disha",
+    "method": "CUA in-app browser",
+    "checks": [
+      "Desktop hub layout and native numbered list",
+      "390px layout with readable English/Odia titles and zero horizontal overflow",
+      "Keyboard Enter activates first essay link",
+      "Essay returns to series",
+      "Explore series heading opens hub"
+    ],
+    "viewport_reset": true,
+    "limits": [
+      "No screen-reader or Firefox/WebKit certification",
+      "No performance benchmark"
+    ]
+  },
+  "guidance": {
+    "limit": "Earlier npm guidance execution rejected by automatic review; not retried",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav"
+    ],
+    "application": "Native ordered list and labelled navigation, working without new client JavaScript; language tags for Odia title text."
+  },
+  "earlier_attempts": [
+    "Initial local server start lacked binding permission; authorized rerun succeeded",
+    "Initial language-tag edit used wrong working-directory-relative path; corrected before Astro built page."
+  ]
+}

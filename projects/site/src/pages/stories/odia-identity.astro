@@ -1,0 +1,47 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import {odiaIdentityArticles,odiaIdentitySeries} from '../../data/odia-identity-series';
+import '../../styles/article-reading.css';
+const firstArticle=odiaIdentityArticles[0];
+const shareImage={src:firstArticle.image,alt:'Illustration of an older woman and a child folding leaves around pitha batter together.',width:1536,height:1024};
+---
+<Shell title={odiaIdentitySeries.title} description={odiaIdentitySeries.description} shareImage={shareImage} active="explore" related={false}>
+  <div class="article-reading identity-series">
+    <a class="collection-return" href="/explore/#explore-series">← Explore books and series</a>
+    <header>
+      <p class="eyebrow">Three connected essays</p>
+      <h1>{odiaIdentitySeries.title}</h1>
+      <p class="series-intro">{odiaIdentitySeries.intro}</p>
+      <p><a class="start-reading" href={firstArticle.href}>Start reading <span aria-hidden="true">→</span></a></p>
+    </header>
+    <section aria-labelledby="identity-reading-heading">
+      <h2 id="identity-reading-heading">Read in order</h2>
+      <nav aria-label="Odia Identity reading order">
+        <ol id="identity-reading-order">
+          {odiaIdentityArticles.map(article=><li>
+            <h3><a href={article.href}>{article.title.split(' — ')[0]}{article.title.includes(' — ') && <> — <span lang="or">{article.title.split(' — ')[1]}</span></>}</a></h3>
+            <p>{article.description}</p>
+          </li>)}
+        </ol>
+      </nav>
+    </section>
+    <p class="series-return"><a href="/explore/#explore-series">Browse more series <span aria-hidden="true">→</span></a></p>
+  </div>
+</Shell>
+<style>
+.identity-series{padding-block:2rem 3rem}
+.collection-return{display:inline-block;margin-bottom:1.5rem;font-size:.95rem}
+.identity-series h1{margin:.5rem 0 1.25rem}
+.series-intro{line-height:1.8}
+.start-reading{display:inline-block;min-height:44px;padding:.6rem 0;font-weight:600}
+.identity-series section{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.identity-series h2{font-size:1.55rem;margin:0 0 1rem}
+#identity-reading-order{padding-left:1.75rem;margin:0;list-style:decimal}
+#identity-reading-order li{padding:.75rem 0 .75rem .5rem;margin:0;border-bottom:1px solid var(--line)}
+#identity-reading-order li::marker{font-weight:600;color:var(--earth)}
+#identity-reading-order h3{font-size:1.25rem;line-height:1.5;margin:0 0 .4rem}
+#identity-reading-order p{font-size:1rem;line-height:1.75;margin:0}
+.identity-series a{overflow-wrap:anywhere;text-underline-offset:.2em}
+.identity-series a:focus-visible{outline:3px solid var(--earth);outline-offset:4px}
+.series-return{margin-top:2rem;font-size:1rem}
+</style>

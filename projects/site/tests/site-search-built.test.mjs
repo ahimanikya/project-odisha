@@ -25,7 +25,7 @@ test('full preview search indexes exactly the public HTML allowlist, including b
   }
  }
  for(const [q,route] of [
-  ['Odia Identity','/stories/odia-cultural-identity/'],['Rise Children of Utkal','/stories/rise-children-of-utkal/'],
+  ['Odia Identity','/stories/odia-identity/'],['Odia Cultural Identity','/stories/odia-cultural-identity/'],['Rise Children of Utkal','/stories/rise-children-of-utkal/'],
   ['A Place to Learn Together','/stories/a-place-to-learn-together/'],['Odisha Culture Memory','/books/odisha-culture-memory-and-living-traditions/'],
   ['The Sketches I Kept','/stories/the-sketches-i-kept/'],['Three Principles While Falling in Love','/stories/three-principles-while-falling-in-love/'],
  ])assert.equal(search(q)[0].href,route,q);
