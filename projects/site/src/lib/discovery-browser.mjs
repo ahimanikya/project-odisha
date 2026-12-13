@@ -24,7 +24,7 @@ export function bindDiscovery(doc=document, win=window, {siteSearch=bindSiteSear
  function render() {
   const current=state(),searching=Boolean(siteSearch&&current.q.trim());
   results.hidden=searching;
-  for(const selector of ['#browse-topics','#browse-area','#browse-credits']){const element=doc.querySelector(selector);if(element)element.hidden=searching;}
+  for(const selector of ['#browse-topics','#browse-area','#browse-credits','#browse-collections']){const element=doc.querySelector(selector);if(element)element.hidden=searching;}
   region.disabled=searching;
   const relevance=sort.querySelector?.('option[value="collection"]');if(relevance)relevance.textContent=searching?'Relevance':'Collection order';
   // Typing and filtering should not detach and reinsert every photograph.

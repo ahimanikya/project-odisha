@@ -1,0 +1,55 @@
+{
+  "id": "POD-EXPLORE-BROWSE-20261213",
+  "status": "reviewed_pending_hosted_validation",
+  "owner": "Disha",
+  "authorization_quote": "Can we also show books and series like Odia Identity in Explore so people can browse them without searching?",
+  "scope": "Make existing published books and connected series directly browsable on Explore; preserve full-site search and Personal-free default browsing. Reuse existing public titles, descriptions, covers and routes; no article prose or new articles.",
+  "programme_credit": 0,
+  "publication_performed": false,
+  "guidance": "Earlier required external npm guidance execution was rejected by automatic review and is not retried. Reuse saved project guidance; MDN nav and CSS grid documentation consulted for semantic labelled navigation and responsive grid. No new dependency.",
+  "base": "341b49e34564e9dd96d4228a945d805ad3a0e937",
+  "foreign_ownership": "Preserve unrelated cinema poster receipt PR953 and existing article holds; no article claim.",
+  "assignments": {
+    "Anvesha": "Read-only inventory of existing books and series",
+    "Samanta": "Implement reserved browsing UI/data and focused tests",
+    "Drishti": "Separate read-only integrated review",
+    "Disha": "Coordinator, records, builds, release and live verification"
+  },
+  "reserved_files": {
+    "Samanta": [
+      "Released to Disha; read-only"
+    ],
+    "Disha": [
+      "kb/records/explore-books-series-20261213.json",
+      "kb/history/LEDGER.md",
+      "outputs/explore-books-series-20261213/",
+      "projects/site/src/lib/discovery-browser.mjs",
+      "projects/site/tests/discovery-browser.test.mjs",
+      "projects/site/src/pages/explore.astro",
+      "projects/site/src/components/ExploreCollections.astro",
+      "projects/site/src/data/explore-collections.ts",
+      "projects/site/tests/explore-collections.test.mjs",
+      "projects/site/tests-coast/explore-collections.test.mjs",
+      "projects/site/test-support/explore-collections.mjs"
+    ],
+    "Anvesha": [
+      "Read-only"
+    ],
+    "Drishti": [
+      "Read-only"
+    ]
+  },
+  "implementation_handoff": "Samanta produced initial collection component/data and page integration. Disha took over remaining edits and tests after an interrupted stalled turn; no further worker writes authorized.",
+  "verification": {
+    "source_review": "Drishti separate PASS",
+    "full_build": "PASS after authorized cache permission recheck",
+    "focused_tests": "14 passed after full build completion",
+    "browser": "Disha desktop and390px PASS; native jump links, query hiding, clear restoration and Personal exclusion",
+    "evidence": "outputs/explore-books-series-20261213/local-review.json",
+    "remaining": [
+      "Coastal and publication builds",
+      "Required hosted checks",
+      "Deployment and live verification"
+    ]
+  }
+}

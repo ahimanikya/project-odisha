@@ -1,0 +1,67 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import {exploreBooks,exploreSeries,exploreReadingCollections} from '../data/explore-collections';
+---
+<div id="browse-collections" class="explore-collections">
+  <nav class="collection-jumps" aria-label="Browse Explore collections">
+    <a href="#explore-books">Books</a>
+    <a href="#explore-series">Series</a>
+    <a href="#browse-topics">Articles by topic</a>
+  </nav>
+  <section id="explore-books" aria-labelledby="explore-books-title">
+    <header class="collection-heading"><h2 id="explore-books-title">Books</h2><a href="/books/">Visit the bookshelf <span aria-hidden="true">→</span></a></header>
+    <nav aria-label="Books to read online">
+      <ul class="collection-grid book-links">
+        {exploreBooks.map(book=><li class="book-link" data-explore-book={book.href}>
+          <a class="book-main" href={book.href}>
+            <ResponsiveImage src={book.cover.src} width={book.cover.width} height={book.cover.height} sizes="72px" alt="" loading="lazy"/>
+            <div class="book-copy"><h3>{book.title}</h3>{book.edition&&<span class="book-edition">{book.edition}</span>}<span class="book-description">{book.description}</span></div>
+          </a>
+          {book.credit&&<p class="cover-credit">{book.credit.text} {book.credit.source&&<><a href={book.credit.source}>Source</a> · </>}<a href={book.credit.licenseUrl}>{book.credit.license}</a>.</p>}
+          {book.related&&<p class="book-related"><a href={book.related.href}>{book.related.title} <span aria-hidden="true">→</span></a></p>}
+        </li>)}
+      </ul>
+    </nav>
+  </section>
+  <section id="explore-series" aria-labelledby="explore-series-title">
+    <header class="collection-heading"><h2 id="explore-series-title">Series and connected reading</h2></header>
+    <nav aria-label="Series and connected essays">
+      <ul class="collection-grid series-links">
+        {exploreSeries.map(series=><li data-explore-series={series.href||'odia-identity'}>
+          <h3>{series.href?<a href={series.href}>{series.title} <span aria-hidden="true">→</span></a>:series.title}</h3>
+          <p>{series.description}</p>
+          {series.links&&<ol class="identity-links">{series.links.map(link=><li><a href={link.href}>{link.title}</a></li>)}</ol>}
+        </li>)}
+      </ul>
+    </nav>
+    <nav class="more-collections" aria-label="More reading collections">{exploreReadingCollections.map(link=><a href={link.href}>{link.title} <span aria-hidden="true">→</span></a>)}</nav>
+  </section>
+</div>
+<style>
+.explore-collections{margin:1.25rem 0 2.5rem;scroll-margin-top:1rem}
+.explore-collections[hidden]{display:none!important}
+.collection-jumps{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.collection-jumps a,.collection-heading>a,.more-collections a{display:inline-flex;align-items:center;min-height:44px}
+.explore-collections section{margin-top:1.5rem;scroll-margin-top:1rem}
+.collection-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.collection-heading h2{font-size:1.65rem;line-height:1.3;margin:0}
+.collection-heading>a{font-size:.95rem}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem 1.5rem;list-style:none;padding:0;margin:0}
+.collection-grid>li{min-width:0;margin:0;padding:1rem 0;border-top:1px solid var(--line)}
+.collection-grid h3{font-size:1.05rem;line-height:1.45;margin:0 0 .35rem;overflow-wrap:anywhere}
+.collection-grid p,.book-description{font-size:.95rem;line-height:1.6;margin:.4rem 0 0}
+.book-main{display:flex;align-items:flex-start;gap:1rem;text-decoration:none}
+.book-main :global(img){display:block;flex:none;width:72px;height:104px;object-fit:contain;object-position:top center}
+.book-copy{display:block;min-width:0}
+.book-main h3{text-decoration:underline;text-underline-offset:.18em}
+.book-description,.book-edition{display:block}
+.book-edition{font-size:.8rem;line-height:1.5;color:var(--muted)}
+.book-link .cover-credit{font-size:.75rem;line-height:1.5;color:var(--muted);margin:.5rem 0 0 88px}
+.book-link .book-related{font-size:.85rem;margin:.5rem 0 0 88px}
+.series-links .identity-links{padding-left:1.2rem;margin:.65rem 0 0}
+.identity-links li{padding:.2rem 0;font-size:.9rem;line-height:1.5}
+.more-collections{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin-top:1rem;font-size:.95rem}
+.explore-collections a{overflow-wrap:anywhere;text-underline-offset:.18em}
+.explore-collections a:focus-visible{outline:3px solid var(--earth);outline-offset:4px}
+@media(max-width:400px){.book-main{gap:.75rem}.book-main :global(img){width:60px;height:88px}.book-link .cover-credit,.book-link .book-related{margin-left:72px}.collection-grid{gap:.35rem}.collection-heading h2{font-size:1.5rem}}
+</style>
