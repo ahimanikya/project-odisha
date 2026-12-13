@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1478. blocked: 2, completed: 292, excluded: 892, in_progress: 1, queued: 291.
+Route inventory: 1478. blocked: 2, completed: 293, excluded: 892, queued: 291.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1501,4 +1501,4 @@ Route inventory: 1478. blocked: 2, completed: 292, excluded: 892, in_progress: 1
 | POD-EDIT-JATANI-ASSEMBLY-20261208 | [Why Jatani votes for a Bhubaneswar MP](https://projectodisha.org/knowledge/bhubaneswar-seven-assembly-seats/) | queued | article |
 | POD-EDIT-SKETCHES-20261210 | [The Sketches I Kept](https://projectodisha.org/stories/the-sketches-i-kept/) | completed | Founder-approved personal account with two original artworks; no autonomous programme credit. |
 | POD-EDIT-PRINCIPLES-20261211 | [Three Principles While Falling in Love](https://projectodisha.org/stories/three-principles-while-falling-in-love/) | completed | Founder-approved personal reflection with unchanged high-resolution original sketch; zero autonomous programme credit. |
-| POD-EDIT-ODIA-POSTERS-20261213 | [Before the Film Began: The Art of Odia Cinema Posters](https://projectodisha.org/cinema/odia-cinema-posters/) | in_progress | Explicitly authorized Odia Cinema article; linked poster reproductions pending permissions, unresolved makers and date discrepancy preserved; zero programme credit. |
+| POD-EDIT-ODIA-POSTERS-20261213 | [Before the Film Began: The Art of Odia Cinema Posters](https://projectodisha.org/cinema/odia-cinema-posters/) | completed | Explicitly authorized Odia Cinema article; linked poster reproductions pending permissions, unresolved makers and date discrepancy preserved; zero programme credit. |

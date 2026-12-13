@@ -54,16 +54,7 @@
     "The ownership record detects conflicts; it is not an atomic lock across separate worktrees.",
     "Stop affected work on a newer Founder stop instruction; preserve handoff and do not self-restart."
   ],
-  "current_article": {
-    "id": "POD-EDIT-ODIA-POSTERS-20261213",
-    "route": "/cinema/odia-cinema-posters/",
-    "owner": "Disha",
-    "phase": "implementation",
-    "handoff": "records/odia-posters-publication-20261213.json",
-    "scope_released": false,
-    "status": "in_progress",
-    "authorization": "Founder explicitly authorized publication on 13 December 2026; unrelated publication_hold and current_task preserved."
-  },
+  "current_article": null,
   "project_identity": "reference/project-identity.md",
   "current_task": {
     "kind": "article_receipt",
@@ -995,6 +986,18 @@
       "status": "completed",
       "receipt_pending": false,
       "release_condition": "Effective on reviewed evidence-only receipt merge after required checks; unrelated holds unchanged."
+    },
+    {
+      "id": "POD-EDIT-ODIA-POSTERS-20261213",
+      "route": "/cinema/odia-cinema-posters/",
+      "owner": "Disha",
+      "phase": "receipt_integrated",
+      "handoff": "records/odia-posters-publication-20261213.json",
+      "scope_released": true,
+      "status": "completed",
+      "authorization": "Founder explicitly authorized publication on 13 December 2026; unrelated publication_hold and current_task preserved.",
+      "receipt_pending": false,
+      "release_condition": "Effective on reviewed evidence-only receipt merge after required checks; unrelated holds and current_task unchanged."
     }
   ],
   "next_article_coordination": {
