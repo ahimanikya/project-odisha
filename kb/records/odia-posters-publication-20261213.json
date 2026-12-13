@@ -1,6 +1,6 @@
 {
   "article_id": "POD-EDIT-ODIA-POSTERS-20261213",
-  "status": "reviewed_pending_release_checks",
+  "status": "published_verified",
   "route": "/cinema/odia-cinema-posters/",
   "owner": "Disha",
   "authorization_quote": "Can we publish this article for now? and then update we get more info?",
@@ -16,7 +16,7 @@
   },
   "foreign_ownership": "No active article or running deployment at start; unrelated open PR951 and historical tasks/holds preserved. Base0d4dccf485d3d6327a19eeded04d3b61504d4941.",
   "image_delivery": "Three external source page links only while reproduction permission is pending; no poster files embedded or copied. Malajahna identified as recreation.",
-  "publication_performed": false,
+  "publication_performed": true,
   "placement_direction": "Founder clarified: In fact it go to Odia Cinema section",
   "source_review": {
     "reviewer": "Anvesha, separate subagent",
@@ -40,5 +40,57 @@
     "mobile": "390x844 screenshot: readable single column; document width390, scroll width390.",
     "footnotes": "14 rendered notes; every local fragment resolves; source links, update note and reading path visible.",
     "limitations": "Poster source links only; no reproduction permission inferred."
+  },
+  "pull_request": "https://github.com/ahimanikya/project-odisha/pull/952",
+  "reviewed_head": "3b27911b29ee1598f2deff6eb239c693e94d86c6",
+  "merge_commit": "341b49e34564e9dd96d4228a945d805ad3a0e937",
+  "final_validation": {
+    "run_id": 49126187251,
+    "attempt": 2,
+    "conclusion": "success",
+    "review": "Drishti reviewed article and all subsequent inventory/style adjustments separately.",
+    "payload_bytes": 999975571,
+    "full_site_tests": 873,
+    "coastal_tests": 606
+  },
+  "validation_history": [
+    "Updated generated catalogue and portable route inventory after initial catalogue failure.",
+    "Full local suite872/873 passed before correcting expected new-page count; affected17 tests then passed. Coast603/606 passed before inventory and link-class correction; affected inventory9 tests then passed. Final hosted workflow passed all checks on reviewed head.",
+    "First final-head attempt hit anonymous GitHub403 retrieving existing Dhaga PDF; unchanged retry passed.",
+    "Local pre-final-class publication package999073895 bytes, all three disclosure gates clean; authoritative final combined release validation runs in deployment."
+  ],
+  "concurrent_integration": "Search PR951 merged and deployed during validation. Its independently published changes do not conflict; PR952 merged with CLEAN status and required checks passed. Combined main is validated again by publication workflow.",
+  "deployment": {
+    "databaseId": 49130456241,
+    "headSha": "341b49e34564e9dd96d4228a945d805ad3a0e937",
+    "status": "completed",
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/49130456241",
+    "conclusion": "success",
+    "payload_bytes": 999767786,
+    "full_site_tests": 885,
+    "coastal_tests": 607
+  },
+  "publication_log_updated": true,
+  "verified_routes": [
+    "/cinema/odia-cinema-posters/",
+    "/cinema/",
+    "/explore/"
+  ],
+  "delivery_evidence": "outputs/odia-posters-publication-20261213/live-verification.json",
+  "publication": {
+    "url": "https://projectodisha.org/cinema/odia-cinema-posters/",
+    "collection": "https://projectodisha.org/cinema/",
+    "verified_at": "2026-12-13T16:17:46.702845+00:00"
+  },
+  "live_browser_review": {
+    "result": "PASS",
+    "observations": "Live desktop screenshot and accessibility tree show correct cinema eyebrow, official byline,14 source notes, source-view links and update note. Rendering matches reviewed local article."
+  },
+  "receipt_integration": {
+    "evidence_only": true,
+    "deployment_required": false,
+    "reason": "Records actual successful deployment and live verification; no website changes.",
+    "status": "complete_on_reviewed_merge",
+    "release_condition": "Scope release takes effect only on actual reviewed receipt merge after required checks."
   }
 }
