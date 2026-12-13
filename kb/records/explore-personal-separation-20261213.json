@@ -1,6 +1,6 @@
 {
   "id": "POD-EXPLORE-PERSONAL-20261213",
-  "status": "reviewed_pending_validation",
+  "status": "published_verified",
   "owner": "Disha",
   "authorized_on": "2026-12-13",
   "authorization_quote": "Or remove my personal articles from the explore option in Project Odisha Explore page",
@@ -15,7 +15,7 @@
   "foreign_ownership": "Current main10b8876dd, current_article null, no running publication observed. Existing unrelated receipt task and publication hold retained.",
   "programme_credit": 0,
   "guidance": "Existing saved semantic/static HTML guidance reused. Page-local data filtering keeps no-JavaScript behavior. No new browser APIs or dependencies; prior rejected external npm execution not retried.",
-  "publication_performed": false,
+  "publication_performed": true,
   "scope_review": {
     "reviewer": "Anvesha, separate subagent",
     "result": "PASS",
@@ -44,7 +44,23 @@
   "quality_review": {
     "reviewer": "Drishti, separate subagent",
     "result": "PASS",
-    "scope": "Source review; rendered/browser/release checks pending",
+    "scope": "Exact reviewed source head; local rendered/browser checks and hosted validation passed",
     "findings": "Server-rendered Personal exclusion applies to cards/topics/areas/counts/credits; no-JavaScript behavior retained; obsolete topic/area links fall back to All; Personal collection and articles preserved."
-  }
+  },
+  "delivery": {
+    "pr": 950,
+    "reviewed_head": "8a4caa747b0206a7888939b617be0a1f56fb24f9",
+    "merge_commit": "0d4dccf485d3d6327a19eeded04d3b61504d4941",
+    "validation_run": 49116991972,
+    "deployment_run": 49120092771,
+    "deployment_result": "success",
+    "live_url": "https://projectodisha.org/explore/",
+    "live_entries": 248,
+    "personal_cards": 0,
+    "personal_topic_present": false,
+    "preserved_personal_routes": 12,
+    "evidence": "outputs/explore-personal-separation-20261213/live-verification.json",
+    "preview_scope_note": "Full local preview has259cards; public coastal edition has248. Eleven unselected preview entries remain unpublished."
+  },
+  "followup": "Founder subsequently requested all-site query search. Separate record POD-EXPLORE-SEARCH-20261213 preserves this Personal-free default listing while making published Personal pages searchable on explicit queries."
 }

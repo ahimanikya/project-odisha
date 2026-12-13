@@ -189,3 +189,27 @@ test('shares repeated head CSS on Osha detail articles and preserves the index a
  assert.equal(result.stats.changedPages, 2);
  assert.deepEqual(result.pages.slice(2), input.slice(2));
 });
+
+test('validated publication-wide sharing preserves exact styles and rejects unsafe paths', () => {
+ const paths=['index.html','books/one/chapter/index.html','stories/odia-cultural-identity/index.html','people/poet/index.html'];
+ const input=paths.map(path=>({...page('one'),path}));
+ const original=structuredClone(input);
+ const result=shareReadingStyles(input,{allPublishedPages:true});
+ assert.deepEqual(input,original);
+ assert.equal(result.assets.size,1);
+ const [[asset,body]]=result.assets;
+ assert.equal(body,css);
+ result.pages.forEach((p,i)=>assert.equal(p.html.replace(`<link rel="stylesheet" href="/${asset}">`,`<style>${body}</style>`),input[i].html));
+ assert.equal(result.stats.changedPages,4);
+ assert.ok(result.stats.savedBytes>0);
+ const invalid=['../index.html','/index.html','stories/../index.html','books//index.html','books/%2e%2e/index.html','index.html?x=1','index.html#top','index.html\n','books\\index.html'];
+ for(const path of invalid){
+  const excluded={...page('invalid'),path};
+  assert.deepEqual(shareReadingStyles([...input,excluded],{allPublishedPages:true}).pages.at(-1),excluded);
+ }
+ const unsafe=[`<style media="print">${css}</style>`,`<style>${css}/*url(../asset.png)*/</style>`,`<style>${css}.photo{background:image-set("../asset.png" 1x)}</style>`,`<style>${css}.photo{background:-webkit-image-set("../asset.png" 1x)}</style>`];
+ for(const styles of unsafe){
+  const pages=paths.map(path=>({...page('one',styles),path}));
+  assert.deepEqual(shareReadingStyles(pages,{allPublishedPages:true}).pages,pages);
+ }
+});

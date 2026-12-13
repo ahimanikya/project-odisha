@@ -12,8 +12,9 @@ function finalize({downloads=covers,links=covers,missing=[],documents=[],extraFi
  try{
   for(const sub of ['tools','editions','.coast-staging'])mkdirSync(join(dir,sub),{recursive:true});
   copyFileSync(join(site,'tools/finalize-edition.py'),join(dir,'tools/finalize-edition.py'));
+  copyFileSync(join(site,'tools/build-site-search.py'),join(dir,'tools/build-site-search.py'));
   writeFileSync(join(dir,'editions/coast.json'),JSON.stringify({routes:['/'],journey_ids:[],starter_ids:[],downloads,documents}));
-  writeFileSync(join(dir,'.coast-staging/index.html'),`<!doctype html><meta name="robots" content="noindex"><script id="journey-data" type="application/json">{"catalog":[],"starters":[]}</script>${links.map(a=>`<a href="${a}">View cover larger</a>`).join('')}`);
+  writeFileSync(join(dir,'.coast-staging/index.html'),`<!doctype html><meta name="robots" content="noindex"><script id="journey-data" type="application/json">{"catalog":[],"starters":[]}</script><main><h1>Books</h1>${links.map(a=>`<a href="${a}">View cover larger</a>`).join('')}</main>`);
   for(const asset of [...links,...documents,...extraFiles].filter(a=>!missing.includes(a))){const path=join(dir,'.coast-staging',asset);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,'fixture');}
   const result=spawnSync('python3',[join(dir,'tools/finalize-edition.py')],{encoding:'utf8'});
   assert.ifError(result.error);

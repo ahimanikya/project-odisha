@@ -218,6 +218,14 @@ for name in ['CNAME', 'robots.txt']:
 if errors:
     raise SystemExit('\n'.join(errors))
 
+# Only validated, explicitly selected public HTML can enter the search index.
+import importlib.util
+search_spec = importlib.util.spec_from_file_location('site_search_builder', SITE / 'tools/build-site-search.py')
+search_builder = importlib.util.module_from_spec(search_spec)
+search_spec.loader.exec_module(search_builder)
+search_report = search_builder.write_index(OUT, routes)
+keep.add((OUT / search_report['path']).resolve())
+
 all_files = {p.resolve() for p in OUT.rglob('*') if p.is_file()}
 removed = sorted(str(p.relative_to(OUT)) for p in all_files - keep)
 for p in all_files - keep:
@@ -226,7 +234,7 @@ for p in sorted(OUT.rglob('*'), key=lambda p: len(p.parts), reverse=True):
     if p.is_dir() and not any(p.iterdir()):
         p.rmdir()
 files = [dict(path=str(p.relative_to(OUT)), bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(keep)]
-report = dict(edition='coast', status='local_candidate_not_published', routes=routes, html_pages=len(pages), journey_choices=len(journey_ids), starter_count=len(starter_ids), bytes=sum(p['bytes'] for p in files), removed_file_count=len(removed), removed=removed, errors=[], files=files)
+report = dict(edition='coast', status='local_candidate_not_published', routes=routes, html_pages=len(pages), journey_choices=len(journey_ids), starter_count=len(starter_ids), bytes=sum(p['bytes'] for p in files), removed_file_count=len(removed), removed=removed, errors=[], files=files, site_search=search_report)
 target = SITE / 'dist-coast'
 if target.is_symlink():
     raise SystemExit('Refusing to replace a symlink output')
