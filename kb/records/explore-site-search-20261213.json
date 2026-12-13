@@ -1,0 +1,105 @@
+{
+  "id": "POD-EXPLORE-SEARCH-20261213",
+  "status": "reviewed_pending_hosted_validation",
+  "owner": "Disha",
+  "authorization_quote": "In Explore, I don't find articles in series like books, Odia Identity, etc. The search should find anything the site has",
+  "scope": "Extend Explore query search across all published site content, including books, chapters and series. Preserve the non-Personal default Explore listing; explicit queries may find all published pages including Personal. No unpublished content or crawler-policy changes.",
+  "base": "0d4dccf485d3d6327a19eeded04d3b61504d4941",
+  "assignments": {
+    "Anvesha": "Read-only public content and coverage inventory",
+    "Samanta": "Read-only architecture planning pending exact implementation reservation",
+    "Drishti": "Separate quality review after integration",
+    "Disha": "Coordinator, release, evidence and shared records"
+  },
+  "guidance": "Prior external guidance package execution rejected; not retried. Saved project guidance reused and primary MDN fetch/textContent/DocumentFragment documentation checked. Use semantic controls, safe text rendering, bounded DOM, error recovery and baseline-compatible APIs.",
+  "foreign_ownership": "Existing article holds/current task preserved; no article claim or substantive programme credit. Prior Explore removal deployment49120092771 remains monitored by Disha.",
+  "programme_credit": 0,
+  "publication_performed": false,
+  "implementation_plan": {
+    "index": "Deterministic gzip JSON inverted token index derived only from selected public HTML; searchable complete body plus titles/headings/published bilingual attributes; no robots-policy changes.",
+    "interface": "Query searches entire published site, default curated browse excludes Personal; bounded text-only result list, relevance then title ordering, clear query restores browse.",
+    "delivery": "~810KB measured index; share exact duplicate safe head CSS to stay within existing 1GB release limit; preserve all media originals/content.",
+    "compatibility": "DecompressionStream gzip is Baseline Widely available since May2023 per MDN; native form/link fallback and readable load error/retry."
+  },
+  "reserved_files": {
+    "Samanta": [
+      "projects/site/tools/build-site-search.py",
+      "projects/site/tools/finalize-edition.py",
+      "projects/site/package.json",
+      "projects/site/src/lib/site-search.mjs",
+      "projects/site/src/lib/site-search-browser.mjs",
+      "projects/site/src/lib/discovery-browser.mjs",
+      "projects/site/src/pages/explore.astro",
+      "projects/site/tests/site-search*.test.mjs",
+      "projects/site/tests/test_site_search.py",
+      "projects/site/tests-coast/site-search.test.mjs",
+      "projects/site/tests/discovery-browser.test.mjs"
+    ],
+    "Disha": [
+      "projects/site/tools/shared-reading-styles.mjs",
+      "projects/site/tools/build-publication.mjs",
+      "projects/site/tests/shared-reading-styles.test.mjs",
+      "kb/records/explore-site-search-20261213.json",
+      "kb/history/LEDGER.md",
+      "outputs/explore-site-search-20261213/",
+      "projects/site/tests/book-cover-delivery.test.mjs",
+      "projects/site/tests-coast/edition-validation.test.mjs",
+      "projects/site/tests-coast/visitor-experience.test.mjs",
+      "projects/site/tests-coast/edition.test.mjs"
+    ],
+    "Drishti": [
+      "Read-only review; no file writes"
+    ],
+    "Anvesha": [
+      "Read-only source inventory; no file writes"
+    ]
+  },
+  "implementation": {
+    "implementer": "Samanta, separate subagent; Disha for publication CSS sharing and cover fixture integration",
+    "scope": "Allowlist-derived gzip inverted text index, query-only all-site search, safe paginated rendering, public aliases, own-entry Dhaga indexing; no article, media or crawler-policy changes.",
+    "tests": "7 Python extractor tests;885 full-site tests;25 focused/built-index tests pass. Coastal607 tests:606passed initially;the sole filesystem-cache permission failure passed on authorized targeted6-test recheck. Both full/coastal disclosure gates show zero violations. Final publication payload and hosted checks pending."
+  },
+  "quality_review": {
+    "reviewer": "Drishti, separate read-only subagent",
+    "result": "PASS",
+    "scope": "Source implementation, loader/boundary/alias/first-heading/Dhaga deltas; real-index tests before final Dhaga refinement",
+    "remaining": [
+      "Final regenerated index and coastal artifact",
+      "Publication payload",
+      "Hosted validation/deployment/live checks"
+    ]
+  },
+  "browser_review": {
+    "reviewer": "Disha",
+    "method": "CUA in-app browser, local dist",
+    "observed": [
+      "Odia Identity top result is main identity essay",
+      "The Craft of the Poem top result is matching book chapter",
+      "The Sketches I Kept top result is personal article",
+      "Clearing search restores259cards/noPersonal",
+      "Odia query returns results; Show more30to60movesfocus to firstnewresult",
+      "Back restores prior query/results",
+      "390pxviewport no horizontal overflow",
+      "Browser successfully fetches and decompresses gzip index",
+      "Final Dhaga query \u0b13\u0b32\u0b41\u0b05 returns correct saying390 first, with distinct Odia title",
+      "Final desktop and390pxresultlayouts visually checked; no horizontal overflow"
+    ],
+    "limitations": [
+      "Firefox/WebKit and screen-reader review not performed"
+    ]
+  },
+  "full_preview_index": {
+    "path": "assets/site-search.json.gz",
+    "pages": 1459,
+    "terms": 39799,
+    "json_bytes": 3818093,
+    "gzip_bytes": 944433,
+    "excluded_routes": [
+      "/404.html",
+      "/dhaga/reader.html",
+      "/explore/"
+    ],
+    "sha256": "5e89cf91461143459f1ea6a0d96bbef177c5f5ca9dda2ea82729f92ba42cb410"
+  },
+  "fixture_updates": "Finalizer integration fixtures now include its builder dependency and real main/title markup; publication boundaries remain strict."
+}

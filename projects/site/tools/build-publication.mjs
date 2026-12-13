@@ -47,7 +47,7 @@ export async function buildPublication(site){
  for(const path of paths)if(sizes.get(path)>=1_000_000_000)throw Error(`Publication HTML exceeds the 1 GB budget: ${path}`);
  const inlinePages=await Promise.all(paths.map(async(path,i)=>({path,html:publicationPage(await readFile(new URL(path,input),'utf8'),scope.routes[i],plan)})));
  const {pages:journeyPages,assets:journeyAssets}=shareJourneyData(inlinePages);
- const {pages:readingPages,assets:readingAssets}=shareReadingStyles(journeyPages);
+ const {pages:readingPages,assets:readingAssets}=shareReadingStyles(journeyPages,{allPublishedPages:true});
  const {pages,assets:dhagaAssets}=shareDhagaStyles(readingPages);
  const sharedAssets=new Map([...journeyAssets,...readingAssets,...dhagaAssets]);
  const controls=publicationCrawlerFiles(plan);

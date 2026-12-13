@@ -11,7 +11,7 @@ function element(props={}) {
   setAttribute:(k,v)=>attrs.set(k,v),removeAttribute:k=>attrs.delete(k),getAttribute:k=>attrs.get(k),
   focus(){this.focused=true;},...props};
 }
-function fixture(query='') {
+function fixture(query='',siteSearch) {
  const rows=[
   {label:'Puri beach',category:'Places',regions:['Puri'],dek:'A shore',href:'/puri/'},
   {label:'Puri food',category:'Food',regions:['Puri'],dek:'A taste',href:'/food/'},
@@ -28,7 +28,7 @@ function fixture(query='') {
  const history=['/explore/'+query];let index=0;const events={};
  const win={location:new URL(history[0],'https://example.test'),addEventListener:(name,fn)=>events[name]=fn};
  win.history={state:{otherFeature:'preserved'},pushState(s,t,url){assert.equal(s.otherFeature,'preserved');history.splice(++index);history.push(url);win.location=new URL(url,win.location);},replaceState(s,t,url){assert.equal(s.otherFeature,'preserved');history[index]=url;win.location=new URL(url,win.location);}};
- bindDiscovery(doc,win);
+ bindDiscovery(doc,win,siteSearch?{siteSearch}:{});
  return {nodes,input,region,sort,results,topics,removals,cards,win,history,
   visible:()=>cards.filter(c=>!c.hidden).map(c=>JSON.parse(c.dataset.entry).label),
   back(){if(index>0){win.location=new URL(history[--index],win.location);events.popstate();}},
@@ -105,4 +105,21 @@ test('old Personal topic and Personal-only area links fall back to the available
  assert.deepEqual(f.visible(),[]);
  assert.equal(new URLSearchParams(f.win.location.search).has('topic'),false);
  assert.equal(new URLSearchParams(f.win.location.search).has('region'),false);
+});
+
+test('full-site query mode ignores curated filters, preserves URL history and returns to browsing',()=>{
+ const calls=[];let clears=0;const siteSearch={show:(q,sort)=>calls.push({q,sort}),clear:()=>clears++};
+ const f=fixture('?q=Odia%20Identity&topic=Food&region=Puri',siteSearch);
+ assert.deepEqual(calls.at(-1),{q:'Odia Identity',sort:'collection'});assert.equal(f.results.hidden,true);assert.equal(f.region.disabled,true);
+ assert.ok(f.removals[1].hidden&&f.removals[2].hidden);
+ f.input.value='book chapter';f.input.emit('input');assert.equal(new URLSearchParams(f.win.location.search).has('topic'),false);assert.equal(new URLSearchParams(f.win.location.search).has('region'),false);
+ f.nodes['#clear-filters'].emit('click');assert.equal(f.results.hidden,false);assert.equal(f.region.disabled,false);assert.ok(clears>0);assert.equal(f.visible().length,4);
+ f.back();assert.equal(f.results.hidden,true);assert.equal(calls.at(-1).q,'book chapter');
+ f.back();assert.equal(calls.at(-1).q,'Odia Identity');
+});
+test('full-site search waits for completed Odia composition and sort remains reversible',()=>{
+ const calls=[],siteSearch={show:(q,sort)=>calls.push({q,sort}),clear:()=>{}};const f=fixture('',siteSearch);
+ f.input.emit('compositionstart');f.input.value='ଓ';f.input.emit('input',{isComposing:true});assert.equal(calls.length,0);
+ f.input.value='ଓଡ଼ିଆ';f.input.emit('compositionend');assert.equal(calls.at(-1).q,'ଓଡ଼ିଆ');assert.equal(f.history.length,2);
+ f.sort.value='title';f.sort.emit('change');assert.equal(calls.at(-1).sort,'title');f.back();assert.equal(calls.at(-1).sort,'collection');
 });

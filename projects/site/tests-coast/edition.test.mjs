@@ -42,7 +42,7 @@ test('failed staged validation preserves the last good output and does not expos
  const dir=mkdtempSync(join(tmpdir(),'utkal-edition-test-'));
  try{
   for(const p of ['tools','editions','.coast-staging','dist-coast'])mkdirSync(join(dir,p));
-  copyFileSync('tools/finalize-edition.py',join(dir,'tools/finalize-edition.py'));
+  copyFileSync('tools/finalize-edition.py',join(dir,'tools/finalize-edition.py'));copyFileSync('tools/build-site-search.py',join(dir,'tools/build-site-search.py'));
   writeFileSync(join(dir,'editions/coast.json'),JSON.stringify({routes:['/'],journey_ids:[],starter_ids:[]}));
   writeFileSync(join(dir,'dist-coast/index.html'),'Last good candidate');
   writeFileSync(join(dir,'.coast-staging/index.html'),'<meta name="robots" content="noindex"><a href="/held/">Held</a><script id="journey-data" type="application/json">{"catalog":[],"starters":[]}</script>');

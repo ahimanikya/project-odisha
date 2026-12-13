@@ -36,9 +36,9 @@ test('edition pruning retains a metadata-only sharing asset and still removes un
  const dir=mkdtempSync(join(tmpdir(),'utkal-sharing-'));
  try{
   for(const p of ['tools','editions','.coast-staging','.coast-staging/images'])mkdirSync(join(dir,p));
-  copyFileSync('tools/finalize-edition.py',join(dir,'tools/finalize-edition.py'));
+  copyFileSync('tools/finalize-edition.py',join(dir,'tools/finalize-edition.py'));copyFileSync('tools/build-site-search.py',join(dir,'tools/build-site-search.py'));
   writeFileSync(join(dir,'editions/coast.json'),JSON.stringify({routes:['/'],journey_ids:[],starter_ids:[]}));
-  writeFileSync(join(dir,'.coast-staging/index.html'),'<meta name="robots" content="noindex"><meta property="og:image" content="https://projectodisha.org/images/share.jpg"><script id="journey-data" type="application/json">{"catalog":[],"starters":[]}</script>');
+  writeFileSync(join(dir,'.coast-staging/index.html'),'<meta name="robots" content="noindex"><meta property="og:image" content="https://projectodisha.org/images/share.jpg"><script id="journey-data" type="application/json">{"catalog":[],"starters":[]}</script><main><h1>Sharing fixture</h1></main>');
   writeFileSync(join(dir,'.coast-staging/images/share.jpg'),'sharing test fixture');writeFileSync(join(dir,'.coast-staging/images/held.jpg'),'held fixture');
   const result=spawnSync('python3',[join(dir,'tools/finalize-edition.py')],{encoding:'utf8'});
   assert.equal(result.status,0,result.stderr);assert.ok(existsSync(join(dir,'dist-coast/images/share.jpg')));assert.ok(!existsSync(join(dir,'dist-coast/images/held.jpg')));
