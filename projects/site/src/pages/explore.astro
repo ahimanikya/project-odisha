@@ -3,7 +3,11 @@ import ResponsiveImage from '../components/ResponsiveImage.astro';
 import PlanningPaths from '../components/PlanningPaths.astro';
 import {isCoastalEdition} from '../data/edition';
 import Shell from '../layouts/Shell.astro';
-import {discoveryEntries as entries,discoveryTopics as topics,discoveryRegions as regions} from '../data/discovery';
+import {discoveryEntries,discoveryTopics} from '../data/discovery';
+// Personal accounts remain published in their dedicated collection.
+const entries=discoveryEntries.filter(entry=>entry.category!=='Personal');
+const topics=discoveryTopics.filter(topic=>topic==='All'||entries.some(entry=>entry.category===topic));
+const regions=['All',...new Set(entries.flatMap(entry=>entry.regions))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));
 // Deduplicate identical credit records, not image files: reuse can carry different
 // supplied titles, context and modification disclosures that must remain visible.
 const images=[...new Map(entries.filter(e=>e.image).map(({image})=>[

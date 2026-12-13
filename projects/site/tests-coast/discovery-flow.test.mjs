@@ -6,6 +6,8 @@ const pioneerCount=JSON.parse(readFileSync('../../kb/research/pioneers/series.js
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {checkExploreCollection,personalCollectionRoutes} from '../test-support/explore-collection.mjs';
+checkExploreCollection('dist-coast');
 
 for(const slug of ['mandasaru','belghar-tumudibandha']) test(`${slug} illustration is identified in the article, destination and Explore cards without losing photograph credits`,()=>{
  const image=JSON.parse(readFileSync(`../../kb/research/destinations/${slug}-image.json`,'utf8'));
@@ -36,15 +38,15 @@ for(const slug of ['mandasaru','belghar-tumudibandha']) test(`${slug} illustrati
 
 test('published Explore connects topic counts and removable filters while keeping the no-script collection',()=>{
  const html=readFileSync('dist-coast/explore/index.html','utf8');
- for(const route of personalEditingRoutes)assert.equal([...html.matchAll(/<article\b[^>]*data-entry=[^>]*>[\s\S]*?<\/article>/g)].filter(([card])=>card.includes(`href="${route}"`)).length,1,route);
+ for(const route of personalEditingRoutes)assert.equal([...html.matchAll(/<article\b[^>]*data-entry=[^>]*>[\s\S]*?<\/article>/g)].filter(([card])=>card.includes(`href="${route}"`)).length,0,route);
  const topics=[...html.matchAll(/<a\b[^>]*data-topic="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.ok(topics.length>1);
  for(const [,topic,content] of topics)assert.match(content,/<span data-topic-count[^>]*>\(\d+\)<\/span>/,topic);
- assert.ok(topics.find(t=>t[1]==='All')[2].includes(`(${independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount+personalEditingRoutes.length})`));
+ assert.ok(topics.find(t=>t[1]==='All')[2].includes(`(${independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount+personalEditingRoutes.length-personalCollectionRoutes('dist-coast').length})`));
  for(const key of ['q','topic','region'])assert.match(html,new RegExp('<button[^>]*type="button"[^>]*data-remove-filter="'+key+'"[^>]*hidden'));
  assert.match(html,/<div id="active-filters"[^>]*aria-label="Remove individual filters"[^>]*hidden/);
  assert.match(html,/<noscript>[\s\S]*All entries are shown below/);
- assert.equal([...html.matchAll(/data-entry=/g)].length,independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount+personalEditingRoutes.length);
+ assert.equal([...html.matchAll(/data-entry=/g)].length,independentFeatureEntryCount+192+reviewedArticleCount+2+JSON.parse(readFileSync('src/data/dongariya.json','utf8')).length+1+1+pioneerCount+personalEditingRoutes.length-personalCollectionRoutes('dist-coast').length);
  assert.match(html,/id="result-count"[^>]*role="status"[^>]*aria-live="polite"/);
  assert.match(html,/id="clear-filters"/);
  // The controller is actually delivered by the build, not only tested as a module.

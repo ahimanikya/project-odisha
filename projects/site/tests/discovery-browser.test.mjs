@@ -95,3 +95,14 @@ test('single-filter removal returns focus to its corresponding control',()=>{
   assert.ok(f[control].focused);assert.equal(new URLSearchParams(f.win.location.search).has(key),false);assert.equal(new URLSearchParams(f.win.location.search).get('topic'),'Food');
  }
 });
+test('old Personal topic and Personal-only area links fall back to the available Explore collection',()=>{
+ const f=fixture('?topic=Personal&region=Santiniketan');
+ assert.equal(f.topics[0].getAttribute('aria-current'),'true');
+ assert.equal(f.region.value,'All');
+ assert.equal(f.visible().length,4);
+ assert.ok(f.removals[1].hidden&&f.removals[2].hidden);
+ f.input.value='school days sketch';f.input.emit('input');
+ assert.deepEqual(f.visible(),[]);
+ assert.equal(new URLSearchParams(f.win.location.search).has('topic'),false);
+ assert.equal(new URLSearchParams(f.win.location.search).has('region'),false);
+});
