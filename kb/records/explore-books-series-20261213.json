@@ -1,11 +1,11 @@
 {
   "id": "POD-EXPLORE-BROWSE-20261213",
-  "status": "reviewed_pending_hosted_validation",
+  "status": "published_verified",
   "owner": "Disha",
   "authorization_quote": "Can we also show books and series like Odia Identity in Explore so people can browse them without searching?",
   "scope": "Make existing published books and connected series directly browsable on Explore; preserve full-site search and Personal-free default browsing. Reuse existing public titles, descriptions, covers and routes; no article prose or new articles.",
   "programme_credit": 0,
-  "publication_performed": false,
+  "publication_performed": true,
   "guidance": "Earlier required external npm guidance execution was rejected by automatic review and is not retried. Reuse saved project guidance; MDN nav and CSS grid documentation consulted for semantic labelled navigation and responsive grid. No new dependency.",
   "base": "341b49e34564e9dd96d4228a945d805ad3a0e937",
   "foreign_ownership": "Preserve unrelated cinema poster receipt PR953 and existing article holds; no article claim.",
@@ -46,10 +46,36 @@
     "focused_tests": "14 passed after full build completion",
     "browser": "Disha desktop and390px PASS; native jump links, query hiding, clear restoration and Personal exclusion",
     "evidence": "outputs/explore-books-series-20261213/local-review.json",
-    "remaining": [
-      "Coastal and publication builds",
-      "Required hosted checks",
-      "Deployment and live verification"
-    ]
-  }
+    "remaining": [],
+    "coastal_build": "PASS; 6 focused tests passed",
+    "publication_build": "PASS; rendered collections, disclosure gate and payload acceptance passed",
+    "hosted_validation": "PASS",
+    "live": "PASS: six books, six series, ordered Identity trio, 27 internal links and six covers HTTP200; 249 default article cards with zero Personal, 1460 searchable pages",
+    "live_browser": "PASS: visible cards, native links, Identity article navigation, search and clear restoration"
+  },
+  "published_url": "https://projectodisha.org/explore/",
+  "release": {
+    "pr": 954,
+    "reviewed_head": "86f908f5f7ac700ed53badac28843c9e8f397b2a",
+    "merge_commit": "ea511ce8ad14be73771aa93381be0a949cbccbb3",
+    "required_validation": 49136471635,
+    "deployment": 49139218582,
+    "deployment_conclusion": "success",
+    "verified_at": "2026-12-13T17:48:14.813536+00:00",
+    "receipt_status": "Post-deployment receipt recorded locally; remote integration not claimed."
+  },
+  "evidence": [
+    "outputs/explore-books-series-20261213/collection-inventory.json",
+    "outputs/explore-books-series-20261213/guidance.json",
+    "outputs/explore-books-series-20261213/local-review.json",
+    "outputs/explore-books-series-20261213/exact-head-review.json",
+    "outputs/explore-books-series-20261213/final-artifact-review.json",
+    "outputs/explore-books-series-20261213/local-payload.json",
+    "outputs/explore-books-series-20261213/validation.json",
+    "outputs/explore-books-series-20261213/merged.json",
+    "outputs/explore-books-series-20261213/deployment.json",
+    "outputs/explore-books-series-20261213/live-verification.json",
+    "outputs/explore-books-series-20261213/live-browser-review.json"
+  ],
+  "prior_search_receipt": "Previously local full-site search receipt integrated by this PR954 merge; historical ledger claim preserved as an event at that time."
 }
