@@ -1,0 +1,44 @@
+{
+  "id": "POD-ODIA-IDENTITY-SERIES-20261213",
+  "status": "reviewed_pending_hosted_validation",
+  "owner": "Disha",
+  "authorization_quote": "Can we give Odia Identity its own series page, with all three articles listed in reading order and linked from Explore?",
+  "scope": "Navigation-only landing page at /stories/odia-identity/, shared ordered metadata, Explore heading link and return link from the three existing essays. No article prose or media changes.",
+  "classification": "Utility collection page, not a new article; existing article holds and ownership preserved.",
+  "programme_credit": 0,
+  "publication_performed": false,
+  "base_main": "ea511ce8ad14be73771aa93381be0a949cbccbb3",
+  "roles": {
+    "Anvesha": "Read-only source inventory completed; exact order, titles, descriptions and intro confirmed",
+    "Samanta": "Four reserved implementation files: shared data, hub, Explore data, connected-reading component",
+    "Drishti": "Separate integrated review pending",
+    "Disha": "Coordinator, edition route, tests, records, integration and release"
+  },
+  "guidance": "External npm CLI previously rejected by automatic review, not retried. Existing project standard and saved guidance reused; official MDN ol/nav documentation consulted for native ordered navigation.",
+  "sources": [
+    "projects/site/src/components/OdiaConnectedReading.astro",
+    "kb/research/culture/odia-cultural-identity.md",
+    "kb/research/culture/rise-children-of-utkal.md",
+    "kb/research/culture/a-place-to-learn-together.md"
+  ],
+  "acceptance": [
+    "New hub shows all three essays in exact existing order with native links",
+    "Explore has a link to hub and retains direct essay links",
+    "Three essays retain all content and link to hub",
+    "Public route built and searchable",
+    "Desktop and narrow layout checked",
+    "Hosted validation, publication and live verification"
+  ],
+  "verification": {
+    "full_build": "PASS",
+    "focused_tests": "23 passed",
+    "browser": "Desktop and390px passed; Explore-hub-essay-return flow and keyboard activation checked",
+    "evidence": "outputs/odia-identity-series-20261213/local-review.json",
+    "remaining": [
+      "Exact committed-head review",
+      "Coastal and publication checks",
+      "Hosted validation",
+      "Deployment and live verification"
+    ]
+  }
+}

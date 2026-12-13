@@ -7,6 +7,7 @@ import sounds from '../../../../kb/research/culture/sounds-website.json';
 import pioneers from '../../../../kb/research/pioneers/series.json';
 import features from '../../../../kb/research/stories/independent-features/collection.json';
 import {allowsPage} from './edition';
+import {odiaIdentityArticles,odiaIdentitySeries} from './odia-identity-series';
 
 interface CollectionLink {href: string; title: string}
 interface Book extends CollectionLink {
@@ -30,14 +31,9 @@ export const exploreBooks: Book[] = [
   {href:'/books/cuttack-chronicles/',title:'Cuttack Chronicles',description:'Twelve connected chapters follow the people and relationships that made Cuttack.',edition:'Review edition',cover:{src:'/assets/cuttack-chronicles/cover.svg',width:600,height:900,alt:'Cuttack Chronicles, a typographic book cover'}},
 ].filter(book=>allowsPage(book.href));
 
-// The Identity sequence has no separate hub: expose the three existing essays
-// in the same order as OdiaConnectedReading rather than inventing a new route.
+// The hub and direct essay links share the canonical reading order.
 export const exploreSeries: Series[] = [
-  {title:'Odia identity',description:'Three essays on carrying culture into everyday life, taking initiative and learning together.',links:[
-    {href:'/stories/odia-cultural-identity/',title:'Odia Cultural Identity and Pride'},
-    {href:'/stories/rise-children-of-utkal/',title:'Rise, Children of Utkal — ଉଠରେ ଉଠରେ ଉତ୍କଳ ସନ୍ତାନ'},
-    {href:'/stories/a-place-to-learn-together/',title:'A Place to Learn Together — ଆସନ୍ତୁ ଏକାଠି ଶିଖିବା'},
-  ]},
+  {href:odiaIdentitySeries.route,title:odiaIdentitySeries.title,description:odiaIdentitySeries.description,links:odiaIdentityArticles},
   {href:'/sounds-of-odisha/',title:sounds.title,description:sounds.lead},
   {href:'/stories/the-year-that-feeds-us/',title:'The Year That Feeds Us',description:'Stories of cultivation, food, seasonal observances and the people who carry them forward.'},
   {href:'/culture/osha/',title:'Osha, stories & the food year',description:'Explore Odisha’s osha, brata and parba through their stories, seasons, household practices and food.'},
