@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1479. blocked: 2, completed: 293, excluded: 893, queued: 291.
+Route inventory: 1480. blocked: 2, completed: 293, excluded: 894, queued: 291.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1503,3 +1503,4 @@ Route inventory: 1479. blocked: 2, completed: 293, excluded: 893, queued: 291.
 | POD-EDIT-PRINCIPLES-20261211 | [Three Principles While Falling in Love](https://projectodisha.org/stories/three-principles-while-falling-in-love/) | completed | Founder-approved personal reflection with unchanged high-resolution original sketch; zero autonomous programme credit. |
 | POD-EDIT-ODIA-POSTERS-20261213 | [Before the Film Began: The Art of Odia Cinema Posters](https://projectodisha.org/cinema/odia-cinema-posters/) | completed | Explicitly authorized Odia Cinema article; linked poster reproductions pending permissions, unresolved makers and date discrepancy preserved; zero programme credit. |
 | POD-EDIT-ODIA-IDENTITY-SERIES-20261213 | [Odia Identity](https://projectodisha.org/stories/odia-identity/) | excluded | series_navigation_utility |
+| POD-EDIT-HERITAGE-SUBMISSIONS-20261216 | [Submit to Odisha Heritage](https://projectodisha.org/submit/) | excluded | private_contribution_workflow_utility |
