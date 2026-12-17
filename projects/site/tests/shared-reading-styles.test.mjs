@@ -213,3 +213,19 @@ test('validated publication-wide sharing preserves exact styles and rejects unsa
   assert.deepEqual(shareReadingStyles(pages,{allPublishedPages:true}).pages,pages);
  }
 });
+
+
+test('compact duplicate publication styles remain byte-exact while keeping smaller blocks inline', () => {
+ const compact = '.brief{color:#123;padding:0}'.repeat(34).padEnd(920, ' ');
+ const paths = ['submit/index.html', 'how-to-use/index.html'];
+ const input = paths.map(path => ({...page('compact', '<style>'+compact+'</style>'), path}));
+ const result = shareReadingStyles(input, {allPublishedPages:true});
+ assert.equal(result.assets.size, 1);
+ const [[asset, body]] = result.assets;
+ assert.equal(body, compact);
+ result.pages.forEach((p,i) => assert.equal(p.html.replace(`<link rel="stylesheet" href="/${asset}">`, `<style>${body}</style>`), input[i].html));
+ assert.ok(result.stats.savedBytes > 0);
+ assert.deepEqual(shareReadingStyles(input).pages, input);
+ const smaller = paths.map(path => ({...page('smaller', '<style>'+'.small{margin:0}'.repeat(50)+'</style>'), path}));
+ assert.deepEqual(shareReadingStyles(smaller, {allPublishedPages:true}).pages, smaller);
+});

@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,mkdtempSync,mkdirSync,writeFileSync,copyFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseBackup} from '../src/lib/journey.mjs';
@@ -32,6 +32,24 @@ test('delivery report hashes every shipped file and excludes unused originals',(
  for(const f of report.files)assert.equal(createHash('sha256').update(readFileSync('dist-coast/'+f.path)).digest('hex'),f.sha256,f.path);
  for(const p of ['images/konark/sun-temple-darshanavenugopal.jpg','assets/coast-illustration-v1.png'])assert.ok(!report.files.some(f=>f.path===p));
  assert.ok(report.files.some(f=>f.path==='fonts/OFL-NotoSansOriya.txt'));
+});
+test('the published submission entry retains its lazy Firebase module and transitive imports',()=>{
+ const pageScripts=[...read('/submit/').matchAll(/<script\b[^>]*\bsrc="([^"]+\.js)"/g)].map(match=>match[1]);
+ const entry=pageScripts.find(path=>path.startsWith('/_astro/submit.'));
+ assert.ok(entry,'The submission module must be referenced by its page');
+ const entryFile=resolve('dist-coast'+entry);
+ const entryCode=readFileSync(entryFile,'utf8');
+ const lazy=[...entryCode.matchAll(/import\s*\(\s*[`'"](\.\/heritage-submission-firebase\.[^`'"]+\.js)[`'"]/g)].map(match=>match[1]);
+ assert.ok(lazy.length,'The submission entry must include its lazy Firebase dependency');
+ const queue=lazy.map(path=>resolve(dirname(entryFile),path)),seen=new Set();
+ while(queue.length){
+  const path=queue.pop();if(seen.has(path))continue;seen.add(path);
+  const code=readFileSync(path,'utf8'); // A dropped direct or transitive chunk fails here.
+  for(const match of code.matchAll(/[`'"]((?:\.\/|\.\.\/|\/)[^`'"\s]+\.m?js)[`'"]/g)){
+   if(match[1].includes('${'))continue;
+   queue.push(match[1].startsWith('/')?resolve('dist-coast'+match[1]):resolve(dirname(path),match[1]));
+  }
+ }
 });
 test('an earlier journey keeps unavailable IDs, dates and notes in backups and the portable book',()=>{
  const old={version:2,activeId:'old',trips:[{id:'old',plan:{version:1,title:'My earlier visit',startDate:'2026-12-12',items:[{id:'reading:languages/unpublished-example',day:2,notes:'Keep my boat question.'},{id:'place:konark',day:3,notes:'Look closely.'}]}}]};
