@@ -1,0 +1,119 @@
+---
+import Shell from '../layouts/Shell.astro';
+---
+<Shell title="Submit to Odisha Heritage" description="Share stories, essays, photographs and research on Odisha’s people, places and living traditions for editorial review." active="contribute" related={false} analytics={false}>
+  <div class="wrap submission-page">
+    <header class="page-head submission-heading">
+      <p class="eyebrow">A magazine from Project Odisha</p>
+      <h1>Every story keeps<br/>a culture alive.</h1>
+      <p class="lead">Contribute to <strong>Odisha Heritage</strong>. We welcome stories, essays, photographs and research on Odisha’s people, places and living traditions.</p>
+      <p>Send your work privately for editorial review. No contributor account is needed.</p>
+    </header>
+
+    <section class="submission-intro" aria-labelledby="before-heading">
+      <h2 id="before-heading">Before you submit</h2>
+      <ul>
+        <li>Paste your manuscript, or share an HTTPS link to a document or photographs. Direct file uploads are not available in this form.</li>
+        <li>For photographs, include captions, location, approximate date and the photographer’s credit. For research, include your sources.</li>
+        <li>Keep a copy of your work. Sending it for review does not transfer copyright or guarantee publication.</li>
+      </ul>
+      <p class="submission-privacy">Your work and reply email are private to you and authorised Project Odisha editors and administrators. We use them to review your contribution and contact you about it. Document links keep their own sharing settings; use a review copy and check who can open it.</p>
+    </section>
+
+    <section class="submission-form-section" aria-labelledby="submission-heading">
+      <h2 id="submission-heading">Send your contribution</h2>
+      <p id="submission-loading" role="status">Preparing the submission form…</p>
+      <noscript><style is:inline>#submission-loading{display:none!important}</style><p class="notice">This private submission form needs JavaScript. Please enable it and reload this page. Nothing has been sent.</p></noscript>
+      <form id="heritage-submission" method="post" action="/submit/" aria-labelledby="submission-heading" hidden inert>
+        <p class="required-note">Fields marked “required” must be completed.</p>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="submission-field">
+            <label for="submission-name">Name <span>(required)</span></label>
+            <input id="submission-name" name="name" autocomplete="name" maxlength="120" required aria-invalid="false"/>
+            <p class="field-error" id="error-name" hidden></p>
+          </div>
+          <div class="submission-field">
+            <label for="submission-email">Reply email <span>(required)</span></label>
+            <p id="help-email" class="field-help">For editorial correspondence. It will not be displayed publicly.</p>
+            <input id="submission-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="254" required aria-invalid="false" aria-describedby="help-email"/>
+            <p class="field-error" id="error-email" hidden></p>
+          </div>
+          <div class="submission-field">
+            <label for="submission-credit">Preferred public credit <span>(optional)</span></label>
+            <p id="help-credit" class="field-help">Your byline or photographer credit, if different from your name.</p>
+            <input id="submission-credit" name="credit" maxlength="180" aria-invalid="false" aria-describedby="help-credit"/>
+            <p class="field-error" id="error-credit" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your contribution</legend>
+          <fieldset class="kind-options" aria-describedby="help-kind">
+            <legend>Contribution type <span>(required)</span></legend>
+            <p id="help-kind" class="field-help">Choose the closest fit.</p>
+            <div class="radio-options">
+              {[['story','Story'],['essay','Essay'],['photographs','Photographs'],['research','Research'],['other','Other']].map(([value,label]) => <div><input id={`submission-kind-${value}`} type="radio" name="kind" value={value} required aria-invalid="false"/><label for={`submission-kind-${value}`}>{label}</label></div>)}
+            </div>
+            <p class="field-error" id="error-kind" hidden></p>
+          </fieldset>
+          <div class="submission-field">
+            <label for="submission-title">Title <span>(required)</span></label>
+            <input id="submission-title" name="title" maxlength="180" required aria-invalid="false"/>
+            <p class="field-error" id="error-title" hidden></p>
+          </div>
+          <div class="submission-field">
+            <label for="submission-language">Language <span>(optional)</span></label>
+            <input id="submission-language" name="language" maxlength="80" aria-invalid="false"/>
+            <p class="field-error" id="error-language" hidden></p>
+          </div>
+          <div class="submission-field">
+            <label for="submission-description">Tell us about your work <span>(required)</span></label>
+            <p id="help-description" class="field-help">A short introduction, its connection to Odisha, and anything the editor should know. Up to 3,000 characters.</p>
+            <textarea id="submission-description" name="description" rows="4" maxlength="3000" required aria-invalid="false" aria-describedby="help-description"></textarea>
+            <p class="field-error" id="error-description" hidden></p>
+          </div>
+          <div class="submission-field">
+            <label for="submission-text">Manuscript text</label>
+            <p id="help-text" class="field-help">Paste your work here, or provide a link below. Up to 100,000 characters. Your draft stays on this page until you choose to submit it.</p>
+            <textarea id="submission-text" name="text" rows="10" maxlength="100000" aria-invalid="false" aria-describedby="help-text"></textarea>
+            <p class="field-error" id="error-text" hidden></p>
+          </div>
+          <div class="submission-field">
+            <label for="submission-link">Document or photograph link</label>
+            <p id="help-link" class="field-help">Use a complete link beginning with https://. Include any access instructions in your introduction, without passwords or other sensitive information.</p>
+            <input id="submission-link" name="link" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="2048" aria-invalid="false" aria-describedby="help-link"/>
+            <p class="field-error" id="error-link" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="submission-consent">
+          <legend>Permission to review</legend>
+          <div class="check-option"><input id="submission-permission" name="permission" type="checkbox" required aria-invalid="false"/><label for="submission-permission">I created this work or have permission to share it for editorial review. <span>(required)</span></label></div>
+          <p class="field-error" id="error-permission" hidden></p>
+          <div class="check-option"><input id="submission-reviewConsent" name="reviewConsent" type="checkbox" required aria-invalid="false"/><label for="submission-reviewConsent">I agree that Project Odisha may store and review this submission and contact me at the email provided. Publication and credit will be agreed separately. <span>(required)</span></label></div>
+          <p class="field-error" id="error-reviewConsent" hidden></p>
+        </fieldset>
+        <div class="submission-trap" aria-hidden="true"><label for="submission-website">Leave this field empty</label><input id="submission-website" name="website" tabindex="-1" autocomplete="off"/></div>
+        <p id="submission-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <button id="submission-send" class="utk-button" type="submit">Submit for review</button>
+        <p class="field-help submission-after">A reference will appear here when your submission has been received. Keep this page open until you see it.</p>
+      </form>
+
+      <section id="submission-receipt" class="submission-receipt" aria-labelledby="receipt-heading" hidden>
+        <h3 id="receipt-heading" tabindex="-1">Your contribution has been received</h3>
+        <p>Thank you for sharing your work with Odisha Heritage. It has been saved for editorial review; this is not acceptance for publication.</p>
+        <p>Submission reference: <strong id="receipt-reference"></strong></p>
+        <p>Keep this reference and a copy of your work. Editors may contact you at the reply email you supplied.</p>
+        <div class="actions"><button id="submission-download" type="button" class="utk-button">Download receipt</button><button id="submission-another" type="button" class="utk-button utk-button--secondary">Send another contribution</button></div>
+        <details><summary>Withdraw this submission</summary><p>You can remove this saved submission while this page remains open. This cannot recall a copy an editor has already downloaded.</p><button id="submission-withdraw" type="button" class="utk-button utk-button--secondary">Withdraw submission</button></details>
+        <p id="receipt-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+    <p class="submission-other">Have a correction or a public knowledge proposal? <a href="/contribute/">See other ways to contribute.</a></p>
+  </div>
+</Shell>
+<script>import '../scripts/heritage-submission';</script>
+<style>
+  .submission-page{max-width:1000px}.submission-heading{padding-bottom:2rem}.submission-heading h1{font-size:clamp(2.6rem,5vw,4.6rem)}.submission-heading .lead{max-width:48rem}.submission-heading>p:last-child{margin-block:1.25rem 0}.submission-intro{max-width:48rem;padding:1.8rem 2rem;background:var(--paper);border-block-start:3px solid var(--earth);margin-block-end:3rem}.submission-intro h2{font-size:1.9rem;margin-block-end:1rem}.submission-intro ul{padding-inline-start:1.3rem}.submission-intro li{margin-block:.7rem;line-height:1.7}.submission-privacy{font-size:.95rem;line-height:1.7;margin-block-start:1.3rem}.submission-form-section{max-width:48rem}.submission-form-section h2{font-size:2.25rem;margin-block-end:1rem}.submission-page [hidden]{display:none!important}.submission-page fieldset{border:0;padding:0;margin:2.2rem 0;min-inline-size:0}.submission-page legend{font:1.6rem/1.3 var(--serif);padding:0;margin-block-end:.7rem;color:var(--sea)}.submission-field{margin-block:1.6rem}.submission-field>label{display:block;font-weight:600;margin-block-end:.4rem}.submission-page label span,.kind-options legend span{font-size:.85rem;font-weight:400}.submission-page input:not([type=radio]):not([type=checkbox]),.submission-page textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;border:1px solid #777;background:var(--light);color:var(--ink);padding:.8rem;font:inherit;font-size:max(1rem,1em);min-height:3rem;border-radius:2px}.submission-page textarea{resize:vertical;line-height:1.6}.field-help,.required-note{font-size:.9rem;line-height:1.65;margin-block:.35rem .6rem;color:var(--muted)}.submission-page .field-error{color:#8f261c;font-size:.95rem;font-weight:500;line-height:1.5;margin-block:.5rem 0}.submission-page [aria-invalid=true]{border-color:#8f261c!important}.submission-page .kind-options{margin:1.2rem 0 1.8rem}.kind-options legend{font:600 1rem/1.5 var(--sans);color:inherit}.radio-options{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.radio-options>div,.check-option{display:flex;align-items:start;gap:.6rem;min-height:3rem}.radio-options label,.check-option label{cursor:pointer;line-height:1.6;padding-block:.5rem}.submission-page input[type=radio],.submission-page input[type=checkbox]{flex-shrink:0;width:1.2rem;height:1.2rem;margin-block-start:.7rem;accent-color:var(--earth)}.check-option{margin-block:.5rem}.submission-page button{cursor:pointer;min-height:3rem}.submission-page button:disabled{cursor:wait;opacity:.65}.submission-trap{position:absolute;inset-inline-start:-10000px;width:1px;height:1px;overflow:hidden}.submission-after{margin-block:1rem 2rem}.submission-receipt{padding:2rem;background:var(--paper);border-block-start:3px solid var(--sea)}.submission-receipt h3{font-size:2rem}.submission-receipt p{margin-block:1rem;line-height:1.7}.submission-receipt strong{overflow-wrap:anywhere}.submission-receipt .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-block:1.5rem}.submission-receipt details{margin-block-start:1.5rem;border-block-start:1px solid var(--line);padding-block-start:1rem}.submission-receipt summary{cursor:pointer;min-height:3rem;display:flex;align-items:center}.submission-other{margin-block:3rem 5rem;font-size:.95rem}.submission-page :focus-visible{outline:3px solid var(--sea);outline-offset:4px}@media(max-width:600px){.submission-intro,.submission-receipt{padding:1.3rem}.submission-page fieldset{margin-block:1.6rem}.radio-options{gap:.4rem 1rem}.submission-receipt .actions{flex-direction:column;align-items:stretch}}
+</style>

@@ -1,0 +1,80 @@
+{
+  "id": "POD-WEB-HERITAGE-SUBMISSIONS-20261216",
+  "date": "2026-12-16",
+  "status": "reviewed_awaiting_website_release",
+  "route": "/submit/",
+  "intended_url": "https://projectodisha.org/submit/",
+  "human_authority": "Ahimanikya Satapathy",
+  "authorization_quotes": [
+    "We will do online submission only for now",
+    "We have to create one in project Odisha website"
+  ],
+  "scope": "Create a private online magazine contribution page on the existing Project Odisha website and use its URL in the current contribution poster.",
+  "magazine_name": "Odisha Heritage",
+  "name_basis": "Founder-confirmed brand register PROJECT-ODISHA-BRANDS.md in the shared Project Odisha workspace, updated 16 December 2026; poster heading variants retain their separately reviewed wording.",
+  "architecture": {
+    "hosting": "Existing Astro/GitHub Pages",
+    "backend": "Existing utkal-project Firebase anonymous authentication and Firestore",
+    "data": "Private text and HTTPS file-link submissions; no binary uploads, public issues, email notification service or new account provider",
+    "visibility": "Contributors can access their own submitted record; editor uses existing Firebase console permissions; no public listing"
+  },
+  "team": {
+    "Disha": "Root coordination, records, verification and release",
+    "Anvesha": "Separate read-only architecture research completed; existing private Firebase capability identified",
+    "Samanta": "Scoped implementation completed; no Git or deployment mutations",
+    "Drishti": "Independent source/security and screenshot review complete: no remaining blockers; independently reran 10 tests and inspected SDK privacy test"
+  },
+  "existing_holds": "Unrelated article holds, Kala Bhoomi receipt ownership and programme counts preserved. No article publication or autonomous programme credit.",
+  "review": {
+    "source": "PASS: Drishti independent review; 10 unit/lifecycle tests. Two review findings resolved before delivery.",
+    "browser": "PASS: final desktop/mobile flow, no-JavaScript safety, validation, failure/input preservation, receipt/download/retry/withdrawal. Actual bundled SDK Commit failure does not log manuscript/email.",
+    "security_rules": "PASS: 20 emulator tests including existing survey/planning regressions. Baseline live rules matched HEAD exactly before adding isolated submission rules.",
+    "production": "Firestore rules deployed; real backend save/owner-read/public-read denial/withdrawal verified from local final built page. Website route not yet deployed.",
+    "site_regressions": "PASS: full build and 897 tests; coastal build and 609 tests; both rendered disclosure gates."
+  },
+  "notes": [
+    "Online-only intake does not display an email address or telephone number. A private contributor reply email is collected for editorial follow-up.",
+    "Actual submissions stay out of public Git, URL parameters and analytics.",
+    "Poster address becomes public when the reviewed website release is deployed and verified."
+  ],
+  "editor_review": {
+    "location": "Firebase console, existing utkal-project Firestore database",
+    "collection": "heritageSubmissions/{anonymous-uid}/entries/{OH-reference}",
+    "access": "Existing project administrator permissions; no public list or editor UI",
+    "notifications": "No automatic email notification configured"
+  },
+  "implementation_notes": [
+    "Baseline Widely-available form guidance consulted; static hosting has no POST endpoint, so form is hidden/inert until JavaScript interception is installed, with a visible no-script explanation.",
+    "A UI deadline does not cancel a transaction. Same-reference retries share a pending operation and withdrawal queues after it.",
+    "Firestore payload logging is disabled before SDK initialization.",
+    "Submission page disables analytics; drafts remain in memory only; private data is sent after explicit valid submission.",
+    "Updated the existing how-to-use privacy notice to distinguish public GitHub contributions from private Odisha Heritage submissions."
+  ],
+  "poster_verification": {
+    "dimensions": [
+      1024,
+      1620
+    ],
+    "heading_and_photo_pixels_unchanged": true,
+    "comparison_region": [
+      0,
+      0,
+      1024,
+      1250
+    ],
+    "footer": "Submit online: projectodisha.org/submit"
+  },
+  "backend_verification": {
+    "result": "PASS",
+    "base": "http://127.0.0.1:4327",
+    "checkedAt": "2026-12-17T04:34:28.866Z",
+    "reference": "OH-232ae2ab-96fb-4225-9fda-3d3680c5863e",
+    "realSave": true,
+    "ownerRead": true,
+    "publicReadDenied": true,
+    "withdrawalConfirmed": true,
+    "syntheticRecordRemoved": true,
+    "syntheticAnonymousAccountRemoved": true,
+    "noPrivateConsoleLogging": true
+  }
+}

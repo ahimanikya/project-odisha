@@ -11,6 +11,11 @@ test('coastal analytics configuration is explicit and never eagerly loads the re
   const html=readFileSync('dist-coast'+(route.endsWith('/')?route+'index.html':route),'utf8');
   assert.doesNotMatch(html,/<script\b[^>]*\bsrc=["']https?:\/\//i);
   const raw=html.match(/<script[^>]*id="analytics-config"[^>]*>([\s\S]*?)<\/script>/);
+  if(route==='/submit/'){
+   assert.equal(raw,null,route+': private submissions must not configure analytics');
+   assert.doesNotMatch(html,/id=["']analytics-(?:config|choice|settings|status)["']|https?:\/\/(?:www\.)?(?:googletagmanager|google-analytics)\.com|\bgtag\s*\(/i,route);
+   continue;
+  }
   if(standalone.has(route)){
    assert.equal(raw,null,route+': standalone collection must not configure analytics');
    assert.doesNotMatch(html,/analytics-config|analytics-choice|analytics-settings|googletagmanager|google-analytics|\bgtag\s*\(/i,route);

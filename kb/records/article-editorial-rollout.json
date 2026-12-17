@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-10-17T03:38:12.459503+00:00",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-16",
   "authorization": "POD-DEC-2026101702",
   "work_id": "POD-WORK-302",
   "reference_route": "/stories/nimuhi-temple/",
@@ -26587,6 +26587,22 @@
       ],
       "blocker": null,
       "exclusion_reason": "A navigation landing page listing three existing essays in reading order using their current titles and summaries. It is not a new article or an editorial completion of the underlying essays; no programme credit."
+    },
+    {
+      "id": "POD-EDIT-HERITAGE-SUBMISSIONS-20261216",
+      "route": "/submit/",
+      "title": "Submit to Odisha Heritage",
+      "status": "excluded",
+      "scope": "private_contribution_workflow_utility",
+      "source_template": "projects/site/src/pages/submit.astro",
+      "checks": {
+        "classification": true
+      },
+      "evidence": [
+        "records/heritage-submissions-20261216.json"
+      ],
+      "blocker": null,
+      "exclusion_reason": "Private magazine intake form for manuscript text and document or photograph links. This is a submission utility, not an authored article or an editorial completion; no autonomous programme credit."
     }
   ]
 }
