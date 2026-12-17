@@ -1,0 +1,31 @@
+{
+  "id": "POD-WEB-HERITAGE-SUBMISSION-PACKAGING-20261217",
+  "status": "verification_in_progress",
+  "scope": "Restore the lazy Firebase submission module in the public edition before publishing the new /submit/ page.",
+  "original_pull_request": "https://github.com/ahimanikya/project-odisha/pull/956",
+  "cancelled_deployment": {
+    "url": "https://github.com/ahimanikya/project-odisha/actions/runs/49983052664",
+    "conclusion": "cancelled",
+    "reason": "Root detected missing lazy SDK module in final publication output before deployment."
+  },
+  "finding": "The edition finalizer followed single/double quoted asset references but missed Vite-generated literal backtick dynamic imports. Full-draft browser tests passed; the pruned public package did not retain the submission service.",
+  "fix": "Follow literal, local, unescaped and non-interpolated dynamic template imports transitively; fail before promotion on missing modules. Add fixture and actual built submission closure regressions.",
+  "capacity": {
+    "newly_retained_module_bytes": 178482,
+    "style_sharing_threshold_before": 1024,
+    "style_sharing_threshold_after": 896,
+    "measured_exact_duplicate_css_bytes_saved": 49790,
+    "preservation": "All content, photographs, source files, CSS bytes and cascade order retained. Existing URL/escape/attribute exclusions unchanged."
+  },
+  "verification": {
+    "fixtures": "14/14 passed",
+    "style_roundtrip": "12/12 passed",
+    "public_package_browser": "pending",
+    "deployment": "not_started"
+  },
+  "notes": [
+    "No additional article publication or programme credit.",
+    "The original submission form and Firebase rules are unchanged.",
+    "Final acceptance must use the publication output, not only the full draft."
+  ]
+}

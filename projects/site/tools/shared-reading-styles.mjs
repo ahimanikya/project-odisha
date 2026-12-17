@@ -7,7 +7,7 @@ function minimumSharedBytes(page, allPublishedPages = false) {
  // The publication builder supplies only its already validated route inventory.
  // Share exact URL-free head styles across it to make room for the site-search
  // index, without changing content, CSS bytes, cascade order or media assets.
- if (allPublishedPages && /^(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(page.path)) return 1024;
+ if (allPublishedPages && /^(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(page.path)) return 896;
  if (readingPage(page.path)) return 4096;
  // Osha detail articles share the same approximately 4 kB head stylesheet.
  if (/^culture\/osha\/[a-z0-9-]+\/index\.html$/.test(page.path)) return 4000;

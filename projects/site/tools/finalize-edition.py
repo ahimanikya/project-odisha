@@ -207,6 +207,12 @@ while queue:
     text = p.read_text()
     refs = re.findall(r'url\(\s*[\'\"]?([^\s\)\'\"]+)', text)
     refs += re.findall(r'[\'\"]((?:/|\./|\.\./)[^\'\"\s]+\.(?:js|mjs|css|woff2?|ttf|svg|png|jpe?g|webp|json)(?:\?[^\'\"\s]*)?)[\'\"]', text)
+    # Minification may emit import(`./chunk.js`). Only follow literal local
+    # specifiers: interpolated or escaped templates require runtime evaluation.
+    if p.suffix in {'.js', '.mjs'}:
+        for ref in re.findall(r'(?<![\w$.])import\s*\(\s*`([^`\\\r\n]*)`\s*(?=[,)])', text):
+            if '${' not in ref and re.fullmatch(r'(?:/|\./|\.\./)[^\s]+\.(?:js|mjs|css)(?:\?[^\s]*)?', ref):
+                refs.append(ref)
     for ref in refs:
         retain(ref, p)
 for p in (OUT / 'fonts').rglob('*.txt'):
