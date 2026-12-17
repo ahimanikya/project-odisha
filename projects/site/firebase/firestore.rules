@@ -3,6 +3,38 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function owns(uid) { return request.auth != null && request.auth.uid == uid; }
     function validKind(kind) { return kind in ['traveller', 'investor']; }
+    // Magazine manuscripts are isolated from public contributions and Jhula.
+    function heritageString(value, maximum) {
+      return value is string && value.size() <= maximum;
+    }
+    function heritageRequired(value, maximum) {
+      return heritageString(value, maximum) && value.matches('[\\s\\S]*[^\\s][\\s\\S]*');
+    }
+    function heritageValid(d, reference) {
+      return d.keys().hasOnly(['schemaVersion','reference','createdAt','name','email','kind','title','language','description','text','link','credit','permission','reviewConsent'])
+        && d.schemaVersion == 1
+        && reference.matches('OH-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+        && d.reference == reference
+        && d.createdAt == request.time
+        && heritageRequired(d.name, 120)
+        && heritageRequired(d.email, 254) && d.email.matches('[^\\s@]+@[^\\s@]+[.][^\\s@]+')
+        && d.kind in ['story','essay','photographs','research','other']
+        && heritageRequired(d.title, 180)
+        && heritageString(d.language, 80)
+        && heritageRequired(d.description, 3000)
+        && heritageString(d.text, 100000)
+        && heritageString(d.link, 2048)
+        && (d.link == '' || (d.link.matches('https://[^\\s/@?#:]+(:[0-9]{1,5})?([/?#][^\\s]*)?') && !d.link.matches('.*[\\\\].*')))
+        && (heritageRequired(d.text, 100000) || d.link != '')
+        && heritageString(d.credit, 180)
+        && d.permission == true && d.reviewConsent == true;
+    }
+    match /heritageSubmissions/{uid}/entries/{reference} {
+      // Missing-document reads are also owner-only, allowing safe retry transactions.
+      allow get, delete: if owns(uid);
+      allow list, update: if false;
+      allow create: if owns(uid) && heritageValid(request.resource.data, reference);
+    }
     // Retained closure marker blocks writes from other devices and stale tokens.
     match /users/{uid} {
       allow get: if owns(uid);

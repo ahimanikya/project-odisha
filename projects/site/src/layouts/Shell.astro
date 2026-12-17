@@ -22,7 +22,7 @@ import '../styles/design-system.css';
 import designSystem from '../../../design-system/package.json';
 const planningReturn=Astro.url.pathname.startsWith('/visit/stays/')?['/stay-areas/','Compare other stay areas']:Astro.url.pathname.startsWith('/visit/experiences/')?['/things-to-do/','Explore more things to do']:Astro.url.pathname.startsWith('/food/')&&Astro.url.pathname!=='/food/'?['/food/','Explore food & flavours']:Astro.url.pathname.startsWith('/destinations/')&&Astro.url.pathname!=='/destinations/'?['/destinations/','Browse destination guides']:null;
 
-const {title='Discover Odisha. Imagine the possibilities.', description='A growing, shared encyclopedia of Odisha’s people, places and living heritage.',active='',wide=false,related=true,shareImage,canonicalPath,redirectTo}=Astro.props;
+const {title='Discover Odisha. Imagine the possibilities.', description='A growing, shared encyclopedia of Odisha’s people, places and living heritage.',active='',wide=false,related=true,analytics=true,shareImage,canonicalPath,redirectTo}=Astro.props;
 const pagePath=Astro.url.pathname==='/404/'?'/404.html':Astro.url.pathname;
 const pageDescription=isCoastalEdition?(pageDescriptions.descriptions[pagePath]||description):description;
 if(canonicalPath!==undefined&&(!canonicalPath.startsWith('/')||canonicalPath.startsWith('//')))throw new Error('Canonical override must be a local path');
@@ -49,7 +49,7 @@ const socialImage=new URL(sharePhoto.src,Astro.site).href;
 <SiteHeader active={active}/>
 <main id="main" tabindex="-1"><ContextTrail path={pagePath} title={discoveryEntry?.label||title}/><slot/><VisitorTrailReturn path={pagePath}/>{related&&<RelatedDiscoveries path={Astro.url.pathname}/>}</main>
 <SiteFooter pathname={Astro.url.pathname} planningReturn={planningReturn}>{notebook&&!notebook.editorial_notes_in_article&&<details class="notebook-credit"><summary>Visit notebook notes</summary><p>Original Project Odisha editorial prompts under Ahimanikya Satapathy’s direction. They invite observation and questions; they are not quotations, field reports or confirmed travel arrangements. Factual planning context is supported by the sources below. Guide sources and photograph credits appear above.</p>{notebook.planning_sources?.map(s=><p><a href={s.url}>{s.title}</a> · Planning reference checked {s.checked_on}.</p>)}</details>}</SiteFooter>
-<Analytics canonical={canonical} title={pageTitle}/>
+{analytics&&<Analytics canonical={canonical} title={pageTitle}/>}
 <script is:inline type="application/json" id="journey-data" set:html={safeJSON}/><script>import "../scripts/journey";</script>
 <script>
 import {bindFragmentNavigation} from '../lib/fragment-navigation.mjs';
