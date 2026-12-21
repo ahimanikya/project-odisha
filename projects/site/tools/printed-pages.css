@@ -1,0 +1,100 @@
+/* Shared type, distinct inks. Use the existing self-hosted book fonts. */
+body[data-press] {
+ --press-ink:#36281f; --press-rule:#8a391d; --press-title:#42251d;
+ --press-body:"UDS Reading",Reading,"UDS Odia",Odia,Georgia,serif;
+ --press-display:"UDS Display","UDS Odia",Odia,Garamond,Georgia,serif;
+ --press-odia:"UDS Odia",Odia,"Noto Serif Oriya",serif;
+}
+body[data-press=odisha]{--press-title:#172f53;--press-rule:#88490f}
+body[data-press=dongria]{--press-title:#173f33;--press-rule:#933317}
+body[data-press=kotpad]{--press-title:#382824;--press-rule:#912d18}
+body[data-press=cinema]{--press-title:#402035;--press-rule:#973211}
+body[data-press=dhaga]{--press-title:#084645;--press-rule:#874412}
+body[data-press=cuttack]{--press-title:#301e1a;--press-rule:#992813}
+body[data-press] #main, body[data-press=dhaga] > header {
+ font-family:var(--press-body);font-optical-sizing:auto;
+ font-kerning:normal;font-variant-ligatures:common-ligatures;
+}
+body[data-press] #main :is(p,blockquote,figcaption,li,dd,dt,.prose,.culture-prose,.article-content,.reading-body,.book-description,.article-reading,.dongariya-article,.cc-book){
+ font-family:var(--press-body);
+}
+body[data-press] #main :is(h1,h2,h3,h4),body[data-press=dhaga] > header h1,
+body[data-press=dhaga] .book-title .english-title{
+ font-family:var(--press-display);font-weight:700;letter-spacing:normal;text-wrap:balance;
+}
+body[data-press] #main :is(h1,h2,h3,h4,p,span,li):lang(or),
+body[data-press] #main .odia,body[data-press=dhaga] .book-title [lang=or] {
+ font-family:var(--press-odia);letter-spacing:normal;line-height:1.85;
+}
+body[data-press] #main :is(.prose,.culture-prose,.article-content,.article-reading,.reading-body) p:not([class]){
+ line-height:1.8;orphans:3;widows:3;text-wrap:pretty;
+}
+@media screen and (forced-colors:none){
+ body[data-press]{background-color:#f1e7d3}
+ body[data-press] #main{--ink:var(--press-ink);--muted:#68523e;--paper:#fbf3df;color:var(--ink)}
+ body[data-press] #main :is(.cc-book,.culture-book,.dongariya-article,.article-reading,.entry,.book-intro,.book-card){
+  background:linear-gradient(90deg,#77562617,transparent 2.4%,transparent 97%,#7756260c),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2374562d' opacity='.065' filter='url(%23p)' d='M0 0h164v164H0z'/%3E%3C/svg%3E"),#fbf3df;
+  color:var(--press-ink);border:1px solid #b99f744d;border-block-start:3px solid var(--press-title);
+  box-shadow:0 2px #f9edd0,0 3px #85623466,0 5px #f6e9cc,0 6px #85623442,0 12px 22px #5733110c;
+  border-radius:2px;box-sizing:border-box;
+ }
+ body[data-press] #main :is(.cc-book,.culture-book,.dongariya-article,.article-reading){
+  padding:clamp(1.1rem,4vw,3.4rem) clamp(1rem,4vw,3.4rem);
+ }
+ body[data-press] #main :is(.dongariya-article,.article-reading){max-width:51rem}
+ body[data-press] #main :is(h1,h2,h3,h4),body[data-press=dhaga] > header h1{
+  color:var(--press-title);text-shadow:0 1px #fff9e1,0 0 .35px currentColor;
+ }
+ body[data-press] #main :is(h1,h2) a:not(:hover){color:inherit}
+ body[data-press] #main h1,body[data-press=dhaga] > header h1{line-height:1.16}
+ body[data-press] #main h1::after,body[data-press=dhaga] > header h1::after{
+  content:"";display:block;width:min(10rem,65%);height:.6rem;margin:1.1rem 0 1.35rem;
+  background:linear-gradient(var(--press-rule),var(--press-rule)) left center/43% 1px no-repeat,
+  linear-gradient(var(--press-rule),var(--press-rule)) right center/43% 1px no-repeat,
+  conic-gradient(from 45deg,var(--press-rule) 0 100%) center/100% 100%;
+  clip-path:polygon(0 44%,46% 44%,50% 0,54% 44%,100% 44%,100% 56%,54% 56%,50% 100%,46% 56%,0 56%);
+ }
+ body[data-press] #main :is(.eyebrow,.article-byline,.culture-byline,.cc-byline,.book-cover-author,.number){
+  font-family:var(--press-body);color:var(--press-rule);font-weight:600;
+ }
+ body[data-press] #main :is(.prose,.culture-section,.article-content,.article-reading,.reading-body)>p:not([class]){
+  color:var(--press-ink);font-weight:440;text-shadow:0 .6px #fff9e3;
+ }
+ body[data-press] #main :is(.prose,.culture-section,.article-content,.article-reading)>p:not([class])+p:not([class]){
+  text-indent:1.18em;margin-block-start:.45em;
+ }
+ body[data-press=dhaga] #main .entry :is(.reading-body,.entry-header){background-color:transparent}
+ body[data-press=dhaga] #main .entry h2:lang(or){color:var(--press-title);font-weight:650}
+}
+@media(max-width:560px){
+ body[data-press] #main :is(.cc-book,.culture-book){inline-size:calc(100% - 1rem)}
+ body[data-press] #main :is(.culture-book,.article-reading,.dongariya-article,.cc-book){padding-inline:1rem}
+}
+/* The sayings reader is a standalone edition with its own font names. */
+@font-face{font-family:PressDisplay;src:url("/_astro/CormorantGaramond-Variable.JW5oDlxn.woff2") format("woff2");font-weight:300 700;font-display:swap}
+body[data-press=dhaga]{--press-display:PressDisplay,Odia,Georgia,serif}
+body[data-press=cinema] #main :is(.cinema-book,.cinema-hub) h1{font-style:italic}
+body[data-press=cinema] #main h1 :lang(or){font-style:normal}
+body[data-press=kotpad] #main h1::after{
+ clip-path:none;background:linear-gradient(45deg,transparent 25%,currentColor 25% 75%,transparent 75%) center/12px 6px repeat-x;
+ color:var(--press-rule);height:6px
+}
+@media screen and (forced-colors:none){
+ body[data-press] #main h1 :is(.wood-odisha,.wood-cuttack),
+ body[data-press=dhaga] .library-hero h1.book-title span[lang=or]{
+  display:block;color:transparent;text-shadow:none;background-position:left center;background-size:contain;
+  background-repeat:no-repeat;line-height:1.3;max-width:100%;margin-block-end:.15em;
+ }
+ body[data-press] #main h1 .wood-odisha{background-image:url(mark-odisha-cut.webp);width:5.8em}
+ body[data-press] #main h1 .wood-cuttack{background-image:url(mark-cuttack.webp);width:6.2em}
+ body[data-press=dhaga] .library-hero h1.book-title span[lang=or]{
+  background-image:url(mark-dhaga.webp);width:min(100%,8em);min-height:1.55em;white-space:nowrap;overflow:hidden;
+ }
+ body[data-press=odisha] #main .culture-reading .culture-byline::after,
+ body[data-press=odisha] #main .culture-home .culture-byline::after{
+  content:"";display:block;width:6.5rem;height:3.25rem;margin-block:1rem;
+  background:url(mark-odisha.webp) center/contain no-repeat
+ }
+ body[data-press=dhaga] #main .entry .entry-header{color:var(--press-title)}
+}
