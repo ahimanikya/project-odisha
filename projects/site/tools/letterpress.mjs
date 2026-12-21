@@ -1,3 +1,4 @@
+import {bindJackets} from './bindings.mjs';
 // The source editions retain their original covers. Substitute the six web
 // jackets at publication, including the catalogue zoom and share cards.
 import {readFile} from 'node:fs/promises';
@@ -42,5 +43,6 @@ export async function letterpress(pages) {
   // Keep the legacy Dhaga asset available to standalone readers.
   if(slug!=='words-we-carry' && !pages.some(p=>p.html.includes(old))) retired.push(old);
  }
+ await bindJackets(pages,covers,assets,retired);
  return {assets,retired};
 }
