@@ -1,3 +1,4 @@
+import {letterpress} from './letterpress.mjs';
 import {eligibleFrescoDelivery,optimizeFrescoDelivery} from './optimize-fresco-delivery.mjs';
 import {shareJourneyData} from './shared-journey-data.mjs';
 import {shareReadingStyles} from './shared-reading-styles.mjs';
@@ -49,13 +50,15 @@ export async function buildPublication(site){
  const {pages:journeyPages,assets:journeyAssets}=shareJourneyData(inlinePages);
  const {pages:readingPages,assets:readingAssets}=shareReadingStyles(journeyPages,{allPublishedPages:true});
  const {pages,assets:dhagaAssets}=shareDhagaStyles(readingPages);
- const sharedAssets=new Map([...journeyAssets,...readingAssets,...dhagaAssets]);
+ const jackets=await letterpress(pages);
+ const sharedAssets=new Map([...journeyAssets,...readingAssets,...dhagaAssets,...jackets.assets]);
  const controls=publicationCrawlerFiles(plan);
  const replacements=new Map(pages.map(page=>[page.path,Buffer.byteLength(page.html)]));
  for(const [path,body] of sharedAssets)replacements.set(path,Buffer.byteLength(body));
  replacements.set('robots.txt',Buffer.byteLength(controls.robots));
  replacements.set('sitemap.xml',controls.sitemap?Buffer.byteLength(controls.sitemap):0);
  replacements.set(verificationName,verification.length);
+ for(const path of jackets.retired)replacements.set(path,0);
  const projectedBytes=projectedNonOptimizableBytes(sizes,replacements);
  if(projectedBytes>=1_000_000_000)throw Error(`Publication artifact exceeds the 1 GB budget: ${projectedBytes} projected non-optimizable bytes`);
  try{if((await lstat(output)).isSymbolicLink())throw Error('Publication output must not be a symlink');}catch(e){if(e.code!=='ENOENT')throw e;}
@@ -77,6 +80,7 @@ export async function buildPublication(site){
  await writeFile(new URL('.astro/publication-jpeg-optimization.json',site),JSON.stringify(jpegOptimization,null,2)+'\n');
  const frescoOptimization=await optimizeFrescoDelivery(output,{selected:scope.routes.includes('/stories/bhubaneswar-fresco/')});
  await writeFile(new URL('.astro/publication-fresco-optimization.json',site),JSON.stringify(frescoOptimization,null,2)+'\n');
+ for(const path of jackets.retired)await rm(new URL(path,output),{force:true});
  let publicationBytes=0;
  async function total(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const url=new URL(entry.name+(entry.isDirectory()?'/':''),dir);if(entry.isDirectory())await total(url);else publicationBytes+=(await lstat(url)).size;}}
  await total(output);
