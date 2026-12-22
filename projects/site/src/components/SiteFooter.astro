@@ -19,6 +19,7 @@ const {pathname=Astro.url.pathname,planningReturn=null}=Astro.props;
       {allowsPage('/books/')&&<a href="/books/">Books</a>}
       {allowsPage('/characters/')&&<a href="/characters/">Character worlds</a>}
       <a href="/contribute/">Contribute</a>
+      <a href="/entrepreneurs/">For entrepreneurs</a>
       <a href={"/contribute/?page="+encodeURIComponent(pathname)}>Suggest a correction</a>
       {allowsPage('/brand-review/')&&<a href="/brand-review/">Brand studio</a>}
     </nav>
