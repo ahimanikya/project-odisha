@@ -35,3 +35,18 @@ test('coastal analytics configuration is explicit and never eagerly loads the re
   else assert.doesNotMatch(html,/id="analytics-settings"/);
  }
 });
+
+test('the public edition delivers one shared local copy of the consent module',()=>{
+ const paths=new Set();
+ for(const route of ['/stories/chapakala/','/founder/','/personal-writing/','/how-to-use/']){
+  const html=readFileSync('dist-coast'+route+'index.html','utf8');
+  const modules=[...html.matchAll(/<script type="module" src="(\/_astro\/Analytics\.astro_astro_type_script_[^"/]+\.js)"><\/script>/g)];
+  assert.equal(modules.length,1,route);
+  assert.ok(!html.includes('utkal:analytics-choice:v1'),route);
+  paths.add(modules[0][1]);
+ }
+ assert.equal(paths.size,1);
+ const code=readFileSync('dist-coast'+[...paths][0],'utf8').trim();
+ assert.ok(code.includes('utkal:analytics-choice:v1'));
+ assert.ok(code.includes('analytics-config'));
+});

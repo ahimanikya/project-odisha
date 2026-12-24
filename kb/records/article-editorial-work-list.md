@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1480. blocked: 2, completed: 293, excluded: 894, queued: 291.
+Route inventory: 1482. blocked: 2, completed: 293, excluded: 894, in_progress: 1, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1504,3 +1504,5 @@ Route inventory: 1480. blocked: 2, completed: 293, excluded: 894, queued: 291.
 | POD-EDIT-ODIA-POSTERS-20261213 | [Before the Film Began: The Art of Odia Cinema Posters](https://projectodisha.org/cinema/odia-cinema-posters/) | completed | Explicitly authorized Odia Cinema article; linked poster reproductions pending permissions, unresolved makers and date discrepancy preserved; zero programme credit. |
 | POD-EDIT-ODIA-IDENTITY-SERIES-20261213 | [Odia Identity](https://projectodisha.org/stories/odia-identity/) | excluded | series_navigation_utility |
 | POD-EDIT-HERITAGE-SUBMISSIONS-20261216 | [Submit to Odisha Heritage](https://projectodisha.org/submit/) | excluded | private_contribution_workflow_utility |
+| POD-EDIT-ENTREPRENEURS-20261224 | [For entrepreneurs](https://projectodisha.org/entrepreneurs/) | queued | Reconcile the existing public founder invitation with the inventory. No content change or editorial completion claimed. |
+| POD-EDIT-CHAPAKALA-20261224 | [The shape of ଓ in Chapakala 19 and 20](https://projectodisha.org/stories/chapakala/) | in_progress | Personal essay on the revival of Odia letterpress type with a comparison of two forms of ଓ. No programme credit. |

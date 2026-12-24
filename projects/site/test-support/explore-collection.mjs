@@ -15,7 +15,7 @@ export function checkExploreCollection(directory){
   assert.ok(cards.length>100,'The encyclopedia collection remains available');
   assert.ok(cards.every(card=>card.category!=='Personal'));
   const personalRoutes=personalCollectionRoutes(directory);
-  for(const route of ['/stories/the-sketches-i-kept/','/stories/three-principles-while-falling-in-love/'])assert.ok(personalRoutes.includes(route),route);
+  for(const route of ['/stories/chapakala/','/stories/the-sketches-i-kept/','/stories/three-principles-while-falling-in-love/'])assert.ok(personalRoutes.includes(route),route);
   for(const route of personalRoutes){
    assert.ok(!cards.some(card=>card.href===route),`${route} stays out of Explore`);
    assert.match(readFileSync(`${directory}${route}index.html`,'utf8'),/<h1\b/,`${route} stays published`);

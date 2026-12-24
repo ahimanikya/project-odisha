@@ -1,0 +1,86 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleFootnote from '../../components/ArticleFootnote.astro';
+import ArticleFootnotes from '../../components/ArticleFootnotes.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import {discoveryEntries} from '../../data/discovery';
+import '../../styles/article-reading.css';
+
+const route = '/stories/chapakala/';
+const entry = discoveryEntries.find(item => item.href === route)!;
+const poster = entry.image!;
+const sources = [
+  {id:'press', title:'O Foundation, Chapakala', url:'https://github.com/ofdn/Chapakala', note:'The name of the family, its historical models and the version history for Chapakala 19.'},
+  {id:'specimens', title:'O Foundation, Type design', url:'https://theofdn.org/type/', note:'See the Chapakala 19 and 20 specimens, the 1875 print comparison, the designers’ credits and the separate development notes.'},
+  {id:'unicode', title:'The Unicode Standard, chapter 12, §12.5', url:'https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-12/', note:'The section on Oriya (Odia) explains the script’s encoding and its conjunct forms.'},
+  {id:'bakul', title:'O Foundation, Chapakala release at Bakul Library', url:'https://theofdn.org/events/chapakala-release-2026/', note:'Programme for 21 December 2026 in Bhubaneswar.'},
+  {id:'book', title:'Dinalipi, “Chhapakala 19 & 20, two vintage Odia typefaces make a digital comeback”', url:'https://www.dinalipi.com/chhapakala-19-20-two-vintage-odia-typefaces-make-a-digital-comeback/', note:'The report of 22 December 2026 describes the unveiling and the release of Subhransu Panda’s Chiriguni.'},
+];
+const passages = [
+  {id:'name',source_ids:['press']}, {id:'models',source_ids:['specimens']},
+  {id:'conjunct',source_ids:['unicode']}, {id:'unveiling',source_ids:['bakul','book']}, {id:'status',source_ids:['specimens']},
+];
+const furtherReading = [
+  {href:'/stories/how-a-website-became-two-books/',title:'How a Website Became Two Books',description:'How I arranged Shri Pradeep Biswal’s essays for the printed page.',image:'https://pradeepbiswal.in/assets/books/upcoming/two-books-3d.webp',imageNote:'Book-cover presentation mockup.'},
+  {href:'/stories/odia-cultural-identity/',title:'Odia Cultural Identity and Pride',description:'How we keep using Odia in everyday life.',image:'/images/stories/odia-identity-passing-on-culture.webp'},
+  {href:'/personal-writing/',title:'More personal writing and creative work'},
+];
+---
+<Shell title={entry.label} description={entry.dek} shareImage={poster} active="explore" wide related={false}>
+  <article class="article-reading">
+    <header>
+      <p class="eyebrow"><a href="/personal-writing/">Personal writing</a> · Odia typography</p>
+      <h1>The shape of <span lang="or">ଓ</span> in Chapakala 19 and 20</h1>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+      <p class="date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+    <p lang="or" class="question">ଏ ଅକ୍ଷର ଦେଖି ଆପଣଙ୍କର କେଉଁ ବହିଟା ମନେ ପଡ଼ୁଛି?</p>
+    <p>Which book do these letters bring to mind?</p>
+    <p>When I was laying out the pages of <cite lang="or">କଥା ସରିନି…</cite> and <cite lang="or">ମନ ଅଗଣାରେ</cite>, I went looking for the letters I remembered from old Odia books. How do you ask for a typeface when what you remember is the look of a page?</p>
+    <p>I tried setting just two words, <span lang="or">ଓଡ଼ିଆ ଅକ୍ଷର</span> (Odia letters), in two different fonts. Take a look at the very first letter.</p>
+    <figure>
+      <ResponsiveImage src={poster.src} width={1440} height={1440} sizes="(max-width: 740px) 92vw, 696px" fetchpriority="high" alt="The words ଓଡ଼ିଆ ଅକ୍ଷର in Subhashish Panigrahi’s Chapakala 19 in red above Dr. Nasim Ali’s Chapakala 20 in blue."/>
+      <figcaption>Look at the first letter of the smaller line in each sample. The red line is Chapakala 19 and the blue is Chapakala 20.</figcaption>
+    </figure>
+
+    <h2>Two ways to draw <span lang="or">ଓ</span></h2>
+    <p>Follow the red stroke up to the right. It turns back on itself in a little curl. Now look at the blue letter. A long diagonal takes the place of the curl. Cover the rest of the word and you can still tell which line is which.</p>
+    <figure class="detail">
+      <div class="pair" aria-hidden="true">
+        {['455 412 76 112','478 948 76 112'].map((viewBox,i) => <div>
+          <svg viewBox={viewBox} width="114" height="168" overflow="hidden"><image href={poster.src} width="1440" height="1440"/></svg>
+          <span>Chapakala {19+i}</span>
+        </div>)}
+      </div>
+      <figcaption>Two details from the poster. The first vowel in <span lang="or">ଓଡ଼ିଆ</span> has a curled top in Chapakala 19 and a slanting stroke in Chapakala 20.</figcaption>
+    </figure>
+    <p><span lang="or">ଛାପାକଳ</span> means “printing press”. The numbers tell you which century to look in for the printed letters behind each design.<ArticleFootnote ids={['press']} sources={sources} passage="name"/></p>
+    <p>For <strong>Chapakala 19</strong>, Subhashish Panigrahi studied the type used for the running text of books printed from about 1810 to 1875. His examples include work from the Orissa Mission Press in Cuttack. On the O Foundation’s specimen page you can compare two lines from an 1875 Odia New Testament with the same passage set afresh in Chapakala 19.</p>
+    <p>Dr. Nasim Ali’s <strong>Chapakala 20</strong> brings back the slimmer curves of a later letterpress design. Readers kept encountering those shapes well into the twentieth century. By the early 1990s, as desktop publishing took over, the familiar type was disappearing from the press.<ArticleFootnote ids={['specimens']} sources={sources} passage="models"/></p>
+
+    <h2>What happens to the next word?</h2>
+    <p>Look at <span lang="or">ଅକ୍ଷର</span>, the second word on the poster. In the middle is <span lang="or">କ୍ଷ</span>. Two consonants, <span lang="or">କ</span> and <span lang="or">ଷ</span>, come together in a single form called a <i>juktakshara</i>. A designer who has drawn every letter of the alphabet still has work to do.</p>
+    <p>Try typing <span lang="or">କ</span>, the virama (which suppresses the vowel in <span lang="or">କ</span>), and <span lang="or">ଷ</span> in an Odia document. Change the font and watch what happens to <span lang="or">କ୍ଷ</span>. In Unicode, the sequence of characters stays the same. You can copy the word into a message and your friend can search for it, even if the letters look different on their phone.<ArticleFootnote ids={['unicode']} sources={sources} passage="conjunct"/></p>
+    <p>A scan preserves the page a printer set in 1875. A working font lets you set a sentence nobody had written in 1875.</p>
+
+    <h2>A new book in a nineteenth-century face</h2>
+    <p>On 21 December 2026, the two designers presented the typefaces together at Bakul Library in Bhubaneswar. There was a book to go with them. Subhransu Panda’s <cite>Chiriguni</cite>, set in Chapakala 19, was released at the same gathering.<ArticleFootnote ids={['bakul','book']} sources={sources} passage="unveiling"/></p>
+    <p>That is the test I would give a book face. Set a whole page. Let a long word come near the right margin. See how much room the letters leave for the line below. Then turn the page. Do you want to keep reading?</p>
+    <p>My thanks to Subhashish Panigrahi and Dr. Nasim Ali. If you have an old Odia book within reach, open it to a page of ordinary text. Find an <span lang="or">ଓ</span>. Which of these two does it resemble? I’d love to know the title and the year printed in your copy.</p>
+    <p>You can <a href="https://theofdn.org/type/">compare the specimens</a> and <a href="https://theofdn.org/type/#contact-form">request the fonts from the O Foundation</a>. The Foundation lists Chapakala 19 as a first release and Chapakala 20 as still in development.<ArticleFootnote ids={['specimens']} sources={sources} passage="status"/></p>
+    <p>Join the conversation in the <a href="https://www.facebook.com/groups/projectodisha/posts/1891695338496199/">Project Odisha Facebook group</a> or on <a href="https://www.instagram.com/project_odisha/p/DhUspwKAJNi/">Instagram</a>.</p>
+    <ArticleFootnotes sources={sources} passages={passages}/>
+    <ArticleReadingPath heading="Further reading" links={furtherReading} compact uniformImages containImages/>
+    <p><a href={`/contribute/?page=${encodeURIComponent(route)}`}>Suggest an update</a>. GitHub submissions are public. Please omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+<style>
+  .article-reading .date {margin-top:-1rem; color:var(--muted); font-size:.95rem}
+  .article-reading .question {font-size:1.45rem; margin-bottom:.25rem}
+  .article-reading [lang="or"] {font-style:normal; line-height:1.5}
+  .pair {display:flex; justify-content:space-evenly; flex-wrap:wrap; gap:1rem; padding:1.25rem .5rem; background:#f8efd9; color:#162f43; text-align:center}
+  .pair svg {display:block; max-width:100%; height:auto; margin:0 auto .5rem}
+  .pair span {font-size:1rem; font-weight:600}
+</style>
