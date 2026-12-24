@@ -1837,3 +1837,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-17: Root stopped submission deployment49983052664 before publication after finding the lazy Firebase module missing from the pruned public package. Added literal-template import retention and direct/transitive asset regressions; measured a narrow exact CSS-sharing change to retain the complete module within the existing limit. Verification pending in `kb/records/heritage-submissions-packaging-20261217.json`; no programme credit.
 
 - 2026-12-24: One Founder-directed personal story on Odia typography, with a credited comparison and two social links. Also reconciled the pre-existing entrepreneurs route with the site inventory without changing its page. [Review record](../records/chapakala-20261224.json)
+
+- 2026-12-24: Chapakala article published through PR 958 and deployment 51553470709. Verified both Project Odisha post edits and links back from the live article. Instagram renders the URL as text. [Publication receipt](../records/chapakala-20261224.json)
