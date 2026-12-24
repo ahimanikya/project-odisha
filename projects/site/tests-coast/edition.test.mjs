@@ -2,7 +2,7 @@
 const reviewedArticleCount=JSON.parse(readFileSync('src/data/reviewed-culture.json','utf8')).length;
 const independentFeatureEntryCount=1+JSON.parse(readFileSync('../../kb/research/stories/independent-features/collection.json','utf8')).articles.length;
 const additionalCinemaEntryCount=1; // /cinema/odia-cinema-posters/
-const personalEditingRoutes=['/stories/three-principles-while-falling-in-love/','/stories/the-sketches-i-kept/','/stories/bootstrap-bangalore-and-effectuation/','/stories/the-monkeys-in-the-mycalnet-family-album/','/stories/bou-has-places-to-go/','/stories/how-a-website-became-two-books/','/stories/narmada-nilotpala-a-poet-in-her-own-right/'];
+const personalEditingRoutes=['/stories/chapakala/','/stories/three-principles-while-falling-in-love/','/stories/the-sketches-i-kept/','/stories/bootstrap-bangalore-and-effectuation/','/stories/the-monkeys-in-the-mycalnet-family-album/','/stories/bou-has-places-to-go/','/stories/how-a-website-became-two-books/','/stories/narmada-nilotpala-a-poet-in-her-own-right/'];
 const pioneerCount=JSON.parse(readFileSync('../../kb/research/pioneers/series.json','utf8')).included_profiles.length;
 import test from 'node:test';
 import assert from 'node:assert/strict';

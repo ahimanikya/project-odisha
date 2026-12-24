@@ -32,6 +32,7 @@ test('public edition retains its complete allowlisted search index and searchabl
  for(const [q,route] of [
   ['Odia Identity','/stories/odia-identity/'],['Odia Cultural Identity','/stories/odia-cultural-identity/'],['Rise Children of Utkal','/stories/rise-children-of-utkal/'],
   ['A Place to Learn Together','/stories/a-place-to-learn-together/'],['Odisha Culture Memory','/books/odisha-culture-memory-and-living-traditions/'],
+  ['Chapakala 19 and 20','/stories/chapakala/'],
   ['The Sketches I Kept','/stories/the-sketches-i-kept/'],['Three Principles While Falling in Love','/stories/three-principles-while-falling-in-love/'],
  ])assert.equal(search(q)[0].href,route,q);
  assert.ok(search('ଓଡ଼ିଆ').some(row=>row.href.startsWith('/dhaga/sayings/')));
