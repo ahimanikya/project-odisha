@@ -1,7 +1,27 @@
 ---
 import CuttackBook from '../../../components/CuttackBook.astro';
 import book from '../../../data/cuttack-chronicles.json';
+import companion from './companion.json';
+import articles from './articles.json';
 export function getStaticPaths(){return book.pages.map(page=>({params:{chapter:page.slug},props:{page}}));}
 const {page}=Astro.props;
+const body=articles[page.slug as keyof typeof articles];
+const content=body ? page.html
+  .replace(/<article class="prose" id="chapter-text">[\s\S]*?<\/article>/,()=>'<article class="prose" id="chapter-text">'+body+'</article>')
+  .replace(/<section aria-labelledby="source-notes"[\s\S]*$/, '')
+  .replace(/<a href="#source-notes">[^<]*<\/a>/, '')
+  .replace(/<a href="[^"]+maps\/">Explore the maps<\/a>/, '')
+  : page.slug==='references'
+    ? page.html.replace(/href="\/books\/cuttack-chronicles\/(?:chapter-\d+|introduction)\/#note-/g,'href="#note-')+'<h2>Source notes by chapter</h2>'+companion
+    : page.slug==='edition-note' ? page.html.replace('The manuscript contains 51,626 narrative words.', 'Each article ends with brief source credits. Detailed notes follow the separate reference material.') : page.html;
 ---
-<CuttackBook title={page.title} reading={page.reading}><Fragment set:html={page.html}/></CuttackBook>
+<CuttackBook title={page.title} reading={page.reading}><Fragment set:html={content}/></CuttackBook>
+
+<style is:global>
+
+.cc-reading .article-credit{margin:1.05em 0 1.9em;padding:.65em 0 0;border-top:1px solid #a77e56;color:#604938;font:normal .86em/1.39 Georgia,serif;text-align:left;overflow-wrap:anywhere}
+.cc-reading .article-credit strong{font-weight:normal;letter-spacing:.05em;font-variant:small-caps;color:#7e3020}
+.cc-reading .article-credit>div{break-inside:avoid;margin:0 0 .36em;padding-left:1em;text-indent:-1em}
+.cc-reading .article-credit>div:first-child{break-before:avoid}
+.cc-reading p:has(+.article-credit){break-after:avoid}
+</style>

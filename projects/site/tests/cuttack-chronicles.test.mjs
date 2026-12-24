@@ -23,11 +23,25 @@ test('all migrated internal links resolve within the book and map assets',()=>{
   assert.ok(ids.has(target),u);if(fragment)assert.ok(ids.get(target).has(fragment),u);
  }
 });
-test('native reader emits complete chapter text and notes inside Project Odisha Shell',{skip:!existsSync('dist'+book.route+'index.html')},()=>{
- for(const p of book.pages){const path='dist'+route(p)+'index.html';const html=read(path);
+test('each article ends with its credits and the separate companion retains all notes',{skip:!existsSync('dist'+book.route+'index.html')},()=>{
+ let total=0;
+ for(const p of book.pages){
+  const html=read('dist'+route(p)+'index.html');
   assert.match(html,/utkal-design-system/);assert.match(html,/href="\/books\/"/);
-  assert.equal((html.match(/class="source-note"/g)||[]).length,(p.html.match(/class="source-note"/g)||[]).length);
+  const ids=[...html.matchAll(/class="source-note" id="note-(\d+)"/g)].map(m=>Number(m[1]));
+  if(p.slug==='references'){
+   assert.deepEqual(ids.sort((a,b)=>a-b),Array.from({length:446},(_,i)=>i+1));
+  }else assert.equal(ids.length,0);
+  if(!book.chapters.some(c=>c.slug===p.slug))continue;
+  const body=html.split('id="chapter-text">')[1].split('</article>')[0];
+  const sections=body.split(/(?=<h2 )/).filter(t=>t.trim());
+  for(const section of sections){
+   assert.match(section,/<aside class="article-credit"[^>]*>.+<\/aside>\s*$/s,p.slug);
+   assert.doesNotMatch(section,/href="#note-/);
+   total++;
+  }
  }
+ assert.equal(total,152);
 });
 
 test('every book route has its own rendered search description',{skip:!existsSync('dist'+book.route+'index.html')},()=>{
