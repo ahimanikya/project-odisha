@@ -1839,3 +1839,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-24: One Founder-directed personal story on Odia typography, with a credited comparison and two social links. Also reconciled the pre-existing entrepreneurs route with the site inventory without changing its page. [Review record](../records/chapakala-20261224.json)
 
 - 2026-12-24: Chapakala article published through PR 958 and deployment 51553470709. Verified both Project Odisha post edits and links back from the live article. Instagram renders the URL as text. [Publication receipt](../records/chapakala-20261224.json)
+
+- 2026-12-25: Prepared Cuttack silver filigree for 25 December. Website release and a personal sharing kit only. Social posting stays with the Founder. [Review record](../records/tarakasi-16-20261225.json)
