@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/cuttack-tarakasi-gi-certificate.md';
+
+const poster = {
+  src: '/images/weekly/cuttack-tarakasi-gi-certificate.png',
+  alt: 'An illustrated silver-wire rosette shows curls inside a frame. The Cuttack silver filigree GI record lists application 767, filed 1 July 2021, and certificate 567, dated 1 March 2024.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="What a GI certificate tells us about Cuttack’s silver filigree" description="Follow the silver wire around a Cuttack Tarakasi motif, then trace the craft’s name from application 767 to geographical indication certificate 567." active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
