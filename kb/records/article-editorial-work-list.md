@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1483. blocked: 2, completed: 295, excluded: 894, queued: 292.
+Route inventory: 1484. blocked: 2, completed: 295, excluded: 895, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1477,6 +1477,7 @@ Route inventory: 1483. blocked: 2, completed: 295, excluded: 894, queued: 292.
 | POD-EDIT-CUTTACK-BOOK-03-20261206 | [Between Two Rivers](https://projectodisha.org/books/cuttack-chronicles/chapter-01/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-04-20261206 | [The Fort and the Founding Stories](https://projectodisha.org/books/cuttack-chronicles/chapter-02/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-05-20261206 | [The City of Sahis and Bazars](https://projectodisha.org/books/cuttack-chronicles/chapter-03/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
+| POD-EDIT-CUTTACK-BOOK-BALIJATRA-20261225 | [Balijatra and Boita Bandana](https://projectodisha.org/books/cuttack-chronicles/balijatra-and-boita-bandana/) | excluded | Literary edition chapter in Cuttack Chronicles. No autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-06-20261206 | [Faith in the Neighbourhood](https://projectodisha.org/books/cuttack-chronicles/chapter-04/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-07-20261206 | [A City in Print](https://projectodisha.org/books/cuttack-chronicles/chapter-05/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
 | POD-EDIT-CUTTACK-BOOK-08-20261206 | [Learning to Become Modern](https://projectodisha.org/books/cuttack-chronicles/chapter-06/) | excluded | Existing manuscript book migration; no autonomous article programme credit. |
