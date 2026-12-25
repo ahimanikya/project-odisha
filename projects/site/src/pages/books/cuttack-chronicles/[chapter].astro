@@ -6,8 +6,11 @@ import articles from './articles.json';
 export function getStaticPaths(){return book.pages.map(page=>({params:{chapter:page.slug},props:{page}}));}
 const {page}=Astro.props;
 const body=articles[page.slug as keyof typeof articles];
+const listing=body ? Array.from(body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),m=>`<li><a href="#${m[1]}">${m[2]}</a></li>`).join('') : '';
+const toc=listing ? '<details class="chapter-toc"><summary>In this chapter</summary><ul>'+listing+'</ul></details>' : '';
 const content=body ? page.html
-  .replace(/<article class="prose" id="chapter-text">[\s\S]*?<\/article>/,()=>'<article class="prose" id="chapter-text">'+body+'</article>')
+  .replace(/<details class="chapter-toc">[\s\S]*?<\/details>/, "")
+  .replace(/<article class="prose" id="chapter-text">[\s\S]*?<\/article>/,()=>toc+'<article class="prose" id="chapter-text">'+body+'</article>')
   .replace(/<section aria-labelledby="source-notes"[\s\S]*$/, '')
   .replace(/<a href="#source-notes">[^<]*<\/a>/, '')
   .replace(/<a href="[^"]+maps\/">Explore the maps<\/a>/, '')
@@ -25,3 +28,9 @@ const content=body ? page.html
 .cc-reading .article-credit>div:first-child{break-before:avoid}
 .cc-reading p:has(+.article-credit){break-after:avoid}
 </style>
+
+<script is:inline>
+if(location.pathname.endsWith('/chapter-03/') && ['#the-market-that-returned','#boats-and-the-people-who-sailed-them','#coming-back-for-the-fair'].includes(location.hash)){
+ location.replace('/books/cuttack-chronicles/balijatra-and-boita-bandana/'+location.hash);
+}
+</script>

@@ -5,8 +5,8 @@ const read=p=>readFileSync(p,'utf8');
 const book=JSON.parse(read('src/data/cuttack-chronicles.json'));
 const scope=JSON.parse(read('editions/coast.json'));
 const route=p=>book.route+p.slug+'/';
-test('Cuttack retains thirteen narrative sections and all 446 uniquely numbered notes',()=>{
- assert.equal(book.chapters.length,13);
+test('Cuttack retains fourteen narrative sections and all 446 uniquely numbered notes',()=>{
+ assert.equal(book.chapters.length,14);
  const notes=book.pages.flatMap(p=>[...p.html.matchAll(/class="source-note" id="note-(\d+)"/g)].map(m=>Number(m[1])));
  assert.equal(notes.length,446);assert.equal(new Set(notes).size,446);
  assert.deepEqual(notes.sort((a,b)=>a-b),Array.from({length:446},(_,i)=>i+1));
@@ -41,7 +41,7 @@ test('each article ends with its credits and the separate companion retains all 
    total++;
   }
  }
- assert.equal(total,152);
+ assert.equal(total,172);
 });
 
 test('every book route has its own rendered search description',{skip:!existsSync('dist'+book.route+'index.html')},()=>{
