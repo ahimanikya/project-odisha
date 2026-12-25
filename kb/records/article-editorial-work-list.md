@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1483. blocked: 2, completed: 294, excluded: 894, in_progress: 1, queued: 292.
+Route inventory: 1483. blocked: 2, completed: 295, excluded: 894, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1506,4 +1506,4 @@ Route inventory: 1483. blocked: 2, completed: 294, excluded: 894, in_progress: 1
 | POD-EDIT-HERITAGE-SUBMISSIONS-20261216 | [Submit to Odisha Heritage](https://projectodisha.org/submit/) | excluded | private_contribution_workflow_utility |
 | POD-EDIT-ENTREPRENEURS-20261224 | [For entrepreneurs](https://projectodisha.org/entrepreneurs/) | queued | Reconcile the existing public founder invitation with the inventory. No content change or editorial completion claimed. |
 | POD-EDIT-CHAPAKALA-20261224 | [The shape of ଓ in Chapakala 19 and 20](https://projectodisha.org/stories/chapakala/) | completed | Personal essay on the revival of Odia letterpress type with a comparison of two forms of ଓ. No programme credit. |
-| POD-EDIT-TARAKASI-16-20261225 | [What a GI certificate tells us about Cuttack’s silver filigree](https://projectodisha.org/knowledge/cuttack-tarakasi-gi-certificate/) | in_progress | Morning story 16. Distinguish filing and certificate dates and illustrate the wirework. No programme credit. |
+| POD-EDIT-TARAKASI-16-20261225 | [What a GI certificate tells us about Cuttack’s silver filigree](https://projectodisha.org/knowledge/cuttack-tarakasi-gi-certificate/) | completed | Morning story 16. Distinguish filing and certificate dates and illustrate the wirework. No programme credit. |
