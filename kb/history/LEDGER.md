@@ -1845,3 +1845,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-25: Published story 16 through PR 961 and deployment 51707887901. Verified the live Cuttack silver filigree article, canonical and exact poster, then handed the kit to Ahimanikya for personal sharing. No social actions. [Publication receipt](../records/tarakasi-16-20261225.json)
 
 - 2026-12-26: Prepared story 17 for 26 December. Reconciled the two stadium totals and India’s itinerary against the FIH results. Website article and personal handoff only. [Review record](../records/hockey-17-20261226.json)
+
+- 2026-12-26: Published story 17 through PR 964 and deployment 51881188940. Verified the two-city hockey article, canonical and exact poster, then handed the kit to Ahimanikya for personal sharing. No social actions. [Publication receipt](../records/hockey-17-20261226.json)
