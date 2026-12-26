@@ -1,0 +1,287 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import ArticleFootnote from '../../components/ArticleFootnote.astro';
+import ArticleFootnotes from '../../components/ArticleFootnotes.astro';
+import ArticleReadingPath from '../../components/ArticleReadingPath.astro';
+import '../../styles/article-reading.css';
+
+const title = 'The Making of ମନ ଅଗଣାରେ';
+const description = 'Ahimanikya Satapathy on setting seven poems by Shakuntala Gupta to music. Listen to 17 passages from the Odia album Mana Aganare.';
+const route = '/stories/making-mana-aganare/';
+const shareImage = {src:'/assets/mana-aganare/cover.webp', alt:'ମନ ଅଗଣାରେ album cover', width:1000, height:1000};
+const book = 'https://shakuntala.kabitawithoutborders.org/mana-aganare/';
+const songs = [
+  {
+    "id": "7rlpjpW7xY0",
+    "number": "01",
+    "title": "ତୁ ଲୁଚିଯାଉ ଯେବେ ଯେବେ",
+    "subtitle": "The same line, twice",
+    "text": "For this one I went back to the Odia film songs of the sixties and seventies. I had the sway of Dadra in mind, with shades of Yaman and Mishra Pilu. Listen to the way the voice slides between notes. That glide is called meend. Now compare the two appearances of ‘ଶରଦର ଚାନ୍ଦ ମୋର’. The first is almost breathy. On its return, the voice holds the phrase a little longer in the air.",
+    "cues": [
+      {
+        "start": 21,
+        "time": "0:21",
+        "label": "The opening call"
+      },
+      {
+        "start": 264,
+        "time": "4:24",
+        "label": "The four-line reprise"
+      }
+    ]
+  },
+  {
+    "id": "XaG8FLBjKTY",
+    "number": "02",
+    "title": "ବହିଯାଉଚି ଆଷାଢ଼",
+    "subtitle": "The sound of waiting",
+    "text": "I wanted the sound of Odia adhunik music from the eighties. Listen behind the voice. The keyboard holds a chord while the percussion marks time underneath it. A breathy flute-like sound comes through in the opening. We tried eight versions and came back to the sixth. I missed that softness.",
+    "cues": [
+      {
+        "start": 10,
+        "time": "0:10",
+        "label": "The flute and the first vocal line"
+      },
+      {
+        "start": 26,
+        "time": "0:26",
+        "label": "The pulse beneath the voice"
+      }
+    ]
+  },
+  {
+    "id": "LQV9fCuFBSA",
+    "number": "03",
+    "title": "ତୁମେ ଅଛ ବୋଲି",
+    "subtitle": "Four seconds",
+    "text": "I was thinking of the unhurried love songs we used to hear on the radio. Shakuntala felt the middle needed a little more rhythm. I gradually raised the tempo by up to 6.4%, added a soft percussion pattern and eased the song back to its original pace. I was curious to see how much time I had saved. Just over four seconds!",
+    "cues": [
+      {
+        "start": 42,
+        "time": "0:42",
+        "label": "The percussion slips in"
+      },
+      {
+        "start": 81,
+        "time": "1:21",
+        "label": "The quicker middle passage"
+      },
+      {
+        "start": 137,
+        "time": "2:17",
+        "label": "Back at the original pace"
+      }
+    ]
+  },
+  {
+    "id": "9mKnRjaVPEc",
+    "number": "04",
+    "title": "ମନନ",
+    "subtitle": "When spring arrives",
+    "text": "The poem gave me my first musical cue. It actually mentions a flute by the riverbank. I wanted the bamboo flute to answer the singer. When spring arrives, I had a lilting 6/8 feel in mind. Tap along through that passage. The drum pattern gets busier while the underlying pulse stays remarkably steady.",
+    "cues": [
+      {
+        "start": 52,
+        "time": "0:52",
+        "label": "The riverbank and the flute"
+      },
+      {
+        "start": 116,
+        "time": "1:56",
+        "label": "Spring and the fuller rhythm"
+      },
+      {
+        "start": 150,
+        "time": "2:30",
+        "label": "The voice comes forward"
+      }
+    ]
+  },
+  {
+    "id": "z4unFT8Kz8o",
+    "number": "05",
+    "title": "ପବନରେ ତୁମେ",
+    "subtitle": "Three notes on a guitar",
+    "text": "I started with the idea of three notes on a nylon-string guitar. In the opening, listen underneath the breathy lead. The plucked notes sound one after another, each fading quite quickly. That is an arpeggio. The flute can hold a note across several of those little attacks. Later, it slips into the spaces between the words.",
+    "cues": [
+      {
+        "start": 2,
+        "time": "0:02",
+        "label": "Plucked notes under the melody"
+      },
+      {
+        "start": 70,
+        "time": "1:10",
+        "label": "The flute answers the voice"
+      }
+    ]
+  },
+  {
+    "id": "zy9ihubuB3A",
+    "number": "06",
+    "title": "ନ ଥିବା ଶବ୍ଦମାନେ",
+    "subtitle": "What one word can do",
+    "text": "This began as a recitation. When I tried a ghazal-inspired setting, I kept coming back to one word, ‘ପ୍ରିୟ’. I imagined a harmonium supporting the voice, a sarangi answering it and a very light tabla underneath. Listen to the little downward turn on ‘ପ୍ରିୟ’. Early on, it belongs to a question. At the end, the word has a whole phrase to itself.",
+    "cues": [
+      {
+        "start": 19,
+        "time": "0:19",
+        "label": "The first question"
+      },
+      {
+        "start": 31,
+        "time": "0:31",
+        "label": "The refrain returns"
+      },
+      {
+        "start": 285,
+        "time": "4:45",
+        "label": "The last ପ୍ରିୟ"
+      }
+    ]
+  },
+  {
+    "id": "gl0zb5J5840",
+    "number": "07",
+    "title": "ବିବର୍ଣ୍ଣ",
+    "subtitle": "One last question",
+    "text": "For the last poem I drew on Odissi music. Listen to the high wind melody alongside the voice and the longer, violin-like notes behind it. Towards the end the accompaniment recedes. I had a choice of two takes. In one, the final word was repeated. I kept the one that asks just once.",
+    "cues": [
+      {
+        "start": 90,
+        "time": "1:30",
+        "label": "The high melody against the strings"
+      },
+      {
+        "start": 267,
+        "time": "4:27",
+        "label": "କୁହ!"
+      }
+    ]
+  }
+];
+const sources = [
+  {id:'book', title:'ମନ ଅଗଣାରେ', url:book, note:'Shakuntala Gupta’s seven poems in the online reading edition.'},
+  ...songs.map(song => ({id:'song-'+song.number, title:song.title, url:'https://youtu.be/'+song.id, note:'Full recording on YouTube.'})),
+];
+const passages = sources.map(source => ({id:source.id, source_ids:[source.id]}));
+const reading = [
+  {href:'/stories/narmada-nilotpala-a-poet-in-her-own-right/',title:'A poet, in her own right',description:'Meeting Shrimati Narmada Nilotpala and making a home for her poetry online.'},
+  {href:'/stories/when-odisha-became-a-homepage/',title:'When Odisha Became a Homepage',description:'An earlier chapter in making a home for Odia words online.',image:'/images/stories/odia-homepage/image3.jpg'},
+];
+---
+<Shell title={title} description={description} shareImage={shareImage} active="explore" wide related={false}>
+  <article class="article-reading mana-guide">
+    <header>
+      <img src={shareImage.src} width="1000" height="1000" alt={shareImage.alt} fetchpriority="high" decoding="async"/>
+      <p class="kicker">Personal writing · Listening guide</p>
+      <h1>The Making of <span lang="or">ମନ ଅଗଣାରେ</span></h1>
+      <p><em>Seven poems and a little bit of musical engineering</em></p>
+      <ArticleByline author="Ahimanikya Satapathy"/>
+      <p class="date"><time datetime="2026-12-26">26 December 2026</time></p>
+    </header>
+    <p><strong>How different can two songs sound at almost the same tempo?</strong></p>
+    <p>When I looked at the figures for ବହିଯାଉଚି ଆଷାଢ଼ and ମନନ, I went back and listened to both. The pulse was almost identical, around 130 beats a minute. One had the languor of a rainy afternoon. In the other, I could almost hear someone walking.</p>
+    <p>I wanted each of Shakuntala Gupta’s seven poems to have a musical character of its own. Here are a few places where you can hear what I was trying to do.<ArticleFootnote ids={['book']} passage="book" sources={sources}/></p>
+    <p><em>Choose a timestamp to play that passage here, or press play on a cover to hear the whole song.</em></p>
+
+    {songs.map(song => (
+      <section id={'track-'+song.number} data-song={song.id} aria-labelledby={'title-'+song.number}>
+        <p class="kicker">{song.number}  /  {song.subtitle}</p>
+        <h2 id={'title-'+song.number} lang="or">{song.title}</h2>
+        <p>{song.text}<ArticleFootnote ids={['song-'+song.number]} passage={'song-'+song.number} sources={sources}/></p>
+        <figure>
+          <div class="screen">
+            <a class="poster" href={'https://youtu.be/'+song.id} data-start="0" aria-label={'Play full song · '+song.title}>
+              <img src={'/assets/mana-aganare/'+song.number+'.webp'} alt="" loading="lazy" decoding="async" width="960" height="540"/>
+              <span>▶  Play full song</span>
+            </a>
+          </div>
+          <figcaption>
+            <span role="status">Choose a passage below</span>
+            <a class="external" href={'https://youtu.be/'+song.id} target="_blank" rel="noopener">YouTube ↗</a>
+          </figcaption>
+          <div class="cues">
+            {song.cues.map(cue => (
+              <a href={'https://youtu.be/'+song.id+'?t='+cue.start} data-start={cue.start}>
+                <strong>▶ {cue.time}</strong><span>{cue.label}</span>
+              </a>
+            ))}
+          </div>
+        </figure>
+      </section>
+    ))}
+    <p>I set out to give seven poems seven different tunes. Looking back, I seem to have taken the flute along almost everywhere. Perhaps that little bamboo instrument understood the poems better than I did.</p>
+    <p class="credits">Poetry by Shakuntala Gupta · Concept, music and direction by Ahimanikya Satapathy · Published by Project Odisha</p>
+    <p><a href={book}>Read the book</a></p>
+    <ArticleFootnotes sources={sources} passages={passages}/>
+    <ArticleReadingPath heading="Continue reading" links={reading}/>
+    <p><a href={'/contribute/?page='+encodeURIComponent(route)}>Suggest an update</a>. GitHub submissions are public. Omit private contact details and consent documents.</p>
+  </article>
+</Shell>
+
+<script>
+  let resetPlayer: (() => void) | undefined;
+  document.querySelectorAll<HTMLElement>('.mana-guide [data-song]').forEach(track => {
+    const screen = track.querySelector<HTMLElement>('.screen')!;
+    const poster = track.querySelector<HTMLAnchorElement>('.poster')!;
+    const external = track.querySelector<HTMLAnchorElement>('.external')!;
+    const status = track.querySelector<HTMLElement>('[role="status"]')!;
+    const prompt = status.textContent;
+
+    track.querySelectorAll<HTMLAnchorElement>('a[data-start]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        resetPlayer?.();
+        const frame = document.createElement('iframe');
+        frame.title = 'YouTube · ' + track.querySelector('h2')!.textContent;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + track.dataset.song +
+          '?autoplay=1&playsinline=1&rel=0&start=' + link.dataset.start + '&origin=' + encodeURIComponent(location.origin);
+        poster.hidden = true;
+        screen.append(frame);
+        link.setAttribute('aria-current', 'true');
+        external.href = link.href;
+        status.textContent = link === poster ? 'Full song' : Array.from(link.children, el => el.textContent).join(' · ').replace('▶', '').trim();
+        if (link === poster) frame.focus({preventScroll:true});
+        screen.scrollIntoView({block:'nearest'});
+        resetPlayer = () => {
+          frame.remove();
+          poster.hidden = false;
+          link.removeAttribute('aria-current');
+          external.href = poster.href;
+          status.textContent = prompt;
+        };
+      });
+    });
+  });
+</script>
+
+<style>
+  header { display:flow-root; margin-bottom:2rem }
+  header img { float:right; width:36%; height:auto; margin:0 0 1rem 1.5rem }
+  h1 span { display:block; line-height:1.45 }
+  .mana-guide .kicker, .date, .credits { color:var(--muted); font-size:.95rem; line-height:1.6 }
+  .mana-guide .kicker { margin-bottom:.5rem; font-weight:600; color:var(--earth) }
+  .mana-guide :is(h1 span, h2[lang="or"]) { font-family:OdiaSerif,var(--serif); color:var(--sea) }
+  .poster[hidden] { display:none }
+  .screen { scroll-margin-top:1rem }
+  section[data-song], .credits { margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--line) }
+  .mana-guide h2 { margin-top:0; line-height:1.5 }
+  .screen { position:relative; aspect-ratio:16/9; background:var(--ink) }
+  .screen :global(iframe), .poster { position:absolute; inset:0; width:100%; height:100%; border:0 }
+  .poster span { position:absolute; left:4%; bottom:7%; font-size:.9rem; padding:.35rem .85rem; background:var(--sea); color:var(--light); border-radius:2rem }
+  figcaption { display:flex; justify-content:space-between; gap:1rem; margin-bottom:.8rem }
+  .external { white-space:nowrap }
+  .cues a { display:grid; color:var(--sea); text-decoration:none; grid-template-columns:4.7rem 1fr; align-items:center; min-height:48px; padding:.5rem; line-height:1.5; border-top:1px solid var(--line); font-size:1rem }
+  .cues strong { color:var(--earth); font-variant-numeric:tabular-nums }
+  .cues a[aria-current], .cues a:hover { background:var(--paper); box-shadow:inset 3px 0 var(--sea) }
+  @media(max-width:600px) {
+    header img { float:none; display:block; width:min(72%,240px); margin:0 auto 1.5rem }
+    .mana-guide h1 { line-height:1.25 }
+  }
+</style>

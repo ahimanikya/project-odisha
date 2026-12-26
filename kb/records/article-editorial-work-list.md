@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1485. blocked: 2, completed: 296, excluded: 895, queued: 292.
+Route inventory: 1486. blocked: 2, completed: 296, excluded: 895, in_progress: 1, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1509,3 +1509,4 @@ Route inventory: 1485. blocked: 2, completed: 296, excluded: 895, queued: 292.
 | POD-EDIT-CHAPAKALA-20261224 | [The shape of ଓ in Chapakala 19 and 20](https://projectodisha.org/stories/chapakala/) | completed | Personal essay on the revival of Odia letterpress type with a comparison of two forms of ଓ. No programme credit. |
 | POD-EDIT-TARAKASI-16-20261225 | [What a GI certificate tells us about Cuttack’s silver filigree](https://projectodisha.org/knowledge/cuttack-tarakasi-gi-certificate/) | completed | Morning story 16. Distinguish filing and certificate dates and illustrate the wirework. No programme credit. |
 | POD-EDIT-HOCKEY-17-20261226 | [How two Odisha cities shared a hockey World Cup](https://projectodisha.org/knowledge/odisha-hockey-world-cup-two-cities/) | completed | Morning story 17. The 2023 men’s hockey World Cup host cities, match counts and India’s itinerary. No programme credit. |
+| POD-EDIT-MANA-AGANARE-20261226 | [The Making of ମନ ଅଗଣାରେ](https://projectodisha.org/stories/making-mana-aganare/) | in_progress | Founder-authorized Personal listening guide. Seven original videos and 17 cue points. No programme credit or social posting. |
