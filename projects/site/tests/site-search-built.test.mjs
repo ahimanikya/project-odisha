@@ -27,6 +27,7 @@ test('full preview search indexes exactly the public HTML allowlist, including b
  for(const [q,route] of [
   ['Odia Identity','/stories/odia-identity/'],['Odia Cultural Identity','/stories/odia-cultural-identity/'],['Rise Children of Utkal','/stories/rise-children-of-utkal/'],
   ['A Place to Learn Together','/stories/a-place-to-learn-together/'],['Odisha Culture Memory','/books/odisha-culture-memory-and-living-traditions/'],
+  ['The Making of ମନ ଅଗଣାରେ','/stories/making-mana-aganare/'],
   ['Chapakala 19 and 20','/stories/chapakala/'],
   ['GI certificate Cuttack silver filigree','/knowledge/cuttack-tarakasi-gi-certificate/'],
   ['Odisha cities hockey World Cup','/knowledge/odisha-hockey-world-cup-two-cities/'],
