@@ -125,3 +125,21 @@ test('the delivery images selected for Hirakud retain their pixels and metadata'
  }
  assert.ok(saved>=40000);
 });
+
+test('alternate PNG compression preserves every non-IDAT chunk and the full pixel array',async()=>{
+ const source=await readFile(new URL('../public/assets/cinema/pencil-akshaya-mohanty-20261101.png',import.meta.url));
+ const originalChunks=bytes=>{
+  const result=[];
+  for(let p=8;p<bytes.length;){
+   const end=p+bytes.readUInt32BE(p)+12;
+   if(bytes.toString('ascii',p+4,p+8)!=='IDAT')result.push(bytes.subarray(p,end));
+   p=end;
+  }
+  return result;
+ };
+ const result=await losslessPNG(source);
+ assert.ok(result.bytes.length<source.length);
+ assert.deepEqual(originalChunks(result.bytes),originalChunks(source));
+ const pixels=bytes=>sharp(bytes).ensureAlpha().raw().toBuffer();
+ assert.ok((await pixels(source)).equals(await pixels(result.bytes)));
+});

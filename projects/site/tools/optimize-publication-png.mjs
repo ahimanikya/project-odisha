@@ -2,6 +2,7 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
+import {losslessCompressPng} from '@napi-rs/image';
 import {inflateSync,deflateSync,crc32} from 'node:zlib';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 // Exact measured additions; all retain decoded pixels and ancillary chunks byte-exact.
@@ -91,6 +92,23 @@ const originalFilterDigests=new Set([
   "e2805850b9ea25bb00b60578e3e429c18c41ec1409f2097a63693ad003ee8b3e",
   "0c157985a73fc96b03063285c58ab756d7e9a25514b04d44da75ea0316675e14"
 ]);
+// Try another lossless filter selection on 8-bit RGB(A) delivery images.
+// Retain the original container, including credit, profile and provenance chunks.
+// This comparison is about decoded pixels, not signature validity on derivatives.
+async function smallerIDAT(input, original, baseline){
+ const header=original[0].bytes;
+ if(header[16]!==8 || ![2,6].includes(header[17]) || header[20]!==0)return null;
+ const optimized=await losslessCompressPng(input,{
+  fixErrors:false,strip:false,bitDepthReduction:false,colorTypeReduction:false,
+  paletteReduction:false,grayscaleReduction:false
+ });
+ const encoded=chunks(optimized);
+ if(!encoded[0].bytes.equals(header))return null;
+ const idat=encoded.filter(c=>c.type==='IDAT').map(c=>c.bytes);
+ if(!idat.length || idat.reduce((n,b)=>n+b.length,0)>=baseline.chunk.length)return null;
+ const scanlines=inflateSync(Buffer.concat(idat.map(b=>b.subarray(8,-4))));
+ return {chunk:Buffer.concat(idat),settings:{encoder:'oxipng'},inflated_sha256:hash(scanlines)};
+}
 export async function losslessPNG(input, sourceHash=hash(input)){
  if(!input.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))return {bytes:input,status:'non-png-content-skipped'};
  const original=chunks(input);if(original.some(c=>c.type==='acTL'))return {bytes:input,status:'animated-skipped'};
@@ -100,7 +118,9 @@ export async function losslessPNG(input, sourceHash=hash(input)){
  // Preserve every original non-image chunk, including colour profiles, textual credits and EXIF.
  if(!original.find(c=>c.type==='IHDR').bytes.equals(encoded.find(c=>c.type==='IHDR').bytes))return {bytes:input,status:'header-change-skipped'};
  const compressed=Buffer.concat(encoded.filter(c=>c.type==='IDAT').map(c=>c.bytes.subarray(8,-4)));
- const recompressed=recompressIDAT(compressed);const idat=[recompressed.chunk];let inserted=false;
+ const baseline=recompressIDAT(compressed);
+ const recompressed=await smallerIDAT(input,original,baseline) ?? baseline;
+ const idat=[recompressed.chunk];let inserted=false;
  const output=Buffer.concat([input.subarray(0,8),...original.flatMap(c=>{if(c.type!=='IDAT')return [c.bytes];if(inserted)return [];inserted=true;return idat;})]);
  if(output.length>=input.length)return {bytes:input,status:'not-smaller'};
  const [before,after]=await Promise.all([sharp(input).ensureAlpha().raw().toBuffer({resolveWithObject:true}),sharp(output).ensureAlpha().raw().toBuffer({resolveWithObject:true})]);
@@ -112,5 +132,5 @@ export async function losslessPNG(input, sourceHash=hash(input)){
 export async function optimizePublicationPNGs(output){
  const paths=[];async function walk(dir,prefix=''){for(const e of await readdir(dir,{withFileTypes:true})){if(e.isSymbolicLink())throw Error('Publication output must not contain symlinks');const p=prefix+e.name;if(e.isDirectory())await walk(new URL(e.name+'/',dir),p+'/');else if(eligiblePNG(p))paths.push(p);}}await walk(output);
  const files=[],cache=new Map();for(const path of paths.sort()){const url=new URL(path,output),input=await readFile(url),source_sha256=hash(input);let result=cache.get(source_sha256);if(!result){result=await losslessPNG(input,source_sha256);cache.set(source_sha256,result);}if(result.bytes.length<input.length)await writeFile(url,result.bytes);const {bytes,...checks}=result;files.push({path,source_sha256,output_sha256:hash(bytes),source_bytes:input.length,output_bytes:bytes.length,saved_bytes:input.length-bytes.length,...checks});}
- return {method:'PNG IDAT recompression with exact inflated scanline equality;  original ancillary chunks preserved byte-exact; decoded RGBA equality required',scope:['characters/','images/poetry-jhula/','images/stories/',...additionalDeliveryPNGs],saved_bytes:files.reduce((n,f)=>n+f.saved_bytes,0),files};
+ return {method:'Smallest lossless PNG IDAT candidate, unchanged header, original ancillary chunks preserved byte-exact, decoded RGBA equality required',scope:['characters/','images/poetry-jhula/','images/stories/',...additionalDeliveryPNGs],saved_bytes:files.reduce((n,f)=>n+f.saved_bytes,0),files};
 }
