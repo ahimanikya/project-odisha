@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1487. blocked: 2, completed: 297, excluded: 895, in_progress: 1, queued: 292.
+Route inventory: 1487. blocked: 2, completed: 298, excluded: 895, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1510,4 +1510,4 @@ Route inventory: 1487. blocked: 2, completed: 297, excluded: 895, in_progress: 1
 | POD-EDIT-TARAKASI-16-20261225 | [What a GI certificate tells us about Cuttack’s silver filigree](https://projectodisha.org/knowledge/cuttack-tarakasi-gi-certificate/) | completed | Morning story 16. Distinguish filing and certificate dates and illustrate the wirework. No programme credit. |
 | POD-EDIT-HOCKEY-17-20261226 | [How two Odisha cities shared a hockey World Cup](https://projectodisha.org/knowledge/odisha-hockey-world-cup-two-cities/) | completed | Morning story 17. The 2023 men’s hockey World Cup host cities, match counts and India’s itinerary. No programme credit. |
 | POD-EDIT-MANA-AGANARE-20261226 | [The Making of ମନ ଅଗଣାରେ](https://projectodisha.org/stories/making-mana-aganare/) | completed | Founder-authorized Personal listening guide. Seven original videos and 17 cue points. No programme credit or social posting. |
-| POD-EDIT-URBAN-18-20261227 | [Where did Odisha’s seven million urban residents live?](https://projectodisha.org/knowledge/urban-odisha-census-2011/) | in_progress | Story 18. Historical Census comparison and the role of census towns. No programme credit. |
+| POD-EDIT-URBAN-18-20261227 | [Where did Odisha’s seven million urban residents live?](https://projectodisha.org/knowledge/urban-odisha-census-2011/) | completed | Story 18. Historical Census comparison and the role of census towns. No programme credit. |
