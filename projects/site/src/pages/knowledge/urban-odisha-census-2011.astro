@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/urban-odisha-census-2011.md';
+
+const poster = {
+  src: '/images/weekly/urban-odisha-census-2011.png',
+  alt: 'Two grids of 100 dots compare urban population shares in the final 2011 Census. Odisha has 17 highlighted dots, representing 16.7% of its residents. India has 31, representing 31.1% of its residents. The dot counts are rounded.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="Where did Odisha’s seven million urban residents live?" description="In 2011, 17 in 100 people in Odisha lived in urban areas. How did 116 census towns and their 8,27,515 residents enter that count?" active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

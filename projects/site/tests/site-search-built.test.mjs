@@ -31,6 +31,7 @@ test('full preview search indexes exactly the public HTML allowlist, including b
   ['Chapakala 19 and 20','/stories/chapakala/'],
   ['GI certificate Cuttack silver filigree','/knowledge/cuttack-tarakasi-gi-certificate/'],
   ['Odisha cities hockey World Cup','/knowledge/odisha-hockey-world-cup-two-cities/'],
+  ['seven million urban residents','/knowledge/urban-odisha-census-2011/'],
   ['The Sketches I Kept','/stories/the-sketches-i-kept/'],['Three Principles While Falling in Love','/stories/three-principles-while-falling-in-love/'],
  ])assert.equal(search(q)[0].href,route,q);
  assert.ok(search('ଓଡ଼ିଆ').some(row=>row.href.startsWith('/dhaga/sayings/')));
