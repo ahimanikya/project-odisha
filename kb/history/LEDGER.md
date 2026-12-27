@@ -1855,3 +1855,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-26: Prepared [seven approved film stills](../records/making-mana-aganare-20261226.json) for the listening guide. The jacket and film credits remain unchanged.
 
 - 2026-12-27: Prepared story 18 for 27 December. Checked the 2011 urban shares against the population totals and confirmed the count of 116 census towns. Website and personal handoff only. [Review record](../records/urban-18-20261227.json)
+
+- 2026-12-27: Published story 18 through PR 970 and deployment 52089193459. Verified the 2011 urban Odisha article, canonical and exact poster, then handed the kit to Ahimanikya for personal sharing. No social actions. [Publication receipt](../records/urban-18-20261227.json)

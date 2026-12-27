@@ -26727,15 +26727,24 @@
       "id": "POD-EDIT-URBAN-18-20261227",
       "route": "/knowledge/urban-odisha-census-2011/",
       "title": "Where did Odisha’s seven million urban residents live?",
-      "status": "in_progress",
+      "status": "completed",
       "owner": "Disha",
       "scope": "Story 18. Historical Census comparison and the role of census towns. No programme credit.",
       "source_template": "projects/site/src/pages/knowledge/urban-odisha-census-2011.astro",
-      "checks": {},
+      "checks": {
+        "authorship": true,
+        "language": true,
+        "formatting": true,
+        "footnotes": true,
+        "images": true,
+        "kb_alignment": true,
+        "responsive": true
+      },
       "evidence": [
         "records/urban-18-20261227.json"
       ],
-      "blocker": null
+      "blocker": null,
+      "publication_receipt": "records/urban-18-20261227.json"
     }
   ]
 }
