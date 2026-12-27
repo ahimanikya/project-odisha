@@ -1,0 +1,46 @@
+{
+  "id": "POD-HOSTING-CAPACITY-20261227",
+  "status": "in_progress",
+  "day_utc": "2026-12-27",
+  "programme_credit": 0,
+  "scope": "Lossless image delivery and private R2 storage. DNS preparation and comparison only. Live traffic remains on GitHub Pages.",
+  "release": {
+    "pr": 972,
+    "ci": 52135092249,
+    "deployment": 52138933751,
+    "commit": "571d09570b3de635b96a590db05c01520ccba73f",
+    "previous_deployment": 52089193459,
+    "previous_bytes": 999250610,
+    "deployed_bytes": 990126063,
+    "exclusive_limit_bytes": 1000000000,
+    "margin_bytes": 9873937,
+    "previous_paths_retained_in_build": 4007,
+    "deployed_files": 4007,
+    "saved_bytes": 9124547,
+    "optimized_pngs_verified_live": 121,
+    "verification": "Decoded RGBA and all non-IDAT chunks compared exactly before publication. Confirmed every changed PNG against the deployed bytes. Source artwork retained."
+  },
+  "r2": {
+    "storage_class": "Standard",
+    "access": "private",
+    "manifest": "projects/site/tools/r2/manifest.json",
+    "worker_version": "02dece55-a779-4843-8842-3dcad9d8fe7b",
+    "active_routes": [],
+    "pdf": 14,
+    "character_png": 61,
+    "weekly_posters": 6,
+    "distinct_objects": 81,
+    "bytes": 521213974,
+    "verification": "All 81 public URLs matched the manifest in full. Checked 206 partial delivery for all PDFs. Verified all remote objects by full readback, byte count and SHA-256. Rechecked the first five after interrupted upload. No Pages exclusions.",
+    "tests": "11 local tests passed, including directory symlink rejection, changed bytes, ranges, validators and origin fallback. Live Worker routing is untested."
+  },
+  "dns": {
+    "status": "pending",
+    "nameservers_changed": false,
+    "imported_records": 8,
+    "dns_only": 8,
+    "comparison": "Both authoritative servers returned matching target values for four apex addresses, three CNAMEs and the DMARC policy. No apex MX, AAAA, CAA or TXT returned. A public scan cannot establish completeness.",
+    "remaining": "Compare the full registrar inventory. Separate approval needed for a DNS switch. Follow projects/site/tools/r2/README.md before turning routing on or changing the Pages payload."
+  },
+  "review": "Anvesha examined origin and routing requirements. Samanta implemented the Worker and tests. Drishti reviewed the image change and the staged media logic, including follow-up fixes. No additional Pages deployment is required for storage tooling and these records."
+}
