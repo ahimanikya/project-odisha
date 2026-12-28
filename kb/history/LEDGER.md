@@ -1857,3 +1857,7 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-27: Prepared story 18 for 27 December. Checked the 2011 urban shares against the population totals and confirmed the count of 116 census towns. Website and personal handoff only. [Review record](../records/urban-18-20261227.json)
 
 - 2026-12-27: Published story 18 through PR 970 and deployment 52089193459. Verified the 2011 urban Odisha article, canonical and exact poster, then handed the kit to Ahimanikya for personal sharing. No social actions. [Publication receipt](../records/urban-18-20261227.json)
+
+- 2026-12-27 UTC: Released lossless image improvements through PR 972. Saved 9,124,547 bytes. Staged 81 verified objects privately in R2 and retained all public paths on Pages. No DNS switch. [Record](../records/hosting-capacity-20261227.json)
+
+- 2026-12-27 UTC: After the original handoff, the founder requested sharing. Verified story 18 on the public Project Odisha Facebook group as Ahimanikya Satapathy. [Record](../records/urban-18-20261227.json)
