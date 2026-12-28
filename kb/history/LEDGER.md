@@ -1861,3 +1861,7 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-27 UTC: Released lossless image improvements through PR 972. Saved 9,124,547 bytes. Staged 81 verified objects privately in R2 and retained all public paths on Pages. No DNS switch. [Record](../records/hosting-capacity-20261227.json)
 
 - 2026-12-27 UTC: After the original handoff, the founder requested sharing. Verified story 18 on the public Project Odisha Facebook group as Ahimanikya Satapathy. [Record](../records/urban-18-20261227.json)
+
+- 2026-12-28 UTC: Verified story 18 on @project_odisha with the poster, caption, alternative text and article URL. Both social posts are live. [Record](../records/urban-18-20261227.json)
+
+- 2026-12-28 UTC: Compared all 12 GoDaddy entries. Restored the missing archive alias in pending Cloudflare DNS. All nine transferable records are DNS only. No live cutover. [Record](../records/hosting-capacity-20261227.json)
