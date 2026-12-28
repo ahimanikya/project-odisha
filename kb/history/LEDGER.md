@@ -1865,3 +1865,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-28 UTC: Verified story 18 on @project_odisha with the poster, caption, alternative text and article URL. Both social posts are live. [Record](../records/urban-18-20261227.json)
 
 - 2026-12-28 UTC: Compared all 12 GoDaddy entries. Restored the missing archive alias in pending Cloudflare DNS. All nine transferable records are DNS only. No live cutover. [Record](../records/hosting-capacity-20261227.json)
+
+- 2026-12-28: Prepared story 19 for 28 December IST. Checked two mass nesting estimates and why they cannot count individual females. [Review record](../records/rushikulya-19-20261228.json)

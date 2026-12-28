@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/rushikulya-two-nesting-waves.md';
+
+const poster = {
+  src: '/images/weekly/rushikulya-two-nesting-waves.png',
+  alt: 'An olive ridley turtle swims above two estimates of mass nesting at Rushikulya, Odisha. About 7 lakh nestings in February 2025 and about 2 lakh in March 2025. An individual turtle may nest more than once.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="Two waves of olive ridleys at Rushikulya" description="Olive ridleys nested roughly nine lakh times at Rushikulya in February and March 2025. How many different turtles came ashore?" active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

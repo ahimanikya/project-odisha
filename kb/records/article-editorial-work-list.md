@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1487. blocked: 2, completed: 298, excluded: 895, queued: 292.
+Route inventory: 1488. blocked: 2, completed: 298, excluded: 895, in_progress: 1, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1511,3 +1511,4 @@ Route inventory: 1487. blocked: 2, completed: 298, excluded: 895, queued: 292.
 | POD-EDIT-HOCKEY-17-20261226 | [How two Odisha cities shared a hockey World Cup](https://projectodisha.org/knowledge/odisha-hockey-world-cup-two-cities/) | completed | Morning story 17. The 2023 men’s hockey World Cup host cities, match counts and India’s itinerary. No programme credit. |
 | POD-EDIT-MANA-AGANARE-20261226 | [The Making of ମନ ଅଗଣାରେ](https://projectodisha.org/stories/making-mana-aganare/) | completed | Founder-authorized Personal listening guide. Seven original videos and 17 cue points. No programme credit or social posting. |
 | POD-EDIT-URBAN-18-20261227 | [Where did Odisha’s seven million urban residents live?](https://projectodisha.org/knowledge/urban-odisha-census-2011/) | completed | Story 18. Historical Census comparison and the role of census towns. No programme credit. |
+| POD-EDIT-RUSHIKULYA-19-20261228 | [Two waves of olive ridleys at Rushikulya](https://projectodisha.org/knowledge/rushikulya-two-nesting-waves/) | in_progress | Story 19. Rushikulya nesting events and individual olive ridleys. No programme credit. |
