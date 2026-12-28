@@ -32,7 +32,8 @@
     "distinct_objects": 81,
     "bytes": 521213974,
     "verification": "All 81 public URLs matched the manifest in full. Checked 206 partial delivery for all PDFs. Verified all remote objects by full readback, byte count and SHA-256. Rechecked the first five after interrupted upload. No Pages exclusions.",
-    "tests": "11 local tests passed, including directory symlink rejection, changed bytes, ranges, validators and origin fallback. Live Worker routing is untested."
+    "tests": "11 local tests passed, including directory symlink rejection, changed bytes, ranges, validators and origin fallback. Live Worker routing is untested.",
+    "independent_readback": "All 81 distinct objects matched the manifest again. Cloudflare reported 81 objects and 521 MB."
   },
   "dns": {
     "status": "pending",
@@ -40,7 +41,20 @@
     "imported_records": 8,
     "dns_only": 8,
     "comparison": "Both authoritative servers returned matching target values for four apex addresses, three CNAMEs and the DMARC policy. No apex MX, AAAA, CAA or TXT returned. A public scan cannot establish completeness.",
-    "remaining": "Compare the full registrar inventory. Separate approval needed for a DNS switch. Follow projects/site/tools/r2/README.md before turning routing on or changing the Pages payload."
+    "remaining": "Review DNSSEC, HTTPS, TTL and rollback before requesting separate approval to switch nameservers. Do not proxy or exclude Pages files before the applicable checks in projects/site/tools/r2/README.md.",
+    "comparison_20261228": {
+      "registrar_records": 12,
+      "provider_managed": {
+        "NS": 2,
+        "SOA": 1
+      },
+      "missing_from_scan": "archive.projectodisha.org",
+      "action": "Added the missing archive CNAME to the pending zone with the same GitHub Pages target, DNS only, 1 hour. No GoDaddy edits.",
+      "pending_records": 9,
+      "dns_only": 9,
+      "verified": "Four A targets, four CNAME targets and the complete DMARC value match. The eight automatically imported records retain Cloudflare Auto TTL. Existing NS and SOA are provider-managed.",
+      "active": false
+    }
   },
   "review": "Anvesha examined origin and routing requirements. Samanta implemented the Worker and tests. Drishti reviewed the image change and the staged media logic, including follow-up fixes. No additional Pages deployment is required for storage tooling and these records."
 }
