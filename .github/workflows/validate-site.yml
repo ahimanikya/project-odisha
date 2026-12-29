@@ -120,6 +120,9 @@ jobs:
         run: |
           python3 tools/tests/test_check_pages_payload.py
           python3 tools/check_pages_payload.py projects/site/dist-publish
+      - name: Compare the staged R2 batch with the complete candidate
+        working-directory: projects/site
+        run: node tools/r2/readiness.mjs
       - name: Save coastal files for review
         uses: actions/upload-artifact@v7
         with:

@@ -128,18 +128,35 @@ async function retry(fn){
   }
  }
 }
+// The deployed Worker is pinned to one reviewed manifest. A later build may
+// contain additional posters. Never include those in an existing route check.
+export function reviewedItems(files, manifest, mode){
+ const entries=Object.entries(manifest);
+ assert(entries.length>0,'Empty reviewed manifest');
+ if(['verify-origin','verify-route','verify-bucket'].includes(mode)){
+  for(const [path,file] of entries){
+   assert(Object.hasOwn(files,path),'Missing reviewed file: '+path);
+   assert.deepEqual(files[path],file,'Reviewed file changed: '+path);
+  }
+ }else{
+  // Keep all write operations and the strict local check tied to the whole plan.
+  assert.deepEqual(files,manifest,'Unexpected change since manifest review');
+  return Object.entries(files);
+ }
+ return entries;
+}
 async function main(mode){
  assert(['plan','check','upload','verify-bucket','verify-origin','verify-route'].includes(mode),'Expected plan, check, upload, verify-bucket, verify-origin or verify-route');
  const files=await plan();
- const items=Object.entries(files);
+ const items=mode==='plan'?Object.entries(files):
+  reviewedItems(files,JSON.parse(await readFile(manifestPath)),mode);
  const pdfs=items.filter(([,f])=>f.type==='application/pdf');
  assert(pdfs.length>=14 && items.length>pdfs.length,'Incomplete publication');
- console.log(JSON.stringify({objects:items.length,pdfs:pdfs.length,bytes:items.reduce((n,[,f])=>n+f.bytes,0)}));
+ console.log(JSON.stringify({objects:items.length,unlisted:Object.keys(files).length-items.length,pdfs:pdfs.length,bytes:items.reduce((n,[,f])=>n+f.bytes,0)}));
  if(mode==='plan'){
   await writeFile(manifestPath,JSON.stringify(files,null,2)+'\n');
   return;
  }
- assert.deepEqual(files,JSON.parse(await readFile(manifestPath)),'Unexpected change since manifest review');
  if(mode==='check')return;
  if(mode==='upload'){
   assert(process.env.CLOUDFLARE_ACCOUNT_ID?.match(/^[0-9a-f]{32}$/),'Select the confirmed account');

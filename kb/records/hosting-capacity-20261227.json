@@ -56,5 +56,31 @@
       "active": false
     }
   },
-  "review": "Anvesha examined origin and routing requirements. Samanta implemented the Worker and tests. Drishti reviewed the image change and the staged media logic, including follow-up fixes. No additional Pages deployment is required for storage tooling and these records."
+  "review": "Anvesha examined origin and routing requirements. Samanta implemented the Worker and tests. Drishti reviewed the image change and the staged media logic, including follow-up fixes. No additional Pages deployment is required for storage tooling and these records.",
+  "readiness_20261229": {
+    "scope": "Read-only checks and migration planning. No DNS, proxy, route, bucket or Pages changes.",
+    "release": {
+      "run": 52436115177,
+      "regular_files": 4013,
+      "bytes": 990631641,
+      "margin_bytes": 9368359,
+      "estimated_bytes_after_verified_offload": 469417667,
+      "estimated_margin_after_verified_offload": 530582333
+    },
+    "verification": "Checked the frozen 81-path manifest against the saved staging build, then verified all 81 URLs on the live site including 14 PDF ranges and independently read back all 81 R2 objects. Verified the two later public posters against source bytes separately. Based the estimate on the live deployment size. No files excluded.",
+    "staged": {
+      "pdf_count": 14,
+      "pdf_bytes": 366164659,
+      "image_count": 67,
+      "image_bytes": 155049315,
+      "total_bytes": 521213974
+    },
+    "unlisted_on_pages": [
+      "/images/weekly/rushikulya-two-nesting-waves.png",
+      "/images/weekly/odisha-six-to-thirty-districts.png"
+    ],
+    "dns": "GoDaddy ns75 and ns76 remain delegated. Cloudflare pending on the free plan. All 9 DNS-only values match, archive TTL one hour and the rest Auto. No DS returned by two resolvers. GitHub HTTPS enforced with apex and www approved. Root, store and archive responded over HTTPS. www redirected to the apex. Cloudflare reported no configured Worker routes.",
+    "review": "Anvesha reviewed DNS, certificate, quota and rollback prerequisites. Samanta prepared the local comparison. Disha integrated exact subset verification and ran the remote checks. Drishti reviewed read-only and write boundaries independently.",
+    "next": "Explicit nameserver approval pending. Preserve DNS-only settings and all Pages files during delegation. Follow projects/site/tools/r2/README.md for the later trial and rollback."
+  }
 }
