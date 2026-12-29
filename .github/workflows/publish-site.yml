@@ -30,6 +30,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main' && github.actor == 'ahimanikya' && inputs.publish_approved
     runs-on: ubuntu-latest
+    environment: r2-publication
     env:
       DELIVERY: ${{ inputs.delivery || 'verified-r2' }}
       ASTRO_TELEMETRY_DISABLED: '1'
@@ -69,12 +70,19 @@ jobs:
         if: env.DELIVERY == 'full-pages' || env.DELIVERY == 'restore-dec29'
         run: npm run build:publication
       - run: node tools/check-public-disclosures.mjs dist-publish
-      - name: Confirm the live R2 delivery before preparing the smaller Pages upload
+      - name: Confirm the original R2 downloads
         if: env.DELIVERY == 'verified-r2'
         timeout-minutes: 15
-        run: |
-          node tools/r2/media.mjs verify-route
-          node tools/r2/stage-pages.mjs
+        run: node tools/r2/media.mjs verify-route
+      - name: Upload new media and verify public downloads
+        if: env.DELIVERY == 'verified-r2'
+        timeout-minutes: 60
+        env:
+          MEDIA_UPLOAD_KEY: ${{ secrets.MEDIA_UPLOAD_KEY }}
+        run: node tools/r2/publish.mjs
+      - name: Exclude only files with verified delivery
+        if: env.DELIVERY == 'verified-r2'
+        run: node tools/r2/stage-pages.mjs --verified
       - name: Check Pages payload before upload
         working-directory: .
         run: |

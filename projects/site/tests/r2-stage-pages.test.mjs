@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkIntermediate, hostedCopy, selection, verifySplit} from '../tools/r2/stage-pages.mjs';
+import {checkIntermediate, hostedCopy, selection, verifySplit, preflightSizes, releaseEntries} from '../tools/r2/stage-pages.mjs';
 
 const raw = readFileSync(new URL('../tools/r2/manifest.json', import.meta.url));
 const reviewed = JSON.parse(raw);
@@ -38,9 +38,7 @@ test('The staged partition retains every unlisted file and counts every listed p
   assert.throws(() => verifySplit(complete, pages, held, [...entries, entries[0]]), /original size/);
 });
 
-test('Only the complete intermediate gets the extra 521,213,974 bytes and limits are exclusive', () => {
-  checkIntermediate(1_521_213_973);
-  assert.throws(() => checkIntermediate(1_521_213_974), /staging budget/);
+test('The pinned batch alone still leaves an exclusive 1 GB Pages limit', () => {
   const entries = selection(reviewed, raw);
   const held = new Map(entries.map(([path, file]) => [path, file.bytes]));
   const split = bytes => {
@@ -49,6 +47,44 @@ test('Only the complete intermediate gets the extra 521,213,974 bytes and limits
   };
   assert.equal(split(999_999_999).pages.bytes, 999_999_999);
   assert.throws(() => split(1_000_000_000), /1 GB limit/);
+});
+
+const newPath = '/images/weekly/new.png';
+const fresh = {bytes: 1000, sha256: 'a'.repeat(64), type: 'image/png', key: 'new-object'};
+const automatic = {[newPath]: fresh};
+
+test('Preflight removes only provisional media candidates and always counts HTML', () => {
+  const sizes = new Map([[first.slice(1), reviewed[first].bytes], [newPath.slice(1), 1000],
+    ['index.html', 42], ['fixed.bin', 1_000_000_000]]);
+  const result = preflightSizes(sizes, raw, path => path === newPath || path === '/index.html');
+  assert.deepEqual([...result], [['index.html', 42], ['fixed.bin', 1_000_000_000]]);
+  assert.equal(sizes.size, 4);
+});
+
+test('Verified releases reject stale, incomplete or unexpected proof even at the same byte count', () => {
+  assert.deepEqual(releaseEntries(reviewed, raw, automatic, structuredClone(automatic)),
+    releaseEntries(reviewed, raw, automatic));
+  for (const proof of [null, {}, {...automatic, '/extra.png': fresh}, {[newPath]: {...fresh, sha256: 'b'.repeat(64)}}]) {
+    assert.throws(() => releaseEntries(reviewed, raw, automatic, proof), /verification proof/);
+  }
+  assert.throws(() => releaseEntries(reviewed, raw, {[first]: fresh}), /overlaps pinned/);
+  for (const path of ['../book.pdf', '/images/../book.pdf', '/index.html', '//book.pdf']) {
+    assert.throws(() => releaseEntries(reviewed, raw, {[path]: fresh}), /Invalid media path/);
+  }
+});
+
+test('New media can increase intermediate size only by its exact held bytes', () => {
+  const entries = releaseEntries(reviewed, raw, automatic, automatic);
+  const held = new Map(entries.map(([path, file]) => [path, file.bytes]));
+  const pages = new Map([['/index.html', 999_999_999]]);
+  const complete = new Map([...pages, ...held]);
+  const report = verifySplit(complete, pages, held, entries);
+  assert.deepEqual(report.held, {files: 82, bytes: 521_214_974});
+  assert.equal(report.complete.bytes, 1_521_214_973);
+  assert.throws(() => checkIntermediate(complete, selection(reviewed, raw)), /1 GB limit/);
+  assert.throws(() => checkIntermediate(new Map(complete).set(newPath, 999), entries), /original size/);
+  assert.throws(() => checkIntermediate(new Map(complete).set('/fixed.bin', 1), entries), /1 GB limit/);
+  assert.throws(() => verifySplit(complete, complete, held, entries), /Pages file set/);
 });
 
 test('Only hosted GitHub Actions Linux can opt into independent full copies', () => {

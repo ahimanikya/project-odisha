@@ -48,7 +48,7 @@ function precondition(headers, tag, modified) {
   return 200;
 }
 
-async function serve(request, bucket, file) {
+export async function serve(request, bucket, file) {
   const tag = '"' + file.sha256 + '"';
   const input = request.headers;
   const head = request.method === 'HEAD';
@@ -59,6 +59,11 @@ async function serve(request, bucket, file) {
     'Access-Control-Allow-Origin': '*', 'Accept-Ranges': 'bytes',
     'Cache-Control': 'public, max-age=600, no-transform', ETag: tag
   });
+
+  if (file.key.startsWith('v2/public/')) {
+    headers.set('X-Odisha-Media','r2-v2');
+    if (file.type === 'image/svg+xml') headers.set('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'");
+  }
 
   // Ordinary full and ranged GETs need only one R2 read. Confirm that the
   // expected version exists even when returning just metadata or a 304.
