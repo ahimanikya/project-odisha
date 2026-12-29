@@ -1,10 +1,10 @@
 // Read-only local comparison. A match says nothing about remote delivery or routing.
 import assert from 'node:assert/strict';
-import {execFile} from 'node:child_process';
+import {measureIntermediate} from './stage-pages.mjs';
 import {readFile} from 'node:fs/promises';
 import {resolve, sep} from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
-import {isDeepStrictEqual, promisify} from 'node:util';
+import {pathToFileURL} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {plan} from './media.mjs';
 
 export function comparePublication(manifest, candidates, regularFileBytes) {
@@ -43,9 +43,7 @@ async function main(directory) {
   const base = directory ? pathToFileURL(resolve(directory) + sep) : new URL('../../dist-publish/', import.meta.url);
   const manifest = JSON.parse(await readFile(new URL('manifest.json', import.meta.url), 'utf8'));
   // Count the entire publication, including HTML, hidden files and legacy aliases.
-  const checker = fileURLToPath(new URL('../../../../tools/check_pages_payload.py', import.meta.url));
-  const {stdout} = await promisify(execFile)('python3', ['-B', checker, fileURLToPath(base)]);
-  const {regular_file_bytes} = JSON.parse(stdout);
+  const {bytes: regular_file_bytes} = await measureIntermediate(base);
   const report = comparePublication(manifest, await plan(base), regular_file_bytes);
   console.log(JSON.stringify(report, null, 2));
   if (!report.manifestMatches) process.exitCode = 1;

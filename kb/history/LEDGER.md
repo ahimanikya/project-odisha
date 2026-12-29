@@ -1875,3 +1875,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-29: Published and verified [How Koraput became four districts](https://projectodisha.org/knowledge/odisha-six-to-thirty-districts/) and its original poster for daily story 20. Recorded the 29 December personal posting kit. No social actions. Video TODO. [Review record](../records/koraput-20-20261229.json)
 
 - 2026-12-29: Checked 81 live paths and all 521,213,974 bytes in private R2. Two newer posters remain on Pages. Prepared a read-only comparison for future releases. DNS and website delivery unchanged. [Migration record](../records/hosting-capacity-20261227.json)
+
+- 2026-12-29: Switched Project Odisha nameservers at GoDaddy after approval. Verified Cloudflare activation, DNS targets and certificate. Rehearsed the 81-file split and restoration offline. No Pages files excluded from public delivery at this step. [Migration record](../records/hosting-capacity-20261227.json)

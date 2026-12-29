@@ -82,5 +82,23 @@
     "dns": "GoDaddy ns75 and ns76 remain delegated. Cloudflare pending on the free plan. All 9 DNS-only values match, archive TTL one hour and the rest Auto. No DS returned by two resolvers. GitHub HTTPS enforced with apex and www approved. Root, store and archive responded over HTTPS. www redirected to the apex. Cloudflare reported no configured Worker routes.",
     "review": "Anvesha reviewed DNS, certificate, quota and rollback prerequisites. Samanta prepared the local comparison. Disha integrated exact subset verification and ran the remote checks. Drishti reviewed read-only and write boundaries independently.",
     "next": "Explicit nameserver approval pending. Preserve DNS-only settings and all Pages files during delegation. Follow projects/site/tools/r2/README.md for the later trial and rollback."
+  },
+  "delegation_20261229": {
+    "authorization": "Founder approved switching projectodisha.org to the assigned Cloudflare nameservers, then approved a proxy and R2 trial with the full Pages origin retained. No paid upgrade.",
+    "registrar": "GoDaddy",
+    "former_nameservers": [
+      "ns75.domaincontrol.com",
+      "ns76.domaincontrol.com"
+    ],
+    "nameservers": [
+      "aliza.ns.cloudflare.com",
+      "buck.ns.cloudflare.com"
+    ],
+    "registry_changed_utc": "2026-12-29T06:19:07.195Z",
+    "verification": "Exported GoDaddy zone before submitting. Its 12 rows include 2 NS and 1 SOA. The other 9 match Cloudflare. DNSSEC off before transfer. Registry, Google, Cloudflare and local resolver returned the new nameservers, with some cached previous answers during propagation. Both public resolvers matched all 12 record checks. Cloudflare confirmed zone and Universal certificate active.",
+    "preflight_review": 983,
+    "preflight_ci": 52460897185,
+    "rehearsal": "The earlier local 4,007-file build was cloned with storage sharing. The 81-path batch occupied 521,213,974 bytes. Reassembly restored all 4,007 files and 989,215,195 bytes. The latest live edition has 4,013 files and 990,631,641 bytes.",
+    "next": "Confirm strict origin certificate validation, test HTTPS proxy and trial routes, then verify every URL before reducing the upload. Keep the full origin during the trial."
   }
 }

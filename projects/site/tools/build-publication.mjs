@@ -17,7 +17,12 @@ export function projectedNonOptimizableBytes(sizes,replacements){
  for(const size of replacements.values())total+=size;
  return total;
 }
-export async function buildPublication(site){
+// A complete R2 intermediate is never the Pages upload. Allow only the bytes
+// of the pinned batch, then verify the actual optimized files before returning.
+// The release workflow independently checks the final upload against 1 GB.
+import {pagesLimit, trialBytes as stagedBytes, selection as selectTrialMedia} from './r2/stage-pages.mjs';
+export async function buildPublication(site,{r2Intermediate=false}={}){
+ const assemblyLimit=pagesLimit+(r2Intermediate?stagedBytes:0);
  const read=async path=>JSON.parse(await readFile(new URL(path,site),'utf8'));
  const scope=await read('editions/coast.json'),selection=await read('editions/search-candidate.json'),policy=await read('editions/search-publication.json'),records=await read('../../kb/registers/records.json');
  const plan=publicationPlan(policy,selection,scope.routes,records.decisions);
@@ -44,7 +49,7 @@ export async function buildPublication(site){
  const routePaths=new Set(paths);
  // Only validated route HTML is replaceable. Refuse huge inputs before reading or copying.
  const floor=[...sizes].filter(([path])=>!routePaths.has(path)&&!eligiblePublicationOptimization(path)).reduce((sum,[,size])=>sum+size,0);
- if(floor>=1_000_000_000)throw Error(`Publication artifact exceeds the 1 GB budget: ${floor} fixed non-optimizable bytes`);
+ if(floor>=assemblyLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${floor} fixed non-optimizable bytes`);
  for(const path of paths)if(sizes.get(path)>=1_000_000_000)throw Error(`Publication HTML exceeds the 1 GB budget: ${path}`);
  const inlinePages=await Promise.all(paths.map(async(path,i)=>({path,html:publicationPage(await readFile(new URL(path,input),'utf8'),scope.routes[i],plan)})));
  const {pages:journeyPages,assets:journeyAssets}=shareJourneyData(inlinePages);
@@ -60,7 +65,7 @@ export async function buildPublication(site){
  replacements.set(verificationName,verification.length);
  for(const path of jackets.retired)replacements.set(path,0);
  const projectedBytes=projectedNonOptimizableBytes(sizes,replacements);
- if(projectedBytes>=1_000_000_000)throw Error(`Publication artifact exceeds the 1 GB budget: ${projectedBytes} projected non-optimizable bytes`);
+ if(projectedBytes>=assemblyLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${projectedBytes} projected non-optimizable bytes`);
  try{if((await lstat(output)).isSymbolicLink())throw Error('Publication output must not be a symlink');}catch(e){if(e.code!=='ENOENT')throw e;}
  await rm(output,{recursive:true,force:true});
  // Hosted Linux release builds explicitly retain their independent full-copy policy.
@@ -85,11 +90,15 @@ export async function buildPublication(site){
  async function total(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const url=new URL(entry.name+(entry.isDirectory()?'/':''),dir);if(entry.isDirectory())await total(url);else publicationBytes+=(await lstat(url)).size;}}
  await total(output);
  // Keep the conservative decimal-GB gate on the actual final publication artifact.
- if(publicationBytes>=1_000_000_000)throw Error(`Publication artifact exceeds the 1 GB budget: ${publicationBytes} bytes`);
+ if(publicationBytes>=assemblyLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${publicationBytes} bytes`);
 
+ if(r2Intermediate){
+  const {plan: scan}=await import('./r2/media.mjs');
+  selectTrialMedia(await scan(output),await readFile(new URL('./r2/manifest.json',import.meta.url)));
+ }
  await writeFile(new URL('.astro/publication-plan.json',site),JSON.stringify({...plan,public_pages:pages.length,output:fileURLToPath(output)},null,2)+'\n');
  return plan;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
- const plan=await buildPublication(new URL('../',import.meta.url));console.log(`Publication mode: ${plan.mode}; ${plan.indexable.length} indexable pages. dist-coast unchanged.`);
+ const plan=await buildPublication(new URL('../',import.meta.url),{r2Intermediate:process.argv.includes('--r2-intermediate')});console.log(`Publication mode: ${plan.mode}; ${plan.indexable.length} indexable pages. dist-coast unchanged.`);
 }
