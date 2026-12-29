@@ -95,11 +95,41 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
         <a href="/dhaga/" aria-label={`Read online: ${dhagaTitle}`}>Read online →</a>
       </footer>
     </article>
-    <article class="book-card" data-book="cuttack" aria-labelledby="cuttack-title">
+    <article class="book-card" data-book="cuttack" id="cuttack-chronicles" aria-labelledby="cuttack-title">
       <BookCover title="Cuttack Chronicles" author="Ahimanikya Satapathy" ratio={2/3} spineColor="#203d42" spineTitle="Cuttack Chronicles" frontSrc="/assets/cuttack-chronicles/cover.svg"><img src="/assets/cuttack-chronicles/cover.svg" width="600" height="900" alt="Cuttack Chronicles, a typographic book cover" loading="lazy" decoding="async"/></BookCover>
-      <header><p class="eyebrow">A city and its people · Review edition</p><h2 id="cuttack-title"><a href="/books/cuttack-chronicles/">Cuttack Chronicles</a></h2></header>
-      <div class="book-description"><p>Between rivers, through neighbourhoods and bazaars, presses and schools, kitchens and workplaces: twelve connected chapters follow the people and relationships that made Cuttack.</p><p class="book-details">12 chapters · Introduction · 3 maps · 446 source notes</p></div>
-      <footer class="book-actions"><a href="/books/cuttack-chronicles/" aria-label="Read online: Cuttack Chronicles">Read online →</a></footer>
+      <header><p class="eyebrow">A city and its people</p><h2 id="cuttack-title"><a href="/books/cuttack-chronicles/">Cuttack Chronicles</a></h2></header>
+      <div class="book-description">
+        <p>What did the presses of Cuttack print? Who made the silver filigree in its lanes? Thirteen chapters follow the city from the workshops of its artisans to the crowds at Balijatra.</p>
+        <p class="book-details">13 chapters · Introduction · 3 maps · 446 source notes</p>
+      </div>
+      <footer class="book-actions cuttack-actions">
+        <a href="/books/cuttack-chronicles/" aria-label="Read online: Cuttack Chronicles">Read the book →</a>
+        <details>
+          <summary>About the book</summary>
+          <p>Dr Deepak Samantaray had chosen <em>Cuttack Chronicles</em> as the title of a series he hoped to write for Odisha Plus. Reading Sri Bhaskar Parichha’s remembrance of him inspired Ahimanikya Satapathy to begin his own account of the city.</p>
+          <a href="/books/cuttack-chronicles/edition-note/">Read the dedication →</a>
+        </details>
+        {['memory','copy'].map(mode => (
+          <details id={'cuttack-'+mode} class="reader-invitation">
+            <summary>{mode==='memory'?'Share your memories':'Request a printed copy'}</summary>
+            {mode==='memory' ? <p>Which lane would you take me down first? Tell me about a person, a place or a day in Cuttack you remember. Write in Odia or English.</p>
+              : <p>I’d like to hear from readers who know Cuttack and would be willing to share feedback. Copies are limited. We’ll contact you by email if one is available. Please leave out your postal address.</p>}
+            <p class="privacy">Only authorised Project Odisha editors and administrators can review your message and reply email. We’ll ask before publishing your words or name.</p>
+            <noscript>Please enable JavaScript to send this private message.</noscript>
+            <form method="post" action="/books/" hidden data-invitation={mode} aria-label={mode==='memory'?'Share a Cuttack memory':'Request a printed copy of Cuttack Chronicles'}>
+              <fieldset>
+                <legend>All fields are required</legend>
+                <label>Your name<input name="name" required maxlength="120" autocomplete="name" /></label>
+                <label>Reply email<input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+                <label>{mode==='memory'?'Your memory':'Your connection to Cuttack'}<textarea name="text" rows={mode==='memory'?6:3} required maxlength="3000"></textarea></label>
+                <label class="consent"><input type="checkbox" name="consent" required /><span>I have permission to share this message and agree that Project Odisha may store it, review it and contact me about it.</span></label>
+                <button class="utk-button" type="submit">{mode==='memory'?'Send my memory':'Send my request'}</button>
+              </fieldset>
+            </form>
+            <p role="status" tabindex="-1" class="invite-status"></p>
+          </details>
+        ))}
+      </footer>
     </article>
   </div>
   <section class="books-next" aria-labelledby="books-next-title">
@@ -109,7 +139,74 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   </section>
 </div>
 </Shell>
+<script>
+  import {createSubmissionAttempts, submissionData, submissionErrors} from '../lib/heritage-submission.mjs';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-invitation]')) {
+    const memory = form.dataset.invitation === 'memory';
+    const panel = form.closest('details')!;
+    const status = panel.querySelector<HTMLElement>('.invite-status')!;
+    const fields = form.querySelector('fieldset')!;
+    const referenceFor = createSubmissionAttempts(() => 'OH-' + crypto.randomUUID());
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (fields.disabled || form.hidden) return;
+      const values = new FormData(form);
+      const agreed = values.has('consent');
+      const data = submissionData({
+        name: values.get('name'), email: values.get('email'), text: values.get('text'),
+        title: memory ? 'Cuttack Chronicles — Reader memory' : 'Cuttack Chronicles — Printed copy request',
+        description: memory ? 'Private recollection for the author. Seek permission before publication.' : 'Reader requesting a printed copy for feedback. Contact by email about availability.',
+        kind: memory ? 'story' : 'other', permission: agreed, reviewConsent: agreed
+      });
+      const errors = submissionErrors(data);
+      const bad = Object.keys(errors)[0];
+      if (bad) {
+        status.textContent = bad === 'text' ? 'Please enter a message.' : errors[bad];
+        form.querySelector<HTMLElement>('[name="' + bad + '"]')?.focus();
+        return;
+      }
+      fields.disabled = true;
+      status.textContent = 'Sending privately…';
+      let timer: number | undefined;
+      try {
+        const reference = referenceFor(data);
+        await Promise.race([
+          import('../scripts/heritage-submission-firebase').then(service => service.sendHeritageSubmission(reference, data)),
+          new Promise((_,reject) => { timer = window.setTimeout(() => reject(new Error('Timeout')),30000); })
+        ]);
+        form.reset();
+        form.hidden = true;
+        status.textContent = (memory ? 'Thank you for sharing your memory.' : 'Request received. We’ll email you if a copy is available.') + ' Your reference is ' + reference + '.';
+      } catch {
+        status.textContent = 'We couldn’t confirm receipt. Keep this page open and retry with the same details to avoid a duplicate.';
+      } finally {
+        window.clearTimeout(timer);
+        fields.disabled = false;
+        status.focus({preventScroll:true});
+      }
+    });
+    form.hidden = false;
+    if (location.hash === '#' + panel.id) panel.open = true;
+  }
+</script>
 <style>
+  .cuttack-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .cuttack-actions>a{justify-self:start;margin-bottom:.6rem}
+  .cuttack-actions details{border-top:1px solid var(--line);line-height:1.55;scroll-margin-top:6rem}
+  .cuttack-actions summary{cursor:pointer;color:var(--sea);padding:.8rem 0;font-weight:600}
+  .cuttack-actions summary:focus-visible,.cuttack-actions :is(input,textarea,button):focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+  .cuttack-actions p:not(:empty){margin:0 0 1rem;overflow-wrap:anywhere}
+  .cuttack-actions :is(legend,.privacy,.consent){font-size:.93rem}
+  .cuttack-actions fieldset{min-inline-size:0;padding:0;margin:0 0 1rem;border:0}
+  .cuttack-actions legend{padding:0;color:var(--muted)}
+  .cuttack-actions label{display:block;margin:.8rem 0}
+  .cuttack-actions :is(input:not([type=checkbox]),textarea){box-sizing:border-box;display:block;width:100%;padding:.6rem;margin-top:.25rem;font:inherit;color:#241b16;background:white;border:1px solid #897b6e;border-radius:.2rem}
+  .cuttack-actions .consent{display:flex;gap:.65rem;align-items:start}
+  .cuttack-actions input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;margin:.18rem 0 0}
+  .cuttack-actions form[hidden]{display:none}
+  #cuttack-chronicles{scroll-margin-top:6rem}
+
   .books-page{inline-size:min(70rem,calc(100% - 2.4rem));margin:3rem auto 5rem}
   .books-intro{max-inline-size:44rem;margin-block-end:2.8rem}
   .books-intro h1{font-size:clamp(2.8rem,6vw,4.5rem);margin-block:.6rem 1.4rem}
