@@ -1,6 +1,6 @@
 # Keeping Project Odisha book and media links stable
 
-The public address stays on https://projectodisha.org. GitHub Pages continues to publish every asset. The checked-in Worker configuration has no routes, preview URLs or workers.dev endpoint. Deploying this configuration onto a live routed Worker could remove its routes. Check the current service first.
+The public address stays on https://projectodisha.org. The default full-pages release retains all assets. The separate verified-r2 release checks every live media URL before staging a smaller upload. The private R2 bucket holds the originals for those paths. Keep the default configuration `wrangler.jsonc` unrouted. The explicit `wrangler.trial.jsonc` configuration attaches three HTTPS routes and uses the same private binding. Neither exposes a workers.dev endpoint. Deploying the unrouted configuration onto a live routed Worker can remove its routes. Check the current service first.
 
 ## Prepare and verify
 
@@ -14,7 +14,7 @@ From projects/site, use a fully checked dist-publish build matching the live rel
 
 ## Recheck the existing batch as the website grows
 
-Run `node tools/r2/readiness.mjs` from projects/site after the full publication build. An optional directory argument selects a different complete build. The report reads the current publication and the exact manifest that the staged Worker imports. It lists additions, changes, missing files and matches. It subtracts only the matched paths from the total when estimating a smaller Pages release. It does not remove files, prove live routing or bypass the Pages size check. The full build must still fit the existing limit.
+Run `node tools/r2/readiness.mjs` from projects/site after the full publication build. An optional directory argument selects a different complete build. The report reads the current publication and the exact manifest that the staged Worker imports. It lists additions, changes, missing files and matches. It subtracts only the matched paths from the total when estimating a smaller Pages release. It does not remove files, prove live routing or bypass the Pages size check. The full-pages upload must fit the existing limit. Only the intermediate build can include the extra bytes of the exact R2 batch.
 
 The read-only commands `verify-origin`, `verify-bucket` and `verify-route` now verify the reviewed subset even if more posters have been published. Missing or changed originals stop verification. The strict `check` and `upload` commands still require an exact plan. Never regenerate the manifest just to clear an error. Verify unlisted additions separately against Pages during and after a trial.
 
@@ -35,4 +35,15 @@ For later changes, remove changing paths from routing before updating the origin
 2. Verify the new delegation at independent resolvers. Check the home page, www redirect, archive, store and mail-related records. Keep everything DNS-only until the zone and edge certificate are active. Allow for cached GoDaddy answers. See [Cloudflare setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/) and [certificate timing](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/enable-universal-ssl/).
 3. After authorization for the HTTPS proxy and media trial, use Full (strict). Only proxy the apex web host. Keep www, archive and store subdomains DNS-only. Check that the apex archive directory and the separate archive subdomain both work. Confirm the Worker version and route ownership. Keep the complete Pages site available while testing the three routes above. Check the current [Worker allowance](https://developers.cloudflare.com/workers/platform/limits/) and origin certificate renewal before relying on this path.
 4. Test all listed URLs and PDF range requests, the latest unlisted posters, representative readers, and fallback on a controlled rehearsal. A failed trial can revert to the intact Pages origin. Reverting nameservers requires first confirming the former provider still serves a complete zone with compatible DNSSEC settings.
-5. Only after these checks, test a separate smaller publication artifact and its full restoration. Keep source files and version history. Preserve a tested full-size rollback release within the Pages limit and a durable fallback before growth makes full restoration impossible. After exclusions, restore and verify the complete origin before disabling the routes. A route bypass alone would leave excluded URLs unavailable.
+5. Rehearse a smaller artifact and restoration offline. Only release it after the live checks pass. Keep source files and version history. Preserve a tested full-size rollback release within the Pages limit and a durable fallback before growth makes full restoration impossible. After exclusions, restore and verify the complete origin before disabling the routes. A route bypass alone would leave excluded URLs unavailable.
+
+
+## Release controls and restoration
+
+Run the following from projects/site. The full build, coastal checks and disclosure checks still apply.
+
+- `npm run build:publication -- --r2-intermediate` keeps all media in dist-publish. It allows an extra 521,213,974 bytes solely for the pinned 81 paths. The single HTML limit stays in force.
+- `node tools/r2/stage-pages.mjs --rehearse` works in a fresh temporary directory. It checks the exact file partition and reassembles it, comparing file counts, sizes and media digests. On the Mac the approved storage-sharing helper is mandatory. Only hosted GitHub Linux runners opt into full copies.
+- In a fresh release checkout, `node tools/r2/media.mjs verify-route` must succeed before `node tools/r2/stage-pages.mjs`. The latter creates dist-pages and dist-r2-held as new siblings and leaves dist-publish intact. The Pages checker must accept dist-pages before upload. Never upload the held directory.
+- The release workflow defaults to `full-pages`. Select `verified-r2` only once the proxy and the exact routes work and the complete origin is still available for rollback. Check all listed media, unlisted posters and readers again after deployment. A route check failure blocks the smaller upload.
+- For rollback, use `full-pages` from the approved revision and verify public-origin delivery before changing the routes. If growth has made that too large, `restore-dec29` pins the complete release from run 52436115177. This emergency option takes later site updates offline and needs explicit approval. It never rewrites repository history. Keep the media service active until direct-origin checks pass. Refresh the fallback plan as the site grows.
