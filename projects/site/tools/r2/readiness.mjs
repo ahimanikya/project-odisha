@@ -6,7 +6,7 @@ import {resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {plan} from './media.mjs';
-import {automaticPlan} from './automatic.mjs';
+import {automaticPlan,priorRelease} from './automatic.mjs';
 
 export function comparePublication(manifest, candidates, regularFileBytes) {
   assert(Object.keys(manifest).length, 'Empty reviewed manifest');
@@ -48,7 +48,8 @@ async function main(directory) {
   const report = comparePublication(manifest, await plan(base,true), regular_file_bytes);
   const automatic = await automaticPlan(base);
   const bytes = Object.values(automatic).reduce((sum,file)=>sum+file.bytes,0);
-  report.automatic = {count:Object.keys(automatic).length,bytes,paths:Object.keys(automatic)};
+  report.automatic = {count:Object.keys(automatic).length,bytes};
+  report.backfill = priorRelease(automatic);
   report.estimatedOriginOnlyBytes -= bytes;
   console.log(JSON.stringify(report, null, 2));
   if (!report.manifestMatches) process.exitCode = 1;

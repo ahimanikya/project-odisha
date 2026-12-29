@@ -1,3 +1,5 @@
+import pinned from './manifest.json' with {type:'json'};
+import {cachedMedia} from './cache.mjs';
 import pinnedWorker, {serve} from './worker.mjs';
 import {descriptor,maxBytes} from './policy.mjs';
 
@@ -27,19 +29,27 @@ async function upload(request,env,path,file) {
 }
 
 export function delivery(fallback=pinnedWorker) {
-  return {async fetch(request,env) {
+  return {async fetch(request,env,ctx) {
     const url=new URL(request.url);
     let path;
     try { path=decodeURIComponent(url.pathname); } catch { return fallback.fetch(request,env); }
     const file=url.origin==='https://projectodisha.org' && !/%2f/i.test(url.pathname) && descriptor(path);
-    if (!file) return fallback.fetch(request,env);
+    if (!file) {
+      const fetchOriginal=()=>fallback.fetch(request,env);
+      return url.origin==='https://projectodisha.org' && Object.hasOwn(pinned,url.pathname)
+        ? cachedMedia(request,ctx,fetchOriginal) : fetchOriginal();
+    }
+    return cachedMedia(request,ctx,()=>readOrUpload(request,env,url,path,file,fallback));
+  }};
+}
+async function readOrUpload(request,env,url,path,file,fallback){
     const probe=request.method==='HEAD' && request.headers.get('X-Media-Probe')==='v2';
     try {
       if (request.method==='PUT') return url.search ? reply(400) : await upload(request,env,path,file);
       if (request.method==='GET' || request.method==='HEAD') {
         const meta=await env.MEDIA.head(file.key);
         if (meta && digest.test(meta.customMetadata?.sha256) && meta.size>0 && meta.size<=maxBytes) {
-          const response=await serve(request,env.MEDIA,{...file,bytes:meta.size,sha256:meta.customMetadata.sha256});
+          const response=await serve(request,env.MEDIA,{...file,bytes:meta.size,sha256:meta.customMetadata.sha256},meta);
           if (response) return response;
         }
         if (probe) return meta ? reply(409) : new Response(null,{status:204,
@@ -49,6 +59,5 @@ export function delivery(fallback=pinnedWorker) {
       if (probe || request.method==='PUT') return reply(503);
     }
     return fallback.fetch(request,env);
-  }};
 }
 export default delivery();

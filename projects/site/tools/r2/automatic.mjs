@@ -5,7 +5,26 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {descriptor,isAutomaticPath,maxBytes} from './policy.mjs';
+import priorMedia from './pages-media.json' with {type:'json'};
 export {isAutomaticPath};
+
+// Bind the backfill to the actual GitHub release, including all legacy aliases.
+// Local builds can have different generated image names. Publication runs this
+// guard on the hosted build, before a single permanent write.
+export function priorRelease(files) {
+  const paths=[...priorMedia].sort();
+  const hash=createHash('sha256');
+  let bytes=0, present=0;
+  for(const path of paths) {
+    if(!Object.hasOwn(files,path)) continue;
+    hash.update(path+'\t'+files[path].sha256+'\n');
+    bytes+=files[path].bytes;
+    present++;
+  }
+  const digest=hash.digest('hex');
+  return {present,bytes,digest,exact:present===2098 && bytes===357795501 &&
+    digest==='549c4b908bb07846b2ceb03b3128683603ab34da5bd3296feb16cc7083e15d15'};
+}
 
 // Check common signatures before any URL can become immutable.
 export function checkHeader(type,head,path){
