@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1488. blocked: 2, completed: 299, excluded: 895, queued: 292.
+Route inventory: 1489. blocked: 2, completed: 299, excluded: 895, in_progress: 1, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1512,3 +1512,4 @@ Route inventory: 1488. blocked: 2, completed: 299, excluded: 895, queued: 292.
 | POD-EDIT-MANA-AGANARE-20261226 | [The Making of ମନ ଅଗଣାରେ](https://projectodisha.org/stories/making-mana-aganare/) | completed | Founder-authorized Personal listening guide. Seven original videos and 17 cue points. No programme credit or social posting. |
 | POD-EDIT-URBAN-18-20261227 | [Where did Odisha’s seven million urban residents live?](https://projectodisha.org/knowledge/urban-odisha-census-2011/) | completed | Story 18. Historical Census comparison and the role of census towns. No programme credit. |
 | POD-EDIT-RUSHIKULYA-19-20261228 | [Two waves of olive ridleys at Rushikulya](https://projectodisha.org/knowledge/rushikulya-two-nesting-waves/) | completed | Story 19. Rushikulya nesting events and individual olive ridleys. No programme credit. |
+| POD-EDIT-KORAPUT-20-20261229 | [How Koraput became four districts](https://projectodisha.org/knowledge/odisha-six-to-thirty-districts/) | in_progress | Story 20. The 1992 division of Koraput and Odisha’s changing district boundaries. No programme credit. |
