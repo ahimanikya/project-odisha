@@ -1,0 +1,87 @@
+{
+  "name": "project-odisha-media",
+  "main": "delivery.mjs",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "project-odisha-publications-v1"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "https://projectodisha.org/archive/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/assets/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/books/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/characters/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/dhaga/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/downloads/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/images/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/stories/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/media/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/audio/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/video/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/videos/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/photos/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/posters/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/music/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/_astro/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/files/*",
+      "zone_name": "projectodisha.org"
+    },
+    {
+      "pattern": "https://projectodisha.org/uploads/*",
+      "zone_name": "projectodisha.org"
+    }
+  ]
+}

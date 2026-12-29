@@ -6,6 +6,7 @@ import {resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {plan} from './media.mjs';
+import {automaticPlan} from './automatic.mjs';
 
 export function comparePublication(manifest, candidates, regularFileBytes) {
   assert(Object.keys(manifest).length, 'Empty reviewed manifest');
@@ -44,7 +45,11 @@ async function main(directory) {
   const manifest = JSON.parse(await readFile(new URL('manifest.json', import.meta.url), 'utf8'));
   // Count the entire publication, including HTML, hidden files and legacy aliases.
   const {bytes: regular_file_bytes} = await measureIntermediate(base);
-  const report = comparePublication(manifest, await plan(base), regular_file_bytes);
+  const report = comparePublication(manifest, await plan(base,true), regular_file_bytes);
+  const automatic = await automaticPlan(base);
+  const bytes = Object.values(automatic).reduce((sum,file)=>sum+file.bytes,0);
+  report.automatic = {count:Object.keys(automatic).length,bytes,paths:Object.keys(automatic)};
+  report.estimatedOriginOnlyBytes -= bytes;
   console.log(JSON.stringify(report, null, 2));
   if (!report.manifestMatches) process.exitCode = 1;
 }

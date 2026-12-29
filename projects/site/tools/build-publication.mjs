@@ -17,12 +17,10 @@ export function projectedNonOptimizableBytes(sizes,replacements){
  for(const size of replacements.values())total+=size;
  return total;
 }
-// A complete R2 intermediate is never the Pages upload. Allow only the bytes
-// of the pinned batch, then verify the actual optimized files before returning.
-// The release workflow independently checks the final upload against 1 GB.
-import {pagesLimit, trialBytes as stagedBytes, selection as selectTrialMedia} from './r2/stage-pages.mjs';
+// A complete R2 intermediate is never the Pages upload. The release workflow
+// independently checks the final upload against 1 GB after verifying delivery.
+import {pagesLimit, preflightSizes, inspectRelease} from './r2/stage-pages.mjs';
 export async function buildPublication(site,{r2Intermediate=false}={}){
- const assemblyLimit=pagesLimit+(r2Intermediate?stagedBytes:0);
  const read=async path=>JSON.parse(await readFile(new URL(path,site),'utf8'));
  const scope=await read('editions/coast.json'),selection=await read('editions/search-candidate.json'),policy=await read('editions/search-publication.json'),records=await read('../../kb/registers/records.json');
  const plan=publicationPlan(policy,selection,scope.routes,records.decisions);
@@ -46,10 +44,15 @@ export async function buildPublication(site,{r2Intermediate=false}={}){
  const paths=scope.routes.map(route=>route==='/'?'index.html':route.slice(1)+(route.endsWith('/')?'index.html':''));
  if(JSON.stringify(files.filter(f=>f.endsWith('.html')&&!(scope.downloads||[]).includes('/'+f)).sort())!==JSON.stringify([...paths].sort()))throw Error('Unexpected HTML outside the public edition');
  const sizes=new Map(await Promise.all(files.map(async path=>[path,(await lstat(new URL(path,input))).size])));
+ let originSizes=sizes;
+ if(r2Intermediate){
+  const {isAutomaticPath}=await import('./r2/automatic.mjs');
+  originSizes=preflightSizes(sizes,await readFile(new URL('./r2/manifest.json',import.meta.url)),isAutomaticPath);
+ }
  const routePaths=new Set(paths);
  // Only validated route HTML is replaceable. Refuse huge inputs before reading or copying.
- const floor=[...sizes].filter(([path])=>!routePaths.has(path)&&!eligiblePublicationOptimization(path)).reduce((sum,[,size])=>sum+size,0);
- if(floor>=assemblyLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${floor} fixed non-optimizable bytes`);
+ const floor=[...originSizes].filter(([path])=>!routePaths.has(path)&&!eligiblePublicationOptimization(path)).reduce((sum,[,size])=>sum+size,0);
+ if(floor>=pagesLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${floor} fixed non-optimizable bytes`);
  for(const path of paths)if(sizes.get(path)>=1_000_000_000)throw Error(`Publication HTML exceeds the 1 GB budget: ${path}`);
  const inlinePages=await Promise.all(paths.map(async(path,i)=>({path,html:publicationPage(await readFile(new URL(path,input),'utf8'),scope.routes[i],plan)})));
  const {pages:journeyPages,assets:journeyAssets}=shareJourneyData(inlinePages);
@@ -64,8 +67,8 @@ export async function buildPublication(site,{r2Intermediate=false}={}){
  replacements.set('sitemap.xml',controls.sitemap?Buffer.byteLength(controls.sitemap):0);
  replacements.set(verificationName,verification.length);
  for(const path of jackets.retired)replacements.set(path,0);
- const projectedBytes=projectedNonOptimizableBytes(sizes,replacements);
- if(projectedBytes>=assemblyLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${projectedBytes} projected non-optimizable bytes`);
+ const projectedBytes=projectedNonOptimizableBytes(originSizes,replacements);
+ if(projectedBytes>=pagesLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${projectedBytes} projected non-optimizable bytes`);
  try{if((await lstat(output)).isSymbolicLink())throw Error('Publication output must not be a symlink');}catch(e){if(e.code!=='ENOENT')throw e;}
  await rm(output,{recursive:true,force:true});
  // Hosted Linux release builds explicitly retain their independent full-copy policy.
@@ -86,15 +89,14 @@ export async function buildPublication(site,{r2Intermediate=false}={}){
  const frescoOptimization=await optimizeFrescoDelivery(output,{selected:scope.routes.includes('/stories/bhubaneswar-fresco/')});
  await writeFile(new URL('.astro/publication-fresco-optimization.json',site),JSON.stringify(frescoOptimization,null,2)+'\n');
  for(const path of jackets.retired)await rm(new URL(path,output),{force:true});
- let publicationBytes=0;
- async function total(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const url=new URL(entry.name+(entry.isDirectory()?'/':''),dir);if(entry.isDirectory())await total(url);else publicationBytes+=(await lstat(url)).size;}}
- await total(output);
- // Keep the conservative decimal-GB gate on the actual final publication artifact.
- if(publicationBytes>=assemblyLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${publicationBytes} bytes`);
-
  if(r2Intermediate){
-  const {plan: scan}=await import('./r2/media.mjs');
-  selectTrialMedia(await scan(output),await readFile(new URL('./r2/manifest.json',import.meta.url)));
+  // Subtract only the exact approved paths present in this optimized publication.
+  await inspectRelease(output);
+ }else{
+  let publicationBytes=0;
+  async function total(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const url=new URL(entry.name+(entry.isDirectory()?'/':''),dir);if(entry.isDirectory())await total(url);else publicationBytes+=(await lstat(url)).size;}}
+  await total(output);
+  if(publicationBytes>=pagesLimit)throw Error(`Publication artifact exceeds the 1 GB budget: ${publicationBytes} bytes`);
  }
  await writeFile(new URL('.astro/publication-plan.json',site),JSON.stringify({...plan,public_pages:pages.length,output:fileURLToPath(output)},null,2)+'\n');
  return plan;

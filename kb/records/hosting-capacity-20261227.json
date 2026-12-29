@@ -140,5 +140,13 @@
       "GitHub publication passed 920 site and 615 coastal tests. Local verification passed 14 payload tests and 21 media tests."
     ],
     "operations": "Keep the three Worker routes active. Continue with verified-r2 for approved releases. Restore and verify the complete GitHub origin directly before removing routes. See projects/site/tools/r2/README.md for recovery options. Monitor Worker usage and certificate renewal."
+  },
+  "automatic_media_20261229": {
+    "authorization": "Founder requested automatic R2 publication for new images, books and other media.",
+    "status": "in_progress",
+    "scope": "Final public files under supported media paths. Keep HTML on Pages, preserve the original 81 files on R2 and retain the 2,098 prior Pages media URLs from release 52485819290. Two newer weekly posters selected for rollout. No history rewrite.",
+    "guards": "Main-only environment, approved release, signed create-only upload, full public checksum verification, PDF and recording range checks, exact staged partition, 80% Pages warning and strict payload limit. See projects/site/tools/r2/README.md.",
+    "review": "Samanta implemented staging and preflight. Anvesha reviewed R2 API limits. Drishti identified the need to validate signatures before upload and compare hosted candidates. Added signature checks and hosted path reporting.",
+    "local_tests": "29 media tests and 14 Pages payload tests passed. Storage-sharing rehearsal of the earlier Mac build restored 4,007 files and 989,215,195 bytes. Its 64 responsive image names differ from the hosted baseline. No local uploads."
   }
 }

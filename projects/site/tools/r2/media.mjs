@@ -5,6 +5,7 @@ import {lstat, readdir, readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
 import {strict as assert} from 'node:assert';
+import {isAutomaticPath} from './policy.mjs';
 const root=new URL('../../dist-publish/',import.meta.url);
 const manifestPath=new URL('manifest.json',import.meta.url);
 const bucket='project-odisha-publications-v1';
@@ -25,7 +26,7 @@ async function digest(stream){
   // MD5 is only the single-part R2 ETag. Verify full SHA-256 separately.
   return {bytes,sha256,etag:md5.digest('hex'),key:'v1/sha256/'+sha256};
 }
-export async function plan(base=root){
+export async function plan(base=root,skipAutomatic=false){
  const files={};
  async function visit(dir, prefix){
   await realDirectory(dir);
@@ -37,7 +38,7 @@ export async function plan(base=root){
    const pdf=/^\/(archive|characters\/downloads)\/[^/]+\.pdf$/.test(path);
    const poster=path.startsWith('/images/weekly/') && /\.(webp|png)$/.test(path);
    const art=path.startsWith('/characters/') && path.endsWith('.png');
-   if(!(pdf||poster||art))continue;
+   if(!(pdf||poster||art) || (skipAutomatic && isAutomaticPath(path)))continue;
    assertPath(path);
    const url=new URL(path.slice(1),base);
    const head=await createReadStream(url,{start:0,end:11}).toArray();
@@ -147,7 +148,7 @@ export function reviewedItems(files, manifest, mode){
 }
 async function main(mode){
  assert(['plan','check','upload','verify-bucket','verify-origin','verify-route'].includes(mode),'Expected plan, check, upload, verify-bucket, verify-origin or verify-route');
- const files=await plan();
+ const files=await plan(root,['verify-route','verify-bucket','verify-origin'].includes(mode));
  const items=mode==='plan'?Object.entries(files):
   reviewedItems(files,JSON.parse(await readFile(manifestPath)),mode);
  const pdfs=items.filter(([,f])=>f.type==='application/pdf');
