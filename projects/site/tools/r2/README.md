@@ -1,8 +1,8 @@
 # Keeping Project Odisha book and media links stable
 
-The public address stays on https://projectodisha.org. The default full-pages release retains all assets. The separate verified-r2 release checks every live media URL before staging a smaller upload. The private R2 bucket holds the originals for those paths. Keep the default configuration `wrangler.jsonc` unrouted. The explicit `wrangler.trial.jsonc` configuration attaches three HTTPS routes and uses the same private binding. Neither exposes a workers.dev endpoint. Deploying the unrouted configuration onto a live routed Worker can remove its routes. Check the current service first.
+The public address stays on https://projectodisha.org. Approved releases default to `verified-r2`. Each checks all 81 pinned URLs before staging a smaller Pages upload. The explicit `full-pages` recovery option retains every asset in the uploaded site when the complete build fits. The private R2 bucket holds the originals for those paths. Keep the default configuration `wrangler.jsonc` unrouted. The live Worker uses `wrangler.trial.jsonc` with three HTTPS routes and the same private binding. Neither exposes a workers.dev endpoint. Deploying the unrouted configuration onto a live routed Worker can remove its routes. Check the current service first.
 
-## Prepare and verify
+## Prepare and verify a new installation
 
 From projects/site, use a fully checked dist-publish build matching the live release. Keep the checkout stable throughout the upload. Run the following commands in order.
 
@@ -24,10 +24,13 @@ A [Worker route](https://developers.cloudflare.com/workers/configuration/routing
 
 Use routes over the Pages origin for https://projectodisha.org/archive/*, https://projectodisha.org/characters/* and https://projectodisha.org/images/weekly/*. Keep routes in the deployed configuration. Avoid a Worker Custom Domain, which would replace the fallback origin. Only the exact listed paths use R2. Other requests, missing objects and mismatched metadata pass through to Pages.
 
-Run `node tools/r2/media.mjs verify-route` and check representative readers, downloads and unlisted pages after routing. It requires a matching SHA-256 ETag in addition to the public checks. Keep Pages copies during the trial. Disable the routes to restore direct origin delivery if any check fails.
+Run `node tools/r2/media.mjs verify-route` and check representative readers, downloads and unlisted pages after routing. It requires a matching SHA-256 ETag in addition to the public checks. Keep Pages copies during the trial. Only disable routes during a failed trial if the complete origin is still verified. After exclusions, restore the complete origin first. Check each original directly against the GitHub Pages origin with the production hostname and certificate validation. An ordinary public request can still hit the Worker and mask a missing origin file.
 
-For later changes, remove changing paths from routing before updating the origin so older objects cannot mask newer releases. Verify the updated public bytes, update the manifest, upload and recheck before serving the new versions. Keep all old objects. This tool does not remove files from Pages or automatically update on publication. A separate release to reduce the Pages payload needs verified alternate delivery, a tested restoration path and release checks for every affected URL.
+## Operating the live site
 
+Only the 81 reviewed paths are served by the Worker. A new poster remains on Pages until it is added through a separate reviewed migration. Keep the pinned originals and their history. Keep the live routes active while those files are absent from Pages. A missing or mismatched object goes to the origin, which cannot supply excluded files. Monitor delivery errors, account usage and origin certificate renewal.
+
+To replace a pinned file, keep its existing object accessible while preparing the next version. Restore the affected URL at the origin and verify its bytes directly before removing it from the routing manifest. Coordinate the build checks, staged selection and manifest with that change. Never deploy an unrouted configuration to update media. Rehearse any change to the pinned batch and verify every affected address again.
 
 ## Project Odisha release sequence
 
@@ -45,5 +48,5 @@ Run the following from projects/site. The full build, coastal checks and disclos
 - `npm run build:publication -- --r2-intermediate` keeps all media in dist-publish. It allows an extra 521,213,974 bytes solely for the pinned 81 paths. The single HTML limit stays in force.
 - `node tools/r2/stage-pages.mjs --rehearse` works in a fresh temporary directory. It checks the exact file partition and reassembles it, comparing file counts, sizes and media digests. On the Mac the approved storage-sharing helper is mandatory. Only hosted GitHub Linux runners opt into full copies.
 - In a fresh release checkout, `node tools/r2/media.mjs verify-route` must succeed before `node tools/r2/stage-pages.mjs`. The latter creates dist-pages and dist-r2-held as new siblings and leaves dist-publish intact. The Pages checker must accept dist-pages before upload. Never upload the held directory.
-- The release workflow defaults to `full-pages`. Select `verified-r2` only once the proxy and the exact routes work and the complete origin is still available for rollback. Check all listed media, unlisted posters and readers again after deployment. A route check failure blocks the smaller upload.
-- For rollback, use `full-pages` from the approved revision and verify public-origin delivery before changing the routes. If growth has made that too large, `restore-dec29` pins the complete release from run 52436115177. This emergency option takes later site updates offline and needs explicit approval. It never rewrites repository history. Keep the media service active until direct-origin checks pass. Refresh the fallback plan as the site grows.
+- The release workflow defaults to `verified-r2` even if the caller omits delivery. Founder approval and the main-branch check still apply. For a fresh installation, explicitly select `full-pages` until routing is verified. Check all listed media, unlisted posters and readers again after deployment. A route check failure blocks the smaller upload.
+- For rollback, use `full-pages` from the approved revision and verify direct origin delivery before changing the routes. If growth has made that too large, `restore-dec29` pins the complete release from run 52436115177. This emergency option takes later site updates offline and needs explicit approval. It never rewrites repository history. Keep the media service active until direct-origin checks pass. Refresh the fallback plan as the site grows.

@@ -1,9 +1,9 @@
 {
   "id": "POD-HOSTING-CAPACITY-20261227",
-  "status": "in_progress",
+  "status": "published_verified",
   "day_utc": "2026-12-27",
   "programme_credit": 0,
-  "scope": "Lossless image delivery and private R2 storage. DNS preparation and comparison only. Live traffic remains on GitHub Pages.",
+  "scope": "Lossless image delivery, Full (strict) and private R2 delivery at unchanged Project Odisha addresses. The release, r2, dns and subsequent dated sections are historical snapshots. See activation_20261229 for the verified live state.",
   "release": {
     "pr": 972,
     "ci": 52135092249,
@@ -100,5 +100,45 @@
     "preflight_ci": 52460897185,
     "rehearsal": "The earlier local 4,007-file build was cloned with storage sharing. The 81-path batch occupied 521,213,974 bytes. Reassembly restored all 4,007 files and 989,215,195 bytes. The latest live edition has 4,013 files and 990,631,641 bytes.",
     "next": "Confirm strict origin certificate validation, test HTTPS proxy and trial routes, then verify every URL before reducing the upload. Keep the full origin during the trial."
+  },
+  "activation_20261229": {
+    "authorization": "Founder approved Full (strict) and completion of the migration with existing links preserved.",
+    "tls": "Full (strict)",
+    "proxied_host": "projectodisha.org",
+    "dns_only_hosts": [
+      "www.projectodisha.org",
+      "archive.projectodisha.org",
+      "store.projectodisha.org"
+    ],
+    "worker": "project-odisha-media",
+    "worker_version": "fb2982a1-3f20-4221-8057-42ecb8ba2986",
+    "active_routes": [
+      "https://projectodisha.org/archive/*",
+      "https://projectodisha.org/characters/*",
+      "https://projectodisha.org/images/weekly/*"
+    ],
+    "private_bucket": "project-odisha-publications-v1",
+    "review": 984,
+    "commit": "89c877de6414ff0ee0f2bfb1d0a911786518bc11",
+    "previous_deployment": 52436115177,
+    "deployment": 52485819290,
+    "published_utc": "2026-12-29T09:28:02Z",
+    "previous_files": 4013,
+    "previous_bytes": 990631641,
+    "pages_files": 3932,
+    "pages_bytes": 469417667,
+    "r2_files": 81,
+    "r2_bytes": 521213974,
+    "exclusive_limit_bytes": 1000000000,
+    "margin_bytes": 530582333,
+    "verification_utc": "2026-12-29T10:02:01Z",
+    "verification": [
+      "Compared file lists from GitHub artifacts 18111180081 and 18132210964. The old set exactly equals the disjoint union of the new Pages set and the 81 manifest paths.",
+      "After publication all 4,013 published paths returned HTTP 200 on HEAD using directory URLs for index pages. One retry, no redirects or failures. The inventory includes all edition page routes and book documents. Forty additional allowlist entries were absent from the previous artifact and already returned 404 before migration. They were excluded from the published path count.",
+      "Full GET, size, MIME type, SHA-256 and strong ETag matched for every pinned path before, during and after publication. All 14 PDFs returned 206 for the first five bytes with the expected header and content range.",
+      "The two newer posters on Pages match their originals. The homepage, Cuttack Chronicles, the districts article, archive and store responded. HTTP and www links to the Dongria PDF redirected to the original HTTPS URL. This URL also worked with a query string. Direct GitHub origin returned 200 for the homepage and 404 for the excluded PDF as expected.",
+      "GitHub publication passed 920 site and 615 coastal tests. Local verification passed 14 payload tests and 21 media tests."
+    ],
+    "operations": "Keep the three Worker routes active. Continue with verified-r2 for approved releases. Restore and verify the complete GitHub origin directly before removing routes. See projects/site/tools/r2/README.md for recovery options. Monitor Worker usage and certificate renewal."
   }
 }
