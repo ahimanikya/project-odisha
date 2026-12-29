@@ -42,11 +42,13 @@ function fixture(){
     objects,writes:()=>writes};
 }
 
-test('all supported folders are routed and previous public paths are protected',async()=>{
+test('all supported folders are routed and all historical addresses are covered',async()=>{
   const config=JSON.parse(await readFile(new URL('../tools/r2/wrangler.auto.jsonc',import.meta.url)));
   assert.deepEqual(config.routes.map(x=>x.pattern),prefixes.map(p=>origin+'/'+p+'/*'));
   assert.equal(new Set(existing).size,2098);
-  for(const p of [...existing,...Object.keys(pinned)])assert.equal(isAutomaticPath(p),false,p);
+  for(const p of Object.keys(pinned))assert.equal(isAutomaticPath(p),false,p);
+  for(const p of existing)assert(descriptor(p),p);
+  assert.equal(existing.filter(p=>p.endsWith('.png') && descriptor(p).type==='image/jpeg').length,6);
   for(const p of ['/media/new.JPG','/assets/x.webp','/images/a.png','/archive/a.pdf','/books/x.epub',
     '/videos/a.mp4','/audio/a.m4a','/characters/art.svg','/stories/cover.jpg',path])assert(descriptor(p),p);
   for(const p of ['/media/../x.jpg','/books/.private/x.jpg','/assets/x.js','/media/x.html','/media/x.css',

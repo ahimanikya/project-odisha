@@ -48,7 +48,7 @@ function precondition(headers, tag, modified) {
   return 200;
 }
 
-export async function serve(request, bucket, file) {
+export async function serve(request, bucket, file, metadata) {
   const tag = '"' + file.sha256 + '"';
   const input = request.headers;
   const head = request.method === 'HEAD';
@@ -57,7 +57,8 @@ export async function serve(request, bucket, file) {
   const headers = new Headers({
     'Content-Type': file.type, 'X-Content-Type-Options': 'nosniff',
     'Access-Control-Allow-Origin': '*', 'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=600, no-transform', ETag: tag
+    'X-Odisha-Media': 'r2-v1',
+    'Cache-Control': 'public, max-age=86400, s-maxage=604800, no-transform', ETag: tag
   });
 
   if (file.key.startsWith('v2/public/')) {
@@ -71,7 +72,7 @@ export async function serve(request, bucket, file) {
     ['If-Match', 'If-None-Match', 'If-Modified-Since', 'If-Unmodified-Since'].some(h => input.has(h));
   let info;
   if (checkFirst) {
-    info = await bucket.head(file.key);
+    info = metadata ?? await bucket.head(file.key);
     if (!matches(info, file)) return null;
     const date = info.uploaded?.toUTCString();
     if (date) headers.set('Last-Modified', date);

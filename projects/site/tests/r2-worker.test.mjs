@@ -48,7 +48,7 @@ test('full GET streams the manifest object, with public MIME and caching headers
   assert.equal(response.headers.get('ETag'), tag);
   assert.equal(response.headers.get('Last-Modified'), uploaded.toUTCString());
   assert.equal(response.headers.get('Accept-Ranges'), 'bytes');
-  assert.match(response.headers.get('Cache-Control'), /public, max-age=600/);
+  assert.match(response.headers.get('Cache-Control'), /public, max-age=86400, s-maxage=604800/);
   assert.equal(response.headers.get('Content-Range'), null);
   assert.deepEqual(calls, [['get', file.key, undefined]]);
   assert.deepEqual(origins, []);

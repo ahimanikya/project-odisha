@@ -1,8 +1,14 @@
-// One policy for the offline build, publisher and Worker. Existing Pages
-// addresses stay at their origin, including legacy files with misleading suffixes.
+// One policy for the offline build, publisher and Worker. Six historical PNG
+// addresses contain JPEG files. Keep those URLs and serve the actual bytes.
 import pinned from './manifest.json' with {type:'json'};
-import existing from './pages-media.json' with {type:'json'};
-const legacy = new Set(existing);
+const jpegAliases = new Set([
+  "/characters/downloads/koraput-pilot-english-v1.png",
+  "/characters/downloads/koraput-pilot-odia-v1.png",
+  "/characters/travelling-duo/pilot-story/finished-english-v1.png",
+  "/characters/travelling-duo/pilot-story/finished-odia-v1.png",
+  "/characters/young-makers/pilot-story/finished-english-v1.png",
+  "/characters/young-makers/pilot-story/finished-odia-v1.png"
+]);
 export const prefixes = ['archive','assets','books','characters','dhaga','downloads','images',
   'stories','media','audio','video','videos','photos','posters','music','_astro','files','uploads'];
 export const maxBytes = 99_000_000;
@@ -19,11 +25,12 @@ const formats = {
   avi:'video/x-msvideo', mkv:'video/x-matroska', vtt:'text/vtt', srt:'application/x-subrip'
 };
 export function mediaType(path) {
+  if (jpegAliases.has(path)) return 'image/jpeg';
   const suffix = /\.([a-z0-9]+)$/i.exec(path)?.[1].toLowerCase();
   return Object.hasOwn(formats, suffix) ? formats[suffix] : null;
 }
 export function isAutomaticPath(path) {
-  return Boolean(mediaType(path)) && !legacy.has(path) && !Object.hasOwn(pinned,path);
+  return Boolean(mediaType(path)) && !Object.hasOwn(pinned,path);
 }
 export function descriptor(path) {
   if (!isAutomaticPath(path) || !prefixes.includes(path.split('/')[1]) ||

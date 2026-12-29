@@ -9,6 +9,12 @@ on:
         required: true
         default: false
 
+      verify_backfill:
+        description: 'Require the exact 2,098 media files from release 52520586784 before uploading'
+        type: boolean
+        required: false
+        default: false
+
       delivery:
         description: 'Use verified R2, full Pages, or the Dec 29 pre-migration snapshot (emergency only, excludes later changes)'
         type: choice
@@ -76,10 +82,10 @@ jobs:
         run: node tools/r2/media.mjs verify-route
       - name: Upload new media and verify public downloads
         if: env.DELIVERY == 'verified-r2'
-        timeout-minutes: 60
+        timeout-minutes: 90
         env:
           MEDIA_UPLOAD_KEY: ${{ secrets.MEDIA_UPLOAD_KEY }}
-        run: node tools/r2/publish.mjs
+        run: node tools/r2/publish.mjs ${{ inputs.verify_backfill && '--verify-backfill' || '' }}
       - name: Exclude only files with verified delivery
         if: env.DELIVERY == 'verified-r2'
         run: node tools/r2/stage-pages.mjs --verified

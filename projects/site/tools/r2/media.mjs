@@ -107,7 +107,7 @@ async function upload(path,file){
 }
 async function verifyPublic(path,file,requireWorker){
  const url=origin+path;
- const response=await fetch(url,{redirect:'error',headers:{'Accept-Encoding':'identity'}});
+ const response=await fetch(url,{redirect:'error',headers:{'Accept-Encoding':'identity','X-Media-Verify':'v2'}});
  assert.equal(response.status,200,path);
  assert.equal(response.headers.get('content-type')?.split(';')[0],file.type,path);
  if(requireWorker)assert.equal(response.headers.get('etag'),'"'+file.sha256+'"',path);
