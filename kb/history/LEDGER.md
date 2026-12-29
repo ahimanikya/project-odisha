@@ -1873,3 +1873,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-29: Prepared daily story 20 on Koraput’s division into four districts. Live verification and personal handoff pending. Video TODO. [Review record](../records/koraput-20-20261229.json)
 
 - 2026-12-29: Published and verified [How Koraput became four districts](https://projectodisha.org/knowledge/odisha-six-to-thirty-districts/) and its original poster for daily story 20. Recorded the 29 December personal posting kit. No social actions. Video TODO. [Review record](../records/koraput-20-20261229.json)
+
+- 2026-12-29: Checked 81 live paths and all 521,213,974 bytes in private R2. Two newer posters remain on Pages. Prepared a read-only comparison for future releases. DNS and website delivery unchanged. [Migration record](../records/hosting-capacity-20261227.json)
