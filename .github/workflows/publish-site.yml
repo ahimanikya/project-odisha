@@ -10,13 +10,13 @@ on:
         default: false
 
       delivery:
-        description: 'Use full Pages, verified R2, or the Dec 29 pre-migration snapshot (emergency only, excludes later changes)'
+        description: 'Use verified R2, full Pages, or the Dec 29 pre-migration snapshot (emergency only, excludes later changes)'
         type: choice
         required: false
-        default: full-pages
+        default: verified-r2
         options:
-          - full-pages
           - verified-r2
+          - full-pages
           - restore-dec29
 
 permissions:
@@ -31,6 +31,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.actor == 'ahimanikya' && inputs.publish_approved
     runs-on: ubuntu-latest
     env:
+      DELIVERY: ${{ inputs.delivery || 'verified-r2' }}
       ASTRO_TELEMETRY_DISABLED: '1'
       PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
     defaults:
@@ -41,7 +42,7 @@ jobs:
         with:
           persist-credentials: false
           # Only the explicit emergency option can revert later site changes.
-          ref: ${{ inputs.delivery == 'restore-dec29' && '1747dfbb4150b8da13bddfd000b69ca873749b06' || github.sha }}
+          ref: ${{ env.DELIVERY == 'restore-dec29' && '1747dfbb4150b8da13bddfd000b69ca873749b06' || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -62,14 +63,14 @@ jobs:
       - run: node tools/check-public-disclosures.mjs dist-coast
       - run: npm run test:coast
       - name: Build complete publication for media verification
-        if: inputs.delivery == 'verified-r2'
+        if: env.DELIVERY == 'verified-r2'
         run: npm run build:publication -- --r2-intermediate
       - name: Build complete Pages origin
-        if: inputs.delivery != 'verified-r2'
+        if: env.DELIVERY == 'full-pages' || env.DELIVERY == 'restore-dec29'
         run: npm run build:publication
       - run: node tools/check-public-disclosures.mjs dist-publish
       - name: Confirm the live R2 delivery before preparing the smaller Pages upload
-        if: inputs.delivery == 'verified-r2'
+        if: env.DELIVERY == 'verified-r2'
         timeout-minutes: 15
         run: |
           node tools/r2/media.mjs verify-route
@@ -78,10 +79,10 @@ jobs:
         working-directory: .
         run: |
           python3 tools/tests/test_check_pages_payload.py
-          python3 tools/check_pages_payload.py projects/site/${{ inputs.delivery == 'verified-r2' && 'dist-pages' || 'dist-publish' }}
+          python3 tools/check_pages_payload.py projects/site/${{ env.DELIVERY == 'verified-r2' && 'dist-pages' || 'dist-publish' }}
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: projects/site/${{ inputs.delivery == 'verified-r2' && 'dist-pages' || 'dist-publish' }}
+          path: projects/site/${{ env.DELIVERY == 'verified-r2' && 'dist-pages' || 'dist-publish' }}
 
   deploy:
     needs: build

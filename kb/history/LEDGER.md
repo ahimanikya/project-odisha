@@ -1877,3 +1877,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-29: Checked 81 live paths and all 521,213,974 bytes in private R2. Two newer posters remain on Pages. Prepared a read-only comparison for future releases. DNS and website delivery unchanged. [Migration record](../records/hosting-capacity-20261227.json)
 
 - 2026-12-29: Switched Project Odisha nameservers at GoDaddy after approval. Verified Cloudflare activation, DNS targets and certificate. Rehearsed the 81-file split and restoration offline. No Pages files excluded from public delivery at this step. [Migration record](../records/hosting-capacity-20261227.json)
+
+- 2026-12-29: Enabled Full (strict) and moved 81 files to private R2 at their original URLs. Verified all 4,013 published paths and all 14 PDF range requests. Pages now serves 469,417,667 bytes, freeing 521,213,974 bytes. Source files and history retained. [Migration record](../records/hosting-capacity-20261227.json)
