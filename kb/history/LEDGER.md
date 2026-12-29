@@ -1871,3 +1871,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-28: Published story 19 through PR 975 and deployment 52206289728. Verified the Rushikulya page and posting image for the 28 December IST personal handoff. Video remains on the TODO list. No social actions. [Publication receipt](../records/rushikulya-19-20261228.json)
 
 - 2026-12-29: Prepared daily story 20 on Koraput’s division into four districts. Live verification and personal handoff pending. Video TODO. [Review record](../records/koraput-20-20261229.json)
+
+- 2026-12-29: Published and verified [How Koraput became four districts](https://projectodisha.org/knowledge/odisha-six-to-thirty-districts/) and its original poster for daily story 20. Recorded the 29 December personal posting kit. No social actions. Video TODO. [Review record](../records/koraput-20-20261229.json)
