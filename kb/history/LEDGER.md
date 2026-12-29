@@ -1881,3 +1881,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-29: Enabled Full (strict) and moved 81 files to private R2 at their original URLs. Verified all 4,013 published paths and all 14 PDF range requests. Pages now serves 469,417,667 bytes, freeing 521,213,974 bytes. Source files and history retained. [Migration record](../records/hosting-capacity-20261227.json)
 
 - 2026-12-29: Prepared automatic R2 publication for new media with signed uploads and mandatory public verification. Rehearsed restoration locally. Hosted rollout checks pending. [Migration record](../records/hosting-capacity-20261227.json)
+
+- 2026-12-29: Verified the first automatic R2 publication with two posters, preserving all 4,013 addresses. The 83 R2 files now account for 521,680,438 bytes. The Pages upload uses 468,951,203 bytes. [Migration record](../records/hosting-capacity-20261227.json)
