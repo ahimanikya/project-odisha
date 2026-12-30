@@ -1,0 +1,26 @@
+Project Odisha | Private recovery copy
+Keep this folder private. Never remove old base, data or snapshot files.
+The data in this folder can be restored without GitHub or Cloudflare.
+A complete copy has a verified completion receipt. Use its exact snap- filename.
+The content includes a fixed Git bundle, incremental packs, branch and tag
+maps, media and source chunks, HTTP metadata, file names and checksums.
+No live credentials, DNS settings or unpublished local work are backed up.
+
+Use a separate, trusted Linux recovery machine with Python 3.11 or newer,
+Git and at least 25 GB free for the current data. Allow more as storage grows.
+Do not use the space-constrained Mac. Obtain all parts of the Drive folder.
+Preserve the exact flat filenames. Check downloaded files against their
+SHA-256 values. Compare the five Python files against the approved recovery
+kit hashes in the verification record before running the scripts.
+Place those five scripts together outside the data directory.
+Use the exact snap- filename selected from the receipt, replacing NAME below.
+Use an output directory that does not yet exist.
+
+python3 -I -B drive_restore.py --export /recovery/files --snapshot NAME --output /recovery/verified
+
+The utility creates mirror.git, which is a bare Git repository with all
+branches and tags for that snapshot. It also recreates the media and source
+directories. Each objects.jsonl line maps a hashed path to its original
+bucket kind, key, metadata and checksum. RESTORED.json contains verified totals.
+Do not point the utility at a production repository. A restore never deploys
+the site, changes its DNS or overwrites a live object.

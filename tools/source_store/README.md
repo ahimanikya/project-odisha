@@ -68,3 +68,20 @@ The restore job starts on a fresh hosted runner. It accepts only the historical 
 Use **Run workflow** on main with **both** for a fresh backup and complete rehearsal, **backup** for just a capture, or **restore** for the newest snapshot or an exact recorded snapshot key. **initialize** is reserved for first setup with the verified base and an empty recovery bucket. If a job fails, preserve every prior snapshot. Check the reported phase. For a missing source or interrupted upload, reconcile the version, original bytes and pointer, complete only verified missing chunks using the source owner’s normal upload process and recheck both inventories. Never delete the incomplete version, edit receipt data or lower the baseline to get a pass. For a Git race, wait for a stable remote and dispatch again.
 
 The dedicated recovery Worker limits the signed runner identity to this reviewed workflow on main. It has no public bucket URLs, list or fetch operations for unauthenticated users. No ordinary media or build Worker is given backup access. Before changing any runner logic, review all four pinned script hashes in the workflow and pin the reviewed workflow SHA-256 in `recovery.mjs`. Test with `node --test tools/source_store/recovery.test.mjs` and `python3 -B -m unittest discover -s tools/tests -p 'test_recover*.py'`. Deploy only the dedicated `wrangler.recovery.jsonc` after the exact workflow is merged. If disabling the automation, disable its GitHub schedule and disconnect only the dedicated recovery service. Preserve all four buckets.
+
+## Independent private Google Drive copy
+
+`DriveBackup.gs` and `appsscript.json` belong to a private standalone Apps Script under the personal account. Only the owner should have access to the script or backup folder. The Google-hosted script requests per-file Drive access, identity, external requests and trigger scheduling. No Drive OAuth token or password is stored in GitHub or Cloudflare. Keep Drive desktop mirroring and offline pinning off for this folder.
+
+Run `identify` first and confirm the account in Google. Use its single SHA-256 binding of the Google audience and subject as the private deployment variable BINDING_HASH for the dedicated `wrangler.drive.jsonc` service. Keep personal account details and identity values outside the repository. This service verifies Google signatures, issuer, expiry and the pinned identity before exposing the original Git bundle and the recovery vault for reads. It cannot change these objects through its HTTP interface and has no live publication or source bindings. Leave the existing recovery and website Workers unchanged.
+
+Only after authorization, run `install` once. Check that one trigger exists. It checks for new snapshots in the 04:00 and 08:00 India time windows and resumes pending batches at ten-minute intervals. Manual `backup` is safe after an interruption. The stored file list is the checkpoint. Allow for daily execution quotas during the initial transfer. If a run fails, inspect the private execution history and resolve the reported condition. Do not delete old files or reduce verification thresholds. If a kit update changes file bytes, preserve the previous kit in its original folder and establish a new versioned destination.
+
+A valid copy has all chunks, every snapshot including its media mapping, a recovery kit and a COMPLETE receipt written after Drive metadata and SHA-256 readback. Spot-check receipts against the separate GitHub run. Unreferenced chunks may also be retained. The check is a byte and metadata comparison. An isolated recovery using only those files is a separate exercise. See DRIVE-RECOVERY.txt. No DNS, account credentials or uncommitted local data are included. Keep the Google copy and the Cloudflare archive private. Neither is a substitute for the other.
+
+Test with Node 24+ and Python 3.11+ from the repository root.
+
+```
+node --test tools/source_store/drive-export.test.mjs
+python3 -B -m unittest discover -s tools/tests -p 'test_drive_restore.py'
+```
