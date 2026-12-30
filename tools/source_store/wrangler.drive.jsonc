@@ -1,0 +1,12 @@
+{
+  "name":"project-odisha-drive-export",
+  "main":"drive-export.mjs",
+  "compatibility_date":"2026-08-01",
+  "workers_dev":false, "preview_urls":false,
+  "routes":[{"pattern":"https://projectodisha.org/_pod-drive/v1/*","zone_name":"projectodisha.org"}],
+  "rules":[{"type":"Text","globs":["**/*.py","**/DRIVE-RECOVERY.txt"],"fallthrough":true}],
+  "r2_buckets":[
+    {"binding":"BASE","bucket_name":"project-odisha-originals-v1"},
+    {"binding":"VAULT","bucket_name":"project-odisha-recovery-v1"}
+  ]
+}
