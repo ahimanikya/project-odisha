@@ -44,3 +44,13 @@ For a newly authorized snapshot, fetch GitHub heads and tags into a **new** `ref
 ## Growth checks
 
 The repository monitor runs on pushes to main, Mondays at 02:17 UTC and manual dispatch. It records size and change in the GitHub Actions summary. It warns at 100,000 KB of growth or 4,500,000 KB total and flags the monitoring run as failed at 5,000,000 KB. These are project thresholds. The monitor does not block publishing or remove files. Check GitHub, the three R2 buckets and local disk use separately.
+
+## Hosted archive rehearsal
+
+The manual `restore-archive.yml` job checks the 30 December 2026 snapshot on a fresh GitHub-hosted Ubuntu runner. It downloads two pinned verification scripts without checking out the repository. It has no permissions to push, change the website or upload an Actions artifact. The runner needs at least twice the bundle size plus 2 GiB free. The original capture contains the branch and tag history on GitHub at that time. It excludes later commits, external R2 originals, GitHub settings and local-only files.
+
+For an authorized rehearsal, confirm the exact main commit and both script digests before dispatch. Confirm no other rehearsal is active and the temporary service name and route are unused. Test the helper and install the pinned dependencies in this directory. Dispatch the manual workflow on main as the founder. Confirm the run ID, head SHA, event and first attempt from GitHub before provisioning access.
+
+Use the dedicated temporary `wrangler.restore.jsonc` configuration only. Set the Worker variables RUN_ID, REVISION and EXPIRES to the approved run number, full commit SHA and a near-term Unix timestamp within the job window. The reader validates GitHub identity and serves only the designated archive. It has no listing or upload operations. The runner waits briefly for this setup and rejects unsigned, corrupted, incomplete and unexpected data. Never connect the archive to the ordinary source reader or public media service.
+
+When the run ends, remove the temporary restore Worker and route. Confirm the ordinary site remains available, the private bucket has no public domain and all archived objects remain. Compare the aggregate result with the original snapshot. Keep the run link and receipt. Do not publish a restored bundle or mirror. A rerun requires a new dispatch and new temporary authorization.

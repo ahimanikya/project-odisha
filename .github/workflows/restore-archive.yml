@@ -1,0 +1,37 @@
+name: Verify private Git archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+concurrency:
+  group: private-archive-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main' && github.actor_id == '308499' && github.repository == 'ahimanikya/project-odisha' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Fetch only the two pinned verification scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          for script in restore_check.py restore_archive.py; do
+            curl -q --proto '=https' --fail --silent --show-error --retry 3 --max-time 60 \
+              "https://raw.githubusercontent.com/ahimanikya/project-odisha/$GITHUB_SHA/tools/$script" -o "$script"
+          done
+          echo 'a1cfe09f9c95c975b743daead4e05afde7c79c5f2b15c20819408fac45e40a0b  restore_archive.py' | sha256sum --check
+          echo 'a2815535fe8da435480fcee259d85007eab03fc2fbe3ba1eef69647566e3a921  restore_check.py' | sha256sum --check
+      - name: Restore all objects from R2 and independently verify the temporary mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          python3 -I -B -u restore_archive.py
