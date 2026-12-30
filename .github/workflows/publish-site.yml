@@ -34,6 +34,9 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      id-token: write
     if: github.ref == 'refs/heads/main' && github.actor == 'ahimanikya' && inputs.publish_approved
     runs-on: ubuntu-latest
     environment: r2-publication
@@ -50,6 +53,12 @@ jobs:
           persist-credentials: false
           # Only the explicit emergency option can revert later site changes.
           ref: ${{ env.DELIVERY == 'restore-dec29' && '1747dfbb4150b8da13bddfd000b69ca873749b06' || github.sha }}
+      - name: Verify and hydrate private media sources
+        if: env.DELIVERY != 'restore-dec29'
+        working-directory: .
+        run: |
+          echo '6eab405929954267e8d18379664bceed5f6afcb24a838d69ca7470b6b2623c51  tools/source_store/assets.py' | sha256sum --check
+          python3 -I tools/source_store/assets.py hydrate
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
