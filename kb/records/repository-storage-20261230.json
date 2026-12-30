@@ -1,0 +1,60 @@
+{
+  "id": "POD-REPO-STORAGE-20261230",
+  "status": "archive_verified",
+  "recorded_on": "2026-12-30",
+  "programme_credit": 0,
+  "authorization": "Founder approved audit, private versioned backup, automatic future binary storage, local compression and growth monitoring with no history rewrite and no removal of originals.",
+  "audit": {
+    "github_reported_kb": 4255830,
+    "main_commits": 2845,
+    "paths": 24360,
+    "logical_bytes": 5265686214,
+    "distinct_blobs": 22649,
+    "distinct_blob_logical_bytes": 4832130716,
+    "at_least_5_mib": 68,
+    "at_least_5_mib_bytes": 1247922443,
+    "largest_areas": {
+      "projects/odia-dhaga": 1797953180,
+      "projects/site": 1632923087,
+      "outputs": 805773896
+    },
+    "generated_output_review": "6,481 tracked output paths. JPEG and PNG account for 564,113,719 bytes. Keep historical evidence and cited resources. Keep new temporary builds and previews outside commits. No file removed or converted from the baseline. The disk-backed checkout metadata check and streamed Git tree assessment are separate from the hosting budget."
+  },
+  "archive": {
+    "key": "git/v1/38b1d1fadaae4ceda6c20fb745d0251f/bundle.json",
+    "manifest_sha256": "8f186eba903fbb11a7ba22bcf3645e94b1367e7429810e94d5abbc7a9ac9919d",
+    "parts": 124,
+    "bytes": 4141109725,
+    "sha256": "bf0325913029c029ed25ac6ab1d4c08931d24bfba18451eafcea76f29bc306e9",
+    "main": "da8bce48c84f8be20e0be35fb688e88c64f7e434",
+    "refs": 1019,
+    "branches": 986,
+    "tags": 33,
+    "reachable_commits": 3294,
+    "private_bucket": "project-odisha-originals-v1",
+    "scope": "GitHub branch and tag snapshot preceding this configuration change. Uncommitted or local-only work and any future Git references are outside this snapshot. They remain untouched.",
+    "checks": "Full local Git integrity check. Compared all reference names and IDs with GitHub after transfer. Complete bundle header check, pack dry run, SHA-256 readback of every part including the manifest. Rechecked the first, middle and final chunks independently. Restored an independent small test mirror, checked versions, branch, tag and corrupt-part rejection. Full expansion on this Mac was avoided due to limited free space."
+  },
+  "new_assets": {
+    "threshold_bytes": 5242880,
+    "chunk_bytes": 16777216,
+    "private_bucket": "project-odisha-source-assets-v1",
+    "pilot_bytes": 6025415,
+    "pilot_sha256": "7a77c3f64d5298971aa8afffbbd114a196152ec0938e8fe04d213a3232b633b6",
+    "checks": "Private readback matched the original Git photograph. Unsigned retrieval was denied. Failed upload, original working file retention and pointer round trip were exercised in an isolated repository. Provisional reader key retired. Production reads use short-lived GitHub identity and approved workflow bytes."
+  },
+  "local": {
+    "index_bytes_before": 3376076,
+    "index_bytes_after": 2067226,
+    "index_content_sha256": "37812b18740f67b106d6545b0cb7837599ed20dafb89650d5ed0dbbc00943522",
+    "notes": "Version 4 index, identical mode, object, stage and path stream. Bounded future pack compression. No repack, pruning, branch removal or rewritten history."
+  },
+  "growth": {
+    "warning_delta_kb": 100000,
+    "warning_absolute_kb": 4500000,
+    "failure_kb": 5000000,
+    "workflow": ".github/workflows/repository-growth.yml"
+  },
+  "operations": "tools/source_store/README.md",
+  "review": "Anvesha checked recovery and low-space constraints. Samanta implemented growth monitoring. Drishti independently reviewed the workflow and asset hook. Disha integrated checks, private storage and credential restrictions."
+}
