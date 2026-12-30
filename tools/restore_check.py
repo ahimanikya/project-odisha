@@ -18,7 +18,7 @@ def _require(condition, reason):
         raise RestoreError(reason)
 
 
-def _git(cwd, *args, consume=None):
+def _git(cwd, *args, consume=None, input_file=subprocess.DEVNULL):
     # No inherited repository, credentials, alternates, replacement refs or hooks.
     env = {
         'PATH': os.environ.get('PATH', os.defpath),
@@ -31,16 +31,38 @@ def _git(cwd, *args, consume=None):
         'GIT_CEILING_DIRECTORIES': str(cwd.parent),
     }
     cmd = ['git', '-c', 'core.hooksPath=' + os.devnull, '-c', 'gc.auto=0',
-           '-c', 'maintenance.auto=false', '-c', 'init.defaultBranch=main', *args]
-    with subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+           '-c', 'pack.threads=2', '-c', 'maintenance.auto=false', '-c', 'init.defaultBranch=main', *args]
+    with tempfile.TemporaryFile(dir=cwd.parent) as errors, \
+            subprocess.Popen(cmd, cwd=cwd, env=env, stdin=input_file,
                           stdout=subprocess.PIPE if consume else subprocess.DEVNULL,
-                          stderr=subprocess.DEVNULL) as process:
+                          stderr=errors) as process:
+        parse_error = None
         try:
             value = consume(process.stdout) if consume else None
+        except RestoreError as exc:
+            # An unsuccessful unbundle can close its output without a header.
+            # Preserve its exit status while draining bounded chunks.
+            parse_error = exc
+            while process.stdout.read(65536):
+                pass
         except BaseException:
             process.kill()
             raise
-        _require(process.wait() == 0, 'Git restore check failed during ' + args[0])
+        status = process.wait()
+        if status:
+            # Only report known failure categories, never raw Git messages.
+            errors.seek(0)
+            diagnostic = errors.read(65536).lower()
+            reasons = (b'too many open files', b'cannot lock ref', b'no space left',
+                       b'early eof', b'pack is corrupted', b'pack checksum mismatch',
+                       b'unresolved delta', b'index-pack died', b'invalid index-pack',
+                       b'missing blob', b'missing tree', b'missing commit', b'bad object',
+                       b'out of memory', b'inflate returned', b'invalid object')
+            reason = next((r.decode() for r in reasons if r in diagnostic), 'unspecified')
+            step = 'bundle ' + args[1] if args[0] == 'bundle' else args[0]
+            raise RestoreError(f'Git restore check failed during {step} (status {status}, {reason})')
+        if parse_error is not None:
+            raise parse_error
         return value
 
 
@@ -116,14 +138,26 @@ def _restore(bundle, directory, expected, db):
     db.execute('CREATE TABLE inventory(line BLOB PRIMARY KEY) WITHOUT ROWID')
 
     # An empty object store cannot satisfy prerequisites of an incremental bundle.
-    empty, mirror = directory / 'empty.git', directory / 'mirror.git'
-    _git(directory, 'init', '--bare', '--template=', empty)
-    _git(empty, 'bundle', 'verify', bundle)
-    original = _git(empty, 'bundle', 'list-heads', bundle,
+    mirror = directory / 'mirror.git'
+    _git(directory, 'init', '--bare', '--template=', mirror)
+    _git(mirror, 'bundle', 'verify', bundle)
+    original = _git(mirror, 'bundle', 'list-heads', bundle,
                     consume=lambda stream: _refs(db, stream, bundle=True))
     _compare(original, expected)
-    _git(directory, 'clone', '--mirror', '--branch', 'main', '--no-checkout',
-         '--no-local', '--no-hardlinks', '--template=', '--', bundle, mirror)
+    # Import the pack into the still-empty store. Recheck the advertised refs
+    # before installing them in small, create-only transactions.
+    imported = _git(mirror, 'bundle', 'unbundle', bundle,
+                    consume=lambda stream: _refs(db, stream, bundle=True))
+    _compare(imported, expected)
+    rows = db.execute('SELECT line FROM inventory ORDER BY line')
+    while batch := rows.fetchmany(64):
+        with tempfile.TemporaryFile(dir=directory) as commands:
+            for (line,) in batch:
+                oid, ref = line.rstrip(b'\n').split(b' ', 1)
+                _require(b'\x00' not in ref, 'Invalid ref name')
+                commands.write(b'create ' + ref + b'\x00' + oid + b'\x00')
+            commands.seek(0)
+            _git(mirror, 'update-ref', '--stdin', '-z', input_file=commands)
     _require(_scalar(mirror, 'rev-parse', '--is-bare-repository') == 'true', 'Expected bare mirror')
     _require(_scalar(mirror, 'rev-parse', '--is-shallow-repository') == 'false', 'Shallow mirror')
     for path in ('objects/info/alternates', 'objects/info/http-alternates', 'shallow'):
