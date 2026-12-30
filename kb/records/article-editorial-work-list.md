@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1490. blocked: 2, completed: 300, excluded: 895, in_progress: 1, queued: 292.
+Route inventory: 1490. blocked: 2, completed: 301, excluded: 895, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1513,4 +1513,4 @@ Route inventory: 1490. blocked: 2, completed: 300, excluded: 895, in_progress: 1
 | POD-EDIT-URBAN-18-20261227 | [Where did Odisha’s seven million urban residents live?](https://projectodisha.org/knowledge/urban-odisha-census-2011/) | completed | Story 18. Historical Census comparison and the role of census towns. No programme credit. |
 | POD-EDIT-RUSHIKULYA-19-20261228 | [Two waves of olive ridleys at Rushikulya](https://projectodisha.org/knowledge/rushikulya-two-nesting-waves/) | completed | Story 19. Rushikulya nesting events and individual olive ridleys. No programme credit. |
 | POD-EDIT-KORAPUT-20-20261229 | [How Koraput became four districts](https://projectodisha.org/knowledge/odisha-six-to-thirty-districts/) | completed | Story 20. The 1992 division of Koraput and Odisha’s changing district boundaries. No programme credit. |
-| POD-EDIT-AIRPORTS-21-20261230 | [Which airport grew faster, Bhubaneswar or Jharsuguda?](https://projectodisha.org/knowledge/bhubaneswar-jharsuguda-airport-growth/) | in_progress | Story 21. Annual passenger growth at Bhubaneswar and Jharsuguda airports. No programme credit. |
+| POD-EDIT-AIRPORTS-21-20261230 | [Which airport grew faster, Bhubaneswar or Jharsuguda?](https://projectodisha.org/knowledge/bhubaneswar-jharsuguda-airport-growth/) | completed | Story 21. Annual passenger growth at Bhubaneswar and Jharsuguda airports. No programme credit. |
