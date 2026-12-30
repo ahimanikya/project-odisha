@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/bhubaneswar-jharsuguda-airport-growth.md';
+
+const poster = {
+  src: '/images/weekly/bhubaneswar-jharsuguda-airport-growth.png',
+  alt: 'Two pairs of bars compare passenger traffic growth from FY 2024–25 to FY 2025–26. Bhubaneswar added 2,92,083 passenger movements, up 6.0%. Jharsuguda added 1,29,220, up 41.2%. Traffic includes arrivals and departures.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="Which airport grew faster, Bhubaneswar or Jharsuguda?" description="Passenger traffic grew by 41.2% at Jharsuguda and 6.0% at Bhubaneswar in 2025–26. Why did Bhubaneswar add more than twice as many passenger movements?" active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

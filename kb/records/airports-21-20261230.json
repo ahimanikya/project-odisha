@@ -1,0 +1,51 @@
+{
+  "id": "POD-EDIT-AIRPORTS-21-20261230",
+  "story": 21,
+  "day_ist": "2026-12-30",
+  "title": "Which airport grew faster, Bhubaneswar or Jharsuguda?",
+  "route": "/knowledge/bhubaneswar-jharsuguda-airport-growth/",
+  "status": "in_progress",
+  "scope": "Daily website article and personal posting kit for 30 December IST. Story 21 only. Video TODO. No social actions. Other holds remain in place.",
+  "package": "kb/collections/weekly-posts-19-21-20261224/21-odisha-airports",
+  "author": "Ahimanikya Satapathy",
+  "input_head": "1fc5eb6ba0139e493c4ad250491a1b62f7af4dad",
+  "handoff": {
+    "status": "Pending live verification",
+    "video": "TODO",
+    "date_ist": "2026-12-30",
+    "channel": "Project Odisha chat",
+    "social": "Personal posting by Ahimanikya. No platform actions or scheduling.",
+    "alt": "Two pairs of bars compare passenger traffic growth from FY 2024–25 to FY 2025–26. Bhubaneswar added 2,92,083 passenger movements, up 6.0%. Jharsuguda added 1,29,220, up 41.2%. Traffic includes arrivals and departures.",
+    "caption": "Passenger traffic grew 41.2% at Jharsuguda airport in 2025–26 and 6.0% at Bhubaneswar. So which airport added more traffic?\n\nBhubaneswar added 2,92,083 passenger movements, more than twice Jharsuguda’s 1,29,220. The previous year, Bhubaneswar had handled over 15 times as much traffic.\n\nFly out of Jharsuguda and back, and you count twice in its figures.\n\nhttps://projectodisha.org/knowledge/bhubaneswar-jharsuguda-airport-growth/\n\n#ProjectOdisha #Jharsuguda #Bhubaneswar #OdishaInNumbers"
+  },
+  "team": {
+    "runtime": "Task-scoped agents in Project Odisha chat. Disha integrates and publishes. Anvesha and Drishti read-only. Samanta reserved for site only.",
+    "reserved": [
+      "projects/site/src/content-notes/bhubaneswar-jharsuguda-airport-growth.md",
+      "projects/site/src/pages/knowledge/bhubaneswar-jharsuguda-airport-growth.astro",
+      "projects/site/editions/coast.json",
+      "projects/site/editions/search-candidate.json",
+      "projects/site/tests/build.test.mjs",
+      "projects/site/tests/site-search-built.test.mjs"
+    ],
+    "scope_released": true
+  },
+  "poster": {
+    "path": "/images/weekly/bhubaneswar-jharsuguda-airport-growth.png",
+    "origin": "Original Project Odisha story 21 graphic, unchanged.",
+    "sha256": "ea133132d5d7f5a73625e09e9b22c3801284e585d24649ae6f85eae6124dc0f4",
+    "alt": "Two pairs of bars compare passenger traffic growth from FY 2024–25 to FY 2025–26. Bhubaneswar added 2,92,083 passenger movements, up 6.0%. Jharsuguda added 1,29,220, up 41.2%. Traffic includes arrivals and departures."
+  },
+  "sources": [
+    {
+      "id": "connect-airport2026",
+      "url": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf#page=5",
+      "supports": "Airports Authority of India March 2026, Annexure III C. FY 2025–26 and 2024–25 total passenger columns on pp. 5–6. Checked the revised PDF for both airports. Bhubaneswar row 3, 5130834 and 4838751. Jharsuguda row 32, 442601 and 313381. These totals count traffic, including repeat trips."
+    }
+  ],
+  "review": [
+    "Disha checked the annual columns, calculated the changes and reviewed the chart and its separate scales.",
+    "Anvesha verified both AAI rows, percentages, units, baseline ratio and bar proportions. Figures subject to revision.",
+    "Samanta integrated the article, tests and responsive poster with fixed dimensions and below-fold loading after consulting HTML, accessibility and image priority guidance."
+  ]
+}

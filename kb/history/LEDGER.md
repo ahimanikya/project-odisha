@@ -1895,3 +1895,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-30: Enabled nightly backups and Sunday recovery tests on GitHub Actions. The first full rehearsal restored 79,028 Git objects, all 2,181 publication objects and one private original from backup. [Recovery record](../records/repository-storage-20261230.json)
 
 - 2026-12-30: Verified 2,331 files totaling 5,027,510,179 bytes in the private Drive copy, including the recovery tools. The repeat verification passed without duplicating any files. [Recovery record](../records/repository-storage-20261230.json)
+
+- 2026-12-30: Prepared the airport growth comparison for 30 December IST. Publication verification and personal handoff pending. Video TODO. [Story 21](../records/airports-21-20261230.json)
