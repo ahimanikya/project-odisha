@@ -26796,15 +26796,24 @@
       "id": "POD-EDIT-AIRPORTS-21-20261230",
       "route": "/knowledge/bhubaneswar-jharsuguda-airport-growth/",
       "title": "Which airport grew faster, Bhubaneswar or Jharsuguda?",
-      "status": "in_progress",
+      "status": "completed",
       "owner": "Disha",
       "scope": "Story 21. Annual passenger growth at Bhubaneswar and Jharsuguda airports. No programme credit.",
       "source_template": "projects/site/src/pages/knowledge/bhubaneswar-jharsuguda-airport-growth.astro",
-      "checks": {},
+      "checks": {
+        "authorship": true,
+        "language": true,
+        "formatting": true,
+        "footnotes": true,
+        "images": true,
+        "kb_alignment": true,
+        "responsive": true
+      },
       "evidence": [
         "records/airports-21-20261230.json"
       ],
-      "blocker": null
+      "blocker": null,
+      "publication_receipt": "records/airports-21-20261230.json"
     }
   ]
 }
