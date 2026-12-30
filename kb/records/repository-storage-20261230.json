@@ -72,5 +72,38 @@
       "Initial hosted recovery rejected workflow verification. The updated reader handles redirects manually and still requires direct HTTP 200 and a pinned digest. Hosted identity and private recovery then passed for 6,025,415 bytes. All 938 site and 615 coastal tests passed. The checked Pages artifact retained 1,832 files and 111,155,702 bytes.",
       "Temporary test key retired on both services. The weekly and main-push size monitor passed its first automatic run."
     ]
+  },
+  "hosted_restore_20261230": {
+    "status": "passed",
+    "test_url": "https://github.com/ahimanikya/project-odisha/actions/runs/52690657367",
+    "workflow_commit": "df49887ee0b0cd24c4b5f17fb79830e9d23b20d4",
+    "pull_requests": [
+      992,
+      993
+    ],
+    "started_utc": "2026-12-30T05:56:59Z",
+    "completed_utc": "2026-12-30T06:01:22Z",
+    "job_seconds": 259,
+    "runner": "GitHub-hosted ubuntu-24.04",
+    "initial_free_bytes": 91106439168,
+    "prior_attempt": "Run 52684001997 matched all parts and the bundle but Git clone failed. The exact cause was not recorded. Run 52690657367 used the same archive, separated Git pack import from reference creation and passed every check.",
+    "method": "Downloaded only two pinned verifier scripts from GitHub. The private R2 manifest, all 124 parts and complete bundle matched recorded SHA-256 values. Verified the bundle in an empty bare repository, ran git bundle unbundle, then created the verified branches and tags in batches of 64. No external Git objects, shallow history, or checkout. Compared sorted reference and reachable object digests with the original snapshot and ran git fsck --full.",
+    "verified": {
+      "main": "da8bce48c84f8be20e0be35fb688e88c64f7e434",
+      "heads": 986,
+      "tags": 33,
+      "commits": 3294,
+      "main_commits": 2845,
+      "paths": 24360,
+      "logical_bytes": 5265686214,
+      "ref_digest": "8c79917add13a0b605fc55afd37c241f054423718f28989540f7e3e2a2756036",
+      "object_digest": "9ad2c08dd020f4ffba07cec6ad121a37a3e48afbf3ac7eec4cf5b040e5cc3f8c",
+      "objects": 78932,
+      "fsck": "passed",
+      "bundle_bytes": 4141109725,
+      "bundle_sha256": "bf0325913029c029ed25ac6ab1d4c08931d24bfba18451eafcea76f29bc306e9"
+    },
+    "cleanup": "The hosted job removed the temporary restore directory. GitHub reported zero artifacts. Unauthenticated reads returned 404. Removed the temporary Worker and confirmed it no longer exists. The private bucket retained all 125 objects, public URL disabled and zero custom domains. The home page returned 200. The last site release remained 52635506403.",
+    "scope": "This covers GitHub branches, tags and reachable objects as captured. It excludes later commits, local-only files, separate media and source buckets, and GitHub account settings. No archive download or full restoration on the Mac."
   }
 }

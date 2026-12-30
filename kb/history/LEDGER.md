@@ -1889,3 +1889,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-30: Archived and verified all 986 branch tips and 33 tags in private R2. Checked the compact local index. Added growth monitoring and verified storage for future large binaries. Existing content and history preserved. [Repository storage record](../records/repository-storage-20261230.json)
 
 - 2026-12-30: Verified authenticated recovery through the hosted build and installed local filter. Original and restored SHA-256 matched. The repository size monitor is live. All 4,013 existing web addresses passed without retries. [Repository storage record](../records/repository-storage-20261230.json)
+
+- 2026-12-30: Restored all 986 branches, 33 tags, 3,294 commits and 78,932 Git objects from the private R2 snapshot. The full Git integrity check passed. Removed temporary access and verified the archive stayed private. [Recovery record](../records/repository-storage-20261230.json)
