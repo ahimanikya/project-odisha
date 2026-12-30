@@ -1893,3 +1893,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-30: Restored all 986 branches, 33 tags, 3,294 commits and 78,932 Git objects from the private R2 snapshot. The full Git integrity check passed. Removed temporary access and verified the archive stayed private. [Recovery record](../records/repository-storage-20261230.json)
 
 - 2026-12-30: Enabled nightly backups and Sunday recovery tests on GitHub Actions. The first full rehearsal restored 79,028 Git objects, all 2,181 publication objects and one private original from backup. [Recovery record](../records/repository-storage-20261230.json)
+
+- 2026-12-30: Verified 2,331 files totaling 5,027,510,179 bytes in the private Drive copy, including the recovery tools. The repeat verification passed without duplicating any files. [Recovery record](../records/repository-storage-20261230.json)

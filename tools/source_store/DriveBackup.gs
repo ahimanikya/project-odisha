@@ -126,7 +126,11 @@ function backup() {
     if(checked.has(receipt)) {
       const entry=checked.get(receipt);
       ensure_(Number(entry.size)<65536,'Unexpected receipt size');
-      const prior=Drive.Files.get(entry.id,{alt:'media'});
+      const response=UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(entry.id)+'?alt=media',{
+        headers:{Authorization:'Bearer '+ScriptApp.getOAuthToken()},followRedirects:false,muteHttpExceptions:true
+      });
+      ensure_(response.getResponseCode()===200,'Receipt retrieval failed');
+      const prior=response.getBlob();
       const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,prior.getBytes()).map(b=>(b&255).toString(16).padStart(2,'0')).join('');
       const parsed=JSON.parse(prior.getDataAsString());
       ensure_(digest===entry.sha256Checksum && parsed.snapshot===latest &&

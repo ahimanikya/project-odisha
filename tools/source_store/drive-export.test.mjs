@@ -51,7 +51,13 @@ test('verified items are reused and the completion receipt is written last',()=>
  const ctx=script(), name='snap-'+'9'.repeat(20)+'-'+hash('abc');
  const rows=[['data-'+hash('abc'),3,hash('abc')],[name,3,hash('abc')]];
  const files=new Map(), writes=[];
- ctx.Drive.Files={get:id=>files.get(id).blob};
+ ctx.ScriptApp={getOAuthToken:()=> 'synthetic'};
+ ctx.UrlFetchApp={fetch:(url,opt)=>{
+   assert.equal(url,'https://www.googleapis.com/drive/v3/files/'+encodeURIComponent('COMPLETE-'+name+'.json')+'?alt=media');
+   assert.equal(opt.followRedirects,false);
+   assert.equal(opt.headers.Authorization,'Bearer synthetic');
+   return {getResponseCode:()=>200,getBlob:()=>files.get('COMPLETE-'+name+'.json').blob};
+ }};
  ctx.expected_=()=>rows;
  ctx.folder_=()=>1;
  ctx.inventory_=()=>new Map(files);
@@ -66,6 +72,11 @@ test('verified items are reused and the completion receipt is written last',()=>
  assert.deepEqual(writes,[rows[0][0],name,'COMPLETE-'+name+'.json']);
  ctx.backup();
  assert.equal(writes.length,3);
+ const receipt=files.get('COMPLETE-'+name+'.json');
+ const before=receipt.sha256Checksum;
+ receipt.sha256Checksum=hash('bad');
+ assert.throws(()=>ctx.backup(),/prior receipt/);
+ receipt.sha256Checksum=before;
  files.get(name).sha256Checksum=hash('bad');
  assert.throws(()=>ctx.backup(),/checksum/);
  assert.equal(writes.length,3);
