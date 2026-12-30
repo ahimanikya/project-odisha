@@ -105,5 +105,37 @@
     },
     "cleanup": "The hosted job removed the temporary restore directory. GitHub reported zero artifacts. Unauthenticated reads returned 404. Removed the temporary Worker and confirmed it no longer exists. The private bucket retained all 125 objects, public URL disabled and zero custom domains. The home page returned 200. The last site release remained 52635506403.",
     "scope": "This covers GitHub branches, tags and reachable objects as captured. It excludes later commits, local-only files, separate media and source buckets, and GitHub account settings. No archive download or full restoration on the Mac."
+  },
+  "scheduled_recovery_20261230": {
+    "status": "active_initial_rehearsal_passed",
+    "authorization": "Founder requested automated Git backups and periodic full recovery tests including separately stored R2 media.",
+    "workflow": ".github/workflows/recovery.yml",
+    "workflow_id": 474029431,
+    "review": 995,
+    "review_ci": 52696742778,
+    "revision": "1ae6251b3423179c5c47e4dcaebe668efc76602b",
+    "schedule": "Daily at 02:17 IST. Sunday backup followed by a complete independent recovery. Manual dispatch also available.",
+    "recovery_bucket": "project-odisha-recovery-v1",
+    "gateway_version": "98efadaa-d75b-4913-b2bd-f4e5d0909ae4",
+    "access": "Dedicated recovery service validates GitHub hosted identity, owner, main, first attempt and pinned workflow. No unauthenticated access. Writes restricted to conditional creation of checksum-addressed chunks and snapshot receipts in the recovery bucket. Bucket public URL disabled and no custom domains.",
+    "run": "https://github.com/ahimanikya/project-odisha/actions/runs/52708012609",
+    "initial_snapshot": "snap/99999999947291987390-0cf6bc132d01c425bd5aa3464e10d72976665c33d5387edd3a4677048e90a811",
+    "initial_recovery": {
+      "backup_seconds": 784,
+      "restore_seconds": 330,
+      "branches": 992,
+      "tags": 33,
+      "commits": 3306,
+      "objects": 79028,
+      "media_objects": 2181,
+      "media_bytes": 879475939,
+      "private_source_objects": 1,
+      "private_source_bytes": 6025415,
+      "private_originals": 1,
+      "historical_source_pointers": 0
+    },
+    "verification": "Both runners reported identical snapshot and counts. The clean runner verified all base parts, Git packs, reference and object digests, full Git integrity, all restored media bytes, pinned publication mapping and reassembled private original. The R2 snapshot receipt independently matched its SHA-256. Zero Actions artifacts. Production was unchanged.",
+    "retention": "No automatic purge. The historical base and all referenced incremental packs and content chunks must remain. The backup and production buckets are in the same Cloudflare account. This does not cover external services, credentials, uncommitted local changes or versions created and removed between captures.",
+    "review_notes": "Anvesha identified coverage checks. Samanta implemented and tested disposable incremental Git recovery. Drishti checked authorization, failure conditions and checksum coverage. Disha integrated the complete runner, protected access, tested the hosted recovery and verified the receipt."
   }
 }
