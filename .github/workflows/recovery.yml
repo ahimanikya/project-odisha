@@ -1,0 +1,71 @@
+name: Back up Git and R2 and rehearse recovery
+
+on:
+  schedule:
+    # 02:17 India time on Monday through Saturday, then Sunday.
+    - cron: '47 20 * * 0-5'
+    - cron: '47 20 * * 6'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Choose a private backup or an isolated restore
+        default: both
+        options: [both, backup, restore, initialize]
+        required: true
+      snapshot:
+        type: string
+        description: Optional snapshot key for restore only. Leave blank for latest.
+        required: false
+
+permissions:
+  id-token: write
+
+concurrency:
+  group: project-odisha-private-recovery
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ahimanikya/project-odisha' && github.actor_id == '308499' && github.run_attempt == '1' && inputs.operation != 'restore'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      RECOVERY_MODE: ${{ inputs.operation == 'initialize' && 'initialize' || 'backup' }}
+    steps: &verified-steps
+      - name: Load reviewed recovery code without a repository checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          for script in restore_archive.py restore_check.py recovery_git.py recovery.py; do
+            curl -q --proto '=https' --fail --silent --show-error --retry 3 --max-time 60 \
+              "https://raw.githubusercontent.com/ahimanikya/project-odisha/$GITHUB_SHA/tools/$script" -o "$script"
+          done
+          sha256sum --check <<'PINS'
+          a1cfe09f9c95c975b743daead4e05afde7c79c5f2b15c20819408fac45e40a0b  restore_archive.py
+          fe7f1fb8c5c12b318c8ed2dcb3510261c495038ae0612f1b91783ee9ce072352  restore_check.py
+          c9a69480b331c472e9b3f35801b9b4b3d16eb683929b73fcd59f9769b877b44b  recovery_git.py
+          866c28ece58c97cc7e6069c7f3703202de15407588c73346971d50b489afe5ec  recovery.py
+          PINS
+      - name: Check the private snapshot and remove disposable data
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          python3 -I -B -u recovery.py
+  restore:
+    needs: backup
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      github.repository == 'ahimanikya/project-odisha' && github.actor_id == '308499' && github.run_attempt == '1' &&
+      (inputs.operation == 'restore' || (needs.backup.result == 'success' &&
+      (inputs.operation == 'both' || inputs.operation == 'initialize' || github.event.schedule == '47 20 * * 6')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      RECOVERY_MODE: ${{ inputs.operation == 'restore' && 'restore' || 'verify' }}
+      SNAPSHOT: ${{ inputs.snapshot }}
+    steps: *verified-steps

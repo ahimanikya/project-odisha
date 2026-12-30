@@ -1,0 +1,14 @@
+{
+  "name": "project-odisha-recovery",
+  "main": "recovery.mjs",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern":"https://projectodisha.org/_pod-recovery/v1/*","zone_name":"projectodisha.org"}],
+  "r2_buckets": [
+    {"binding":"BASE","bucket_name":"project-odisha-originals-v1"},
+    {"binding":"MEDIA","bucket_name":"project-odisha-publications-v1"},
+    {"binding":"SOURCE","bucket_name":"project-odisha-source-assets-v1"},
+    {"binding":"VAULT","bucket_name":"project-odisha-recovery-v1"}
+  ]
+}
