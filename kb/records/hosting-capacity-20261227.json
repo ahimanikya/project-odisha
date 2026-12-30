@@ -3,7 +3,7 @@
   "status": "published_verified",
   "day_utc": "2026-12-27",
   "programme_credit": 0,
-  "scope": "Lossless image delivery, Full (strict) and private R2 delivery at unchanged Project Odisha addresses. The release, r2, dns and subsequent dated sections are historical snapshots. See activation_20261229 for the original cutover and automatic_media_20261229 for subsequent delivery.",
+  "scope": "Lossless image delivery, Full (strict) and private R2 at unchanged public addresses. Dated snapshots record each step. See remaining_media_20261230 for the verified batch migration.",
   "release": {
     "pr": 972,
     "ci": 52135092249,
@@ -171,5 +171,64 @@
       "After release all 4,013 previous public addresses returned 200 on HEAD. 47 retries and no final failures or redirects."
     ],
     "limits": "Automatic publication accepts supported assets up to 99,000,000 bytes each under routed folders. Use new filenames for revisions. Review storage, traffic and account limits. Git repository history is unchanged."
+  },
+  "remaining_media_20261230": {
+    "status": "published_verified",
+    "authorization": "Founder approved cache optimization and migration of all remaining images and media in batches with unchanged links.",
+    "prior_deployment": 52520586784,
+    "prior_artifact": 18145522241,
+    "prior_pages_bytes": 468951203,
+    "worker_version": "80aad082-71b9-40ed-a320-ca918b3cd7a3",
+    "config": "projects/site/tools/r2/wrangler.auto.jsonc",
+    "pr": 988,
+    "ci": 52630277244,
+    "deployment": 52635506403,
+    "commit": "fd8fba7b99160884133e6cebea4461263fa0edbc",
+    "artifact": 18195737430,
+    "published_utc": "2026-12-30T00:13:15Z",
+    "backfill": {
+      "prior_paths": 2098,
+      "prior_bytes": 357795501,
+      "paths_and_sha256_digest": "549c4b908bb07846b2ceb03b3128683603ab34da5bd3296feb16cc7083e15d15",
+      "images": 2071,
+      "vtt": 26,
+      "zip": 1,
+      "aliases": "Six PNG paths contain JPEG bytes. Original names and bytes preserved with image/jpeg delivery.",
+      "batch_sizes": [
+        10,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        140
+      ],
+      "verified_automatic": 2100,
+      "previously_automatic": 2,
+      "verified_pinned": 81,
+      "concurrency": 5
+    },
+    "pages_files": 1832,
+    "pages_bytes": 111155702,
+    "margin_bytes": 888844298,
+    "verified_r2_paths": 2181,
+    "verified_r2_bytes": 879475939,
+    "verification": [
+      "CI validated the backfill against the original artifact and restored all 4,013 files and 990,631,641 bytes in rehearsal. Local tests passed for 39 media and 14 payload cases. Publication passed 938 full and 615 coastal tests.",
+      "Used verified-r2 with verify_backfill enabled. All 15 batches completed with direct R2 reads and ordinary public download hashes checked before Pages exclusion. Pinned files and 14 partial PDF requests passed separately.",
+      "Published artifact comparison showed 1,832 retained files with identical names and SHA-256 values. No additional files or missing non-media files.",
+      "All 4,013 original addresses returned HTTP 200 with no retries on post-release HEAD. All 2,181 media responses matched the R2 marker, expected type, size and digest ETag. HTTP and www redirects, store and archive subdomains passed.",
+      "Verified MISS then HIT with query variants, uncached byte match and 206 responses for a JPEG alias, WebP and SVG. Edge freshness seven days, browser freshness one day. Large files above 24 MiB stream without an edge clone. Cloudflare summary figures lagged direct reads during cutover. Counts above come from individually verified public objects."
+    ],
+    "operations": "Monitor Worker requests, R2 reads and errors. Keep the live routes. Rebuild and directly verify a complete Pages origin before disabling any routes. The existing automatic workflow requires no backfill option for subsequent releases.",
+    "review": "Anvesha checked caching constraints. Samanta implemented bounded publication batches. Drishti reviewed the migration independently. Disha checked the published artifact, cache, release and public URLs."
   }
 }

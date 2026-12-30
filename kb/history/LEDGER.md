@@ -1883,3 +1883,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-29: Prepared automatic R2 publication for new media with signed uploads and mandatory public verification. Rehearsed restoration locally. Hosted rollout checks pending. [Migration record](../records/hosting-capacity-20261227.json)
 
 - 2026-12-29: Verified the first automatic R2 publication with two posters, preserving all 4,013 addresses. The 83 R2 files now account for 521,680,438 bytes. The Pages upload uses 468,951,203 bytes. [Migration record](../records/hosting-capacity-20261227.json)
+
+- 2026-12-30: Moved the remaining 2,098 public media files in verified batches and enabled browser and edge caching. All 4,013 existing addresses passed. GitHub Pages now serves 111,155,702 bytes and R2 serves 879,475,939 bytes at 2,181 paths. [Migration record](../records/hosting-capacity-20261227.json)
