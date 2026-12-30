@@ -79,6 +79,16 @@ class RestoreTests(unittest.TestCase):
                                   'fsck': True, 'mirror': True})
         self.assertTrue(self.bundle.is_file())
 
+    def test_full_reference_count(self):
+        commands = ''.join(f'create refs/heads/test/{i} {self.main}\n' for i in range(1016))
+        self.git('update-ref', '--stdin', data=commands.encode())
+        refs = self.git('for-each-ref', '--format=%(objectname) %(refname)').splitlines()
+        self.git('bundle', 'create', self.bundle, '--all')
+        expected = {**self.expected, 'heads': 1018, 'ref_digest': digest(refs)}
+        actual = check.verify(self.bundle, self.work, expected)
+        self.assertEqual(actual['heads'] + actual['tags'], 1019)
+        self.assertTrue(actual['fsck'])
+
     def test_wrong_digest_or_counts_fail(self):
         self.git('bundle', 'create', self.bundle, '--all')
         for key, value in [('ref_digest', '0' * 64), ('object_digest', '0' * 64),
