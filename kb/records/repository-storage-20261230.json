@@ -1,6 +1,6 @@
 {
   "id": "POD-REPO-STORAGE-20261230",
-  "status": "archive_verified",
+  "status": "activated_verified",
   "recorded_on": "2026-12-30",
   "programme_credit": 0,
   "authorization": "Founder approved audit, private versioned backup, automatic future binary storage, local compression and growth monitoring with no history rewrite and no removal of originals.",
@@ -56,5 +56,21 @@
     "workflow": ".github/workflows/repository-growth.yml"
   },
   "operations": "tools/source_store/README.md",
-  "review": "Anvesha checked recovery and low-space constraints. Samanta implemented growth monitoring. Drishti independently reviewed the workflow and asset hook. Disha integrated checks, private storage and credential restrictions."
+  "review": "Anvesha checked recovery and low-space constraints. Samanta implemented growth monitoring. Drishti independently reviewed the workflow and asset hook. Disha integrated checks, private storage and credential restrictions.",
+  "activation": {
+    "review": 990,
+    "review_ci": 52656925753,
+    "main": "3ecfd5437eb158a734d730a0bb12cdcf43149c20",
+    "growth_run": 52661900928,
+    "github_kb_observed": 4256089,
+    "hosted_recovery": 52661901221,
+    "reader": "d2454531-a558-4a98-99b0-6691e8d1ee8b",
+    "local_filter": "Installed in the shared Project Odisha clone after hosted recovery succeeded. Read-only recovery of the 6,025,415-byte original through the pinned filter matched SHA-256. The working source and the Git index were unchanged.",
+    "verification": [
+      "All 4,013 existing website URLs returned HTTP 200 with zero retries. All 2,181 R2 metadata checks matched the previous release. No new website publication.",
+      "Cloudflare confirmed 125 objects in the private history bucket and one source test object. Public bucket URLs disabled. The source reader denies unsigned requests and has no binding to the Git archive.",
+      "Initial hosted recovery rejected workflow verification. The updated reader handles redirects manually and still requires direct HTTP 200 and a pinned digest. Hosted identity and private recovery then passed for 6,025,415 bytes. All 938 site and 615 coastal tests passed. The checked Pages artifact retained 1,832 files and 111,155,702 bytes.",
+      "Temporary test key retired on both services. The weekly and main-push size monitor passed its first automatic run."
+    ]
+  }
 }

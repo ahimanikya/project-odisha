@@ -1887,3 +1887,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-30: Moved the remaining 2,098 public media files in verified batches and enabled browser and edge caching. All 4,013 existing addresses passed. GitHub Pages now serves 111,155,702 bytes and R2 serves 879,475,939 bytes at 2,181 paths. [Migration record](../records/hosting-capacity-20261227.json)
 
 - 2026-12-30: Archived and verified all 986 branch tips and 33 tags in private R2. Checked the compact local index. Added growth monitoring and verified storage for future large binaries. Existing content and history preserved. [Repository storage record](../records/repository-storage-20261230.json)
+
+- 2026-12-30: Verified authenticated recovery through the hosted build and installed local filter. Original and restored SHA-256 matched. The repository size monitor is live. All 4,013 existing web addresses passed without retries. [Repository storage record](../records/repository-storage-20261230.json)
