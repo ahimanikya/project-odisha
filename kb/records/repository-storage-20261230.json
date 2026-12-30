@@ -137,5 +137,33 @@
     "verification": "Both runners reported identical snapshot and counts. The clean runner verified all base parts, Git packs, reference and object digests, full Git integrity, all restored media bytes, pinned publication mapping and reassembled private original. The R2 snapshot receipt independently matched its SHA-256. Zero Actions artifacts. Production was unchanged.",
     "retention": "No automatic purge. The historical base and all referenced incremental packs and content chunks must remain. The backup and production buckets are in the same Cloudflare account. This does not cover external services, credentials, uncommitted local changes or versions created and removed between captures.",
     "review_notes": "Anvesha identified coverage checks. Samanta implemented and tested disposable incremental Git recovery. Drishti checked authorization, failure conditions and checksum coverage. Disha integrated the complete runner, protected access, tested the hosted recovery and verified the receipt."
+  },
+  "drive_recovery_20261230": {
+    "status": "active_verified",
+    "authorization": "Founder requested a separate personal Google Drive copy of all backed-up Git and R2 data. Approved the identified private script and its limited access.",
+    "review": 997,
+    "review_ci": 52729340104,
+    "gateway_version": "6f3dc573-5e63-4192-956f-88e9a4de36f2",
+    "schedule": "One Google time trigger resumes pending batches every ten minutes. After completion it checks in the 04:00 and 08:00 IST windows daily.",
+    "privacy": "Owner-only Drive folder. Per-file Google access. No password or Drive access token sent to R2. Anonymous export request denied. No bulk data staged locally. Account identifiers and destination URLs omitted.",
+    "initial_snapshot": "snap-99999999947281848443-0deda86023ac970f8136875bc13c2caf725e73d61f765b9a3a32f8ebe3697e2a",
+    "source_run": 52718151556,
+    "verified_files": 2331,
+    "verified_bytes": 5027510179,
+    "breakdown": {
+      "git_base_and_manifest": 125,
+      "recovery_bucket_files": 2200,
+      "recovery_kit_files": 6
+    },
+    "verification": "The Google time trigger verified all 2,331 file sizes and SHA-256 values and wrote a separate completion receipt at 19:31 IST. On repeat, parsed receipt output failed byte comparison preparation. Switched to raw receipt bytes from the Google Drive API. At 20:25 IST the full recheck including the receipt passed with zero uploads.",
+    "kit_sha256": {
+      "drive_restore.py": "a3c7c6cdb6570fd20e36844d1ad1a022463df5bd9616a86fb84ca26469ccfd01",
+      "restore_archive.py": "a1cfe09f9c95c975b743daead4e05afde7c79c5f2b15c20819408fac45e40a0b",
+      "restore_check.py": "fe7f1fb8c5c12b318c8ed2dcb3510261c495038ae0612f1b91783ee9ce072352",
+      "recovery_git.py": "c9a69480b331c472e9b3f35801b9b4b3d16eb683929b73fcd59f9769b877b44b",
+      "recovery.py": "866c28ece58c97cc7e6069c7f3703202de15407588c73346971d50b489afe5ec",
+      "DRIVE-RECOVERY.txt": "b90ba09da487ddbbcc0565e9b5774f262379829cf6c15a25cbfec5bd45bd92b7"
+    },
+    "scope": "All objects in the two backup buckets at the time of export. Each new capture depends on a completed R2 backup. Existing Drive copies include the base and offline tools. The offline command passed synthetic restore tests. No full-sized restore from Drive was attempted. No website deployment required."
   }
 }
