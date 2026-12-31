@@ -5,17 +5,17 @@ from reportlab.lib.styles import ParagraphStyle
 from build_print import pack_reading_units
 
 class LongReadingLayoutTests(unittest.TestCase):
-    def test_new_art_encoding_preserves_old_bytes_and_dimensions(self):
+    def test_reading_art_encoding_preserves_sources(self):
         from build_print import print_raster_bytes
         from PIL import Image as Raster
         from io import BytesIO
         from pathlib import Path
         root=Path(__file__).parent
-        for number,quality in [(301,90),(302,80)]:
+        for number,quality in [(301,78),(302,78)]:
             src=root/'assets'/f'pod-dhaga-{number:03}-v1.png'
             before=src.read_bytes()
-            im=Raster.open(src).convert('RGB');im.thumbnail((1400,1000))
-            expected=BytesIO();im.save(expected,format='JPEG',quality=quality)
+            im=Raster.open(src).convert('RGB');im.thumbnail((930,665))
+            expected=BytesIO();im.save(expected,format='JPEG',quality=quality,optimize=True)
             actual=print_raster_bytes(src,f'POD-DHAGA-{number:03}').getvalue()
             self.assertEqual(actual,expected.getvalue())
             self.assertEqual(Raster.open(BytesIO(actual)).size,im.size)
@@ -25,10 +25,10 @@ class LongReadingLayoutTests(unittest.TestCase):
         return {'id':ident,'chapter':'A','unit':([Spacer(1,height)],None,None)}
     def test_variant_card_keeps_wording_without_notes_or_source_locator(self):
         from build_print import variant_reading_blocks
-        variant={'odia':'ଓଡ଼ିଆ\nବିକଳ୍ପ','note':'Editorial interpretation retained internally.',
+        variant={'transliteration':'Odia\nbikalpa','odia':'ଓଡ଼ିଆ\nବିକଳ୍ପ','note':'Editorial interpretation retained internally.',
                  'source_id':'source-1','locator':'Page 9'}
         blocks=variant_reading_blocks('Chapter','POD-DHAGA-056',1,variant,lambda text,style:(text,style))
-        self.assertEqual(blocks,[('Chapter · Dhaga 056 · Variant 1','label'),('ଓଡ଼ିଆ\nବିକଳ୍ପ','saying')])
+        self.assertEqual(blocks,[('Chapter · Dhaga 056 · Variant 1','label'),('ଓଡ଼ିଆ\nବିକଳ୍ପ','saying'),('Odia\nbikalpa','pronunciation')])
         self.assertEqual(variant['note'],'Editorial interpretation retained internally.')
 
     def test_variant_explanations_preserve_bilingual_meaning_and_limits(self):
@@ -75,6 +75,7 @@ class LongReadingLayoutTests(unittest.TestCase):
         self.assertIn('ତାଟି କିଳା ମାଡ଼ ସହିବି ନାଇଁ',variant['odia'])
         blocks=variant_reading_blocks('Chapter',entry['id'],1,variant,lambda text,style:(text,style))
         self.assertEqual(blocks[1][0],variant['odia'])
+        self.assertEqual(blocks[2], (variant['transliteration'], 'pronunciation'))
         rendered=' '.join(text for text,style in blocks)
         self.assertIn('ଅର୍ଥ:',rendered)
         self.assertIn('Explanation:',rendered)

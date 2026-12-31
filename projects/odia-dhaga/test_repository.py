@@ -215,6 +215,31 @@ class CulturalEditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'intrinsic'):validate(d)
 
 class LibraryFileTests(unittest.TestCase):
+    def test_pronunciations_follow_every_saying_and_variant(self):
+        from build import load_library, source_heading, reading_line
+        index = (ROOT / 'index.html').read_text()
+        entries = load_library()['entries']
+        self.assertEqual(index.count('lang="or-Latn"'), len(entries))
+        for e in entries:
+            page = (ROOT / 'sayings' / (e['id'] + '.html')).read_text()
+            variants = e.get('variants', [])
+            self.assertEqual(page.count('lang="or-Latn"'), 1 + len(variants))
+            for item in [e] + variants:
+                pron = item['transliteration']
+                self.assertRegex(pron, '[A-Za-z]')
+                self.assertNotRegex(pron, '[଀-୿]|a{3}')
+                self.assertEqual(pron.count('\n'), item['odia'].count('\n'))
+                line = reading_line(item)
+                original = source_heading(item['odia'])
+                if item is e:
+                    self.assertIn('<h3 lang="or">'+original+'</h3>'+line, index)
+                    self.assertIn('<h2 lang="or">'+original+'</h2>'+line, page)
+                else:
+                    self.assertIn('<p class="odia" lang="or">'+original+'</p>'+line, page)
+        self.assertIn('assets/Chapakala20-Regular.otf', index)
+        self.assertTrue((ROOT / 'assets/Chapakala20-OFL.txt').is_file())
+
+
     def test_default_cli_reads_entry_folder_deterministically(self):
         import subprocess,sys
         before=(ROOT/'collection.json').read_bytes()

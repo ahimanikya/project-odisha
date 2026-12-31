@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose a Dhaga</title><style>
+@font-face{font-family:Chapakala;src:url('assets/Chapakala20-Regular.otf') format('opentype');font-display:swap;unicode-range:U+0B00-0B7F,U+0964-0965}
 @font-face{font-family:Odia;src:url('assets/NotoSerifOriya-Variable.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Reading;src:url('assets/SourceSerif4-Variable.woff2') format('woff2');font-display:swap}
 :root{color-scheme:light;--ink:#243b3b;--muted:#536461;--paper:#f8f4e9;--line:#d7d2c2;--accent:#8a4029}
@@ -15,11 +16,11 @@ main{max-width:1120px;margin:auto;padding:0 2rem 3rem}.tools{border-block:1px so
 label{display:block;margin-bottom:.4rem}input,select,button{font:inherit;border:1px solid #81918b;background:#fffdf7;color:var(--ink);padding:.7rem;border-radius:3px;width:100%}
 button{cursor:pointer;width:auto}.status{color:var(--muted);margin:.8rem 0 0;font-size:.9rem}
 .collection{display:grid;gap:2rem}.entry{background:#fffdf7;border:1px solid var(--line);border-radius:4px;padding:2rem;scroll-margin-top:1rem}
-.entry-header{display:flex;gap:1rem;justify-content:space-between}.number{color:var(--accent)}.entry h2{font-family:Odia,serif;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.8;font-weight:600;margin:.6rem 0 1.2rem;overflow-wrap:anywhere}
+.entry-header{display:flex;gap:1rem;justify-content:space-between}.number{color:var(--accent)}.entry h2{font-family:Chapakala,Odia,serif;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.8;font-weight:400;margin:.6rem 0 .2rem;overflow-wrap:anywhere}
 .entry p{max-width:72ch}.entry h3{font:600 .82rem/1.5 system-ui,sans-serif;margin:1.6rem 0 .4rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.entry h3+p{margin-top:0}.transliteration{font-style:italic;color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:.4rem}.tag{background:#eceede;padding:.2rem .6rem;border-radius:2rem;letter-spacing:0}
+.entry h3+p{margin-top:0}.index-row p.transliteration,.entry p.transliteration{font:400 1.08rem/1.55 Reading,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--accent);margin:0 0 1rem;overflow-wrap:anywhere;}.tags{display:flex;flex-wrap:wrap;gap:.4rem}.tag{background:#eceede;padding:.2rem .6rem;border-radius:2rem;letter-spacing:0}
 .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}details{border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1rem}summary{cursor:pointer;font-weight:600}
-.recorded-variants ul{padding-left:1.2rem}li{margin:.6rem 0}.odia{font-family:Odia,serif;line-height:1.9}.note{font-size:.92rem;color:var(--muted)}
+.recorded-variants ul{padding-left:1.2rem}li{margin:.6rem 0}.odia{font-family:Chapakala,Odia,serif;line-height:1.9}.note{font-size:.92rem;color:var(--muted)}
 figure{margin:1.8rem 0;max-width:760px}figure img{width:100%;height:auto;display:block}figcaption{font-size:.9rem;color:var(--muted);margin-top:.7rem}
 #sources{margin-top:4rem;border-top:2px solid var(--ink);padding-top:1.5rem}.source{border-bottom:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}.source h3{margin-bottom:.4rem}.source p{margin:.4rem 0}
 footer{border-top:1px solid var(--line);padding:2rem;text-align:center;font-size:.88rem;color:var(--muted)}[hidden]{display:none!important}

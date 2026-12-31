@@ -2,9 +2,15 @@
 
 A source-led repository of Odia sayings: what the words picture, what people mean by them, and what the evidence actually establishes.
 
-Open **[index.html](index.html)** in a browser. Search in Odia or English, filter by theme, read the original wording, explanations and illustrations. The reading collection works offline; detailed witnesses and source links remain in the canonical research records. The portable research data is **[collection.json](collection.json)**.
+Open **[index.html](index.html)** in a browser. Search in Odia, Romanised Odia or English, filter by theme, read the original wording, explanations and illustrations. The reading collection works offline; detailed witnesses and source links remain in the canonical research records. The portable research data is **[collection.json](collection.json)**.
 
 The current collection contains **550 explained sayings and idioms, 550 accompanying illustrations, and 271 source records**. It is a bounded collection, not a complete anthology. It includes user-supplied compilation witnesses alongside located public witnesses. Source wording, editorial repairs, uncertain readings and limits of interpretation remain identified; uploaded or separately copyrighted quotations retain their own rights. Historical comparison remains open. Odia explanations are editorial drafts, not a substitute for an experienced human language editor.
+
+## Reading aloud
+
+The web and offline HTML editions show each saying in Chapakala 20 Regular (Nasim Ali, v1.048, [SIL OFL 1.1](assets/Chapakala20-OFL.txt)), with Noto Serif Oriya as fallback. Each entry and recorded variant stores its own editable `transliteration` beside its source text. The Latin letters are a practical reading aid for Odia speakers. They simplify distinctions such as dental and retroflex sounds. Regional readings may differ. The guides have not had a full human pronunciation review.
+
+Keep the same line breaks as the verse. Use aa for ଆ, chh for ଛ, j for ଯ, and n for nasalisation. For example, ମୁଁ reads as mun. In POD-DHAGA-353 the dictionary sense numbers remain in the source only. When correcting a reading, edit the corresponding entry JSON and run `python3 build.py` and `python3 -m unittest test_repository`. Run the print build separately for a new PDF release. The pronunciation edition has 380 pages. The pinned 359-page edition retains its original archive address.
 
 ## What we found
 

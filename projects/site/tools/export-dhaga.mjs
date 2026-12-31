@@ -54,6 +54,15 @@ export async function exportDhaga(destination){
  const stagedHash=createHash('sha256');let stagedBytes=0;
  for await(const chunk of createReadStream(stagedPDF)){stagedHash.update(chunk);stagedBytes+=chunk.length;}
  if(stagedBytes!==delivery.bytes||stagedHash.digest('hex')!==delivery.sha256)throw Error('Staged Dhaga PDF differs from verified release descriptor');
+ // Preserve the original immutable R2 address alongside the new edition.
+ const {delivery:prior}=JSON.parse(await readFile(resolve(book,'pinned-edition.json'),'utf8'));
+ const priorName='odia-dhaga-'+prior.entries+'-'+prior.sha256+'.pdf';
+ if(!/^odia-dhaga-550-[a-f0-9]{64}\.pdf$/.test(priorName)||priorName!==prior.asset_name||priorName===delivery.asset_name)throw Error('Invalid archived edition');
+ const priorFile=resolve(destination,'archive',priorName);
+ await copyPublicationFile(resolve(book,'odia-dhaga-pinned.pdf'),priorFile,{allowNonMacFullCopy:process.platform==='linux'});
+ const priorHash=createHash('sha256');
+ for await(const chunk of createReadStream(priorFile))priorHash.update(chunk);
+ if((await stat(priorFile)).size!==prior.bytes||priorHash.digest('hex')!==prior.sha256)throw Error('Archived Dhaga PDF mismatch');
  const data=JSON.parse(await readFile(resolve(book,'collection.json'),'utf8')),out=resolve(destination,'dhaga');
  if(data.entries.length!==delivery.entries)throw Error('Dhaga entry count differs from PDF delivery');
  const indexHTML=await readFile(resolve(book,'index.html'),'utf8');
@@ -79,8 +88,8 @@ export async function exportDhaga(destination){
  }
  // Cards share the exact optimized reading derivatives, avoiding duplicate image payloads.
  for(const e of data.entries)if(graphicPath(e)!==null)assets.set('assets/cards/'+e.id.toLowerCase()+'.webp',assets.get(e.graphic.src));
- const fonts=['NotoSerifOriya-Variable.woff2','SourceSerif4-Variable.woff2'];
- const licences=['NotoSerifOriya-OFL.txt','SourceSerif4-OFL.txt'];
+ const fonts=['Chapakala20-Regular.otf','NotoSerifOriya-Variable.woff2','SourceSerif4-Variable.woff2'];
+ const licences=['Chapakala20-OFL.txt','NotoSerifOriya-OFL.txt','SourceSerif4-OFL.txt'];
  for(const name of [...fonts,...licences])await copyPublicationFile(resolve(book,'assets',name),resolve(out,'assets',name),{allowNonMacFullCopy:process.platform==='linux'});
  function adapt(html,route){
   html=html.replace(/<meta name="robots"[^>]*>/g,'');
@@ -88,7 +97,7 @@ export async function exportDhaga(destination){
   const title=html.match(/<title>([\s\S]*?)<\/title>/)?.[1]||'Odia Dhaga';
   const description='Read Odia Dhaga with English and Odia meanings, usage and illustrations.';
   const social='<meta name="description" content="'+description+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="https://projectodisha.org'+route+'"><meta property="og:image" content="https://projectodisha.org/dhaga/assets/'+basename(assets.get(coverSrc))+'"><meta property="og:image:alt" content="'+esc(data.cover.alt)+'"><meta property="og:image:width" content="'+dimensions.get(assets.get(coverSrc)).width+'"><meta property="og:image:height" content="'+dimensions.get(assets.get(coverSrc)).height+'"><meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin-when-cross-origin">';
-  const meta=social+'<meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://projectodisha.org'+route+'">'+fonts.map(f=>'<link rel="preload" href="/dhaga/assets/'+f+'" as="font" type="font/woff2" crossorigin>').join('');
+  const meta=social+'<meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://projectodisha.org'+route+'">'+fonts.map(f=>'<link rel="preload" href="/dhaga/assets/'+f+'" as="font" type="font/'+(f.endsWith('.otf')?'otf':'woff2')+'" crossorigin>').join('');
   if(!html.includes('<head>'))html=html.replace('<html lang="en">','<html lang="en"><head>').replace('<body>','</head><body>');
   html=html.replace(/<main\b([^>]*)>/,(_,attrs)=>'<main'+attrs.replace(/\s(?:id|tabindex)="[^"]*"/g,'')+' id="main" tabindex="-1">');
   if(!html.includes('href="#main"'))html=html.replace(/<body>/,'<body><a class="skip" href="#main">Skip to main content</a>');
@@ -128,7 +137,7 @@ export async function exportDhaga(destination){
  //550 readings measured92,475,687bytes before new art;249 new640px/q60 images add10,919,326bytes.
  //110MB bounds all550 illustrated readings; the complete publication retains its separate1GB gate.
  if(bytes>110_000_000)throw Error('Dhaga web export exceeds110MB budget: '+bytes);
- const report={entries:data.entries.length,routes,downloads:licences.map(n=>'/dhaga/assets/'+n),standalone_routes:routes,pdf_url:pdfURL,pdf_release_url:delivery.browser_download_url,documents:[pdfURL],pdf_pages:pdf.pages,pdf_bytes:pdf.bytes,pdf_sha256:createHash('sha256').update(await readFile(resolve(book,'odia-dhaga-book.pdf'))).digest('hex'),bytes,files:files.length};
+ const report={entries:data.entries.length,routes,downloads:licences.map(n=>'/dhaga/assets/'+n),standalone_routes:routes,pdf_url:pdfURL,pdf_release_url:delivery.browser_download_url,documents:[pdfURL,'/archive/'+priorName],pdf_pages:pdf.pages,pdf_bytes:pdf.bytes,pdf_sha256:createHash('sha256').update(await readFile(resolve(book,'odia-dhaga-book.pdf'))).digest('hex'),bytes,files:files.length};
  await mkdir(resolve(site,'.astro'),{recursive:true});await writeFile(resolve(site,'.astro/dhaga-export.json'),JSON.stringify(report,null,2)+'\n');return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){const out=process.env.PUBLIC_UTKAL_EDITION==='coast'?'.coast-staging':'dist';console.log(await exportDhaga(resolve(site,out)));}

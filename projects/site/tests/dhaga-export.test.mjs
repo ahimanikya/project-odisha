@@ -10,6 +10,31 @@ test('public Dhaga export preserves every accepted entry and explanations withou
  const nav=read('sayings/pod-dhaga-048.html');assert.equal((nav.match(/class="browse"/g)||[]).length,1);assert.match(nav,/href="#browse-top-POD-DHAGA-048">Browse Dhaga ↑/);assert.equal((nav.match(/rel="next"/g)||[]).length,2);
  const all=readdirSync(root+'/dhaga');assert.ok(!all.includes('collection.json'));assert.ok(!all.includes('evidence'));assert.ok(!all.includes('source127.html'));
 });
+test('each exported Odia saying is followed by its own Romanised reading on both surfaces',()=>{
+ const cards=new Map([...read('index.html').matchAll(/<article class="index-row" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)].map(([,id,body])=>[id,body]));
+ assert.equal(cards.size,data.entries.length);
+ const lines=s=>esc(s).replaceAll('\n','<br>');
+ for(const e of data.entries){
+  assert.ok(e.transliteration?.trim(),e.id);
+  const line='<p class="transliteration" lang="or-Latn" dir="ltr">'+lines(e.transliteration)+'</p>';
+  for(const [tag,body] of [['h3',cards.get(e.id)],['h2',read('sayings/'+e.id.toLowerCase()+'.html')]]){
+   assert.ok(body?.includes('<'+tag+' lang="or">'+lines(e.odia)+'</'+tag+'>'+line),e.id+' '+tag);
+  }
+ }
+});
+test('Dhaga exports ship the original Chapakala 20 font and licence with the Odia fallback',()=>{
+ const licence='/dhaga/assets/Chapakala20-OFL.txt';
+ const edition=JSON.parse(readFileSync('editions/coast.json'));
+ assert.ok(edition.downloads.includes(licence));
+ assert.ok(JSON.parse(readFileSync('.astro/dhaga-export.json')).downloads.includes(licence));
+ for(const name of ['Chapakala20-Regular.otf','Chapakala20-OFL.txt','NotoSerifOriya-Variable.woff2']){
+  assert.deepEqual(readFileSync(root+'/dhaga/assets/'+name),readFileSync('../odia-dhaga/assets/'+name),name);
+ }
+ assert.match(read('index.html'),/href="(?:\/dhaga\/)?assets\/Chapakala20-OFL\.txt"/);
+ for(const path of ['index.html', 'sayings/pod-dhaga-001.html']){
+  assert.match(read(path),/href="\/dhaga\/assets\/Chapakala20-Regular\.otf" as="font" type="font\/otf" crossorigin>/);
+ }
+});
 test('book navigation uses lowercase reading URLs and retains source rights',()=>{
  assert.match(read('reader.html'),/id\.toLowerCase\(\)/);const delivery=JSON.parse(readFileSync('../odia-dhaga/pdf-delivery.json'));assert.ok(!read('index.html').includes('/archive/'+delivery.asset_name));assert.match(read('index.html'),/aria-label="Read the collection"/);assert.doesNotMatch(read('index.html'),/raw\.githubusercontent\.com\/ahimanikya\/project-odisha\/221fb5b/);assert.ok(!readdirSync(root+'/dhaga').includes('sources.html'));assert.ok(readFileSync(root+'/dhaga/assets/NotoSerifOriya-OFL.txt').length>0);assert.match(read('index.html'),/lang="or"/);assert.match(read('index.html'),/Skip to search and Dhaga/);assert.match(read('index.html'),/href="#browse-controls"/);assert.match(read('index.html'),/id="browse-controls"/);
 });
