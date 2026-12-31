@@ -24,14 +24,45 @@ ROOT=Path(__file__).resolve().parent
 # Reviewed exception: preserve the complete critical bilingual reading at normal type size.
 FULL_WIDTH_READING_IDS=frozenset({'POD-DHAGA-516', 'POD-DHAGA-540', 'POD-DHAGA-524', 'POD-DHAGA-534', 'POD-DHAGA-535', 'POD-DHAGA-550', 'POD-DHAGA-520', 'POD-DHAGA-481', 'POD-DHAGA-454', 'POD-DHAGA-428', 'POD-DHAGA-431', 'POD-DHAGA-365', 'POD-DHAGA-303', 'POD-DHAGA-268', 'POD-DHAGA-269', 'POD-DHAGA-280', 'POD-DHAGA-285', 'POD-DHAGA-288', 'POD-DHAGA-293', 'POD-DHAGA-252', 'POD-DHAGA-253', 'POD-DHAGA-254', 'POD-DHAGA-246', 'POD-DHAGA-248', 'POD-DHAGA-236', 'POD-DHAGA-235', 'POD-DHAGA-241', 'POD-DHAGA-243', "POD-DHAGA-223", "POD-DHAGA-224", "POD-DHAGA-225", "POD-DHAGA-226", "POD-DHAGA-227", "POD-DHAGA-220", "POD-DHAGA-221", "POD-DHAGA-222", "POD-DHAGA-199", "POD-DHAGA-200", "POD-DHAGA-202", "POD-DHAGA-204", "POD-DHAGA-206", "POD-DHAGA-214", "POD-DHAGA-213", "POD-DHAGA-212", "POD-DHAGA-216", "POD-DHAGA-218", "POD-DHAGA-215", "POD-DHAGA-219", "POD-DHAGA-217"})
 
+# The new reading line would take these illustrations below the 130pt floor.
+# Give the entire entry a wide page instead of shrinking the illustration or text.
+FULL_WIDTH_READING_IDS |= frozenset(
+    f'POD-DHAGA-{number:03d}' for number in (
+        47, 153, 160, 175, 183, 230, 239, 247, 259, 274, 282, 294, 296, 299,
+        313, 318, 344, 357, 359, 369, 385, 397, 409, 426, 432, 507, 511, 523, 532,
+    )
+)
+
+def chapakala_ttf(source):
+    """Convert the release outlines only for ReportLab. Preserve glyph order and Indic layout."""
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.cu2quPen import Cu2QuPen
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    font = Font(source, recalcTimestamp=False)
+    glyphs = font.getGlyphSet()
+    converted = {}
+    for name in font.getGlyphOrder():
+        pen = TTGlyphPen(None)
+        glyphs[name].draw(Cu2QuPen(pen, max_err=0.5, reverse_direction=True))
+        converted[name] = pen.glyph()
+    del font['CFF ']
+    font.sfntVersion = '\x00\x01\x00\x00'
+    builder = FontBuilder(font=font)
+    builder.isTTF = True
+    builder.setupGlyf(converted)
+    builder.setupMaxp()
+    stream = BytesIO()
+    font.save(stream)
+    stream.seek(0)
+    return stream
+
 def print_raster_bytes(src, entry_id):
-    """Keep the original edition encoding; reduce only the reviewed new art batch."""
-    number = int(entry_id.rsplit('-', 1)[1])
-    quality = 80 if 302 <= number <= 550 else 90
+    """Encode the reading edition for the 99 MB publication limit. Keep source artwork intact."""
+    quality = 78
     raster = RasterImage.open(src).convert('RGB')
-    raster.thumbnail((1400, 1000))
+    raster.thumbnail((930, 665))
     encoded = BytesIO()
-    raster.save(encoded, format='JPEG', quality=quality)
+    raster.save(encoded, format='JPEG', quality=quality, optimize=True)
     encoded.seek(0)
     return encoded
 
@@ -40,7 +71,7 @@ from reader_content import variant_explanation, VARIANT_EXPLANATION_END, VARIANT
 def variant_reading_blocks(chapter, ident, number, variant, paragraph):
     """Keep recorded wording and its explanation, without research administration."""
     blocks=[paragraph(chapter+' · Dhaga '+ident.rsplit('-',1)[1]+' · Variant '+str(number),'label'),
-            paragraph(variant['odia'],'saying')]
+            paragraph(variant['odia'],'saying'), paragraph(variant['transliteration'],'pronunciation')]
     explanation=variant_explanation(ident,number,variant)
     if explanation:
         blocks.append(paragraph(explanation,'body'))
@@ -162,23 +193,27 @@ def make_book(root=ROOT):
         for name,filename in [('English','SourceSerif4-Variable.woff2'),('Odia','NotoSerifOriya-Variable.woff2')]:
             f=Font(root/'assets'/filename);axes={a.axisTag:a.defaultValue for a in f['fvar'].axes};axes['wght']=400
             f=instantiateVariableFont(f,axes,inplace=True);f.flavor=None;target=Path(td)/(name+'.ttf');f.save(target);pdfmetrics.registerFont(TTFont(name,str(target),shapable=True))
+        face = chapakala_ttf(root/'assets'/'Chapakala20-Regular.otf')
+        pdfmetrics.registerFont(TTFont('Chapakala', face, shapable=True))
+        supported = pdfmetrics.getFont('Chapakala').face.charWidths
         width,height=A4; usable=width-84; bodyheight=height-90
         styles={
           'body':ParagraphStyle('body',fontName='English',fontSize=10.5,leading=15,spaceAfter=7,shaping=True),
           'odia':ParagraphStyle('odia',fontName='Odia',fontSize=12,leading=20,spaceAfter=10,shaping=True),
           'title':ParagraphStyle('title',fontName='Odia',fontSize=27,leading=43,spaceAfter=18,shaping=True),
+          'pronunciation':ParagraphStyle('pronunciation',fontName='English',fontSize=10.5,leading=14,spaceAfter=7,textColor=colors.HexColor('#873c25'),shaping=True),
           'saying':ParagraphStyle('saying',fontName='Odia',fontSize=17,leading=28,spaceAfter=12,shaping=True),
           'heading':ParagraphStyle('heading',fontName='English',fontSize=20,leading=26,spaceAfter=14,shaping=True),
           'label':ParagraphStyle('label',fontName='English',fontSize=8.5,leading=12,textColor=colors.HexColor('#87503b'),spaceBefore=6,spaceAfter=4,shaping=True),
           'small':ParagraphStyle('small',fontName='English',fontSize=8,leading=11,spaceAfter=6,shaping=True)}
         def p(text,kind='body'):
-            # A single shaping font preserves mixed-script glyphs and word spacing.
-            # Noto Serif Oriya covers both Odia and the Latin text used here.
             style=styles[kind]
-            if re.search(r'[\u0b00-\u0b7f]',str(text)) and style.fontName != 'Odia':
-                style=style.clone(style.name+'-mixed',fontName='Odia')
+            if re.search(r'[\u0b00-\u0b7f]',str(text)):
+                # Keep whole shaping runs, using Noto for mixed paragraphs outside Chapakala's coverage.
+                face_name='Chapakala' if all(ord(ch) in supported or ch.isspace() for ch in text) else 'Odia'
+                style=style.clone(style.name+'-mixed',fontName=face_name)
             markup=escape(str(text))
-            if kind == 'saying':
+            if kind in ('saying','pronunciation'):
                 # Source verse divisions are distinct from automatic line wrapping.
                 markup=markup.replace('\n', '<br/>')
             return Paragraph(markup,style)
@@ -191,7 +226,7 @@ def make_book(root=ROOT):
                 c.setFillColor(colors.HexColor('#fff9ec'));c.rect(0,0,width,height,fill=1,stroke=0)
                 # Contain the complete portrait artwork: never crop its border or subjects.
                 c.drawImage(str(root/cover['src']),0,0,width=width,height=height,preserveAspectRatio=True,anchor='c',mask='auto')
-                title_style=styles['title'].clone('cover-title',alignment=1,fontSize=30,leading=43)
+                title_style=styles['title'].clone('cover-title',fontName='Chapakala',alignment=1,fontSize=30,leading=43)
                 english_style=styles['heading'].clone('cover-english',alignment=1,fontSize=17,leading=22)
                 small_style=styles['body'].clone('cover-subtitle',alignment=1,fontSize=11,leading=16)
                 y=height-48
@@ -211,14 +246,14 @@ def make_book(root=ROOT):
                 story.extend(p(x,'odia') for x in intro['odia']);story.extend(p(x) for x in intro['english'])
             story.extend([Spacer(1,24),p('Contents','heading')])
             story.extend(p(f"{ch['label']} · {len(ch['entry_ids'])} Dhaga · page {chapter_pages.get(ch['label'],0)}") for ch in design['shelves'])
-            story.extend([Spacer(1,20),p('Each reading includes the Dhaga, its literal sense, meaning and an original usage example.','small')])
+            story.extend([Spacer(1,20),p('Read the line under each Dhaga aloud in Odia. A double a sounds like the a in father. A final n can mark a nasal vowel. Pronunciation varies by region. The Odia typeface is Chapakala 20 by Nasim Ali.','small')])
             return story
         front_styles=styles
         styles={k:v.clone('card-'+k) for k,v in styles.items()}
         cardwidth=(usable-12-20)/2
         styles['body'].fontSize=10.5; styles['body'].leading=14; styles['body'].spaceAfter=5
         styles['odia'].fontSize=10.5; styles['odia'].leading=16; styles['odia'].spaceAfter=7
-        styles['saying'].fontSize=14; styles['saying'].leading=22; styles['saying'].spaceAfter=8
+        styles['saying'].fontSize=14; styles['saying'].leading=22; styles['saying'].spaceAfter=2
         styles['heading'].fontSize=14; styles['heading'].leading=18; styles['heading'].spaceAfter=8
         styles['label'].fontSize=7.5; styles['label'].leading=10; styles['label'].spaceAfter=3
         styles['small'].fontSize=7.5; styles['small'].leading=10
@@ -226,7 +261,7 @@ def make_book(root=ROOT):
         processed=0
         for ch in design['shelves']:
             for j,ident in enumerate(ch['entry_ids']):
-                e=byid[ident];blocks=[p(ch['label']+' · Dhaga '+e['id'].rsplit('-',1)[1],'label'),p(e['odia'],'saying'),p(e['title'],'heading'),p(e.get('meaning_odia',''),'odia')]
+                e=byid[ident];blocks=[p(ch['label']+' · Dhaga '+e['id'].rsplit('-',1)[1],'label'),p(e['odia'],'saying'),p(e['transliteration'],'pronunciation'),p(e['title'],'heading'),p(e.get('meaning_odia',''),'odia')]
                 for label,key in [('Literal meaning','literal_meaning'),('Meaning','explanation'),('An example · original','usage_example'),('In context','cultural_context')]:
                     blocks += [p(label,'label'),p(e[key])]
                 g=e.get('graphic'); im=None; caption=None
