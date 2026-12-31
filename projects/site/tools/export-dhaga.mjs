@@ -54,6 +54,15 @@ export async function exportDhaga(destination){
  const stagedHash=createHash('sha256');let stagedBytes=0;
  for await(const chunk of createReadStream(stagedPDF)){stagedHash.update(chunk);stagedBytes+=chunk.length;}
  if(stagedBytes!==delivery.bytes||stagedHash.digest('hex')!==delivery.sha256)throw Error('Staged Dhaga PDF differs from verified release descriptor');
+ // Preserve the original immutable R2 address alongside the new edition.
+ const {delivery:prior}=JSON.parse(await readFile(resolve(book,'pinned-edition.json'),'utf8'));
+ const priorName='odia-dhaga-'+prior.entries+'-'+prior.sha256+'.pdf';
+ if(!/^odia-dhaga-550-[a-f0-9]{64}\.pdf$/.test(priorName)||priorName!==prior.asset_name||priorName===delivery.asset_name)throw Error('Invalid archived edition');
+ const priorFile=resolve(destination,'archive',priorName);
+ await copyPublicationFile(resolve(book,'odia-dhaga-pinned.pdf'),priorFile,{allowNonMacFullCopy:process.platform==='linux'});
+ const priorHash=createHash('sha256');
+ for await(const chunk of createReadStream(priorFile))priorHash.update(chunk);
+ if((await stat(priorFile)).size!==prior.bytes||priorHash.digest('hex')!==prior.sha256)throw Error('Archived Dhaga PDF mismatch');
  const data=JSON.parse(await readFile(resolve(book,'collection.json'),'utf8')),out=resolve(destination,'dhaga');
  if(data.entries.length!==delivery.entries)throw Error('Dhaga entry count differs from PDF delivery');
  const indexHTML=await readFile(resolve(book,'index.html'),'utf8');
@@ -128,7 +137,7 @@ export async function exportDhaga(destination){
  //550 readings measured92,475,687bytes before new art;249 new640px/q60 images add10,919,326bytes.
  //110MB bounds all550 illustrated readings; the complete publication retains its separate1GB gate.
  if(bytes>110_000_000)throw Error('Dhaga web export exceeds110MB budget: '+bytes);
- const report={entries:data.entries.length,routes,downloads:licences.map(n=>'/dhaga/assets/'+n),standalone_routes:routes,pdf_url:pdfURL,pdf_release_url:delivery.browser_download_url,documents:[pdfURL],pdf_pages:pdf.pages,pdf_bytes:pdf.bytes,pdf_sha256:createHash('sha256').update(await readFile(resolve(book,'odia-dhaga-book.pdf'))).digest('hex'),bytes,files:files.length};
+ const report={entries:data.entries.length,routes,downloads:licences.map(n=>'/dhaga/assets/'+n),standalone_routes:routes,pdf_url:pdfURL,pdf_release_url:delivery.browser_download_url,documents:[pdfURL,'/archive/'+priorName],pdf_pages:pdf.pages,pdf_bytes:pdf.bytes,pdf_sha256:createHash('sha256').update(await readFile(resolve(book,'odia-dhaga-book.pdf'))).digest('hex'),bytes,files:files.length};
  await mkdir(resolve(site,'.astro'),{recursive:true});await writeFile(resolve(site,'.astro/dhaga-export.json'),JSON.stringify(report,null,2)+'\n');return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){const out=process.env.PUBLIC_UTKAL_EDITION==='coast'?'.coast-staging':'dist';console.log(await exportDhaga(resolve(site,out)));}

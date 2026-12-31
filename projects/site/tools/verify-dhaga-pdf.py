@@ -97,4 +97,10 @@ def main():
     need(d.get('repository')=='ahimanikya/project-odisha','Wrong repository')
     for k in ['release_id','asset_id']:need(type(d.get(k)) is int and d[k]>0,'Actual IDs required')
     print(json.dumps(hydrate(d,packing,a.target)))
+    # The first R2 migration permanently pins the previous edition as well.
+    # Hydrate both from their own release records, never reuse a newer file.
+    archive = safe_path(Path(a.descriptor).with_name('pinned-edition.json'))
+    pinned = json.loads(archive.read_text())
+    print(json.dumps(hydrate(pinned['delivery'], pinned['packing'],
+                             Path(a.target).with_name('odia-dhaga-pinned.pdf'))))
 if __name__=='__main__':main()
