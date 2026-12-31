@@ -1899,3 +1899,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-30: Prepared the airport growth comparison for 30 December IST. Publication verification and personal handoff pending. Video TODO. [Story 21](../records/airports-21-20261230.json)
 
 - 2026-12-30: Published story 21 through PR 999 and deployment 52798899284. Verified both the airport article and original poster for the 30 December IST personal handoff. No social actions. Video TODO. [Story 21](../records/airports-21-20261230.json)
+
+- 2026-12-31: Prepared the Udayagiri and Khandagiri story for 31 December IST. Publication verification and personal handoff pending. Video TODO. [Story 22](../records/twin-hills-22-20261231.json)
