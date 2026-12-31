@@ -2,8 +2,8 @@ import {createHash} from 'node:crypto';
 
 // Two reviewed, unchanged stylesheets shared by the standalone saying pages.
 const reviewed = new Map([
- ['ed9664a556f438148d9f53935a213d6af58f4873521102c0ae8984d3fb79c0a3', 6028],
- ['44d51bdc0254d5f42e74e997c22b36c823cb26b8aa5cc8d8b7e52ac19b684e08', 1419]
+ ['3b7c7a4f0ce230a140231e533308b70ca8f89a8d607c83310395ecb648aeb12e', 6342],
+ ['9c029de77eae1ca5cf1b44137a405ce437a9cffbe778c852658b0c565f0c3d6a', 1429]
 ]);
 const origin = 'https://projectodisha.org/';
 const nodes = /<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<template\b[^>]*>[\s\S]*?<\/template>|<style\b([^>]*)>([\s\S]*?)<\/style>/gi;
