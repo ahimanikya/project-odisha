@@ -1,0 +1,57 @@
+{
+  "id": "POD-EDIT-FOREST-23-20270101",
+  "story": 23,
+  "day_ist": "2027-01-01",
+  "title": "Where does a roadside tree count in Odisha’s forest survey?",
+  "route": "/knowledge/odisha-forest-and-tree-cover/",
+  "status": "in_progress",
+  "scope": "Daily website article and personal posting kit for 1 January IST. Story 23 only. Video TODO. No social actions. Other holds remain in place.",
+  "package": "kb/collections/weekly-posts-22-24-20261224/23-forest-cover",
+  "author": "Ahimanikya Satapathy",
+  "input_head": "1dd11707fd1751815e1b27071511d00293b3b6fb",
+  "handoff": {
+    "status": "Pending live verification",
+    "video": "TODO",
+    "date_ist": "2027-01-01",
+    "channel": "Project Odisha chat",
+    "social": "Personal posting by Ahimanikya. No platform actions or scheduling.",
+    "alt": "An illustrated grove sits above two figures for Odisha from the India State of Forest Report 2023. Forest cover was 52,433.56 square kilometres and tree cover was 6,163.45. Together they covered 58,597.01 square kilometres, or 37.63% of the state.",
+    "caption": "Where does a tree shading a roadside bus stop show up in Odisha’s forest survey?\n\nIf it stands outside a recorded forest and away from a larger patch of trees, its canopy can count towards a separate estimate called tree cover.\n\nThe India State of Forest Report 2023 put Odisha’s forest cover at 52,433.56 km² and tree cover at 6,163.45 km². Together, they covered 37.63% of the state.\n\nhttps://projectodisha.org/knowledge/odisha-forest-and-tree-cover/\n\n#ProjectOdisha #OdishaInNumbers #ForestCover #Odisha"
+  },
+  "team": {
+    "runtime": "Task-scoped agents in Project Odisha chat. Disha integrates and publishes. Anvesha and Drishti read-only. Samanta reserved for site only.",
+    "reserved": [
+      "projects/site/src/content-notes/odisha-forest-and-tree-cover.md",
+      "projects/site/src/pages/knowledge/odisha-forest-and-tree-cover.astro",
+      "projects/site/editions/coast.json",
+      "projects/site/editions/search-candidate.json",
+      "projects/site/tests/build.test.mjs",
+      "projects/site/tests/site-search-built.test.mjs"
+    ],
+    "scope_released": true
+  },
+  "poster": {
+    "path": "/images/weekly/odisha-forest-and-tree-cover.png",
+    "origin": "Original Project Odisha story 23 graphic, unchanged.",
+    "sha256": "3b38aa3963f0044f1b403d96883f3adf0901652d8ee0eb1f6c396a29d720c191",
+    "alt": "An illustrated grove sits above two figures for Odisha from the India State of Forest Report 2023. Forest cover was 52,433.56 square kilometres and tree cover was 6,163.45. Together they covered 58,597.01 square kilometres, or 37.63% of the state."
+  },
+  "review": [
+    "Disha verified the Odisha row in the parliamentary answer, visually checked the poster and recalculated the combined area and share. 52,433.56 + 6,163.45 = 58,597.01 square kilometres. Dividing by 155,707 gives 37.63% when rounded. The story uses the dated 2023 assessment.",
+    "Anvesha checked the two sources, the mapping thresholds, sample-based tree cover and all four areas.",
+    "Samanta registered the article, poster and search hold with four footnote returns, following the shared accessible layout and image guidance.",
+    "Disha checked the rendered title and article in Chrome on desktop and at 360 and 390 pixels, including the poster, citation and return link."
+  ],
+  "sources": [
+    {
+      "id": "isfr-2023-vol1-2-8",
+      "url": "https://fsi.moef.gov.in/docs/reports/isfr-book-eng-vol-1-2023.pdf#page=76",
+      "supports": "FSI Volume I, section 2.8, pages 76–77 of the PDF. Forest mapping thresholds, smaller patches and scattered trees outside recorded forest areas. Verified via indexed pages. Direct download timed out."
+    },
+    {
+      "id": "nature-forest-pib",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2100254&lang=2&reg=48",
+      "supports": "Environment Ministry parliamentary answer, 6 February 2025. Odisha row confirms the geographical area, forest cover, tree cover and combined total."
+    }
+  ]
+}

@@ -1903,3 +1903,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2026-12-31: Prepared the Udayagiri and Khandagiri story for 31 December IST. Publication verification and personal handoff pending. Video TODO. [Story 22](../records/twin-hills-22-20261231.json)
 
 - 2026-12-31: Published story 22 through PR 1002 and deployment 53000871353. Verified both the twin hills article and original poster for the 31 December IST personal handoff. No social actions. Video TODO. [Story 22](../records/twin-hills-22-20261231.json)
+
+- 2027-01-01: Prepared the forest and tree cover story for 1 January IST. Publication verification and personal handoff pending. Video TODO. [Story 23](../records/forest-23-20270101.json)

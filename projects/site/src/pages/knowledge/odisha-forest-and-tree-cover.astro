@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/odisha-forest-and-tree-cover.md';
+
+const poster = {
+  src: '/images/weekly/odisha-forest-and-tree-cover.png',
+  alt: 'An illustrated grove sits above two figures for Odisha from the India State of Forest Report 2023. Forest cover was 52,433.56 square kilometres and tree cover was 6,163.45. Together they covered 58,597.01 square kilometres, or 37.63% of the state.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="Where does a roadside tree count in Odisha’s forest survey?" description="A grove and a few trees shading a bus stop help explain why forest and tree cover together accounted for 37.63% of Odisha’s area in the 2023 assessment." active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
