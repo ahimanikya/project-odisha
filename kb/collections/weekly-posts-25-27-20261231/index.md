@@ -11,3 +11,13 @@ The Project Odisha railway research in kb/research/statistics/railways.md distin
 Disha coordinates this unpublished package only. Anvesha and Drishti have read-only review roles. Samanta has the five paths 25-bhadrak-haridaspur/{article.md,caption.txt,alt-text.txt,write-up.md,review.json} within this collection on the local draft branch. Disha prepares the original diagram and checks the package. No active website release or social posting.
 
 The draft has been reviewed. All task-specific assignments are released. Publication and personal handoff remain pending for January.
+
+## Post 26 · Hirapur
+
+Earliest handoff 4 January 2027 IST, after 24 and 25. Unpublished. Verify the article and original diagram online before sharing the personal kit. Video TODO.
+
+[26 · Hirapur](26-hirapur/article.md) · [Poster](26-hirapur/poster.png) · [Alt text](26-hirapur/alt-text.txt) · [Caption](26-hirapur/caption.txt) · [Short write-up](26-hirapur/write-up.md)
+
+Disha coordinates this local draft, the original diagram and the catalogue. Samanta has 26-hirapur/{article.md,caption.txt,alt-text.txt,write-up.md,review.json} only. Anvesha and Drishti review read-only. No website or social actions.
+
+The unpublished Hirapur package passed review. Task-specific assignments are released. Recheck the inventory and diagram before handoff.
