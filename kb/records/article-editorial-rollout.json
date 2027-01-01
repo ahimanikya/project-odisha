@@ -26842,15 +26842,24 @@
       "id": "POD-EDIT-FOREST-23-20270101",
       "route": "/knowledge/odisha-forest-and-tree-cover/",
       "title": "Where does a roadside tree count in Odisha’s forest survey?",
-      "status": "in_progress",
+      "status": "completed",
       "owner": "Disha",
       "scope": "Story 23. Forest and tree cover in Odisha in the 2023 assessment. No programme credit.",
       "source_template": "projects/site/src/pages/knowledge/odisha-forest-and-tree-cover.astro",
-      "checks": {},
+      "checks": {
+        "authorship": true,
+        "language": true,
+        "formatting": true,
+        "footnotes": true,
+        "images": true,
+        "kb_alignment": true,
+        "responsive": true
+      },
       "evidence": [
         "records/forest-23-20270101.json"
       ],
-      "blocker": null
+      "blocker": null,
+      "publication_receipt": "records/forest-23-20270101.json"
     }
   ]
 }
