@@ -4,13 +4,13 @@
   "day_ist": "2027-01-01",
   "title": "Where does a roadside tree count in Odisha’s forest survey?",
   "route": "/knowledge/odisha-forest-and-tree-cover/",
-  "status": "in_progress",
+  "status": "published_verified",
   "scope": "Daily website article and personal posting kit for 1 January IST. Story 23 only. Video TODO. No social actions. Other holds remain in place.",
   "package": "kb/collections/weekly-posts-22-24-20261224/23-forest-cover",
   "author": "Ahimanikya Satapathy",
   "input_head": "1dd11707fd1751815e1b27071511d00293b3b6fb",
   "handoff": {
-    "status": "Pending live verification",
+    "status": "1 January IST morning kit for personal posting in chat after public verification.",
     "video": "TODO",
     "date_ist": "2027-01-01",
     "channel": "Project Odisha chat",
@@ -40,7 +40,8 @@
     "Disha verified the Odisha row in the parliamentary answer, visually checked the poster and recalculated the combined area and share. 52,433.56 + 6,163.45 = 58,597.01 square kilometres. Dividing by 155,707 gives 37.63% when rounded. The story uses the dated 2023 assessment.",
     "Anvesha checked the two sources, the mapping thresholds, sample-based tree cover and all four areas.",
     "Samanta registered the article, poster and search hold with four footnote returns, following the shared accessible layout and image guidance.",
-    "Disha checked the rendered title and article in Chrome on desktop and at 360 and 390 pixels, including the poster, citation and return link."
+    "Disha checked the rendered title and article in Chrome on desktop and at 360 and 390 pixels, including the poster, citation and return link.",
+    "Drishti independently reviewed 057aa5a69 and confirmed the figures, evidence, poster, caption, notes and tests with no blocking findings."
   ],
   "sources": [
     {
@@ -53,5 +54,31 @@
       "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2100254&lang=2&reg=48",
       "supports": "Environment Ministry parliamentary answer, 6 February 2025. Odisha row confirms the geographical area, forest cover, tree cover and combined total."
     }
-  ]
+  ],
+  "live": "https://projectodisha.org/knowledge/odisha-forest-and-tree-cover/",
+  "pull_request": "https://github.com/ahimanikya/project-odisha/pull/1004",
+  "reviewed_head": "057aa5a69a288eb8ddca67fbb53fcc1c1bb87da9",
+  "validation": {
+    "run": 53070291152,
+    "conclusion": "success",
+    "disclosures": "Full, coastal and publication scans passed."
+  },
+  "deployment": {
+    "run": 53074408369,
+    "commit": "c218ecc42feafc04e992b1eac3df0d831415e965",
+    "conclusion": "success",
+    "completed_utc": "2027-01-01T02:43:17Z",
+    "delivery": "verified-r2"
+  },
+  "verified_routes": [
+    "/knowledge/odisha-forest-and-tree-cover/"
+  ],
+  "verification": {
+    "checked_ist": "2027-01-01T08:14:23+05:30",
+    "article_http": 200,
+    "poster_http": 200,
+    "canonical": "https://projectodisha.org/knowledge/odisha-forest-and-tree-cover/",
+    "poster": "https://projectodisha.org/images/weekly/odisha-forest-and-tree-cover.png",
+    "verified": "Public title, author, figures, source links, four citations and returns, further reading, corrections link, sharing image, dimensions and alt text verified. Live PNG matches the original SHA-256."
+  }
 }
