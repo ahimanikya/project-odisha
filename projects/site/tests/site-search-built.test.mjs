@@ -37,6 +37,7 @@ test('full preview search indexes exactly the public HTML allowlist, including b
   ['Which airport grew faster, Bhubaneswar or Jharsuguda?','/knowledge/bhubaneswar-jharsuguda-airport-growth/'],
   ['How do you count 33 caves on two hills?','/knowledge/udayagiri-khandagiri-33-caves/'],
   ['Where does a roadside tree count in Odisha’s forest survey?','/knowledge/odisha-forest-and-tree-cover/'],
+  ['Why did Mayurbhanj join Odisha in January if the agreement was signed in October?','/knowledge/mayurbhanj-joined-odisha/'],
   ['The Sketches I Kept','/stories/the-sketches-i-kept/'],['Three Principles While Falling in Love','/stories/three-principles-while-falling-in-love/'],
  ])assert.equal(search(q)[0].href,route,q);
  assert.ok(search('ଓଡ଼ିଆ').some(row=>row.href.startsWith('/dhaga/sayings/')));

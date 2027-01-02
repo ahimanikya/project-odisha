@@ -1,0 +1,26 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { Content } from '../../content-notes/mayurbhanj-joined-odisha.md';
+
+const poster = {
+  src: '/images/weekly/mayurbhanj-joined-odisha.png',
+  alt: 'A red and cream calendar shows Saturday, 1 January 1949, when the princely state of Mayurbhanj became a district of Orissa, now Odisha.',
+  width: 1080,
+  height: 1350,
+};
+---
+<Shell title="Why did Mayurbhanj join Odisha in January if the agreement was signed in October?" description="Two letters to Baripada help explain the difference between signing the agreement, handing over the administration and joining Orissa on 1 January 1949." active="explore" shareImage={poster}>
+  <article class="wrap prose"><Content /></article>
+</Shell>
+
+<style>
+  article :global(.weekly-poster) {
+    width: min(100%, 28rem);
+    margin: 2rem auto;
+  }
+  article :global(.weekly-poster img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
