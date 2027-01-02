@@ -4,13 +4,13 @@ import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import ArticleByline from '../../../components/ArticleByline.astro';
 import ArticleReadingPath from '../../../components/ArticleReadingPath.astro';
 import authorEdition from '../../../data/cultural-book.json';
-import KotpadNotes from '../../../components/KotpadNotes.astro';
 import KotpadText from '../../../components/KotpadText.astro';
 import KotpadContents from '../../../components/KotpadContents.astro';
 import book from '../../../data/mirgan-kotpad-book.json';
 import '../../../styles/article-reading.css';
 import '../../../styles/kotpad-reading.css';
 const opening=book.bookends.slice(0,2),closing=book.bookends.slice(2);
+const scopedBlocks=(c:any)=>c.blocks.map((b:any)=>({...b,html:b.html.replace(/(id|href)="(#?)(ref-|note-)/g,`$1="$2reader-${c.slug}-$3`)}));
 const section=(s:any)=>({slug:'reading-'+s.id,title:s.title,group:'From the book',source:'reader-'+s.id,url:'#'+s.id});
 const entries=[...opening.map(section),...book.chapters.map(c=>({slug:c.slug,title:c.title,number:c.number,group:c.part,label:'Chapter '+c.number+' · '+c.part,source:'reader-'+c.slug,url:'/stories/kotpad/'+c.slug+'/'})),...closing.map(section),{slug:'reading-references',title:'Footnotes & Sources',group:'Sources',source:'references',url:'#references'}];
 ---
@@ -31,7 +31,7 @@ const entries=[...opening.map(section),...book.chapters.map(c=>({slug:c.slug,tit
 <section id="about-author" class="book-section"><h2>About the author</h2><img src={authorEdition.portrait.src} alt={authorEdition.portrait.alt} width="160" height="160" loading="lazy"/><p>{authorEdition.authorBio}</p></section>
 </article>
 {book.bookends.map(s=><template id={'reader-'+s.id}><KotpadText blocks={s.blocks} headingLevel={3}/></template>)}
-{book.chapters.map(c=><template id={'reader-'+c.slug}><KotpadText blocks={c.blocks}/><KotpadNotes sources={c.sources}/></template>)}
+{book.chapters.map(c=><template id={'reader-'+c.slug}><KotpadText blocks={scopedBlocks(c)}/><section id={`reader-${c.slug}-story-sources`} class="article-footnotes" aria-labelledby={`reader-${c.slug}-footnote-title`}><h2 id={`reader-${c.slug}-footnote-title`}>Footnotes &amp; Sources</h2><p>Reference numbers follow the book and remain the same across chapters.</p><ol>{c.sources.map(s=><li id={`reader-${c.slug}-note-${s.number}`} value={s.number} tabindex="-1"><a href={s.url}>{s.title}</a> {s.note} <span class="footnote-returns">{s.returns.map((id,i)=><a href={`#reader-${c.slug}-${id}`} data-footnote-backref aria-label={`Return to passage ${i+1} for footnote ${s.number}`}>↩{i>0?i+1:''}</a>)}</span></li>)}</ol></section></template>)}
 
 <script is:inline type="application/json" id="kotpad-manifest" set:html={JSON.stringify({title:book.title,author:book.author,route:'/stories/kotpad/book/',cover:book.cover,backCover:{src:'/images/mirgan-kotpad/back-cover.png',alt:'Back cover of Mirgan Households and Kotpad Textiles'},portrait:authorEdition.portrait,authorBio:authorEdition.authorBio,description:book.synopsis,chapters:entries}).replaceAll('<','\\u003c')}></script>
 <script>import '../../../scripts/kotpad-reader.js';</script>

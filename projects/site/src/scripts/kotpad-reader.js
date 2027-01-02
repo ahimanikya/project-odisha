@@ -59,7 +59,8 @@ function contents(){
 async function chapter(c){
  const source=document.getElementById(c.source);
  if(!source)throw Error('Missing book section');
- return '<small>'+escape(c.label||c.group)+'</small><h1>'+escape(c.title)+'</h1>'+source.innerHTML.replace(/^<h2[^>]*>.*?<\/h2>/,'');
+ const html=source.tagName==='TEMPLATE'?source.innerHTML.replaceAll(c.source+'-',''):source.innerHTML;
+ return '<small>'+escape(c.label||c.group)+'</small><h1>'+escape(c.title)+'</h1>'+html.replace(/^<h2[^>]*>.*?<\/h2>/,'');
 }
 function layout(n=page){
  if(!flow)return;
