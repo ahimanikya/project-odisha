@@ -3,6 +3,17 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {letterpress} from '../tools/letterpress.mjs';
 
+test('coastal publication permits every Dongria Letterform jacket asset',async()=>{
+ const edition=JSON.parse(await readFile(new URL('../editions/coast.json',import.meta.url),'utf8'));
+ const cover=JSON.parse(await readFile(new URL('../src/data/dongria-signature-cover.json',import.meta.url),'utf8'));
+ const finalizer=await readFile(new URL('../tools/finalize-edition.py',import.meta.url),'utf8');
+ const rule=finalizer.match(/unique_strings\('downloads', r'([^']+)'\)/)[1];
+ for(const face of ['front','spine','back']){
+  assert.ok(edition.downloads.includes(cover[face].src),face);
+  assert.match(cover[face].src,new RegExp('^(?:'+rule+')$'),face+' accepted by edition guard');
+ }
+});
+
 test('publication retains the approved Dongria Letterform jacket, historical photo credits, reader and private invitations alongside the other jackets',async()=>{
  const paths=['books/index.html','stories/dongria/book/index.html'];
  const pages=await Promise.all(paths.map(async path=>({path,html:await readFile('dist/'+path,'utf8')})));
