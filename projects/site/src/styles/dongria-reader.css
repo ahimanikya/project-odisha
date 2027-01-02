@@ -1,5 +1,5 @@
 /* Original botanical printer's marks and schematic hill contours; no community motifs. */
-#dongria-reader{--dr-forest:#193d32;--dr-earth:#914b36;--dr-paper:#f6f0df;--dr-line:#c4b399;--dr-type:Baskerville,"Palatino Linotype",Palatino,Georgia,serif;position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--dr-paper);background:radial-gradient(ellipse at top,#264e40,#112b24);font:18px/1.5 var(--dr-type);color-scheme:light;overflow:hidden}
+#dongria-reader{--dr-forest:#193d32;--dr-earth:#914b36;--dr-paper:#f6f0df;--dr-line:#c4b399;--dr-type:var(--dongria-type);position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--dr-paper);background:radial-gradient(ellipse at top,#264e40,#112b24);font:18px/1.5 var(--dr-type);color-scheme:light;overflow:hidden}
 #dongria-reader::backdrop{background:#112b24}
 #dongria-reader *{box-sizing:border-box}
 #dongria-reader .dr-volume{width:min(96vw,1420px);height:100%;margin:auto;display:grid;grid-template-rows:66px minmax(0,1fr) 64px;gap:0}

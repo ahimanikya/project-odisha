@@ -55,7 +55,7 @@ Red, yellow and green recur alongside threads described as brown or maroon. The 
 
 Colour words vary between accounts. The GI description gives *Kambita*, *Hinga* and *Sanja* for red, yellow and green. Rajadhyaksha records *netru*, *hinga* and *kadi* alongside red, yellow and dark brown. Sanghamitra Sethi and Paramananda Naik’s study of 40 women and girls in Kurli gram panchayat records *Kambiti*, *Aka*, *Hinga* and *Mirga* for red, green, yellow and brown.[^2][^11][^13] The sources do not resolve the differences in wording.
 
-The 2018 *Odia–Kuvi Sabdakosh* adds another connection: its blood entry includes **ନେତରୁ**, while turmeric is **ହିଙ୍ଗା** and yellow is **ହିଙ୍ଗାରାଙ୍ଗୁ**.[^12] These entries help explain relationships between words and substances; they do not establish a dye recipe. Sethi treats earlier natural dyes as probable, while the GI description asserts forest-derived colours without a dated recipe or material test in the inspected passages. A yellow thread’s association with turmeric does not show what dyed it.[^5][^11]
+The 2018 *Odia–Kuvi Sabdakosh* adds another connection: its blood entry includes <strong lang="or">ନେତରୁ</strong>, while turmeric is <strong lang="or">ହିଙ୍ଗା</strong> and yellow is <strong lang="or">ହିଙ୍ଗାରାଙ୍ଗୁ</strong>.[^12] These entries help explain relationships between words and substances; they do not establish a dye recipe. Sethi treats earlier natural dyes as probable, while the GI description asserts forest-derived colours without a dated recipe or material test in the inspected passages. A yellow thread’s association with turmeric does not show what dyed it.[^5][^11]
 
 ## Recognition and what reaches the maker
 
