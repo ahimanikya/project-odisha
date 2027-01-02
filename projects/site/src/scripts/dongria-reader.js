@@ -24,10 +24,23 @@
   ];
   const keys = sections.map(section => section.key);
   const cache = new Map();
+  let anchors = new Map(), passages = [], position = null, lastColumn = 0;
+  let restoring = false, programmaticScrollTop = null, scrollTimer;
+  const noteOrigins = new Map();
   let current = 0, page = 0, total = 1, pitch = 1, flow, sequence = 0, busy = false;
   let scrolling = false, animation, touch, previousOverflow, returnFocus;
   const single = () => matchMedia('(max-width: 800px)').matches;
-  const entryHash = (index, number = 0) => '#read-' + keys[index] + (number ? '/' + number : '');
+  const entryHash = (index, passage) => '#read-' + keys[index] + (passage && typeof passage === 'object'
+    ? '/at/' + encodeURIComponent(passage.anchor) + '/' + (passage.offset || 0)
+    : passage ? '/' + passage : '');
+  function readHash(hash = location.hash) {
+    const match = hash.match(/^#read-([^/]+)(?:\/(?:at\/([^/]+)(?:\/(\d+))?|(\d+|end)))?$/);
+    if (!match) return null;
+    const index = keys.indexOf(match[1]);
+    if (index < 0) return null;
+    try { return {index, passage: match[2] ? {anchor:decodeURIComponent(match[2]), offset:Number(match[3]) || 0} : null, legacy:match[4]}; }
+    catch { return null; }
+  }
   const sectionHash = key => '#read-' + key;
   const contents = () => `<nav class="dr-contents" aria-label="Book contents"><h1>Contents</h1>${book.frontmatter.map(item => `<a href="${sectionHash(item.key)}">${esc(item.title)}</a>`).join('')}${book.parts.map(part => `<h2>${esc(part.title)}</h2>${book.chapters.filter(item => item.part === part.id).map(item => `<a href="${sectionHash(item.slug)}"><span>${String(item.number).padStart(2, '0')}</span>${esc(item.title)}</a>`).join('')}`).join('')}${book.backmatter.map(item => `<a href="${sectionHash(item.key)}">${esc(item.title)}</a>`).join('')}</nav>`;
   function prepare(element, promoteHeading = false) {
@@ -43,6 +56,7 @@
     const ids = new Map();
     for (const node of clone.querySelectorAll('[id]')) {
       const old = node.id;
+      node.dataset.drSourceId = old;
       node.id = 'dr-content-' + old;
       ids.set(old, node.id);
     }
@@ -99,9 +113,125 @@
     ], {duration: 430, easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'both'});
     motion.onfinish = () => { if (animation === leaf) cancelAnimation(); };
   }
+  // Passage identities depend on text/semantic source IDs, never viewport geometry.
+  // This small non-security fingerprint keeps shared links concise and deterministic.
+  function passageKey(element) {
+    if (element.dataset.drSourceId) return element.dataset.drSourceId;
+    const value = element.tagName + ':' + (element.textContent.trim().replace(/\s+/g, ' ') || element.getAttribute('src') || element.getAttribute('aria-label') || 'image');
+    let fingerprint = 2166136261;
+    for (let i = 0; i < value.length; i++) fingerprint = Math.imul(fingerprint ^ value.charCodeAt(i), 16777619) >>> 0;
+    const label = value.slice(value.indexOf(':') + 1).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
+    return 'passage-' + (label || element.tagName.toLowerCase()) + '-' + fingerprint.toString(36);
+  }
+  function indexPassages() {
+    anchors = new Map(); passages = [];
+    if (!flow) return;
+    for (const element of flow.querySelectorAll('[id]')) {
+      anchors.set(element.id, element);
+      if (element.dataset.drSourceId) anchors.set(element.dataset.drSourceId, element);
+    }
+    const occurrences = new Map();
+    for (const element of flow.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,th,td,nav a,img,svg')) {
+      if (element.closest('svg') && element.tagName.toLowerCase() !== 'svg') continue;
+      const key = passageKey(element), count = (occurrences.get(key) || 0) + 1;
+      occurrences.set(key, count);
+      const anchor = count > 1 ? key + '-' + count : key;
+      element.dataset.drPassage = anchor;
+      anchors.set(anchor, element);
+      passages.push({anchor, element});
+    }
+  }
+  function textRuns(element) {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const runs = []; let node, offset = 0;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement.closest('script,style,svg,[aria-hidden="true"]')) continue;
+      runs.push({node, start:offset}); offset += node.length;
+    }
+    return runs;
+  }
+  function characterRange(passage) {
+    const element = anchors.get(passage?.anchor);
+    if (!element) return null;
+    const runs = textRuns(element);
+    const length = runs.reduce((n, run) => n + run.node.length, 0);
+    let offset = Math.max(0, Math.min(Number(passage.offset) || 0, Math.max(0, length - 1)));
+    for (const run of runs) {
+      if (offset >= run.start + run.node.length) continue;
+      let local = Math.max(0, offset - run.start);
+      while (local < run.node.length && /\s/.test(run.node.data[local])) local++;
+      if (local === run.node.length) continue;
+      const range = document.createRange();
+      range.setStart(run.node, local); range.setEnd(run.node, Math.min(run.node.length, local + 1));
+      if ([...range.getClientRects()].some(rect => rect.width && rect.height)) return range;
+    }
+    return null;
+  }
+  function positionFor(element) {
+    const own = element.dataset.drSourceId || element.dataset.drPassage || (element.id && anchors.has(element.id) ? element.id : null);
+    if (own) return {anchor:own, offset:0};
+    const parent = element.closest('[data-dr-passage]');
+    if (!parent) return null;
+    const range = document.createRange(); range.selectNodeContents(parent); range.setEndBefore(element);
+    return {anchor:parent.dataset.drPassage, offset:range.toString().length};
+  }
+  const isOnSheet = (rect, sheet) => rect.width > 0 && rect.height > 0 && rect.left >= sheet.left - 1 && rect.right <= sheet.right + 1 && rect.top >= sheet.top - 1 && rect.bottom <= sheet.bottom + 1;
+  function captureVisible() {
+    if (!flow) return null;
+    const box = stage.querySelector('.dr-sheet').getBoundingClientRect();
+    for (const passage of passages) {
+      const {element, anchor} = passage;
+      if (element.matches('img,svg')) {
+        if (isOnSheet(element.getBoundingClientRect(), box)) return {anchor, offset:0};
+        continue;
+      }
+      for (const run of textRuns(element)) {
+        for (const match of run.node.data.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(run.node, match.index); range.setEnd(run.node, match.index + match[0].length);
+          const rects = [...range.getClientRects()];
+          if (!rects.some(rect => isOnSheet(rect, box))) continue;
+          if (isOnSheet(rects[0], box)) return {anchor, offset:run.start + match.index};
+          // A long URL/word can itself cross a column boundary.
+          for (let i = match.index; i < match.index + match[0].length; i++) {
+            range.setStart(run.node, i); range.setEnd(run.node, i + 1);
+            if ([...range.getClientRects()].some(rect => isOnSheet(rect, box))) return {anchor, offset:run.start + i};
+          }
+        }
+      }
+    }
+    return position || (passages[0] ? {anchor:passages[0].anchor, offset:0} : null);
+  }
+  function remember(passage = captureVisible()) {
+    if (!passage) return;
+    position = passage;
+    history.replaceState(null, '', entryHash(current, passage));
+  }
   function updateButtons() {
     $('#dr-prev').disabled = current === 0 && page === 0;
     $('#dr-next').disabled = current === sections.length - 1 && page >= total - 1;
+  }
+  function measure() {
+    if (!flow || scrolling) return;
+    const sheet = stage.querySelector('.dr-sheet'); sheet.scrollLeft = 0; sheet.scrollTop = 0;
+    const style = getComputedStyle(flow);
+    pitch = parseFloat(style.width) + parseFloat(style.columnGap);
+    const origin = flow.getBoundingClientRect(), columns = single() ? 1 : 2;
+    const columnPitch = pitch / columns;
+    let furthest = 1;
+    // Inspect every actual rendered text line, including rights and companion text
+    // after the notes. A numbered note or an empty sentinel is not an end marker.
+    const walker = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT); let node;
+    while ((node = walker.nextNode())) {
+      if (!node.data.trim() || node.parentElement.closest('script,style,svg,[aria-hidden="true"]')) continue;
+      const range = document.createRange(); range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) if (rect.width && rect.height) furthest = Math.max(furthest, rect.right - origin.left);
+    }
+    for (const element of flow.querySelectorAll('img,svg')) {
+      for (const rect of element.getClientRects()) if (rect.width && rect.height) furthest = Math.max(furthest, rect.right - origin.left);
+    }
+    lastColumn = Math.max(0, Math.floor((furthest - 1) / columnPitch));
+    total = Math.floor(lastColumn / columns) + 1;
   }
   function paginate(requested = page) {
     if (!flow) return;
@@ -110,28 +240,40 @@
       $('#dr-count').textContent = sections[current].title + ' · Scroll view';
       updateButtons(); return;
     }
-    // Keep focus-driven browser scrolling from adding to the column translation.
-    const sheet = stage.querySelector('.dr-sheet');
-    sheet.scrollLeft = 0; sheet.scrollTop = 0;
-    const style = getComputedStyle(flow);
-    pitch = parseFloat(style.width) + parseFloat(style.columnGap);
-    const sentinel = flow.querySelector('.dr-end');
-    const end = sentinel.getBoundingClientRect();
-    const origin = flow.getBoundingClientRect();
-    total = Math.max(1, Math.floor((end.left - origin.left + 1) / pitch) + 1);
     page = requested === 'end' ? total - 1 : Math.max(0, Math.min(total - 1, Number(requested) || 0));
     flow.style.transform = `translateX(${-page * pitch}px)`;
     const first = page * (single() ? 1 : 2) + 1;
     $('.dr-folio-left').textContent = first;
-    $('.dr-folio-right').textContent = end.left - origin.left >= page * pitch + pitch / 2 - 1 ? first + 1 : '';
+    $('.dr-folio-right').textContent = lastColumn >= first ? first + 1 : '';
     $('#dr-count').textContent = `${sections[current].chapter ? 'Ch. ' + sections[current].number + ' · ' : ''}${single() ? 'Page' : 'Spread'} ${page + 1} of ${total}`;
     updateButtons();
   }
+  function revealPosition(passage, focus = false) {
+    const target = anchors.get(passage?.anchor);
+    if (!target) return false;
+    const range = characterRange(passage);
+    const rect = range && [...range.getClientRects()].find(item => item.width && item.height) || [...target.getClientRects()].find(item => item.width && item.height) || target.getBoundingClientRect();
+    restoring = true;
+    if (scrolling) {
+      const sheet = stage.querySelector('.dr-sheet');
+      sheet.scrollTop += rect.top - sheet.getBoundingClientRect().top;
+      programmaticScrollTop = sheet.scrollTop;
+      paginate();
+    } else {
+      const offset = rect.left - flow.getBoundingClientRect().left;
+      paginate(Math.floor((offset + 1) / pitch));
+    }
+    remember(passage);
+    if (focus) { target.tabIndex = -1; target.focus({preventScroll:true}); }
+    restoring = false;
+    return true;
+  }
   function reflow() {
-    paginate(location.hash.split('/')[1] || page);
-    // Images/fonts can move a focused reference to another column after focusin.
-    // Keep that reference reachable rather than retaining only its old page number.
-    if (flow?.contains(document.activeElement)) reveal(document.activeElement);
+    if (!flow) return;
+    cancelAnimation();
+    const saved = position;
+    measure();
+    if (!saved || !revealPosition(saved)) { paginate(); remember(); }
   }
   function open() {
     if (dialog.open) return;
@@ -154,15 +296,19 @@
     location.hash = entryHash(index, number);
   }
   async function render() {
-    const match = location.hash.match(/^#read-([^/]+)(?:\/(\d+|end))?$/);
-    const next = match ? keys.indexOf(match[1]) : -1;
-    if (next < 0) { if (dialog.open) close(); return; }
+    const address = readHash();
+    if (!address) { if (dialog.open) close(); return; }
+    const next = address.index;
+    if (dialog.open && flow && current === next && !busy) {
+      cancelAnimation(); measure();
+      if (!address.passage || !revealPosition(address.passage)) { paginate(address.legacy || 0); remember(); }
+      return;
+    }
     const ticket = ++sequence;
     open();
     const section = sections[next];
     const isCover = section.key === 'cover' || section.key === 'back';
-    busy = true;
-    stage.setAttribute('aria-busy', 'true');
+    busy = true; stage.setAttribute('aria-busy', 'true');
     let html;
     try {
       if (isCover) {
@@ -173,34 +319,42 @@
       } else if (section.key === 'contents') html = contents();
       else html = await content(section);
     } catch {
-      html = `<h1>We couldn’t open this section</h1><p>The complete reading remains available on its original page.</p><p><button type="button" id="dr-retry">Try again</button> · <a href="${esc(section.route || '#' + (section.source || section.key))}">Read the scrolling page</a></p>`;
+      html = `<h1>We couldn’t open this section</h1><p>The complete reading remains available on its original page.</p><p><button type="button" id="dr-retry">Try again</button> · <a data-dr-fallback href="${esc(section.route || '#' + (section.source || section.key))}">Read the scrolling page</a></p>`;
     }
     if (ticket !== sequence) return;
     const snapshot = flow && !scrolling ? stage.querySelector('.dr-sheet')?.cloneNode(true) : null;
     const direction = next - current;
     const focusWasInContent = flow?.contains(document.activeElement);
-    current = next; page = 0; total = 1; busy = false;
+    current = next; page = 0; total = 1; position = null; busy = false;
     document.title = section.title === book.title ? book.title : section.title + ' — ' + book.title;
     stage.removeAttribute('aria-busy');
     stage.classList.toggle('dr-open', !isCover);
     stage.classList.toggle('dr-scrolling', scrolling && !isCover);
-    stage.innerHTML = isCover ? html : `<div class="dr-running" aria-hidden="true"><span>Dongria Kondh</span><span>${esc(section.title)}</span></div><div class="dr-sheet"><article class="dr-flow" lang="en">${html}<span class="dr-end" aria-hidden="true"></span></article></div><div class="dr-folios" aria-hidden="true"><span class="dr-folio-left"></span><span class="dr-folio-right"></span></div>`;
+    stage.innerHTML = isCover ? html : `<div class="dr-running" aria-hidden="true"><span>Dongria Kondh</span><span>${esc(section.title)}</span></div><div class="dr-sheet"><article class="dr-flow" lang="en">${html}</article></div><div class="dr-folios" aria-hidden="true"><span class="dr-folio-left"></span><span class="dr-folio-right"></span></div>`;
     flow = $('.dr-flow');
     $('#dr-scroll').disabled = isCover;
     $('#dr-scroll').setAttribute('aria-pressed', String(scrolling));
     $('#dr-scroll').textContent = scrolling ? 'Page view' : 'Scroll view';
     $('#dr-count').textContent = section.title;
-    $('#dr-retry')?.addEventListener('click', render);
+    $('#dr-retry')?.addEventListener('click', () => { flow = null; render(); });
     if (flow) {
+      indexPassages(); measure();
+      if (!address.passage || !revealPosition(address.passage)) { paginate(address.legacy || 0); remember(); }
       for (const img of flow.querySelectorAll('img')) {
-        img.addEventListener('load', () => { if (ticket === sequence) reflow(); }, {once: true});
+        img.addEventListener('load', () => { if (ticket === sequence) reflow(); }, {once:true});
       }
-      paginate(match[2]);
       document.fonts.ready.then(() => { if (ticket === sequence) reflow(); });
+      stage.querySelector('.dr-sheet').addEventListener('scroll', () => {
+        if (!scrolling || restoring) return;
+        const sheet = stage.querySelector('.dr-sheet'), programmed = programmaticScrollTop;
+        programmaticScrollTop = null;
+        if (programmed !== null && Math.abs(sheet.scrollTop - programmed) < 1) return;
+        clearTimeout(scrollTimer); scrollTimer = setTimeout(() => { if (ticket === sequence && scrolling) remember(); }, 100);
+      }, {passive:true});
       turnAnimation(snapshot, direction);
       if (focusWasInContent) {
-        const heading = flow.querySelector('h1,h2');
-        if (heading) { heading.tabIndex = -1; heading.focus({preventScroll: true}); }
+        const target = address.passage && anchors.get(address.passage.anchor) || flow.querySelector('h1,h2');
+        if (target) { restoring = true; target.tabIndex = -1; target.focus({preventScroll:true}); restoring = false; }
       }
     }
     updateButtons();
@@ -213,37 +367,70 @@
     }
     cancelAnimation();
     const snapshot = stage.querySelector('.dr-sheet').cloneNode(true);
-    paginate(page + direction);
-    history.replaceState(null, '', entryHash(current, page));
-    turnAnimation(snapshot, direction);
+    paginate(page + direction); remember(); turnAnimation(snapshot, direction);
   }
   function reveal(target) {
-    if (scrolling) { target.scrollIntoView({block: 'nearest'}); return; }
-    const offset = target.getBoundingClientRect().left - flow.getBoundingClientRect().left;
-    paginate(Math.floor((offset + 1) / pitch));
-    history.replaceState(null, '', entryHash(current, page));
+    const passage = positionFor(target);
+    if (passage) revealPosition(passage);
+  }
+  function linkDestination(anchor) {
+    let url;
+    try { url = new URL(anchor.getAttribute('href'), location.href); } catch { return null; }
+    if (url.origin !== location.origin || (url.search && url.search !== location.search) || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return null;
+    const path = value => value.replace(/\/$/, '');
+    const chapter = sections.findIndex(section => section.route && path(section.route) === path(url.pathname));
+    if (chapter >= 0) {
+      let target; try { target = decodeURIComponent(url.hash.slice(1)); } catch { return null; }
+      return {index:chapter, passage:target ? {anchor:target, offset:0} : null};
+    }
+    if (path(url.pathname) !== path(location.pathname)) return null;
+    const reader = readHash(url.hash); if (reader) return reader;
+    let target; try { target = decodeURIComponent(url.hash.slice(1)); } catch { return null; }
+    if (anchors.has(target)) return {index:current, passage:{anchor:target, offset:0}};
+    if (target === 'chapters') target = 'contents';
+    const index = keys.indexOf(target);
+    return index >= 0 ? {index, passage:null} : null;
   }
   dialog.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href^="#"]');
-    if (!anchor) return;
-    const href = anchor.getAttribute('href');
-    if (href.startsWith('#read-')) return;
-    const target = flow && [...flow.querySelectorAll('[id]')].find(node => node.id === decodeURIComponent(href.slice(1)));
-    if (target) {
-      event.preventDefault(); cancelAnimation(); reveal(target);
-      target.tabIndex = -1; target.focus({preventScroll: true});
-    } else close();
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest('a[href]');
+    if (!anchor || anchor.hasAttribute('data-dr-fallback')) return;
+    const destination = linkDestination(anchor);
+    if (destination) {
+      event.preventDefault(); cancelAnimation();
+      if (anchor.hasAttribute('data-footnote-ref') && destination.passage) {
+        const origin = positionFor(anchor);
+        if (origin) noteOrigins.set(keys[current] + ':' + destination.passage.anchor.replace(/^dr-content-/, ''), origin);
+      }
+      if (destination.index === current && flow && destination.passage && anchors.has(destination.passage.anchor)) {
+        history.pushState(null, '', entryHash(current, destination.passage));
+        revealPosition(destination.passage, true);
+      } else navigate(destination.index, destination.passage || destination.legacy || 0);
+      return;
+    }
+    // A missing fragment must never silently dismiss the reading context.
+    const raw = anchor.getAttribute('href');
+    if (raw.startsWith('#')) {
+      event.preventDefault();
+      const note = anchor.closest('li[data-dr-source-id]');
+      const origin = note && noteOrigins.get(keys[current] + ':' + note.dataset.drSourceId);
+      if (anchor.hasAttribute('data-footnote-backref') && origin && revealPosition(origin, true)) return;
+      $('#dr-count').textContent = 'Linked passage unavailable; your place is kept.';
+    }
   });
   dialog.addEventListener('focusin', event => {
-    if (flow?.contains(event.target)) { cancelAnimation(); reveal(event.target); }
+    if (!restoring && flow?.contains(event.target)) { cancelAnimation(); reveal(event.target); }
   });
   $('#dr-prev').addEventListener('click', () => turn(-1));
   $('#dr-next').addEventListener('click', () => turn(1));
   $('#dr-close').addEventListener('click', () => { location.hash = 'contents'; });
   dialog.addEventListener('cancel', event => { event.preventDefault(); location.hash = 'contents'; });
   $('#dr-scroll').addEventListener('click', () => {
-    scrolling = !scrolling;
-    render();
+    const saved = position || captureVisible(); scrolling = !scrolling;
+    stage.classList.toggle('dr-scrolling', scrolling);
+    $('#dr-scroll').setAttribute('aria-pressed', String(scrolling));
+    $('#dr-scroll').textContent = scrolling ? 'Page view' : 'Scroll view';
+    measure(); if (!saved || !revealPosition(saved)) paginate();
   });
   dialog.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey || scrolling || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
@@ -265,12 +452,6 @@
   }, {passive: true});
   stage.addEventListener('touchcancel', () => { touch = null; }, {passive: true});
   window.addEventListener('hashchange', render);
-  window.addEventListener('resize', () => {
-    if (!dialog.open || !flow) return;
-    cancelAnimation();
-    const ratio = page / Math.max(1, total - 1);
-    paginate(); paginate(Math.round(ratio * (total - 1)));
-    if (flow.contains(document.activeElement)) reveal(document.activeElement);
-  });
+  window.addEventListener('resize', () => { if (dialog.open && flow) reflow(); });
   render();
 })();
