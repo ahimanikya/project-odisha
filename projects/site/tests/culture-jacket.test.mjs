@@ -10,6 +10,7 @@ test('Odisha reader bundles the matching letterpress jacket without changing cha
  assert.deepEqual(manifest.chapters,source.chapters.map(({slug,title,number,part})=>({slug,title,number,part})));
  for(const [field,suffix] of [['cover',''],['backCover','-back']]){
   const face=manifest[field];assert.equal(face.width,864);assert.equal(face.height,1232);
+  assert.ok(html.includes('src="'+face.src+'"'),'jacket panel is also a retained HTML resource for scrolling readers');
   assert.deepEqual(readFileSync('dist'+face.src),readFileSync('tools/lp-odisha'+suffix+'.webp'));
  }
  const spines=readdirSync('dist/_astro').filter(p=>/^lp-odisha-spine\..*\.webp$/.test(p));assert.equal(spines.length,1);
