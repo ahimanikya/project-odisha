@@ -21,7 +21,9 @@
   const viewport = $('.dr-viewport'), flow = $('.dr-flow'), paper = $('.dr-paper');
   const status = $('#dr-status'), previous = $('#dr-prev'), next = $('#dr-next');
   let index = -1, page = 0, total = 1, pitch = 1, sequence = 0, busy = false, scroll = false;
-  let opener, beforeHash = '', previousOverflow = '', touch, resizeTimer;
+  let opener, beforeHash = '', previousOverflow = '', touch, resizeTimer, geometryFrame;
+  let measuredWidth = 0, measuredHeight = 0;
+  const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
   let noteOpener;
   const narrow = () => window.matchMedia('(max-width: 800px)').matches;
   const isBookHash = hash => keys.includes(hash.replace(/^#/, '').split('/')[0]);
@@ -168,10 +170,23 @@
     }
     // Use final font metrics and decoded image sizes before measuring columns.
     for (const img of flow.querySelectorAll('img')) img.loading = 'eager';
+    // Allow newly inserted Odia text to request its font faces before awaiting them.
+    await nextFrame();
+    if (token !== sequence) return;
     await Promise.all([document.fonts.ready, ...[...flow.querySelectorAll('img')].map(img => img.decode?.().catch(() => {}) || Promise.resolve())]);
     if (token !== sequence) return;
+    // Status and tool wrapping can shrink the paper after its first measurement.
+    // Keep the requested page (including /end) through both settling frames.
+    const requestedPage = wanted || 0;
+    layout(requestedPage);
+    for (let pass = 0; pass < 2; pass++) {
+      await nextFrame();
+      if (token !== sequence) return;
+      layout(requestedPage);
+    }
+    measuredWidth = viewport.clientWidth;
+    measuredHeight = viewport.clientHeight;
     busy = false; paper.removeAttribute('aria-busy');
-    layout(wanted || 0);
     animate(index - old);
     // Content focus is explicit; keyboard users can immediately read or tab onward.
     if (old !== index && old >= 0 && !wanted) { const heading = flow.querySelector('h2, .dr-cover, .dr-back'); if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); } }
@@ -225,6 +240,22 @@
     if (link && isBookHash(link.hash) && !reader.open) { opener = link; beforeHash = isBookHash(location.hash) ? '' : location.hash; }
   });
   window.addEventListener('hashchange', render);
-  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => layout(page), 120); });
+  function remeasure() {
+    if (!reader.open || busy) return;
+    cancelAnimationFrame(geometryFrame);
+    geometryFrame = requestAnimationFrame(() => {
+      if (!reader.open || busy) return;
+      measuredWidth = viewport.clientWidth;
+      measuredHeight = viewport.clientHeight;
+      layout(page);
+    });
+  }
+  // Observe the available page area, not the flowing text: pagination itself must
+  // not trigger a resize loop. Toolbar/footer wrapping and zoom do change it.
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    if (Math.abs(viewport.clientWidth - measuredWidth) > .5 || Math.abs(viewport.clientHeight - measuredHeight) > .5) remeasure();
+  }).observe(viewport);
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(remeasure, 120); });
+  document.fonts.addEventListener('loadingdone', remeasure);
   render();
 })();
