@@ -1,0 +1,8 @@
+/* Cuttack's English system-serif order, with script-scoped Odia and source fallbacks. */
+@font-face{font-family:DhagaChapakala;src:url('/dhaga/assets/Chapakala20-Regular.otf') format('opentype');font-display:swap;unicode-range:U+0B00-0B7F,U+0964-0965,U+200C-200D}
+@font-face{font-family:DhagaOdia;src:url('/dhaga/assets/NotoSerifOriya-Variable.woff2') format('woff2');font-display:swap;unicode-range:U+0B00-0B7F,U+0964-0965}
+@font-face{font-family:DhagaSourceFallback;src:url('/dhaga/assets/SourceSerif4-Variable.woff2') format('woff2');font-display:swap;unicode-range:U+0080-10FFFF}
+#page-top[data-dhaga-reading]>:is(header,main,footer),#dhaga-reader,#dhaga-reader-notes{--dhaga-book-face:DhagaChapakala,Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,DhagaOdia,DhagaSourceFallback,serif;--press-body:var(--dhaga-book-face);--press-display:var(--dhaga-book-face);--press-odia:var(--dhaga-book-face);font-family:var(--dhaga-book-face)}
+#page-top[data-dhaga-reading]>:is(header,main,footer) :is(h1,h2,h3,h4,h5,h6,p,li,a,label,button,input,select,summary,figcaption,blockquote,th,td,small,span,div,cite){font-family:var(--dhaga-book-face)}
+/* The site header/footer are separate chrome wrappers and do not inherit this rule. */
+.dhaga-type-credit{font-size:.9em}
