@@ -76,20 +76,41 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
         <DongriaInvitations />
       </footer>
     </article>
-    <article class="book-card" data-book="kotpad" aria-labelledby="kotpad-title">
+    <article class="book-card" data-book="kotpad" id="kotpad" aria-labelledby="kotpad-title">
       <BookCover title={kotpad.title} author={kotpad.author} ratio={kotpad.cover.width / kotpad.cover.height} spineColor="#69342b" spineTitle="Kotpad Cloth" frontSrc={kotpad.cover.src} backSrc="/images/mirgan-kotpad/back-cover.png" backWidth={767} backHeight={1200}><ResponsiveImage src={kotpad.cover.src} sizes="(max-width: 400px) 70vw, 246px" width={kotpad.cover.width} height={kotpad.cover.height} alt={kotpad.cover.alt} loading="lazy"/></BookCover>
       <header>
-        <p class="eyebrow">{kotpad.edition}</p>
+        <p class="eyebrow">People · Colour · Livelihoods</p>
         <h2 id="kotpad-title"><a href="/stories/kotpad/book/">{kotpad.title}</a></h2>
         
       </header>
       <div class="book-description">
         <p>Follow the work behind Kotpad cloth, from making colour and sharing earnings to learning and the working year. This first edition draws on published sources and named testimony.</p>
-        <p class="book-details">{kotpad.chapters.length} chapters · {kotpad.download.pages} pages</p>
+        <p class="book-details">{kotpad.chapters.length} chapters · Three parts</p>
         <p class="cover-credit">The illustrated cover of the first reading edition.</p>
       </div>
-      <footer class="book-actions">
-        <a href="/stories/kotpad/book/" aria-label={`Read online: ${kotpad.title}`}>Read online →</a>
+      <footer class="book-actions cuttack-actions">
+        <a href="/stories/kotpad/book/" aria-label={`Read online: ${kotpad.title}`}>Read the book →</a>
+        <details><summary>About the book</summary>{kotpad.synopsis.map(p=><p>{p}</p>)}<a href="/stories/kotpad/book/#contents">Browse the contents →</a></details>
+        {['memory','copy'].map(mode => (
+          <details id={'kotpad-'+mode} class="reader-invitation">
+            <summary>{mode==='memory'?'Share your memories':'Request a printed copy'}</summary>
+            {mode==='memory' ? <p>What do you remember about making, wearing or learning about Kotpad cloth? Tell me about the people and places you remember. Write in Odia or English.</p>
+              : <p>If you’d like to read a printed copy and share feedback, tell us about your connection to Kotpad cloth. We’ll contact you by email if one is available. Please leave out your postal address.</p>}
+            <p class="privacy">Only authorised Project Odisha editors and administrators can review your message and reply email. We’ll ask before publishing your words or name.</p>
+            <noscript>Please enable JavaScript to send this private message.</noscript>
+            <form method="post" action="/books/" hidden data-kotpad-invitation={mode} aria-label={mode==='memory'?'Share a memory of Kotpad cloth':'Request a printed copy of Mirgan Households and Kotpad Textiles'}>
+              <fieldset>
+                <legend>All fields are required</legend>
+                <label>Your name<input name="name" required maxlength="120" autocomplete="name" /></label>
+                <label>Reply email<input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+                <label>{mode==='memory'?'Your memory':'Your connection to Kotpad cloth'}<textarea name="text" rows={mode==='memory'?6:3} required maxlength="3000"></textarea></label>
+                <label class="consent"><input type="checkbox" name="consent" required /><span>I have permission to share this message and agree that Project Odisha may store it, review it and contact me about it.</span></label>
+                <button class="utk-button" type="submit">{mode==='memory'?'Send my memory':'Send my request'}</button>
+              </fieldset>
+            </form>
+            <p role="status" tabindex="-1" class="invite-status"></p>
+          </details>
+        ))}
       </footer>
     </article>
     <article class="book-card" data-book="cinema" aria-labelledby="cinema-title">
@@ -171,6 +192,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
 </div>
 </Shell>
 <script>
+  import '../scripts/kotpad-invitations';
   import {createSubmissionAttempts, submissionData, submissionErrors} from '../lib/heritage-submission.mjs';
 
   const cultureTitle = 'Odisha: Culture, Memory and Living Traditions';
@@ -266,6 +288,9 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   #odisha-culture .book-actions{display:grid;gap:0}
   #odisha-culture .book-actions>a{background:var(--ink);color:#ffdf95;padding:.65rem 1rem;border-radius:.25rem}
   #odisha-culture header:before{content:"";display:block;width:7rem;height:1.6rem;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20144%2032%22%20fill%3D%22%23996e23%22%3E%3Cg%20transform%3D%22translate%2872%2016%29%22%3E%3Ccircle%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20r%3D%2210.7%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23142b50%22%2F%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2845%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2890%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28135%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28225%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28270%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28315%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;margin:0 auto 1.25rem}
+
+:global(body #main) #kotpad{--press-title:#863b2d;--press-rule:#863b2d;--press-ink:#282522;--ink:#282522;--sea:#863b2d;--line:#cbb39d;--paper:#f5eddc;background:#f5eddc;scroll-margin-top:6rem;border:1px solid #ddc9b2;box-shadow:0 6px 22px #28252212}
+#kotpad .eyebrow,#kotpad .book-details{color:#863b2d}#kotpad h2 a,#kotpad summary{color:#863b2d}#kotpad .kotpad-byline{font:italic 1rem Georgia;margin:0 0 .6rem;color:#282522}#kotpad .book-actions>a{background:#863b2d;color:#f5eddc;padding:.65rem 1rem;border-radius:.25rem}#kotpad header:before{content:"";display:block;width:8rem;height:1.8rem;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20144%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23863b2d%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M3%2010H141M3%2016H141M3%2022H141M12%205V27M19%205V27M26%205V27M118%205V27M125%205V27M132%205V27%22%2F%3E%3Cpath%20fill%3D%22%23f5eddc%22%20stroke-width%3D%221.5%22%20d%3D%22M40%2016Q72-3%20104%2016Q72%2035%2040%2016Z%22%2F%3E%3Cpath%20d%3D%22M58%2016H86M63%2011V21M68%2010V22M73%2010V22M78%2011V21%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;margin:0 auto 1rem}#kotpad .reader-invitation{border-color:#863b2d40}#kotpad .book-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 </style>
 
 <style>
