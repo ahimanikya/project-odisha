@@ -1917,3 +1917,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2027-01-02 · POD-HIS-DAILY-28-30-20270102 · [Daily posts 28–30](../collections/daily-posts-28-30-20270102/index.md). Ahimanikya requested the 6–8 January series at 07:00 IST. The reviewed editions cover Arabica in Odisha, Lalitgiri relic caskets and the Jharsuguda credit-deposit ratio. Keep videos on the TODO list. The queue is separate from actual publication receipts.
 
 - 2027-01-02 · POD-HIS-DAILY-31-33-20270102 · [Daily posts 31–33](../collections/daily-posts-31-33-20270102/index.md). Ahimanikya requested the 9–11 January series at 07:00 IST. The reviewed editions cover Ganjapa pack patterns, two Similipal waterfalls and Odisha’s fish production. Keep videos on the TODO list. The queue is separate from actual publication receipts.
+
+- 2027-01-02 · POD-HIS-DAILY-34-36-20270102 · [Daily posts 34–36](../collections/daily-posts-34-36-20270102/index.md). Ahimanikya requested the 12–14 January series at 07:00 IST. The reviewed editions cover Dhauli’s edicts, Rourkela hockey and Makara Chaula. Keep videos on the TODO list. The queue is separate from actual publication receipts.
