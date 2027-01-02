@@ -1,6 +1,9 @@
 name: Publish Project Odisha
 
 on:
+  schedule:
+    # 03:00 IST, then a recovery check at 05:00 IST
+    - cron: '30 21,23 * * *'
   workflow_dispatch:
     inputs:
       publish_approved:
@@ -33,11 +36,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    if: github.repository == 'ahimanikya/project-odisha' && github.ref == 'refs/heads/main' && github.actor == 'ahimanikya' && (inputs.publish_approved || (github.event_name == 'schedule' && vars.DAILY_WEBSITE_SHA != ''))
+    runs-on: ubuntu-latest
+    outputs:
+      through: ${{ steps.date.outputs.through }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: date
+        env:
+          REVIEWED_MAIN: ${{ vars.DAILY_WEBSITE_SHA }}
+        run: python3 -B tools/daily/release.py select
+
   build:
+    needs: plan
     permissions:
       contents: read
       id-token: write
-    if: github.ref == 'refs/heads/main' && github.actor == 'ahimanikya' && inputs.publish_approved
+    if: needs.plan.outputs.through != ''
     runs-on: ubuntu-latest
     environment: r2-publication
     env:
@@ -71,7 +89,14 @@ jobs:
       - name: Hydrate exact reviewed Dhaga release PDF
         env:
           RUN_AUTHORIZED_PDF_HYDRATION: '1'
+          DHAGA_METADATA_READ_TOKEN: ${{ github.token }}
         run: python3 tools/verify-dhaga-pdf.py --descriptor ../odia-dhaga/pdf-delivery.json --packing ../odia-dhaga/packing-report.json --target ../odia-dhaga/odia-dhaga-book.pdf
+      - name: Include only released daily articles
+        if: env.DELIVERY != 'restore-dec29'
+        working-directory: .
+        env:
+          THROUGH: ${{ needs.plan.outputs.through }}
+        run: python3 -B tools/daily/materialize.py --through "$THROUGH"
       - run: npm run build
       - run: node tools/check-public-disclosures.mjs dist
       - run: npm test
@@ -108,7 +133,7 @@ jobs:
           path: projects/site/${{ env.DELIVERY == 'verified-r2' && 'dist-pages' || 'dist-publish' }}
 
   deploy:
-    needs: build
+    needs: [plan, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -148,3 +173,16 @@ jobs:
           # Only allowlisted fields: never print token, OIDC, full headers, body or stderr.
           print(json.dumps(result, ensure_ascii=True, indent=2))
           PYTHON
+
+  verify-daily:
+    needs: [plan, deploy]
+    if: inputs.delivery != 'restore-dec29'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify live article, canonical URL and both images
+        env:
+          THROUGH: ${{ needs.plan.outputs.through }}
+        run: python3 -B tools/daily/release.py verify "$THROUGH"

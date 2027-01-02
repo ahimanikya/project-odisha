@@ -109,7 +109,12 @@ jobs:
       - name: Hydrate exact reviewed Dhaga release PDF
         env:
           RUN_AUTHORIZED_PDF_HYDRATION: '1'
+          DHAGA_METADATA_READ_TOKEN: ${{ github.token }}
         run: python3 projects/site/tools/verify-dhaga-pdf.py --descriptor projects/odia-dhaga/pdf-delivery.json --packing projects/odia-dhaga/packing-report.json --target projects/odia-dhaga/odia-dhaga-book.pdf
+      - name: Validate the daily queue in the disposable review build
+        run: |
+          python3 -IB tools/daily/test_materialize.py
+          python3 -B tools/daily/release.py preview
       - name: Build and test full draft
         run: |
           npm run build
