@@ -21,3 +21,13 @@ Earliest handoff 4 January 2027 IST, after 24 and 25. Unpublished. Verify the ar
 Disha coordinates this local draft, the original diagram and the catalogue. Samanta has 26-hirapur/{article.md,caption.txt,alt-text.txt,write-up.md,review.json} only. Anvesha and Drishti review read-only. No website or social actions.
 
 The unpublished Hirapur package passed review. Task-specific assignments are released. Recheck the inventory and diagram before handoff.
+
+## Post 27 · Cyclone shelter roads
+
+Earliest handoff 5 January 2027 IST after posts 25 and 26. Unpublished. Recheck the project scope and website release before personal handoff. Video TODO.
+
+[27 · Shelter roads](27-cyclone-roads/article.md) · [Poster](27-cyclone-roads/poster.png) · [Alt text](27-cyclone-roads/alt-text.txt) · [Caption](27-cyclone-roads/caption.txt) · [Short write-up](27-cyclone-roads/write-up.md)
+
+Disha coordinates this local draft, diagram and catalogue. Samanta has 27-cyclone-roads/{article.md,caption.txt,alt-text.txt,write-up.md,review.json} only. Anvesha and Drishti review read-only. No publishing or social actions.
+
+The unpublished shelter roads package passed review. Task-specific assignments are released.
