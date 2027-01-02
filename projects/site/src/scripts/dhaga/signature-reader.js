@@ -24,15 +24,84 @@
   let opener, beforeHash = '', previousOverflow = '', touch, resizeTimer, geometryFrame;
   let measuredWidth = 0, measuredHeight = 0;
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
-  let noteOpener;
+  let noteOpener, noteReturn, currentAnchor = '', passages = [], passageMap = new Map(), positioning = false, scrollTimer;
   const narrow = () => window.matchMedia('(max-width: 800px)').matches;
   const isBookHash = hash => keys.includes(hash.replace(/^#/, '').split('/')[0]);
   const hash = (i, p = 0) => '#' + keys[i] + (p ? '/' + p : '');
   function go(i, p = 0) { if (i >= 0 && i < keys.length) location.hash = hash(i, p); }
+  // A place is a word within a text-derived block, never a screen number.
+  // Offsets refer to source text; they survive font, viewport and spread changes.
+  function textKey(text) {
+    let value = 2166136261;
+    for (const character of text) value = Math.imul(value ^ character.codePointAt(0), 16777619);
+    return (value >>> 0).toString(36);
+  }
+  function indexPassages() {
+    passages = []; passageMap = new Map();
+    const duplicates = new Map();
+    for (const block of flow.querySelectorAll('h1,h2,h3,h4,p,li,figcaption,img,a')) {
+      if (block.closest('[aria-hidden="true"]') || (block.matches('a') && block.closest('p,li,figcaption,h1,h2,h3,h4')) || (!block.matches('img,a') && block.querySelector('h1,h2,h3,h4,p,li,figcaption'))) continue;
+      const text = block.matches('img') ? block.alt + new URL(block.src, location.href).pathname : block.textContent;
+      if (!text.trim()) continue;
+      const stem = block.tagName.toLowerCase() + '-' + textKey(text);
+      const occurrence = (duplicates.get(stem) || 0) + 1; duplicates.set(stem, occurrence);
+      const key = stem + (occurrence > 1 ? '-' + occurrence : '');
+      block.dataset.drAnchor = key;
+      const part = {key, block, words:[]};
+      if (block.matches('img')) part.words.push({offset:0, element:block});
+      else {
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        let node, offset = 0;
+        while ((node = walker.nextNode())) {
+          for (const match of node.textContent.matchAll(/\S+/gu)) part.words.push({offset:offset + match.index, node, start:match.index, end:match.index + match[0].length});
+          offset += node.textContent.length;
+        }
+      }
+      passages.push(part); passageMap.set(key, part);
+    }
+  }
+  function wordRects(word) {
+    if (word.element) return [word.element.getBoundingClientRect()];
+    const range = document.createRange(); range.setStart(word.node, word.start); range.setEnd(word.node, word.end);
+    return [...range.getClientRects()];
+  }
+  function locatePassage(anchor) {
+    const match = /^at-(.+)~(\d+)$/.exec(anchor || '');
+    const part = match && passageMap.get(match[1]);
+    if (!part) return null;
+    const offset = Number(match[2]);
+    return {part, word:part.words.find(word => word.offset >= offset) || part.words.at(-1)};
+  }
+  function visiblePassage() {
+    const box = viewport.getBoundingClientRect();
+    const intersects = rect => rect.width && rect.height && rect.right > box.left + 1 && rect.left < box.right - 1 && rect.bottom > box.top + 1 && rect.top < box.bottom - 1;
+    for (const part of passages) {
+      if (![...part.block.getClientRects()].some(intersects)) continue;
+      for (const word of part.words) if (wordRects(word).some(intersects)) return 'at-' + part.key + '~' + word.offset;
+    }
+    return currentAnchor;
+  }
+  function savePassage(anchor = visiblePassage()) {
+    if (!anchor || paper.classList.contains('dr-cover-page') || paper.classList.contains('dr-contents-page')) return;
+    currentAnchor = anchor;
+    history.replaceState(null, '', hash(index, anchor));
+  }
+  function restorePassage(anchor) {
+    const place = locatePassage(anchor);
+    if (!place?.word) return false;
+    positioning = true;
+    const rect = wordRects(place.word)[0];
+    if (!rect) { positioning = false; return false; }
+    if (scroll) viewport.scrollTop += rect.top - viewport.getBoundingClientRect().top;
+    else layout(Math.floor(Math.max(0, rect.left - flow.getBoundingClientRect().left + 1) / pitch));
+    currentAnchor = anchor;
+    nextFrame().then(nextFrame).then(() => { positioning = false; });
+    return true;
+  }
   function close() {
     ++sequence;
     busy = false;
-    if (notes.open) notes.close();
+    if (notes.open) { noteReturn = ''; notes.close(); }
     if (reader.open) reader.close();
     document.documentElement.style.overflow = previousOverflow;
     document.title = originalTitle;
@@ -42,16 +111,24 @@
   $('#dr-close').addEventListener('click', close);
   reader.addEventListener('cancel', event => { event.preventDefault(); close(); });
   for (const button of notes.querySelectorAll('.dr-return')) button.addEventListener('click', () => notes.close());
-  notes.addEventListener('close', () => noteOpener?.focus({preventScroll:true}));
+  notes.addEventListener('close', () => {
+    if (noteReturn) { restorePassage(noteReturn); savePassage(noteReturn); }
+    noteOpener?.focus({preventScroll:true});
+  });
   function showNotes() {
     const entry = book.entries[index - 3];
     if (busy || !entry?.notesHTML) return;
     noteOpener = $('#dr-notes');
+    noteReturn = scroll ? visiblePassage() : currentAnchor || visiblePassage();
+    savePassage(noteReturn);
     notes.querySelector('#dr-notes-title').textContent = entry.id.replace('POD-', '') + ' · Source notes';
     notes.querySelector('.dr-notes-content').innerHTML = entry.notesHTML;
     notes.showModal();
   }
   $('#dr-notes').addEventListener('click', showNotes);
+  function bookColophon() {
+    return '<section class="dr-colophon"><h3>Reading and credits</h3><p>Read and share with care. Explanations and diagrams are contemporary aids, not evidence of a Dhaga’s age.</p><p>Chapakala 2.0 by Nasim Ali; Noto Serif Oriya and Source Serif 4. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p><p><a href="/stories/odia-dhaga/">The Poetry We Speak</a> · <a href="/stories/essential-odia-dhaga/">25 sayings to carry with you</a> · <a href="/books/">All books</a>.</p></section>';
+  }
   function contents() {
     return `<div class="dr-contents"><p class="dr-kicker">${book.entries.length} sayings · Odia and English</p><h2>Words to return to</h2><div class="dr-contents-links"><a href="#book-introduction">Introduction</a><a href="#book-author">About the author</a><a href="#book-back">Back cover</a></div><label for="dr-search">Find a saying in Odia, Romanised Odia or English</label><input id="dr-search" type="search" autocomplete="off"><p id="dr-results" role="status">${book.entries.length} sayings</p><ol role="list">${book.entries.map((entry, i) => `<li data-search="${escape([entry.id,entry.title,entry.odia,entry.transliteration,...(entry.tags || [])].join(' ').normalize('NFC').toLocaleLowerCase())}"><a href="#saying-${escape(entry.id)}"><span class="dr-entry-number">${String(i + 1).padStart(3, '0')}</span><span><span lang="or">${escape(entry.odia)}</span><span class="dr-english">${escape(entry.title)}</span></span></a></li>`).join('')}</ol></div>`;
   }
@@ -73,7 +150,7 @@
       }
     }
     for (const detail of body.querySelectorAll('details')) detail.open = true;
-    const html = `<p class="dr-kicker">${escape(entry.id.replace('POD-', '').replaceAll('-', ' '))}</p><h2 class="dr-saying" lang="or">${escape(entry.odia)}</h2><p class="dr-transliteration" lang="or-Latn">${escape(entry.transliteration || '')}</p><h3 class="dr-entry-title">${escape(entry.title)}</h3>${body.innerHTML}<div class="dr-tailpiece" aria-hidden="true">❞ · ❞</div>`;
+    const html = `<section id="${escape(entry.id)}" class="dr-original-entry"><p class="dr-kicker">${escape(entry.id.replace('POD-', '').replaceAll('-', ' '))}</p><h2 class="dr-saying" lang="or">${escape(entry.odia)}</h2><p class="dr-transliteration" lang="or-Latn">${escape(entry.transliteration || '')}</p><h3 class="dr-entry-title">${escape(entry.title)}</h3>${body.innerHTML}</section><section class="dr-inline-notes">${entry.notesHTML || ''}</section><section class="dr-colophon"><h3>Reading and credits</h3>${doc.querySelector('footer')?.innerHTML || ''}<p>Chapakala 2.0 by Nasim Ali. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p><p><a href="/stories/odia-dhaga/">The Poetry We Speak</a> · <a href="/stories/essential-odia-dhaga/">25 sayings to carry with you</a>.</p><p class="dr-ending"><a href="${escape(entry.route)}">Original reading and correction route</a></p></section><div class="dr-tailpiece" aria-hidden="true">❞ · ❞</div>`;
     cache.set(entry.id, html);
     // Bound the in-memory cache; the canonical routes remain the source.
     if (cache.size > 16) cache.delete(cache.keys().next().value);
@@ -118,6 +195,7 @@
     const target = keys.indexOf(key);
     if (target < 0) { if (reader.open) close(); return; }
     const token = ++sequence;
+    clearTimeout(scrollTimer);
     const old = index;
     if (!reader.open) {
       opener = document.activeElement;
@@ -125,12 +203,13 @@
       document.documentElement.style.overflow = 'hidden';
       reader.showModal();
     }
+    if (notes.open) { noteReturn = ''; notes.close(); }
     index = target;
     busy = true;
     paper.setAttribute('aria-busy', 'true');
     const entry = book.entries[index - 3];
     document.title = book.title + (entry ? ' — ' + entry.title : '') + ' | Project Odisha';
-    let html = '';
+    let html = '', loadFailed = false;
     paper.className = 'dr-paper';
     viewport.scrollTop = 0;
     if (index === 0) {
@@ -142,13 +221,16 @@
       paper.classList.add('dr-contents-page'); html = contents();
     } else if (entry) {
       try { html = await entryHTML(entry); }
-      catch { html = `<h2>This saying could not be opened</h2><p>Your place is saved. Please try again, or open its existing reader.</p><p><button type="button" id="dr-retry">Try again</button> · <a href="${escape(entry.route)}">Read this saying</a></p>`; }
+      catch { loadFailed = true; html = `<h2>This saying could not be opened</h2><p>Your place is saved. Please try again, or open its existing reader.</p><p><button type="button" id="dr-retry">Try again</button> · <a href="${escape(entry.route)}">Read this saying</a></p>`; }
     } else if (index === keys.length - 1) {
       paper.classList.add('dr-cover-page');
-      html = `<div class="dr-back"><span class="dr-tailpiece" aria-hidden="true">❞ · ❞</span><p class="dr-kicker">Project Odisha</p><h2>${escape(book.title)}</h2><h3 lang="or">${escape(book.titleOdia)}</h3><p>${escape(book.backText || 'Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations.')}</p><p>${book.entries.length} sayings · By ${escape(book.author)}</p><a href="#book-cover">Return to the cover →</a></div>`;
-    } else html = `<h2>About the author</h2>${book.authorHTML || `<p>${escape(book.author)}</p>`}<p><a href="#book-back">Back cover →</a></p>`;
+      html = `<div class="dr-back"><span class="dr-tailpiece" aria-hidden="true">❞ · ❞</span><p class="dr-kicker">Project Odisha</p><h2>${escape(book.title)}</h2><h3 lang="or">${escape(book.titleOdia)}</h3><p>${escape(book.backText || 'Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations.')}</p><p>${book.entries.length} sayings · By ${escape(book.author)}</p>${bookColophon()}<a href="#book-cover">Return to the cover →</a></div>`;
+    } else html = `<h2>About the author</h2>${book.authorHTML || `<p>${escape(book.author)}</p>`}${bookColophon()}<p><a href="#book-back">Back cover →</a></p>`;
     if (token !== sequence) return;
     flow.innerHTML = html;
+    currentAnchor = '';
+    if (loadFailed) { passages = []; passageMap = new Map(); }
+    else indexPassages();
     $('#dr-running-title').textContent = entry?.title || '';
     $('#dr-plain').hidden = !entry;
     if (entry) $('#dr-plain').href = entry.route;
@@ -177,16 +259,20 @@
     if (token !== sequence) return;
     // Status and tool wrapping can shrink the paper after its first measurement.
     // Keep the requested page (including /end) through both settling frames.
-    const requestedPage = wanted || 0;
+    const requestedAnchor = wanted?.startsWith('at-') ? wanted : '';
+    const requestedPage = requestedAnchor ? 0 : wanted || 0;
     layout(requestedPage);
+    if (requestedAnchor) restorePassage(requestedAnchor);
     for (let pass = 0; pass < 2; pass++) {
       await nextFrame();
       if (token !== sequence) return;
       layout(requestedPage);
+      if (requestedAnchor) restorePassage(requestedAnchor);
     }
     measuredWidth = viewport.clientWidth;
     measuredHeight = viewport.clientHeight;
     busy = false; paper.removeAttribute('aria-busy');
+    if (!loadFailed) savePassage(requestedAnchor && locatePassage(requestedAnchor) ? requestedAnchor : visiblePassage());
     animate(index - old);
     // Content focus is explicit; keyboard users can immediately read or tab onward.
     if (old !== index && old >= 0 && !wanted) { const heading = flow.querySelector('h2, .dr-cover, .dr-back'); if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); } }
@@ -195,16 +281,19 @@
     if (busy || !reader.open || notes.open) return;
     if (!scroll && page + direction >= 0 && page + direction < total) {
       layout(page + direction); animate(direction);
-      history.replaceState(null, '', hash(index, page));
+      savePassage();
     } else go(index + direction, direction < 0 && !scroll ? 'end' : 0);
   }
   previous.addEventListener('click', () => turn(-1));
   next.addEventListener('click', () => turn(1));
   $('#dr-mode').addEventListener('click', () => {
+    const anchor = scroll ? visiblePassage() : currentAnchor || visiblePassage();
     scroll = !scroll;
     $('#dr-mode').setAttribute('aria-pressed', String(scroll));
     $('#dr-mode').textContent = 'Scroll view';
     layout(0);
+    restorePassage(anchor);
+    savePassage(anchor);
   });
   reader.addEventListener('keydown', event => {
     if (notes.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
@@ -224,21 +313,41 @@
     if (scroll || total <= 1) return;
     const rect = event.target.getBoundingClientRect(), base = flow.getBoundingClientRect();
     layout(Math.floor(Math.max(0, rect.left - base.left + 1) / pitch));
+    if (!busy && !positioning) savePassage();
   });
   for (const container of [reader, notes]) container.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || isBookHash(link.hash)) return;
-    const target = [...container.querySelectorAll('[id]')].find(node => '#' + node.id === link.hash);
-    if (!target) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    const entry = book.entries[index - 3];
+    if (url.origin !== location.origin || !url.hash || ![location.pathname, entry?.route].includes(url.pathname) || isBookHash(url.hash)) return;
+    const id = decodeURIComponent(url.hash.slice(1));
+    const target = [...container.querySelectorAll('[id]'), ...flow.querySelectorAll('[id]')].find(node => node.id === id);
     event.preventDefault();
-    target.tabIndex = -1;
-    target.focus({preventScroll:true});
-    if (container === notes || scroll) target.scrollIntoView({block:'nearest'});
+    if (!target) {
+      status.textContent = 'This reference is available in the original reading.';
+      if (!$('#dr-plain').hidden) $('#dr-plain').focus({preventScroll:true});
+      return;
+    }
+    if (notes.contains(target)) { target.tabIndex = -1; target.focus(); return; }
+    if (notes.open) { noteReturn = ''; notes.close(); }
+    const block = target.closest('[data-dr-anchor]') || target.querySelector('[data-dr-anchor]');
+    const anchor = block ? 'at-' + block.dataset.drAnchor + '~0' : currentAnchor;
+    restorePassage(anchor); savePassage(anchor);
+    target.tabIndex = -1; target.focus({preventScroll:true});
   });
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (link && isBookHash(link.hash) && !reader.open) { opener = link; beforeHash = isBookHash(location.hash) ? '' : location.hash; }
   });
+  viewport.addEventListener('scroll', () => {
+    if (!scroll || busy || positioning || notes.open) return;
+    // Capture immediately; only the address-bar write is debounced. A note or
+    // mode change immediately after a scroll must return to the new passage.
+    currentAnchor = visiblePassage();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { if (!busy && !positioning) savePassage(currentAnchor); }, 100);
+  }, {passive:true});
   window.addEventListener('hashchange', render);
   function remeasure() {
     if (!reader.open || busy) return;
@@ -247,7 +356,10 @@
       if (!reader.open || busy) return;
       measuredWidth = viewport.clientWidth;
       measuredHeight = viewport.clientHeight;
+      const anchor = currentAnchor || visiblePassage();
       layout(page);
+      restorePassage(anchor);
+      savePassage(anchor);
     });
   }
   // Observe the available page area, not the flowing text: pagination itself must

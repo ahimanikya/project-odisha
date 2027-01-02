@@ -94,3 +94,12 @@
 .dhaga-signature-opening{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;margin:1.3rem 0;padding:1rem 0;border-block:1px solid #c9ac73}.dhaga-signature-opening a:first-child{background:#263535;color:#fff0c9;padding:.55rem 1rem;border-radius:3px}.dhaga-signature-opening a{align-self:center}
 /* Verse-shaped sayings retain their canonical line breaks in both reading paths. */
 #dhaga-reader .dr-saying,#dhaga-reader .dr-transliteration,#dhaga-reader .dr-contents li [lang="or"]{white-space:pre-line}
+#dhaga-reader .dr-inline-notes{break-before:column}
+#dhaga-reader .dr-inline-notes h2{font-size:1.35em}
+#dhaga-reader .dr-inline-notes h4{font-size:1em;line-height:1.35;margin:.8em 0 .4em;color:var(--dr-clay);break-after:avoid}
+#dhaga-reader .dr-colophon{font-size:.9em}
+#dhaga-reader .dr-colophon nav{display:block;margin:0 0 1em}
+#dhaga-reader .dr-colophon p{line-height:1.6}
+#dhaga-reader .dr-flow .dr-colophon a{overflow-wrap:anywhere}
+#dhaga-reader .dr-scroll .dr-inline-notes{margin-top:2em;border-top:1px solid #bfa176;padding-top:1em}
+#dhaga-reader .dr-back .dr-colophon{font-size:.78em;text-align:left;margin-top:1em}
