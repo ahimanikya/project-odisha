@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {letterpress} from '../tools/letterpress.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 const read=path=>readFileSync(path,'utf8');
@@ -16,4 +17,11 @@ test('Odisha reader bundles the matching letterpress jacket without changing cha
  const spines=readdirSync('dist/_astro').filter(p=>/^lp-odisha-spine\..*\.webp$/.test(p));assert.equal(spines.length,1);
  assert.deepEqual(readFileSync('dist/_astro/'+spines[0]),readFileSync('tools/lp-odisha-spine.webp'));
  assert.doesNotMatch(html,/<a\b[^>]*href="[^"]*\.pdf(?:[?#][^"]*)?"/i);
+});
+
+test('publication keeps historical Odisha jacket addresses after replacing the reader panels',async()=>{
+ const pages=[{path:'books/index.html',html:read('dist/books/index.html')},{path:'books/odisha-culture-memory-and-living-traditions/index.html',html:read('dist/books/odisha-culture-memory-and-living-traditions/index.html')}];
+ const {retired,assets}=await letterpress(pages);
+ for(const path of ['assets/cultural-book/back-cover.png','assets/book-covers/culture-spine.png'])assert.ok(!retired.includes(path),path);
+ for(const side of ['','-spine','-back'])assert.deepEqual(assets.get('assets/lp2-odisha'+side+'.webp'),readFileSync('tools/lp-odisha'+side+'.webp'));
 });
