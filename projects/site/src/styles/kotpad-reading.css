@@ -1,7 +1,7 @@
 /* Match Cuttack's English typography; use Chapakala20 for Odia only. */
 @font-face{font-family:'Chapakala 20';src:url('../../../odia-dhaga/assets/Chapakala20-Regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0B00-0B7F,U+0964-0965,U+200C-200D}
 .kotpad-reading,.kotpad-reading.article-reading :is(h1,h2,h3,h4,p,a,li,span,small,strong,em,figcaption,button,input,textarea,label){font-family:'Chapakala 20',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif}
-.kotpad-reading{max-width:48rem;overflow-wrap:anywhere}
+.kotpad-reading{--press-body:'Chapakala 20',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--press-display:'Chapakala 20',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--press-odia:'Chapakala 20',serif;max-width:48rem;overflow-wrap:anywhere}
 .kotpad-reading h1{font-size:clamp(2rem,1.25rem + 3vw,3.5rem)}
 .kotpad-reading .series-nav,.kotpad-reading .book-step{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;font-size:1rem;margin-block:1.5rem}
 .kotpad-reading .series-nav a,.kotpad-reading .book-step a{display:inline-block;min-height:2.75rem;padding-block:.5rem}
