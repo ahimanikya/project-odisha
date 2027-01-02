@@ -1,5 +1,6 @@
 ---
 import Shell from '../layouts/Shell.astro';
+import DongriaInvitations from '../components/DongriaInvitations.astro';
 import culture from '../data/cultural-book.json';
 import BookCover from '../components/BookCover.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
@@ -57,20 +58,22 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
         ))}
       </footer>
     </article>
-    <article class="book-card" data-book="dongria" aria-labelledby="dongria-title">
-      <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#6c3928" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} backSrc="/assets/book-covers/dongria-back.png" backWidth={800} backHeight={1000}><img src={dongriaCover.src} srcset={dongriaReading.cover.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaReading.cover_alt} loading="lazy" decoding="async"/></BookCover>
+    <article class="book-card" data-book="dongria" id="dongria" aria-labelledby="dongria-title">
+      <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#193d32" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} backSrc="/assets/book-covers/dongria-back.png" backWidth={800} backHeight={1000}><img src={dongriaCover.src} srcset={dongriaReading.cover.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaReading.cover_alt} loading="lazy" decoding="async"/></BookCover>
       <header>
         <p class="eyebrow">{dongria.edition}</p>
         <h2 id="dongria-title"><a href="/stories/dongria/book/">{dongria.title}</a></h2>
-        
+        <p class="dongria-byline">By Ahimanikya Satapathy</p>
       </header>
       <div class="book-description">
         <p>Beginning with a shawl, this book follows the people, food, cloth, learning and songs of Niyamgiri. Its connected chapters bring together named accounts and sources for further reading.</p>
         <p class="book-details">{dongriaChapters.length} chapters · {dongria.pages} pages</p>
         <p class="cover-credit">Cover photograph: {dongriaReading.cover_credit.creator}. <a href={dongriaReading.cover_credit.source_url}>Source</a> · <a href={dongriaReading.cover_credit.licence_url}>{dongriaReading.cover_credit.licence}</a>. The preview reproduces the published cover.</p>
       </div>
-      <footer class="book-actions">
-        <a href="/stories/dongria/book/" aria-label={`Read online: ${dongria.title}`}>Read online →</a>
+      <footer class="book-actions dongria-actions">
+        <a href="/stories/dongria/book/#read-cover" aria-label={`Read the book: ${dongria.title}`}>Read the book →</a>
+        <details><summary>About the book</summary><p>{dongriaReading.author_note.paragraphs[0]}</p><p>Explore twelve connected chapters, photographs, illustrations and source notes by Ahimanikya Satapathy.</p><a href="/stories/dongria/book/#read-contents">Browse the contents →</a></details>
+        <DongriaInvitations />
       </footer>
     </article>
     <article class="book-card" data-book="kotpad" aria-labelledby="kotpad-title">
@@ -289,4 +292,14 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   :global(#main) #cinema .book-actions{display:grid;gap:0}
   :global(#main) #cinema .book-actions>a{background:#262528;color:#ffe1a3;padding:.65rem 1rem;border-radius:.2rem}
   :global(#main) #cinema .cinema-byline{font-style:italic}
+</style>
+
+<style>
+:global(body #main) #dongria{--press-title:#193d32;--press-rule:#914b36;--press-ink:#26352e;--ink:#193d32;--sea:#193d32;--earth:#914b36;--line:#c9bba2;--paper:#f6f0df;border:1px solid #c9bba2;box-shadow:0 5px 22px #193d3212}
+#dongria .eyebrow,#dongria .book-details{color:#80442f}#dongria h2 a{color:#193d32}#dongria .dongria-byline{font-size:1rem;letter-spacing:.025em}
+#dongria header:before{content:"";display:block;width:9rem;height:2rem;margin:0 auto 1rem;background:url('/assets/dongria-signature/printers-mark.svg') center/contain no-repeat}
+#dongria .dongria-actions{display:grid;grid-template-columns:1fr;gap:0}
+#dongria .dongria-actions>a{justify-self:start;background:#193d32;color:#fff6df;padding:.7rem 1rem;border-radius:.2rem;margin-bottom:.8rem}
+#dongria .dongria-actions>details{border-top:1px solid var(--line);line-height:1.6}#dongria .dongria-actions>details>summary{cursor:pointer;padding:.8rem 0;font-weight:600;color:#193d32}
+#dongria .dongria-actions>details p{margin:0 0 1rem}#dongria{scroll-margin-top:5rem}
 </style>
