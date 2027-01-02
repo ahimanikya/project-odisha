@@ -7,11 +7,14 @@ export function preserveDongriaSignature(pages) {
   const card = catalogue?.html.match(pattern)?.[0];
   if (!card?.includes('data-dongria-invitation') || !landing?.html.includes('dongria-manifest')) return () => {};
   const originalLanding = landing.html;
+  // The legacy binding pass recognizes lp- URLs. Normalize only this temporary
+  // card; restore the approved source card after the pass emits its lp2 assets.
+  catalogue.html = catalogue.html.replace(pattern, () => card.replaceAll('/assets/lp2-dongria-kondh', '/assets/lp-dongria-kondh'));
   return retired => {
     if (!pattern.test(catalogue.html)) throw Error('Dongria catalogue card missing after jacket publication');
     catalogue.html = catalogue.html.replace(pattern, () => card);
     landing.html = originalLanding;
-    // The restored photographic cover/back remain referenced public resources.
+    // Keep all still-referenced resources, including historical photographic credits.
     for (let i = retired.length - 1; i >= 0; i--) {
       if (pages.some(page => page.html.includes('/' + retired[i]))) retired.splice(i, 1);
     }
