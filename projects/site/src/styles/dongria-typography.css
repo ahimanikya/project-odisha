@@ -1,0 +1,11 @@
+/* Cuttack's English reader stack; licensed Chapakala 20 only for Odia glyphs. */
+@font-face{font-family:DongriaChapakala;src:url('/dhaga/assets/Chapakala20-Regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0B00-0B7F,U+0964-0965,U+200C-200D}
+.dongria-book,[data-book="dongria"],#dongria-reader{
+ --dongria-type:Baskerville,"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+ --dongria-odia:DongriaChapakala,var(--dongria-type),"UDS Odia","Noto Serif Oriya",serif;
+ --serif:var(--dongria-type);--press-body:var(--dongria-type);--press-display:var(--dongria-type);--press-odia:var(--dongria-odia);
+ font-family:var(--dongria-type);
+}
+.dongria-book :is(h1,h2,h3,h4),[data-book="dongria"] :is(h1,h2,h3,h4),#dongria-reader :is(h1,h2,h3,h4),#main .dongria-book :is(h1,h2,h3,h4),#main #dongria :is(h1,h2,h3,h4){font-family:var(--dongria-type)}
+/* Retain language semantics without the global Odia-only font override. */
+#dongria-reader [lang="or"],#main .dongria-book [lang="or"],#main #dongria [lang="or"]{font-family:var(--dongria-odia);line-height:1.9}
