@@ -1,0 +1,23 @@
+/* The script range keeps Latin text in Cuttack’s existing Baskerville stack.
+   Chapakala 20 supplies Odia, including conjuncts and danda punctuation. */
+@font-face {
+  font-family: 'Chapakala 20';
+  src: url('../../../odia-dhaga/assets/Chapakala20-Regular.otf') format('opentype');
+  unicode-range: U+0B00-0B7F, U+0964-0965, U+200C-200D;
+  font-display: swap;
+}
+
+.culture-book, .cc-book, #odisha-reader, #chronicles-reader {
+  --book-face: 'Chapakala 20', Baskerville, 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  /* Scrolling chapters receive the shared print stylesheet at publication. */
+  --press-body: var(--book-face);
+  --press-display: var(--book-face);
+  --press-odia: var(--book-face);
+  --uds-type-reading: var(--book-face);
+  --uds-type-odia: var(--book-face);
+  font-family: var(--book-face);
+}
+.cc-book.cc-reading .article-credit,
+:is(.culture-book, .cc-book) :is(h1,h2,h3,h4,h5,h6,p,li,a,label,button,input,summary,figcaption,blockquote,th,td,small,.eyebrow,.article-credit,.standfirst) {
+  font-family: var(--book-face);
+}
