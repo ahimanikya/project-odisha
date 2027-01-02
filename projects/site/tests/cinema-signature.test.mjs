@@ -21,6 +21,10 @@ test('reader is published with canonical scrolling alternatives and no download 
  const html=readFileSync('dist'+book.route+'index.html','utf8');
  for(const c of book.chapters)assert.ok(html.includes('href="'+c.route+'"'),c.route);
  assert.ok(html.includes('cinema-manifest'));
+ const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+ for(const [,fragment] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(fragment),'Static fallback target '+fragment);
+ const manifest=JSON.parse(html.match(/<script[^>]+id="cinema-manifest"[^>]*>([\s\S]*?)<\/script>/)[1]);
+ assert.ok(html.includes('src="'+manifest.backCover.src+'"'),'Back artwork must be retained by the publication resource scanner');
  assert.ok(html.includes('/cinema/watch/'));
  assert.doesNotMatch(html,/<a[^>]+href="[^"]+\.pdf(?:[?#][^"]*)?"/i);
  const scope=JSON.parse(readFileSync('editions/coast.json','utf8'));assert.ok(scope.routes.includes(book.route));
