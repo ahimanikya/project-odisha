@@ -301,7 +301,14 @@
     const next = address.index;
     if (dialog.open && flow && current === next && !busy) {
       cancelAnimation(); measure();
-      if (!address.passage || !revealPosition(address.passage)) { paginate(address.legacy || 0); remember(); }
+      const restoreFocus = flow.contains(document.activeElement);
+      if (!address.passage || !revealPosition(address.passage, restoreFocus)) {
+        paginate(address.legacy || 0); remember();
+        if (restoreFocus) {
+          const target = position && anchors.get(position.anchor);
+          if (target) { restoring = true; target.tabIndex = -1; target.focus({preventScroll:true}); restoring = false; }
+        }
+      }
       return;
     }
     const ticket = ++sequence;
