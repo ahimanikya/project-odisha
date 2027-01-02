@@ -22,7 +22,8 @@ test('books remain separate, with descriptive online reading links and no direct
  for(const b of expected){const card=cards.get(b.id);
   assert.ok(card.includes(b.title));assert.ok(card.includes(`By ${kotpad.author}`));
   assert.ok(card.includes(`href="${b.route}" aria-label="Read online: ${b.title}"`));
-  assert.ok(card.includes(`${b.download.pages} pages`));
+  if(b.id==='kotpad')assert.ok(card.includes(`${kotpad.chapters.length} chapters · Three parts`));
+  else assert.ok(card.includes(`${b.download.pages} pages`));
   let linkDepth=0;for(const tag of card.matchAll(/<\/?a\b[^>]*>/g)){linkDepth+=tag[0].startsWith('</')?-1:1;assert.ok(linkDepth>=0&&linkDepth<=1,'Native links must not nest');}assert.equal(linkDepth,0);
  }
 });
