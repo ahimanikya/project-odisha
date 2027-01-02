@@ -62,6 +62,7 @@ test('paired reading typography keeps Cuttack English order and script-limited O
  assert.match(css,/DhagaChapakala,Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,DhagaOdia,DhagaSourceFallback,serif/);
  assert.match(css,/unicode-range:U\+0B00-0B7F,U\+0964-0965,U\+200C-200D/);
  assert.match(css,/unicode-range:U\+0080-10FFFF/);
+ for(const name of ['body','display','odia'])assert.ok(css.includes('--press-'+name+':var(--dhaga-book-face)'));
  assert.match(css,/#page-top\[data-dhaga-reading\]>:is\(header,main,footer\)/);
  assert.doesNotMatch(css,/src:[^;]*(?:Baskerville|Palatino|BookAntiqua|Georgia)/i);
  const reader=readFileSync('src/scripts/dhaga/signature-reader.css','utf8');
