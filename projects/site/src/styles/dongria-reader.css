@@ -1,0 +1,110 @@
+/* Original botanical printer's marks and schematic hill contours; no community motifs. */
+#dongria-reader{--dr-forest:#193d32;--dr-earth:#914b36;--dr-paper:#f6f0df;--dr-line:#c4b399;--dr-type:Baskerville,"Palatino Linotype",Palatino,Georgia,serif;position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;color:var(--dr-paper);background:radial-gradient(ellipse at top,#264e40,#112b24);font:18px/1.5 var(--dr-type);color-scheme:light;overflow:hidden}
+#dongria-reader::backdrop{background:#112b24}
+#dongria-reader *{box-sizing:border-box}
+#dongria-reader .dr-volume{width:min(96vw,1420px);height:100%;margin:auto;display:grid;grid-template-rows:66px minmax(0,1fr) 64px;gap:0}
+#dongria-reader :is(a,button){font:inherit;color:inherit;text-underline-offset:.2em}
+#dongria-reader button{cursor:pointer;border:0;background:none;min-height:44px;padding:.35em .45em}
+#dongria-reader button:disabled{opacity:.45;cursor:default}
+#dongria-reader :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#dongria-reader .dr-toolbar,#dongria-reader .dr-toolbar nav,#dongria-reader .dr-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#dongria-reader .dr-toolbar a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+#dongria-reader .dr-brand{font-variant:small-caps;letter-spacing:.06em;font-size:1.25em}
+#dongria-reader .dr-toolbar nav{gap:.9rem;font-size:.9em}
+#dongria-reader .dr-footer>*{flex:1}
+#dongria-reader .dr-footer button:first-child{text-align:left}
+#dongria-reader .dr-footer button:last-child{text-align:right}
+#dongria-reader #dr-count{text-align:center;font-size:.82em;line-height:1.25}
+#dongria-reader .dr-stage{--pad:clamp(24px,3.7vw,62px);min-height:0;position:relative;touch-action:pan-y pinch-zoom;isolation:isolate}
+#dongria-reader .dr-open{background:linear-gradient(90deg,#d5c6aa,var(--dr-paper) 3%,#f6f0df 43%,#e0d6bf 48%,#a99b80 49.7%,#e5dbc6 50.5%,var(--dr-paper) 54%,#f6f0df 97%,#d5c6aa);box-shadow:0 2px #a1947b,0 5px #e2d5b8,0 14px 30px #071b1855;color:#26352e}
+#dongria-reader .dr-open:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(23deg,#69512b04 0,transparent 1px,transparent 4px);z-index:3}
+#dongria-reader .dr-sheet{position:absolute;inset:7% var(--pad);overflow:hidden;overflow:clip;font-size:clamp(17px,1.48vw,22px);line-height:1.54;overflow-wrap:anywhere}
+#dongria-reader .dr-flow{height:100%;column-count:2;column-fill:auto;column-gap:calc(2 * var(--pad));position:relative;overflow:visible;font-kerning:normal}
+#dongria-reader .dr-end{display:block;height:1px;width:1px}
+#dongria-reader .dr-running,#dongria-reader .dr-folios{position:absolute;left:4%;right:4%;display:flex;justify-content:space-between;gap:8%;height:6%;align-items:center;color:var(--dr-earth);pointer-events:none}
+#dongria-reader .dr-running>span,#dongria-reader .dr-folios>span{width:46%;text-align:center}
+#dongria-reader .dr-running{top:0;text-transform:uppercase;font:11px/1.15 var(--dr-type);letter-spacing:.11em}
+#dongria-reader .dr-folios{bottom:0;font-size:15px;font-variant-numeric:oldstyle-nums}
+#dongria-reader .dr-flow :is(h1,h2,h3,h4){line-height:1.18;color:var(--dr-forest);break-after:avoid;text-wrap:balance;margin:0 0 .7em}
+#dongria-reader .dr-flow h1{font-size:1.9em;letter-spacing:-.025em;text-align:center;text-shadow:0 1px #fff9}
+#dongria-reader .dr-flow h2{font-size:1.3em;margin-top:1.2em}
+#dongria-reader .dr-flow h3{font-size:1.12em;margin-top:1em}
+#dongria-reader .dr-flow p{margin:0 0 .85em;orphans:2;widows:2}
+#dongria-reader .dr-flow a{color:var(--dr-forest)}
+#dongria-reader .dr-flow :is(ul,ol){padding-left:1.35em;margin:.8em 0}
+#dongria-reader .dr-flow li{margin-bottom:.65em}
+#dongria-reader .dr-flow sup{line-height:0;font-size:.7em}
+#dongria-reader .dr-flow sup a{padding:.1em}
+#dongria-reader .dr-flow blockquote{margin:1em .4em;padding-left:1em;border-left:2px solid var(--dr-earth);font-style:italic}
+#dongria-reader .dr-flow blockquote footer{font-size:.86em}
+#dongria-reader .dr-flow img{display:block;max-width:100%!important;width:auto!important;height:auto!important;max-height:42vh;max-height:42dvh;object-fit:contain;margin:1em auto!important;break-inside:avoid}
+#dongria-reader .dr-flow figure{margin:1em 0;break-inside:avoid}
+#dongria-reader .dr-flow figure img{max-height:34vh;max-height:34dvh}
+#dongria-reader .dr-flow figcaption{font-size:.8em;line-height:1.4}
+#dongria-reader .dr-flow svg{display:block;width:100%;max-width:360px;height:auto;max-height:48vh;margin:.6em auto;color:var(--dr-forest)}
+#dongria-reader .dr-flow svg text{fill:currentColor}
+#dongria-reader .dr-flow .author{max-width:220px;margin-inline:auto}
+#dongria-reader .dr-flow .author img{max-height:28vh}
+#dongria-reader .dr-flow .footnotes{font-size:.86em;line-height:1.5;border-top:1px solid var(--dr-line);padding-top:1em}
+#dongria-reader .dr-flow .footnotes h2{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;white-space:normal!important;overflow:visible!important}
+#dongria-reader .dr-flow table{width:100%;border-collapse:collapse;font-size:.8em;margin:1em 0}
+#dongria-reader .dr-flow :is(th,td){vertical-align:top;text-align:left;border-bottom:1px solid var(--dr-line);padding:.4em;overflow-wrap:anywhere}
+#dongria-reader .dr-flow dt{font-weight:700;color:var(--dr-forest)}
+#dongria-reader .dr-flow dd{margin:0 0 1em}
+#dongria-reader .dr-flow nav.book-step{display:flex;flex-wrap:wrap;gap:.5em 1em;font-size:.85em;margin-top:1em}
+#dongria-reader .dr-kicker{font-size:.7em;text-transform:uppercase;letter-spacing:.13em;color:var(--dr-earth);text-align:center}
+#dongria-reader .dr-flow img.dr-mark{width:8em!important;height:2em!important;color:var(--dr-earth)!important}
+#dongria-reader .dr-title-page{min-height:90%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#dongria-reader .dr-title-page h1{font-size:2.25em}
+#dongria-reader .dr-title-page .dr-byline{font-variant:small-caps;font-size:1.12em;letter-spacing:.02em}
+#dongria-reader .dr-contents a{display:flex;gap:.75em;text-decoration:none;padding:.3em 0;break-inside:avoid;line-height:1.35}
+#dongria-reader .dr-contents a:hover{text-decoration:underline}
+#dongria-reader .dr-contents a span{color:var(--dr-earth);min-width:1.5em}
+#dongria-reader .dr-contents h2{font-size:1em;font-style:italic;color:var(--dr-earth);margin:.8em 0 .3em}
+#dongria-reader .dr-cover{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;height:100%;gap:12px;text-decoration:none;perspective:1800px}
+#dongria-reader .dr-book-object{display:block;position:relative;height:min(66dvh,101vw);aspect-ratio:4/5;transform:rotateX(-4deg) rotateY(18deg);transform-style:preserve-3d;--depth:36px}
+#dongria-reader .dr-book-object>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--dr-paper);border-radius:1px 3px 3px 1px;box-shadow:inset 1px 0 #fff8,2px 3px 4px #061d1a99}
+#dongria-reader .dr-board{position:absolute;inset:0;background:var(--dr-forest);transform:translateZ(calc(-1 * var(--depth)));box-shadow:-10px 18px 24px #04191599}
+#dongria-reader .dr-spine{position:absolute;inset:0 auto 0 0;width:var(--depth);background:linear-gradient(90deg,#122e25,#315043 40%,#193d32);color:#f6f0df;writing-mode:vertical-rl;text-align:center;font-size:13px;letter-spacing:.06em;line-height:var(--depth);transform-origin:left center;transform:rotateY(-90deg) translateX(-100%)}
+#dongria-reader .dr-paper{position:absolute;height:var(--depth);inset:1px 2% auto;transform-origin:center top;transform:rotateX(90deg) translateY(-100%);background:repeating-linear-gradient(0deg,#c3b9a3 0 1px,#f4efdf 1px 3px)}
+#dongria-reader .dr-turn-leaf{position:absolute;inset:0;z-index:5;pointer-events:none;backface-visibility:hidden;background:var(--dr-paper);box-shadow:5px 0 22px #112b2466}
+#dongria-reader .dr-turn-leaf .dr-sheet{color:#26352e}
+#dongria-reader .dr-scrolling{background:var(--dr-paper)}
+#dongria-reader .dr-scrolling .dr-sheet{inset:20px;overflow:auto;scrollbar-width:thin;padding:0 max(0px,calc((100% - 760px)/2));overscroll-behavior:contain}
+#dongria-reader .dr-scrolling .dr-flow{height:auto;column-count:auto;column-gap:normal;transform:none!important}
+#dongria-reader .dr-scrolling :is(.dr-running,.dr-folios){display:none}
+#dongria-reader .dr-scrolling .dr-flow img{max-height:none;max-width:100%;width:auto}
+#dongria-reader .dr-scrolling .dr-flow figure{break-inside:auto}
+#dongria-reader .dr-scrolling .dr-title-page{padding-block:2em}
+@media(max-width:800px){
+#dongria-reader{font-size:16px}
+#dongria-reader .dr-volume{width:96vw;grid-template-rows:60px minmax(0,1fr) 60px}
+#dongria-reader .dr-stage{--pad:24px}
+#dongria-reader .dr-sheet{font-size:17px;inset-block:6.5%}
+#dongria-reader .dr-flow{column-count:1}
+#dongria-reader .dr-open{background:linear-gradient(90deg,#e2d6bf,var(--dr-paper) 5%,#f6f0df 95%,#e2d6bf)}
+#dongria-reader .dr-running>span:first-child,#dongria-reader .dr-folio-right{display:none}
+#dongria-reader .dr-running>span:last-child,#dongria-reader .dr-folios>.dr-folio-left{width:100%}
+#dongria-reader .dr-brand{font-size:1em;letter-spacing:0}
+#dongria-reader .dr-toolbar,#dongria-reader .dr-toolbar nav{gap:.35em}
+#dongria-reader .dr-toolbar nav{font-size:.8em}
+#dongria-reader .dr-footer button{font-size:.94em}
+#dongria-reader .dr-title-page h1{font-size:2em}
+#dongria-reader .dr-book-object{--depth:27px}
+#dongria-reader .dr-spine{font-size:11px}
+}
+@media(max-width:380px){#dongria-reader .dr-brand{font-size:.9em}#dongria-reader .dr-toolbar nav{font-size:.75em}#dongria-reader .dr-stage{--pad:20px}}
+@media(max-height:520px){#dongria-reader .dr-volume{grid-template-rows:48px minmax(0,1fr) 48px}#dongria-reader .dr-sheet{inset-block:6%}#dongria-reader .dr-running{font-size:9px}#dongria-reader .dr-folios{font-size:11px}#dongria-reader .dr-book-object{height:57dvh}#dongria-reader .dr-cover{font-size:13px}#dongria-reader .dr-title-page h1{font-size:1.6em}}
+@media(prefers-reduced-motion:reduce){#dongria-reader *,#dongria-reader *:before,#dongria-reader *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){#dongria-reader .dr-open{background:Canvas;color:CanvasText;border:1px solid CanvasText}#dongria-reader .dr-flow a,#dongria-reader .dr-flow :is(h1,h2,h3),#dongria-reader .dr-kicker,#dongria-reader .dr-running,#dongria-reader .dr-folios{color:CanvasText}}
+
+#dongria-reader .dr-flow .dongria-locator{break-inside:auto;--sea:var(--dr-forest);--earth:var(--dr-earth);--paper:var(--dr-paper)}
+#dongria-reader .dr-flow .locator-panels{display:block}
+#dongria-reader .dr-flow .locator-panels>div{break-inside:avoid;margin-bottom:1em}
+#dongria-reader .dr-flow .locator-panels svg{max-height:30vh;max-height:30dvh}
+#dongria-reader .dr-flow .locator-panels :is(h2,h3){margin-top:.5em}
+#dongria-reader .dr-scrolling .locator-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+
+#dongria-reader .dr-flow img.heritage-spot{width:35%!important;max-height:24dvh}
+
+@media(max-height:520px){#dongria-reader .dr-title-page{display:block;min-height:0}}

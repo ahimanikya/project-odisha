@@ -1,0 +1,63 @@
+---
+const title = 'Dongria Kondh: Life in Niyamgiri';
+---
+{['memory','copy'].map(mode => (
+  <details id={'dongria-'+mode} class="dongria-invitation">
+    <summary>{mode==='memory'?'Share your memories':'Request a printed copy'}</summary>
+    {mode==='memory' ? <p>What would you like to share about Niyamgiri, the people or the work described in this book? Tell us about your own experience, in Odia or English.</p>
+      : <p>If you’d like a printed copy to read and share feedback, tell us about your interest in this book. We’ll contact you by email if one is available. Please leave out your postal address.</p>}
+    <p class="privacy">Only authorised Project Odisha editors and administrators can review your message and reply email. We’ll ask before publishing your words or name.</p>
+    <noscript>Please enable JavaScript to send this private message.</noscript>
+    <form method="post" action="/books/#dongria" hidden data-dongria-invitation={mode} aria-label={mode==='memory'?`Share a memory about ${title}`:`Request a printed copy of ${title}`}>
+      <fieldset>
+        <legend>All fields are required</legend>
+        <label for={'dongria-'+mode+'-name'}>Your name</label><input id={'dongria-'+mode+'-name'} name="name" required maxlength="120" autocomplete="name" />
+        <label for={'dongria-'+mode+'-email'}>Reply email</label><input id={'dongria-'+mode+'-email'} type="email" name="email" required maxlength="254" autocomplete="email" />
+        <label for={'dongria-'+mode+'-text'}>{mode==='memory'?'Your memory':'Your interest in the book'}</label><textarea id={'dongria-'+mode+'-text'} name="text" rows={mode==='memory'?6:3} required maxlength="3000"></textarea>
+        <label class="consent" for={'dongria-'+mode+'-consent'}><input id={'dongria-'+mode+'-consent'} type="checkbox" name="consent" required /><span>I have permission to share this message and agree that Project Odisha may store it, review it and contact me about it.</span></label>
+        <button class="utk-button" type="submit">{mode==='memory'?'Send my memory':'Send my request'}</button>
+      </fieldset>
+    </form>
+    <p role="status" tabindex="-1" class="dongria-status"></p>
+  </details>
+))}
+<script>
+import {createSubmissionAttempts, submissionData, submissionErrors} from '../lib/heritage-submission.mjs';
+for (const form of document.querySelectorAll<HTMLFormElement>('form[data-dongria-invitation]')) {
+  const memory = form.dataset.dongriaInvitation === 'memory';
+  const panel = form.closest('details')!;
+  const status = panel.querySelector<HTMLElement>('.dongria-status')!;
+  const fields = form.querySelector('fieldset')!;
+  const referenceFor = createSubmissionAttempts(() => 'OH-' + crypto.randomUUID());
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (fields.disabled || form.hidden) return;
+    const values = new FormData(form), agreed = values.has('consent');
+    const data = submissionData({
+      name: values.get('name'), email: values.get('email'), text: values.get('text'),
+      title: 'Dongria Kondh: Life in Niyamgiri' + (memory ? ' — Reader memory' : ' — Printed copy request'),
+      description: memory ? 'Private recollection for the author. Seek permission before publication.' : 'Reader requesting a printed copy for feedback. Contact by email about availability.',
+      kind: memory ? 'story' : 'other', permission: agreed, reviewConsent: agreed
+    });
+    const errors = submissionErrors(data), bad = Object.keys(errors)[0];
+    if (bad) {status.textContent = bad==='text'?'Please enter a message.':errors[bad];form.querySelector<HTMLElement>('[name="'+bad+'"]')?.focus();return;}
+    fields.disabled = true; status.textContent = 'Sending privately…';
+    let timer: number | undefined;
+    try {
+      const reference = referenceFor(data);
+      await Promise.race([
+        import('../scripts/heritage-submission-firebase').then(service => service.sendHeritageSubmission(reference,data)),
+        new Promise((_,reject) => {timer=window.setTimeout(()=>reject(new Error('Timeout')),30000);})
+      ]);
+      form.reset();form.hidden=true;
+      status.textContent=(memory?'Thank you for sharing your memory.':'Request received. We’ll email you if a copy is available.')+' Your reference is '+reference+'.';
+    } catch {status.textContent='We couldn’t confirm receipt. Keep this page open and retry with the same details to avoid a duplicate.';}
+    finally {window.clearTimeout(timer);fields.disabled=false;status.focus({preventScroll:true});}
+  });
+  form.hidden=false;
+  if(location.hash==='#'+panel.id) panel.open=true;
+}
+</script>
+<style>
+.dongria-invitation{border-top:1px solid #c9bba2;line-height:1.6;scroll-margin-top:6rem}.dongria-invitation summary{cursor:pointer;color:#193d32;padding:.8rem 0;font-weight:600}.dongria-invitation :is(summary,input,textarea,button):focus-visible{outline:3px solid #193d32;outline-offset:3px}.dongria-invitation p:not(:empty){margin:0 0 1rem;overflow-wrap:anywhere}.dongria-invitation :is(legend,.privacy,.consent){font-size:.93rem}.dongria-invitation fieldset{min-inline-size:0;padding:0;margin:0 0 1rem;border:0}.dongria-invitation legend{padding:0;color:#514c43}.dongria-invitation label{display:block;margin:.8rem 0 .25rem}.dongria-invitation :is(input:not([type=checkbox]),textarea){box-sizing:border-box;display:block;width:100%;padding:.6rem;font:inherit;color:#241b16;background:white;border:1px solid #897b6e;border-radius:.2rem}.dongria-invitation .consent{display:flex;gap:.65rem;align-items:start;margin-bottom:1rem}.dongria-invitation input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;margin:.18rem 0 0}.dongria-invitation form[hidden]{display:none}
+</style>
