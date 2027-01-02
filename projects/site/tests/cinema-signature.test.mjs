@@ -62,3 +62,29 @@ test('cinema reader retains the existing letterpress spine artwork in publicatio
  assert.match(preload,/rel="preload"/);assert.match(preload,/as="image"/);
  assert.deepEqual(readFileSync('dist'+manifest.spine.src),readFileSync('tools/lp-odia-cinema-spine.webp'),'The original letterpress spine bytes remain unchanged');
 });
+
+test('cinema typography keeps the Cuttack English stack and an Odia-only Chapakala face',()=>{
+ const css=readFileSync('src/styles/cinema-signature.css','utf8');
+ const page=readFileSync('src/pages/books/odia-cinema-a-living-screen/index.astro','utf8');
+ const stack="'Cinema Chapakala Odia',Baskerville,'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif";
+ for(const source of [css,page])assert.ok(source.includes('--cinema-reader-font:'+stack));
+ assert.match(page,/\.cinema-signature-home h2,\.cinema-signature-home h3\{font-family:var\(--cinema-reader-font\)/,'The author heading must override the inherited site theme font');
+ const face=page.match(/@font-face\{([^}]+)\}/)?.[1];assert.ok(face,'The font face must register outside the shadow reader');
+ const range=face.match(/unicode-range:([^;}]+)/)?.[1];assert.ok(range);
+ const ranges=range.split(',').map(part=>part.trim().replace('U+','').split('-').map(n=>parseInt(n,16)));
+ const covers=char=>ranges.some(([start,end=start])=>char.codePointAt(0)>=start&&char.codePointAt(0)<=end);
+ for(const char of ['ଓ','ଡ','଼','ି','ଆ','।','॥','\u200c','\u200d'])assert.ok(covers(char),'Odia/shaping codepoint excluded: '+char);
+ for(const char of ['A','z','é','ā','₹','’','—','?','(',')','↩'])assert.ok(!covers(char),'English text or punctuation must not use Chapakala: '+char);
+ for(const [,declaration] of css.matchAll(/(?:[;{])font(?:-family)?:([^;}]+)/g))assert.ok(declaration.includes('var(--cinema-reader-font)')||declaration==='inherit','Reader typography bypasses the shared stack: '+declaration);
+ assert.doesNotMatch(css,/UDS Reading|UDS Odia|Noto Serif Oriya|system-ui/);
+ const reader=readFileSync('src/scripts/cinema-reader.js','utf8');
+ assert.match(reader,/await document\.fonts\.load\('17px "Cinema Chapakala Odia"','ଓଡ଼ିଆ'\)[\s\S]*?if\(!current\(\)\)return;[\s\S]*?await document\.fonts\.ready/,'Font loading must preserve the pending-navigation guard');
+});
+
+test('cinema publication retains the unmodified Odia font and its supplied licence',()=>{
+ const html=readFileSync('dist'+book.route+'index.html','utf8');
+ const preload=[...html.matchAll(/<link\b[^>]*>/g)].map(m=>m[0]).find(tag=>tag.includes('href="/dhaga/assets/Chapakala20-Regular.otf"'));
+ assert.ok(preload,'The publication scanner must see the font resource');
+ assert.match(preload,/rel="preload"/);assert.match(preload,/as="font"/);assert.match(preload,/crossorigin/);
+ for(const filename of ['Chapakala20-Regular.otf','Chapakala20-OFL.txt'])assert.deepEqual(readFileSync('dist/dhaga/assets/'+filename),readFileSync('../odia-dhaga/assets/'+filename),'Keep original font/licence bytes: '+filename);
+});

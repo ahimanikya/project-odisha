@@ -100,6 +100,7 @@ async function chapter(c){
 // Example: #literature-and-screen@reader-passage-14~128. Original source IDs also resolve.
 let passageNodes=[],textNodes=[],readingPosition=null,restoring=false,resizeFrame=0,stateHash=null;
 const noteReturns=new Map();
+const restoredTableScroll=new WeakMap();
 const localId=value=>{try{return decodeURIComponent(value)}catch{return value}};
 function indexPassages(){
  passageNodes=[...flow.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,figcaption,caption,th,td,.toc a')];
@@ -123,11 +124,12 @@ function pointRect(position){
  return {el,rect:el.getBoundingClientRect()};
 }
 function visibleRect(rect,box){return rect.width>0&&rect.height>0&&rect.right>box.left+.5&&rect.left<box.right-.5&&rect.bottom>box.top+.5&&rect.top<box.bottom-.5}
-function positionAtStart(){
+function positionAtStart(scope=null){
  if(!flow)return null;
  const sheet=$('.sheet').getBoundingClientRect();
  // Range geometry distinguishes the first visible line when a paragraph spans pages.
  for(const node of textNodes){
+  if(scope&&!scope.contains(node))continue;
   const range=document.createRange();range.selectNodeContents(node);
   const region=node.parentElement.closest('.article-table,.cinema-table-scroll');
   const box=region?region.getBoundingClientRect():sheet;
@@ -141,7 +143,7 @@ function positionAtStart(){
    return {anchor:el.id,offset:before.toString().length};
   }
  }
- return passageNodes[0]?{anchor:passageNodes[0].id,offset:0}:null;
+ return !scope&&passageNodes[0]?{anchor:passageNodes[0].id,offset:0}:null;
 }
 function savePosition(position=positionAtStart()){
  // A queued resize/scroll from the previous view must not replace a newer navigation.
@@ -191,6 +193,8 @@ function revealPosition(position,{save=true,focus=false}={}){
   point=pointRect(position);const box=region.getBoundingClientRect();
   region.scrollTop+=point.rect.top-box.top;
   region.scrollLeft+=point.rect.left-box.left;
+  // Scroll events arrive after restoration ends; preserve the requested semantic target.
+  restoredTableScroll.set(region,{top:region.scrollTop,left:region.scrollLeft});
  }
  if(focus){point.el.tabIndex=-1;point.el.focus({preventScroll:true})}
  restoring=false;
@@ -236,6 +240,9 @@ async function render(){
  if(wasHidden)$('header a').focus();
  if(flow){
   for(const img of flow.querySelectorAll('img'))img.loading='eager';
+  // Register globally, but wait for the Odia-only face before measuring any pages.
+  await document.fonts.load('17px "Cinema Chapakala Odia"','ଓଡ଼ିଆ').catch(()=>[]);
+  if(!current())return;
   await document.fonts.ready;
   if(!current())return;
   await Promise.all([...flow.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
@@ -291,8 +298,11 @@ root.addEventListener('focusin',e=>{
 let scrollFrame=0;
 root.addEventListener('scroll',e=>{
  if(restoring||busy||!e.target.matches?.('.article-table,.cinema-table-scroll'))return;
+ const region=e.target,expected=restoredTableScroll.get(region);
+ if(expected&&region.scrollTop===expected.top&&region.scrollLeft===expected.left)return;
+ restoredTableScroll.delete(region);
  const token=seq;
- cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(()=>{if(token===seq&&!busy)savePosition()});
+ cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(()=>{if(token===seq&&!busy)savePosition(positionAtStart(region))});
 },true);
 window.addEventListener('keydown',e=>{
  const target=e.composedPath()[0];
