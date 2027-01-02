@@ -7,8 +7,9 @@
   const originalTitle = document.title;
   const dialog = document.createElement('dialog');
   dialog.id = 'dongria-reader';
+  dialog.setAttribute('aria-describedby', 'dr-reading-help');
   dialog.setAttribute('aria-label', book.title + ' — page-turning reader');
-  dialog.innerHTML = `<div class="dr-volume"><header class="dr-toolbar"><a href="#read-cover" class="dr-brand">Dongria Kondh</a><nav aria-label="Reader tools"><a href="#read-contents">Contents</a><button type="button" id="dr-scroll" aria-pressed="false">Scroll view</button><button type="button" id="dr-close">Close</button></nav></header><section class="dr-stage" aria-label="Book pages"></section><footer class="dr-footer"><button type="button" id="dr-prev">← Previous</button><span id="dr-count" role="status"></span><button type="button" id="dr-next">Next →</button></footer></div>`;
+  dialog.innerHTML = `<div class="dr-volume"><header class="dr-toolbar"><a href="#read-cover" class="dr-brand">Dongria Kondh</a><nav aria-label="Reader tools"><a href="#read-contents">Contents</a><button type="button" id="dr-scroll" aria-label="Switch to Scroll view" aria-controls="dr-pages" aria-describedby="dr-reading-help">Scroll view</button><button type="button" id="dr-close">Close</button></nav></header><p id="dr-reading-help" class="dr-reading-help">For continuous reading with a screen reader, choose Scroll view. Each section includes its full text and notes.</p><section id="dr-pages" class="dr-stage" aria-label="Book pages"></section><footer class="dr-footer"><button type="button" id="dr-prev">← Previous</button><span id="dr-count" role="status"></span><button type="button" id="dr-next">Next →</button></footer></div>`;
   document.body.append(dialog);
   const $ = selector => dialog.querySelector(selector);
   const stage = $('.dr-stage');
@@ -269,7 +270,9 @@
     return true;
   }
   function reflow() {
-    if (!flow) return;
+    // A resize/image callback can run after a URL change but before hashchange.
+    // Only reflow the saved passage when no newer navigation is pending.
+    if (!flow || busy || !position || location.hash !== entryHash(current, position)) return;
     cancelAnimation();
     const saved = position;
     measure();
@@ -320,7 +323,7 @@
     try {
       if (isCover) {
         const face = section.key === 'cover' ? book.cover : book.backCover;
-        html = `<a class="dr-cover" href="${section.key === 'cover' ? '#read-title' : '#read-cover'}"><span class="dr-book-object"><span class="dr-board"></span><span class="dr-paper"></span><span class="dr-spine">Dongria Kondh · Ahimanikya Satapathy</span><img src="${esc(face.src)}" width="${face.width}" height="${face.height}" alt="${esc(face.alt)}"></span><span>${section.key === 'cover' ? 'Open the book →' : 'Return to the front cover'}</span></a>`;
+        html = `<a class="dr-cover" href="${section.key === 'cover' ? '#read-title' : '#read-cover'}"><span class="dr-book-object" style="aspect-ratio:${face.width}/${face.height}"><span class="dr-board"></span><span class="dr-paper"></span><span class="dr-spine" aria-hidden="true"><img src="${esc(book.spine.src)}" width="${book.spine.width}" height="${book.spine.height}" alt=""></span><img src="${esc(face.src)}" width="${face.width}" height="${face.height}" alt="${esc(face.alt)}"></span><span>${section.key === 'cover' ? 'Open the book →' : 'Return to the front cover'}</span></a>`;
       } else if (section.key === 'title') {
         html = `<div class="dr-title-page"><p class="dr-kicker">Project Odisha · An illustrated reading</p>${ornament}<h1>Dongria Kondh:<br>Life in Niyamgiri</h1><p class="dr-byline">By ${esc(book.author)}</p><p>${esc(book.intro)}</p><p><a href="#read-contents">Contents →</a></p></div>`;
       } else if (section.key === 'contents') html = contents();
@@ -340,7 +343,7 @@
     stage.innerHTML = isCover ? html : `<div class="dr-running" aria-hidden="true"><span>Dongria Kondh</span><span>${esc(section.title)}</span></div><div class="dr-sheet"><article class="dr-flow" lang="en">${html}</article></div><div class="dr-folios" aria-hidden="true"><span class="dr-folio-left"></span><span class="dr-folio-right"></span></div>`;
     flow = $('.dr-flow');
     $('#dr-scroll').disabled = isCover;
-    $('#dr-scroll').setAttribute('aria-pressed', String(scrolling));
+    $('#dr-scroll').setAttribute('aria-label', scrolling ? 'Switch to Page view' : 'Switch to Scroll view');
     $('#dr-scroll').textContent = scrolling ? 'Page view' : 'Scroll view';
     $('#dr-count').textContent = section.title;
     $('#dr-retry')?.addEventListener('click', () => { flow = null; render(); });
@@ -432,10 +435,13 @@
   $('#dr-next').addEventListener('click', () => turn(1));
   $('#dr-close').addEventListener('click', () => { location.hash = 'contents'; });
   dialog.addEventListener('cancel', event => { event.preventDefault(); location.hash = 'contents'; });
+  document.querySelector('[data-dongria-continuous]')?.addEventListener('click', event => {
+    event.preventDefault(); scrolling = true; navigate(keys.indexOf('author-note'));
+  });
   $('#dr-scroll').addEventListener('click', () => {
     const saved = position || captureVisible(); scrolling = !scrolling;
     stage.classList.toggle('dr-scrolling', scrolling);
-    $('#dr-scroll').setAttribute('aria-pressed', String(scrolling));
+    $('#dr-scroll').setAttribute('aria-label', scrolling ? 'Switch to Page view' : 'Switch to Scroll view');
     $('#dr-scroll').textContent = scrolling ? 'Page view' : 'Scroll view';
     measure(); if (!saved || !revealPosition(saved)) paginate();
   });

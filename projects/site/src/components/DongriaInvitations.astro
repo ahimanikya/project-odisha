@@ -18,7 +18,7 @@ const title = 'Dongria Kondh: Life in Niyamgiri';
         <button class="utk-button" type="submit">{mode==='memory'?'Send my memory':'Send my request'}</button>
       </fieldset>
     </form>
-    <p role="status" tabindex="-1" class="dongria-status"></p>
+    <p id={'dongria-'+mode+'-status'} role="status" tabindex="-1" class="dongria-status"></p>
   </details>
 ))}
 <script>
@@ -29,6 +29,18 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-dongria
   const status = panel.querySelector<HTMLElement>('.dongria-status')!;
   const fields = form.querySelector('fieldset')!;
   const referenceFor = createSubmissionAttempts(() => 'OH-' + crypto.randomUUID());
+  const clearFieldError = (control: HTMLElement) => {
+    control.removeAttribute('aria-invalid');
+    const descriptions = (control.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== status.id);
+    if (descriptions.length) control.setAttribute('aria-describedby', descriptions.join(' '));
+    else control.removeAttribute('aria-describedby');
+  };
+  form.addEventListener('input', event => {
+    const control = event.target;
+    if (control instanceof HTMLElement && control.getAttribute('aria-invalid') === 'true') {
+      clearFieldError(control); status.textContent = '';
+    }
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (fields.disabled || form.hidden) return;
@@ -39,8 +51,19 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-dongria
       description: memory ? 'Private recollection for the author. Seek permission before publication.' : 'Reader requesting a printed copy for feedback. Contact by email about availability.',
       kind: memory ? 'story' : 'other', permission: agreed, reviewConsent: agreed
     });
+    for (const control of form.querySelectorAll<HTMLElement>('[aria-invalid="true"]')) clearFieldError(control);
     const errors = submissionErrors(data), bad = Object.keys(errors)[0];
-    if (bad) {status.textContent = bad==='text'?'Please enter a message.':errors[bad];form.querySelector<HTMLElement>('[name="'+bad+'"]')?.focus();return;}
+    if (bad) {
+      status.textContent = bad==='text'?'Please enter a message.':errors[bad];
+      const field = bad==='permission'||bad==='reviewConsent'?'consent':bad;
+      const control = form.querySelector<HTMLElement>('[name="'+field+'"]');
+      if (control) {
+        control.setAttribute('aria-invalid', 'true');
+        control.setAttribute('aria-describedby', [control.getAttribute('aria-describedby'), status.id].filter(Boolean).join(' '));
+        control.focus();
+      } else status.focus();
+      return;
+    }
     fields.disabled = true; status.textContent = 'Sending privately…';
     let timer: number | undefined;
     try {

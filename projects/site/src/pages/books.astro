@@ -2,6 +2,7 @@
 import Shell from '../layouts/Shell.astro';
 import DongriaInvitations from '../components/DongriaInvitations.astro';
 import culture from '../data/cultural-book.json';
+import signature from '../data/dongria-signature-cover.json';
 import BookCover from '../components/BookCover.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 import dongria from '../data/dongariya-book.json';
@@ -15,9 +16,9 @@ const cinemaDownload = cinema.review_books.find(book => book.edition === 'digita
 const cinemaTitle = 'Odia Cinema: A Living Screen';
 const dhagaTitle = `${dhaga.cover.title_english} — ${dhaga.cover.title_odia}`;
 const dhagaCover = '/dhaga/' + dhaga.cover.src.replace(/\.png$/, '.webp');
-const dongriaCover = dongriaReading.cover.at(-1)!;
+const dongriaCover = signature.front;
 ---
-<Shell title="Books" description="Explore six books about Odisha’s culture, communities, textiles, cinema and sayings. Read each book online at your own pace." active="books" related={false} shareImage={{src:dongriaCover.src,alt:dongriaReading.cover_alt,width:dongriaCover.width,height:dongriaCover.height}}>
+<Shell title="Books" description="Explore six books about Odisha’s culture, communities, textiles, cinema and sayings. Read each book online at your own pace." active="books" related={false} shareImage={{src:dongriaCover.src,alt:dongriaCover.alt,width:dongriaCover.width,height:dongriaCover.height}}>
 <div class="books-page">
   <header class="books-intro">
     <p class="eyebrow">Project Odisha · The reading collection</p>
@@ -59,7 +60,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       </footer>
     </article>
     <article class="book-card" data-book="dongria" id="dongria" aria-labelledby="dongria-title">
-      <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#193d32" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} backSrc="/assets/book-covers/dongria-back.png" backWidth={800} backHeight={1000}><img src={dongriaCover.src} srcset={dongriaReading.cover.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaReading.cover_alt} loading="lazy" decoding="async"/></BookCover>
+      <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#193d32" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} spineSrc={signature.spine.src} spineWidth={signature.spine.width} spineHeight={signature.spine.height} backSrc={signature.back.src} backWidth={signature.back.width} backHeight={signature.back.height} backAlt={signature.back.alt}><img src={dongriaCover.src} srcset={`${dongriaCover.src} ${dongriaCover.width}w`} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaCover.alt} loading="lazy" decoding="async"/></BookCover>
       <header>
         <p class="eyebrow">{dongria.edition}</p>
         <h2 id="dongria-title"><a href="/stories/dongria/book/">{dongria.title}</a></h2>
@@ -68,7 +69,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       <div class="book-description">
         <p>Beginning with a shawl, this book follows the people, food, cloth, learning and songs of Niyamgiri. Its connected chapters bring together named accounts and sources for further reading.</p>
         <p class="book-details">{dongriaChapters.length} chapters · {dongria.pages} pages</p>
-        <p class="cover-credit">Cover photograph: {dongriaReading.cover_credit.creator}. <a href={dongriaReading.cover_credit.source_url}>Source</a> · <a href={dongriaReading.cover_credit.licence_url}>{dongriaReading.cover_credit.licence}</a>. The preview reproduces the published cover.</p>
+        <p class="cover-credit">Original edition cover photograph: {dongriaReading.cover_credit.creator}. <a href={dongriaReading.cover_credit.source_url}>Source</a> · <a href={dongriaReading.cover_credit.licence_url}>{dongriaReading.cover_credit.licence}</a>. This edition uses the approved Letterform jacket.</p>
       </div>
       <footer class="book-actions dongria-actions">
         <a href="/stories/dongria/book/#read-cover" aria-label={`Read the book: ${dongria.title}`}>Read the book →</a>
