@@ -1,6 +1,12 @@
 ---
 import Shell from '../../../layouts/Shell.astro';
-import book from '../../../data/cultural-book.json';
+import sourceBook from '../../../data/cultural-book.json';
+import front from '../../../../tools/lp-odisha.webp?url';
+import back from '../../../../tools/lp-odisha-back.webp?url';
+const book={...sourceBook,
+  cover:{src:front,width:864,height:1232,alt:'Odisha: Culture, Memory and Living Traditions — letterpress cover with a temple wheel, sea and sailboat'},
+  backCover:{src:back,width:864,height:1232,alt:'Odisha: Culture, Memory and Living Traditions — matching letterpress back cover'}
+};
 import '../../../styles/cultural-book.css';
 ---
 <Shell title={book.title} description="Read all 48 chapters of Odisha: Culture, Memory and Living Traditions, by Ahimanikya Satapathy, online, with illustrations, source notes and chapter navigation." active="books" related={false} shareImage={book.cover}>
