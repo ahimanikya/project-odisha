@@ -96,15 +96,79 @@ async function chapter(c){
  const html='<small>Chapter '+c.number+' · '+escape(c.partTitle)+'</small><h1>'+escape(c.title)+'</h1>'+prose.innerHTML+'<span class="reading-end" aria-hidden="true"></span>';
  cache.set(c.slug,html);return html
 }
+// Saved positions name a deterministic passage and a text offset, never a screen number.
+// Example: #literature-and-screen@reader-passage-14~128. Original source IDs also resolve.
+let passageNodes=[],textNodes=[],readingPosition=null,restoring=false,resizeFrame=0,stateHash=null;
+const noteReturns=new Map();
+const localId=value=>{try{return decodeURIComponent(value)}catch{return value}};
+function indexPassages(){
+ passageNodes=[...flow.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,figcaption,caption,th,td,.toc a')];
+ for(let i=0;i<passageNodes.length;i++){
+  const el=passageNodes[i];el.dataset.readerAnchor='reader-passage-'+(i+1);
+  if(!el.id)el.id=el.dataset.readerAnchor;
+ }
+ const walker=document.createTreeWalker(flow,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.textContent.trim()&&!n.parentElement.closest('script,style,.reading-end')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+ textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
+}
+function positionElement(position){return root.getElementById(position?.anchor)||passageNodes.find(el=>el.dataset.readerAnchor===position?.anchor)}
+function textPoint(el,offset=0){
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;
+ while((node=walker.nextNode())){last=node;if(offset<node.length)return {node,offset};offset-=node.length}
+ return last?{node:last,offset:Math.max(0,last.length-1)}:null;
+}
+function pointRect(position){
+ const el=positionElement(position);if(!el)return null;
+ const point=textPoint(el,position.offset||0);
+ if(point){const range=document.createRange();range.setStart(point.node,point.offset);range.setEnd(point.node,Math.min(point.node.length,point.offset+1));const rect=range.getClientRects()[0];if(rect)return {el,rect}}
+ return {el,rect:el.getBoundingClientRect()};
+}
+function visibleRect(rect,box){return rect.width>0&&rect.height>0&&rect.right>box.left+.5&&rect.left<box.right-.5&&rect.bottom>box.top+.5&&rect.top<box.bottom-.5}
+function positionAtStart(){
+ if(!flow)return null;
+ const sheet=$('.sheet').getBoundingClientRect();
+ // Range geometry distinguishes the first visible line when a paragraph spans pages.
+ for(const node of textNodes){
+  const range=document.createRange();range.selectNodeContents(node);
+  const region=node.parentElement.closest('.article-table,.cinema-table-scroll');
+  const box=region?region.getBoundingClientRect():sheet;
+  if(![...range.getClientRects()].some(r=>visibleRect(r,sheet)&&visibleRect(r,box)))continue;
+  for(let offset=0;offset<node.length;offset++){
+   range.setStart(node,offset);range.setEnd(node,offset+1);
+   const rect=range.getClientRects()[0];
+   if(!rect||!visibleRect(rect,sheet)||!visibleRect(rect,box)||!node.data[offset].trim())continue;
+   const el=node.parentElement.closest('[data-reader-anchor]')||passageNodes[0];
+   const before=document.createRange();before.selectNodeContents(el);before.setEnd(node,offset);
+   return {anchor:el.id,offset:before.toString().length};
+  }
+ }
+ return passageNodes[0]?{anchor:passageNodes[0].id,offset:0}:null;
+}
+function savePosition(position=positionAtStart()){
+ // A queued resize/scroll from the previous view must not replace a newer navigation.
+ if(!position||!flow||location.hash!==stateHash)return;
+ readingPosition=position;
+ history.replaceState(null,'','#'+keys[idx]+'@'+encodeURIComponent(position.anchor)+'~'+(position.offset||0));
+ stateHash=location.hash;
+ host.dataset.readerPosition=position.anchor+'~'+(position.offset||0);
+}
 function layout(n=page){
  if(!flow)return;
  flow.style.setProperty('--reader-page-height',flow.clientHeight+'px');
  const style=getComputedStyle(flow);
  pitch=parseFloat(style.width)+parseFloat(style.columnGap);
- const last=flow.lastElementChild;
- const rects=last.getClientRects();
- const end=rects[rects.length-1];
- const extent=end?end.left-flow.getBoundingClientRect().left+1:0;total=1+Math.floor(extent/pitch);
+ const origin=flow.getBoundingClientRect().left;
+ let extent=0;
+ // Include the real final text, credits, companion links and art; never stop at the last note.
+ for(const node of textNodes){
+  if(node.parentElement.closest('.article-table,.cinema-table-scroll'))continue;
+  const range=document.createRange();range.selectNodeContents(node);
+  for(const rect of range.getClientRects())extent=Math.max(extent,rect.left-origin+1);
+ }
+ for(const el of flow.querySelectorAll('img,.article-table,.cinema-table-scroll')){
+  if(el.closest('.article-table,.cinema-table-scroll')!==el&&el.closest('.article-table,.cinema-table-scroll'))continue;
+  for(const rect of el.getClientRects())extent=Math.max(extent,rect.left-origin+1);
+ }
+ total=Math.max(1,1+Math.floor(extent/pitch));
  page=n==='end'?total-1:Math.max(0,Math.min(total-1,Number(n)||0));
  flow.style.transform='translateX('+(-page*pitch)+'px)';
  const bars=main.querySelectorAll(':scope > .trim'),c=chapters[idx-3];
@@ -114,14 +178,33 @@ function layout(n=page){
  bars[2].textContent=first;
  bars[3].textContent=extent>=page*pitch+pitch*.5?first+1:'';bars[3].style.visibility=bars[3].textContent?'visible':'hidden';
  $('#count').textContent=(c?'Ch. '+c.number+' · ':'')+(page+1)+' / '+total;
+ host.dataset.readerPage=String(page);host.dataset.readerPages=String(total);
+}
+function revealPosition(position,{save=true,focus=false}={}){
+ if(!flow)return false;
+ let point=pointRect(position);if(!point)return false;
+ restoring=true;
+ const region=point.el.closest('.article-table,.cinema-table-scroll');
+ const geometry=region?.getBoundingClientRect()||point.rect;
+ layout(Math.floor((geometry.left-flow.getBoundingClientRect().left+1)/pitch));
+ if(region){
+  point=pointRect(position);const box=region.getBoundingClientRect();
+  region.scrollTop+=point.rect.top-box.top;
+  region.scrollLeft+=point.rect.left-box.left;
+ }
+ if(focus){point.el.tabIndex=-1;point.el.focus({preventScroll:true})}
+ restoring=false;
+ if(save)savePosition(position);
+ return true;
 }
 function go(i,n=0){
  if(i<0||i>=keys.length)return;
  location.hash=keys[i]+(n?'/'+n:'')
 }
 async function render(){
- const token=++seq;
- const [hashKey,n]=location.hash.slice(1).split('/');
+ const token=++seq,requestedHash=location.hash;
+ const current=()=>token===seq&&location.hash===requestedHash;
+ const [hashKey,n]=requestedHash.slice(1).split('/');
  const [key,fragment]=hashKey.split('@');
  const next=key?keys.indexOf(key):0;
  const wasHidden=host.hidden;
@@ -131,7 +214,7 @@ async function render(){
  if(host.hidden){settle();flow=null;busy=false;const fallback=document.getElementById(key);fallback?.scrollIntoView();fallback?.focus({preventScroll:true});return}
  const c=chapters[next-3],back=next===keys.length-1,cover=!next||back;
  let html='';
- busy=true;$('#count').textContent='Opening…';
+ busy=true;host.dataset.readerReady='false';main.setAttribute('aria-busy','true');$('#count').textContent='Opening…';
  if(cover){
  const face=back?book.backCover:book.cover;
  html='<a class="cover" href="'+(back?'#cover':'#title')+'"><span class="book-object"><span class="board"></span><span class="paper"></span><span class="binding"></span><span class="book-front"><img width="864" height="1232" alt="'+face.alt+'" src="'+face.src+'"></span></span><span class="cover-label">'+(back?'Return to cover':'Open the book →')+'</span></a>'
@@ -140,51 +223,77 @@ async function render(){
  else if(c){
  try{html=await chapter(c)}catch{html='<h2>Unable to open this chapter</h2><button id="retry">Try again</button> · <a href="'+c.route+'">Read the scrolling chapter</a>'}
  }else html='<h1>About the author</h1><img class="portrait" src="'+book.portrait.src+'" alt="'+book.author+'"><p>'+escape(book.authorBio)+'</p>';
- if(token!==seq)return;
- const old=capture(),dir=next-idx;
- const focusWasInMain=main.contains(root.activeElement);
- 
- idx=next;busy=false;page=0;
+ if(!current())return;
+ const old=capture(),dir=next-idx,focusWasInMain=main.contains(root.activeElement);
+ stateHash=requestedHash;
+ idx=next;page=0;readingPosition=null;
  main.className=cover?'':'open';
  main.innerHTML=cover?html:trim+'<div class="sheet"><article lang="en" id="flow">'+html+'</article></div>';
  flow=$('#flow');
- $('#plain').hidden=false;
- $('#plain').href=c?c.route:'#contents';
- $('#prev').disabled=!idx;$('#forward').disabled=back;
- $('#count').textContent=back?'Back cover':'';
+ $('#plain').hidden=false;$('#plain').href=c?c.route:'#contents';
+ $('#prev').disabled=!idx;$('#forward').disabled=back;$('#count').textContent=back?'Back cover':'';
  if($('#retry'))$('#retry').onclick=render;
  if(wasHidden)$('header a').focus();
  if(flow){
- for(const img of flow.querySelectorAll('img')){img.loading='eager';img.onload=()=>{if(token===seq)layout()}}
- await document.fonts.ready;
- if(token!==seq)return;
- await Promise.all([...flow.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
- if(token!==seq)return;
- layout(n);
- if(fragment){const target=root.getElementById(decodeURIComponent(fragment));if(target)reveal(target)}
- flip(old,dir);
- if(focusWasInMain&&!fragment){const destination=!n||n==='0'?flow.querySelector('h1'):main;destination.tabIndex=-1;destination.focus({preventScroll:true})}
+  for(const img of flow.querySelectorAll('img'))img.loading='eager';
+  await document.fonts.ready;
+  if(!current())return;
+  await Promise.all([...flow.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
+  if(!current())return;
+  indexPassages();layout(n);
+  const match=fragment?.match(/^(.*)~(\d+)$/);
+  const position=fragment?{anchor:localId(match?match[1]:fragment),offset:match?Number(match[2]):0}:null;
+  if(!position||!revealPosition(position))savePosition();
+  flip(old,dir);
+  if(focusWasInMain&&!fragment){restoring=true;const destination=!n||n==='0'?flow.querySelector('h1,h2'):main;if(destination){destination.tabIndex=-1;destination.focus({preventScroll:true})}restoring=false}
  }
+ busy=false;main.removeAttribute('aria-busy');host.dataset.readerReady='true';
 }
 function turn(d){
- if(host.hidden||busy)return;
+ if(host.hidden||busy||location.hash!==stateHash)return;
  if(!flow||page+d<0||page+d>=total){go(idx+d,d<0?'end':0);return}
- const old=capture();layout(page+d);flip(old,d);
- history.replaceState(null,'','#'+keys[idx]+'/'+page)
+ const old=capture();layout(page+d);savePosition();flip(old,d);
 }
 $('#prev').onclick=()=>turn(-1);$('#forward').onclick=()=>turn(1);
-function reveal(el){
- const x=el.getBoundingClientRect().left-flow.getBoundingClientRect().left;
- layout(Math.floor((x+1)/pitch));
-}
+function reveal(el,{focus=false,save=true}={}){return revealPosition({anchor:el.id,offset:0},{focus,save})}
 root.addEventListener('click',e=>{
  const a=e.target.closest('a'),href=a?.getAttribute('href');
  if(!href?.startsWith('#')||!flow)return;
- const target=root.getElementById(href.slice(1));
- if(!target||!flow.contains(target))return;
- e.preventDefault();reveal(target);target.tabIndex=-1;target.focus({preventScroll:true})
+ const id=localId(href.slice(1)),target=root.getElementById(id);
+ const isReturn=a.hasAttribute('data-footnote-backref')||a.classList.contains('data-footnote-backref');
+ const note=a.closest('li[id]')?.id||a.closest('[data-footnotes] [id]')?.id;
+ if(isReturn){
+  e.preventDefault();
+  const destination=noteReturns.get(keys[idx]+'@'+note);
+  if(destination&&revealPosition(destination,{focus:true}))return;
+  if(target&&flow.contains(target)){reveal(target,{focus:true});return}
+  // A missing legacy return target cannot close the book.
+  if(readingPosition)revealPosition(readingPosition,{focus:true});
+  return;
+ }
+ if(target&&flow.contains(target)){
+  e.preventDefault();
+  if(a.hasAttribute('data-footnote-ref')){
+   if(!a.id)a.id='reader-citation-'+[...flow.querySelectorAll('[data-footnote-ref]')].indexOf(a);
+   noteReturns.set(keys[idx]+'@'+target.id,{anchor:a.id,offset:0});
+  }
+  reveal(target,{focus:true});return;
+ }
+ // Reader destinations and the explicit scrolling index remain navigable.
+ if(keys.includes(id.split('@')[0].split('/')[0])||id==='contents')return;
+ e.preventDefault();$('#count').textContent='Reference unavailable here · use Scroll for the original chapter';
 });
-root.addEventListener('focusin',e=>{if(flow?.contains(e.target))reveal(e.target)});
+root.addEventListener('focusin',e=>{
+ if(restoring||busy||!flow?.contains(e.target))return;
+ const box=$('.sheet').getBoundingClientRect();
+ if(![...e.target.getClientRects()].some(rect=>visibleRect(rect,box))&&e.target.id)reveal(e.target);
+});
+let scrollFrame=0;
+root.addEventListener('scroll',e=>{
+ if(restoring||busy||!e.target.matches?.('.article-table,.cinema-table-scroll'))return;
+ const token=seq;
+ cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(()=>{if(token===seq&&!busy)savePosition()});
+},true);
 window.addEventListener('keydown',e=>{
  const target=e.composedPath()[0];
  if(host.hidden||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
@@ -200,7 +309,10 @@ root.addEventListener('touchend',e=>{
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)turn(Math.sign(dx))
 },{passive:true});
 window.addEventListener('hashchange',render);
-window.addEventListener('resize',()=>{settle();const fraction=page/Math.max(1,total-1);layout();layout(Math.round(fraction*(total-1)))});
+window.addEventListener('resize',()=>{
+ cancelAnimationFrame(resizeFrame);
+ resizeFrame=requestAnimationFrame(()=>{if(!flow||busy||location.hash!==stateHash)return;settle();const saved=readingPosition;layout();if(saved)revealPosition(saved);else savePosition()});
+});
 render();
 
 })();
