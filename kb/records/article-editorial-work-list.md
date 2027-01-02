@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1493. blocked: 2, completed: 304, excluded: 895, queued: 292.
+Route inventory: 1494. blocked: 2, completed: 304, excluded: 896, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1517,3 +1517,4 @@ Route inventory: 1493. blocked: 2, completed: 304, excluded: 895, queued: 292.
 | POD-EDIT-TWIN-HILLS-22-20261231 | [How do you count 33 caves on two hills?](https://projectodisha.org/knowledge/udayagiri-khandagiri-33-caves/) | completed | Story 22. Counting surviving Jain caves on the two hills at Bhubaneswar. No programme credit. |
 | POD-EDIT-FOREST-23-20270101 | [Where does a roadside tree count in Odisha’s forest survey?](https://projectodisha.org/knowledge/odisha-forest-and-tree-cover/) | completed | Story 23. Forest and tree cover in Odisha in the 2023 assessment. No programme credit. |
 | POD-EDIT-MAYURBHANJ-24-20270102 | [Why did Mayurbhanj join Odisha in January if the agreement was signed in October?](https://projectodisha.org/knowledge/mayurbhanj-joined-odisha/) | completed | Story 24. The three dates of Mayurbhanj’s merger. No programme credit. |
+| POD-EDIT-CINEMA-SIGNATURE-20270102 | [Odia Cinema: A Living Screen — Projector Light edition](https://projectodisha.org/books/odia-cinema-a-living-screen/) | excluded | Reader presentation of the existing 49-chapter cinema book; no autonomous article programme credit. |
