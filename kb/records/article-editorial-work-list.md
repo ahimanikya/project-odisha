@@ -10,7 +10,7 @@ Reference: [Ahimanikya and Sashisena](https://projectodisha.org/stories/nimuhi-t
 
 One route at a time. This inventory includes navigation and utility pages for explicit classification; it is not a claim that every route is an article. Formatting changes are separate from the 500 substantive-item programme.
 
-Route inventory: 1492. blocked: 2, completed: 303, excluded: 895, queued: 292.
+Route inventory: 1493. blocked: 2, completed: 303, excluded: 895, in_progress: 1, queued: 292.
 
 | Order | Page | Status | Scope |
 | --- | --- | --- | --- |
@@ -1516,3 +1516,4 @@ Route inventory: 1492. blocked: 2, completed: 303, excluded: 895, queued: 292.
 | POD-EDIT-AIRPORTS-21-20261230 | [Which airport grew faster, Bhubaneswar or Jharsuguda?](https://projectodisha.org/knowledge/bhubaneswar-jharsuguda-airport-growth/) | completed | Story 21. Annual passenger growth at Bhubaneswar and Jharsuguda airports. No programme credit. |
 | POD-EDIT-TWIN-HILLS-22-20261231 | [How do you count 33 caves on two hills?](https://projectodisha.org/knowledge/udayagiri-khandagiri-33-caves/) | completed | Story 22. Counting surviving Jain caves on the two hills at Bhubaneswar. No programme credit. |
 | POD-EDIT-FOREST-23-20270101 | [Where does a roadside tree count in Odisha’s forest survey?](https://projectodisha.org/knowledge/odisha-forest-and-tree-cover/) | completed | Story 23. Forest and tree cover in Odisha in the 2023 assessment. No programme credit. |
+| POD-EDIT-MAYURBHANJ-24-20270102 | [Why did Mayurbhanj join Odisha in January if the agreement was signed in October?](https://projectodisha.org/knowledge/mayurbhanj-joined-odisha/) | in_progress | Story 24. The three dates of Mayurbhanj’s merger. No programme credit. |
