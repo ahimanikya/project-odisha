@@ -113,20 +113,41 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
         ))}
       </footer>
     </article>
-    <article class="book-card" data-book="cinema" aria-labelledby="cinema-title">
-      <BookCover title={cinemaTitle} author="Ahimanikya Satapathy" ratio={800 / 1199} spineColor="#4b3427" spineTitle="Odia Cinema" frontSrc="/assets/cinema/a-living-screen-cover-20261027.jpg" backSrc="/assets/book-covers/cinema-back.png" backWidth={801} backHeight={1200}><img src="/assets/cinema/a-living-screen-cover-20261027.jpg" width="800" height="1199" alt="Odia Cinema: A Living Screen, with a symbolic household scene on the front cover" loading="lazy" decoding="async"/></BookCover>
+    <article class="book-card" data-book="cinema" id="cinema" aria-labelledby="cinema-title">
+      <BookCover title={cinemaTitle} author="Ahimanikya Satapathy" ratio={800 / 1199} spineColor="#242426" spineTitle="Odia Cinema" frontSrc="/assets/cinema/a-living-screen-cover-20261027.jpg" backSrc="/assets/book-covers/cinema-back.png" backWidth={801} backHeight={1200}><img src="/assets/cinema/a-living-screen-cover-20261027.jpg" width="800" height="1199" alt="Odia Cinema: A Living Screen, with a symbolic household scene on the front cover" loading="lazy" decoding="async"/></BookCover>
       <header>
-        <p class="eyebrow">Digital reading edition</p>
-        <h2 id="cinema-title"><a href="/cinema/">{cinemaTitle}</a></h2>
+        <p class="eyebrow">The Projector Light edition</p>
+        <h2 id="cinema-title"><a href="/books/odia-cinema-a-living-screen/">{cinemaTitle}</a></h2>
         
       </header>
       <div class="book-description">
         <p>A connected journey through Odia cinema, literature, songs, radio and television. The readings follow storytellers, audiences and the work that helps creative lives continue.</p>
-        <p class="book-details">{cinemaDownload.readings} book chapters · {cinemaDownload.pages} pages</p>
+        <p class="cinema-byline">By Ahimanikya Satapathy</p><p class="book-details">{cinemaDownload.readings} book chapters · Seven parts</p>
         <p class="cover-credit">The illustrated cover of Odia Cinema: A Living Screen.</p>
       </div>
-      <footer class="book-actions">
-        <a href="/cinema/" aria-label={`Read online: ${cinemaTitle}`}>Read online →</a>
+      <footer class="book-actions cuttack-actions">
+        <a href="/books/odia-cinema-a-living-screen/" aria-label={`Read online: ${cinemaTitle}`}>Read the book →</a>
+        <details><summary>About the book</summary><p>A connected journey through films, writers, performers, music, radio and television, following both the stories on screen and the work around them. Documentary images retain their credits and reuse terms; imagined illustrations are labelled.</p><p><a href="/books/odia-cinema-a-living-screen/#contents">Browse the contents →</a> · <a href="/cinema/">Explore the cinema collection →</a></p></details>
+        {['memory','copy'].map(mode => (
+          <details id={'cinema-'+mode} class="reader-invitation">
+            <summary>{mode==='memory'?'Share your memories':'Request a printed copy'}</summary>
+            {mode==='memory' ? <p>Which film, cinema hall or shared screening stays with you? Tell me where you watched it and who was with you. Write in Odia or English.</p>
+              : <p>If you’d like to read a printed copy and share feedback, tell us about your connection to Odia cinema. We’ll contact you by email if one is available. Please leave out your postal address.</p>}
+            <p class="privacy">Only authorised Project Odisha editors and administrators can review your message and reply email. We’ll ask before publishing your words or name.</p>
+            <noscript>Please enable JavaScript to send this private message.</noscript>
+            <form method="post" action="/books/" hidden data-cinema="true" data-invitation={mode} aria-label={mode==='memory'?'Share a memory of Odia cinema':'Request a printed copy of Odia Cinema: A Living Screen'}>
+              <fieldset>
+                <legend>All fields are required</legend>
+                <label>Your name<input name="name" required maxlength="120" autocomplete="name" /></label>
+                <label>Reply email<input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+                <label>{mode==='memory'?'Your memory':'Your connection to Odia cinema'}<textarea name="text" rows={mode==='memory'?6:3} required maxlength="3000"></textarea></label>
+                <label class="consent"><input type="checkbox" name="consent" required /><span>I have permission to share this message and agree that Project Odisha may store it, review it and contact me about it.</span></label>
+                <button class="utk-button" type="submit">{mode==='memory'?'Send my memory':'Send my request'}</button>
+              </fieldset>
+            </form>
+            <p role="status" tabindex="-1" class="invite-status"></p>
+          </details>
+        ))}
       </footer>
     </article>
     <article class="book-card" data-book="dhaga" id="dhaga" aria-labelledby="dhaga-title">
@@ -209,7 +230,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       const agreed = values.has('consent');
       const data = submissionData({
         name: values.get('name'), email: values.get('email'), text: values.get('text'),
-        title: form.dataset.culture ? cultureTitle + (memory ? ' — Reader memory' : ' — Printed copy request') : memory ? 'Cuttack Chronicles — Reader memory' : 'Cuttack Chronicles — Printed copy request',
+        title: form.dataset.cinema ? 'Odia Cinema: A Living Screen' + (memory ? ' — Reader memory' : ' — Printed copy request') : form.dataset.culture ? cultureTitle + (memory ? ' — Reader memory' : ' — Printed copy request') : memory ? 'Cuttack Chronicles — Reader memory' : 'Cuttack Chronicles — Printed copy request',
         description: memory ? 'Private recollection for the author. Seek permission before publication.' : 'Reader requesting a printed copy for feedback. Contact by email about availability.',
         kind: memory ? 'story' : 'other', permission: agreed, reviewConsent: agreed
       });
@@ -288,6 +309,13 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   #odisha-culture .book-actions{display:grid;gap:0}
   #odisha-culture .book-actions>a{background:var(--ink);color:#ffdf95;padding:.65rem 1rem;border-radius:.25rem}
   #odisha-culture header:before{content:"";display:block;width:7rem;height:1.6rem;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20144%2032%22%20fill%3D%22%23996e23%22%3E%3Cg%20transform%3D%22translate%2872%2016%29%22%3E%3Ccircle%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20r%3D%2210.7%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23142b50%22%2F%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2845%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2890%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28135%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28225%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28270%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28315%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;margin:0 auto 1.25rem}
+  :global(#main) #cinema{--press-ink:#262528;--press-title:#262528;--press-rule:#953b29;--ink:#262528;--sea:#953b29;--line:#b28a57;--paper:#fff8e9;background:var(--paper);border:1px solid #b28a57;box-shadow:0 6px 22px #24242618;scroll-margin-top:6rem}
+  :global(#main) #cinema header:before{content:"";display:block;width:26px;height:26px;border:1px solid #953b29;background:linear-gradient(#ffe1a3,#ffe1a3) center/8px 8px no-repeat;outline:1px solid #953b29;outline-offset:4px;margin:0 auto 1.2rem;box-shadow:0 1px 0 #fff, inset 0 1px 0 #fff}
+  :global(#main) #cinema h2{font-variant:small-caps;letter-spacing:.025em;text-shadow:0 1px #fff,0 -.5px #26252855}
+  :global(#main) #cinema .eyebrow,:global(#main) #cinema .book-details{color:#7a482a}
+  :global(#main) #cinema .book-actions{display:grid;gap:0}
+  :global(#main) #cinema .book-actions>a{background:#262528;color:#ffe1a3;padding:.65rem 1rem;border-radius:.2rem}
+  :global(#main) #cinema .cinema-byline{font-style:italic}
 
 :global(body #main) #kotpad{--press-title:#863b2d;--press-rule:#863b2d;--press-ink:#282522;--ink:#282522;--sea:#863b2d;--line:#cbb39d;--paper:#f5eddc;background:#f5eddc;scroll-margin-top:6rem;border:1px solid #ddc9b2;box-shadow:0 6px 22px #28252212}
 #kotpad .eyebrow,#kotpad .book-details{color:#863b2d}#kotpad h2 a,#kotpad summary{color:#863b2d}#kotpad .kotpad-byline{font:italic 1rem Georgia;margin:0 0 .6rem;color:#282522}#kotpad .book-actions>a{background:#863b2d;color:#f5eddc;padding:.65rem 1rem;border-radius:.25rem}#kotpad header:before{content:"";display:block;width:8rem;height:1.8rem;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20144%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23863b2d%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M3%2010H141M3%2016H141M3%2022H141M12%205V27M19%205V27M26%205V27M118%205V27M125%205V27M132%205V27%22%2F%3E%3Cpath%20fill%3D%22%23f5eddc%22%20stroke-width%3D%221.5%22%20d%3D%22M40%2016Q72-3%20104%2016Q72%2035%2040%2016Z%22%2F%3E%3Cpath%20d%3D%22M58%2016H86M63%2011V21M68%2010V22M73%2010V22M78%2011V21%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;margin:0 auto 1rem}#kotpad .reader-invitation{border-color:#863b2d40}#kotpad .book-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:0}

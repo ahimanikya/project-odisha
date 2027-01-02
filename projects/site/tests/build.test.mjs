@@ -10,7 +10,7 @@ const pioneers=JSON.parse(readFileSync('../../kb/research/pioneers/series.json',
 const standalonePages=new Set((scope.standalone_routes||[]).map(route=>route.slice(1)+(route.endsWith('/')?'index.html':'')));
 const personalWorkPages=['entrepreneurs/index.html','stories/making-mana-aganare/index.html','stories/chapakala/index.html','stories/three-principles-while-falling-in-love/index.html','stories/the-sketches-i-kept/index.html','stories/bootstrap-bangalore-and-effectuation/index.html','stories/the-monkeys-in-the-mycalnet-family-album/index.html','stories/bou-has-places-to-go/index.html','stories/paying-contributors-kabita-live-toshali/index.html','stories/narmada-nilotpala-a-poet-in-her-own-right/index.html','personal-writing/index.html','stories/how-a-website-became-two-books/index.html'];
 const additionalSeriesPages=['stories/odia-identity/index.html'];
-const additionalCinemaPages=['cinema/odia-cinema-posters/index.html'];
+const additionalCinemaPages=['cinema/odia-cinema-posters/index.html','books/odia-cinema-a-living-screen/index.html'];
 const root=resolve('dist');
 const files=readdirSync(root,{recursive:true}).filter(f=>statSync(join(root,f)).isFile());
 const pages=files.filter(f=>f.endsWith('.html'));
