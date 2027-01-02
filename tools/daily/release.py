@@ -74,7 +74,7 @@ def release():
             try:
                 live(entry)
             except urllib.error.HTTPError as exc:
-                if exc.code != 404:
+                if exc.code != 404 or exc.url != ORIGIN + '/knowledge/' + entry['slug'] + '/':
                     raise
             else:
                 day = entry['date']
@@ -92,7 +92,7 @@ def release():
         try:
             live(current[-1])
         except urllib.error.HTTPError as exc:
-            if exc.code != 404:
+            if exc.code != 404 or exc.url != ORIGIN + '/knowledge/' + current[-1]['slug'] + '/':
                 raise
         else:
             print('Already live')
