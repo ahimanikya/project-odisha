@@ -50,7 +50,7 @@ function flip(old,d){
 
 const chapters=book.chapters,keys=['cover','title','home',...chapters.map(c=>c.slug),'author','back'];
 const cache=new Map(),trim='<div class="trim" aria-hidden="true"></div>'.repeat(4);
-let idx=0,page=0,total=1,flow,seq=0,busy=false,pitch=0;
+let idx=0,page=0,total=1,flow,seq=0,busy=false,pitch=0,textNodes=[],readingAnchor=null;
 const escape=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;');
 function contents(){
  let part='';
@@ -66,10 +66,13 @@ function layout(n=page){
  if(!flow)return;
  const style=getComputedStyle(flow);
  pitch=parseFloat(style.width)+parseFloat(style.columnGap);
- const last=flow.querySelector('#story-sources li:last-child, #references li:last-child, .toc a:last-child')||flow.lastElementChild;
- const rects=last.getClientRects();
- const end=rects[rects.length-1];
- const extent=end?end.left-flow.getBoundingClientRect().left+1:0;total=1+Math.floor(extent/pitch);
+ // Measure every rendered text fragment, including nested rights and companion links.
+ const origin=flow.getBoundingClientRect().left;
+ let extent=0;
+ const measure=rects=>{for(const r of rects)if(r.width&&r.height)extent=Math.max(extent,r.right-origin)};
+ for(const node of textNodes){const range=document.createRange();range.selectNodeContents(node);measure(range.getClientRects())}
+ for(const el of flow.querySelectorAll('img,svg,table'))measure(el.getClientRects());
+ total=Math.max(1,Math.floor(Math.max(0,extent-1)/pitch)+1);
  page=n==='end'?total-1:Math.max(0,Math.min(total-1,Number(n)||0));
  flow.style.transform='translateX('+(-page*pitch)+'px)';
  const bars=main.querySelectorAll(':scope > .trim'),c=chapters[idx-3];
@@ -80,6 +83,36 @@ function layout(n=page){
  bars[3].textContent=extent>=page*pitch+pitch*.5?first+1:'';bars[3].style.visibility=bars[3].textContent?'visible':'hidden';
  $('#count').textContent=(c?.number?'Ch. '+c.number+' · ':'')+(page+1)+' / '+total;
 }
+function indexText(){
+ textNodes=[];const walker=document.createTreeWalker(flow,NodeFilter.SHOW_TEXT);
+ for(let node;node=walker.nextNode();)if(node.textContent.trim())textNodes.push(node);
+}
+function point(anchor){
+ const node=textNodes[anchor?.node];if(!node)return null;
+ const offset=Math.min(Math.max(0,anchor.offset),node.length-1),r=document.createRange();
+ r.setStart(node,offset);r.setEnd(node,offset+1);return r;
+}
+function firstVisible(){
+ const origin=flow.getBoundingClientRect().left,start=page*pitch;
+ for(let node=0;node<textNodes.length;node++){
+  const r=document.createRange();r.selectNodeContents(textNodes[node]);
+  if(![...r.getClientRects()].some(x=>x.right-origin>start+1&&x.left-origin<start+flow.clientWidth))continue;
+  let low=0,high=textNodes[node].length-1;
+  while(low<high){const mid=Math.floor((low+high)/2),box=point({node,offset:mid}).getBoundingClientRect();if(box.right-origin<=start+1)low=mid+1;else high=mid}
+  return {node,offset:low};
+ }
+ return {node:0,offset:0};
+}
+function remember(anchor=firstVisible()){
+ readingAnchor=anchor;
+ history.replaceState(null,'','#'+keys[idx]+'/t'+anchor.node+'-'+anchor.offset);
+}
+function restore(anchor){
+ const range=point(anchor);if(!range)return false;
+ const x=range.getBoundingClientRect().left-flow.getBoundingClientRect().left;
+ layout(Math.floor((x+1)/pitch));remember(anchor);return true;
+}
+function reflow(){if(flow&&!busy){settle();const anchor=readingAnchor;layout();if(!restore(anchor))remember()}}
 function go(i,n=0){
  if(i<0||i>=keys.length)return;
  location.hash=keys[i]+(n?'/'+n:'')
@@ -117,26 +150,33 @@ async function render(){
  if($('#retry'))$('#retry').onclick=render;
  if(wasHidden)$('header a').focus({preventScroll:true});
  if(flow){
- for(const img of flow.querySelectorAll('img')){img.loading='eager';img.onload=()=>{if(token===seq)layout()}}
- layout(n);flip(old,dir)
+ busy=true;
+ for(const img of flow.querySelectorAll('img'))img.loading='eager';
+ await Promise.all([document.fonts.ready,...[...flow.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))]);
+ if(token!==seq)return;
+ indexText();layout(n);const match=/^t(\d+)-(\d+)$/.exec(n||'');
+ if(n?.startsWith('a')&&root.getElementById(decodeURIComponent(n.slice(1)))){const target=root.getElementById(decodeURIComponent(n.slice(1)));reveal(target);target.tabIndex=-1;target.focus({preventScroll:true})}
+ else if(!match||!restore({node:Number(match[1]),offset:Number(match[2])}))remember();
+ busy=false;flip(old,dir)
  }
 }
 function turn(d){
  if(host.hidden||busy)return;
  if(!flow||page+d<0||page+d>=total){go(idx+d,d<0?'end':0);return}
  const old=capture();layout(page+d);flip(old,d);
- history.replaceState(null,'','#'+keys[idx]+'/'+page)
+ remember()
 }
 $('#prev').onclick=()=>turn(-1);$('#forward').onclick=()=>turn(1);
 function reveal(el){
  const x=el.getBoundingClientRect().left-flow.getBoundingClientRect().left;
  layout(Math.floor((x+1)/pitch));
+ const node=textNodes.findIndex(n=>el.contains(n));remember(node>=0?{node,offset:0}:firstVisible());
 }
 root.addEventListener('click',e=>{
  const a=e.target.closest('a');let href=a?.getAttribute('href');
  if(a?.id==='plain')return;
- const linked=chapters.find(c=>href===c.url);
- if(linked){e.preventDefault();go(keys.indexOf(linked.slug));return} 
+ const linked=chapters.find(c=>href===c.url||(!c.url.startsWith('#')&&href?.startsWith(c.url+'#')));
+ if(linked){e.preventDefault();const fragment=href.startsWith('#')?'':href.split('#')[1];go(keys.indexOf(linked.slug),fragment?'a'+encodeURIComponent(fragment):0);return}
  if(!href?.startsWith('#')||!flow)return;
  const target=root.getElementById(href.slice(1));
  if(!target||!flow.contains(target))return;
@@ -156,7 +196,8 @@ root.addEventListener('touchend',e=>{
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)turn(Math.sign(dx))
 },{passive:true});
 window.addEventListener('hashchange',render);
-window.addEventListener('resize',()=>{settle();const fraction=page/Math.max(1,total-1);layout();layout(Math.round(fraction*(total-1)))});
+window.addEventListener('resize',reflow);
+document.fonts.addEventListener('loadingdone',reflow);
 render();
 
 })();

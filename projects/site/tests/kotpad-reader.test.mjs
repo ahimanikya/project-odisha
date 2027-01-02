@@ -30,3 +30,14 @@ test('Kotpad invitations retain their own identity and the existing private serv
  assert.ok(script.includes('sendHeritageSubmission(reference, data)'));
  assert.ok(!script.includes('Cuttack Chronicles'));
 });
+
+test('reader keeps the scrolling chapters’ companion reading and correction notices',()=>{
+ for(const c of book.chapters){
+  const template=html.match(new RegExp(`<template[^>]*id="reader-${c.slug}"[^>]*>([\\s\\S]*?)</template>`))?.[1];
+  assert.ok(template,c.slug);
+  const scrolling=read(`dist/stories/kotpad/${c.slug}/index.html`);
+  for(const text of ['Further reading','Dongria Kondh: Life in Niyamgiri','A separate companion book about people, food, cloth, learning and songs in Niyamgiri.','Share a correction or source for this chapter','GitHub submissions are public. Please omit private contact details and consent documents.']){
+   assert.ok(scrolling.includes(text));assert.ok(template.includes(text),`${c.slug}: ${text}`);
+  }
+ }
+});
