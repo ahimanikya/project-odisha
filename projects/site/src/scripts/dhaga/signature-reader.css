@@ -1,0 +1,96 @@
+@font-face{font-family:DhagaChapakala;src:url('/dhaga/assets/Chapakala20-Regular.otf') format('opentype');font-display:swap;unicode-range:U+0B00-0B7F,U+0964-0965}
+@font-face{font-family:DhagaOdia;src:url('/dhaga/assets/NotoSerifOriya-Variable.woff2') format('woff2');font-display:swap}
+@font-face{font-family:DhagaSerif;src:url('/dhaga/assets/SourceSerif4-Variable.woff2') format('woff2');font-display:swap}
+#dhaga-reader,#dhaga-reader-notes{--dr-ink:#104847;--dr-clay:#893e28;--dr-paper:#fff7e7;--dr-gold:#cb9237;color:var(--dr-ink);font:18px/1.6 DhagaSerif,DhagaOdia,Georgia,serif;box-sizing:border-box}
+#dhaga-reader *,#dhaga-reader-notes *{box-sizing:border-box}
+#dhaga-reader{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;background:#20312d;color:#fff4dc;overflow:hidden}
+#dhaga-reader:not([open]),#dhaga-reader [hidden],#dhaga-reader-notes:not([open]){display:none!important}
+#dhaga-reader::backdrop{background:#20312d}
+#dhaga-reader .dr-volume{width:min(1450px,96%);height:100%;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:12px 0 14px}
+#dhaga-reader .dr-header,#dhaga-reader .dr-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border:0;padding:0;margin:0;max-width:none;color:inherit;background:none}
+#dhaga-reader .dr-header h1{font:600 clamp(17px,2vw,25px)/1.3 DhagaSerif,DhagaOdia,Georgia,serif;letter-spacing:0;margin:0;color:inherit}
+#dhaga-reader .dr-header nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#dhaga-reader a,#dhaga-reader button,#dhaga-reader-notes a,#dhaga-reader-notes button{color:inherit;cursor:pointer;text-underline-offset:.2em}
+#dhaga-reader button,#dhaga-reader-notes button{font:600 14px/1.4 system-ui,sans-serif;letter-spacing:0;background:none;border:1px solid currentColor;border-radius:3px;width:auto;min-height:40px;padding:8px 12px}
+#dhaga-reader a:focus-visible,#dhaga-reader button:focus-visible,#dhaga-reader input:focus-visible,#dhaga-reader-notes :focus-visible{outline:3px solid #cb9237;outline-offset:4px}
+#dhaga-reader button:disabled{opacity:.35;cursor:default}
+#dhaga-reader .dr-header a{font:600 14px/1.4 system-ui,sans-serif;min-height:40px;display:flex;align-items:center}
+#dhaga-reader .dr-paper{position:relative;min-height:0;background:linear-gradient(90deg,#efe1c6,var(--dr-paper) 3%,var(--dr-paper) 46%,#e9d8b8 49.5%,#9b8060 50%,#e9d8b8 50.5%,var(--dr-paper) 54%,var(--dr-paper) 97%,#efe1c6);color:var(--dr-ink);box-shadow:0 2px #ae946a,0 5px #e2d2b7,0 9px 24px #0008;border-top:3px solid var(--dr-gold);display:grid;grid-template-rows:38px minmax(0,1fr) 38px;padding:0 clamp(20px,3vw,48px);isolation:isolate}
+#dhaga-reader .dr-running,#dhaga-reader .dr-folio{display:flex;justify-content:space-between;align-items:center;font:12px/1.4 system-ui,sans-serif;color:#75462b;gap:16px}
+#dhaga-reader .dr-running span:first-child{font:15px/1.6 DhagaChapakala,DhagaOdia,serif}
+#dhaga-reader .dr-running span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}
+#dhaga-reader .dr-mark{color:var(--dr-clay);font:24px/1 Georgia,serif;letter-spacing:.35em}
+#dhaga-reader .dr-viewport{min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom;position:relative}
+#dhaga-reader .dr-flow{margin:0;width:100%;height:100%;column-count:2;column-gap:clamp(48px,6vw,96px);column-fill:auto;font:clamp(18px,1.45vw,21px)/1.65 DhagaSerif,DhagaOdia,Georgia,serif;overflow-wrap:anywhere;max-width:none;padding:0;border:0;background:none}
+#dhaga-reader .dr-flow h2,#dhaga-reader .dr-flow h3{color:var(--dr-clay);line-height:1.25;break-after:avoid;letter-spacing:0;margin:0 0 .7em;font-family:DhagaSerif,DhagaOdia,Georgia,serif}
+#dhaga-reader .dr-flow h2{font-size:1.7em}
+#dhaga-reader .dr-flow h3{font-size:1.1em;margin-top:1em}
+#dhaga-reader .dr-flow p{margin:0 0 .9em;max-width:none;orphans:2;widows:2}
+#dhaga-reader .dr-flow [lang="or"],#dhaga-reader-notes [lang="or"]{font-family:DhagaChapakala,DhagaOdia,serif;line-height:1.9;font-size:1.12em;font-weight:400;letter-spacing:0}
+#dhaga-reader .dr-flow h2.dr-saying{font-size:1.55em;line-height:1.8;color:var(--dr-clay);margin:0 0 .3em}
+#dhaga-reader .dr-flow .dr-transliteration{font-size:.95em;color:#805239;font-style:italic;margin:0 0 1.1em}
+#dhaga-reader .dr-flow .dr-kicker{font:600 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#805239;margin:0 0 1.1em}
+#dhaga-reader .dr-flow .dr-entry-title{font-size:1.22em;margin:0 0 1em;color:var(--dr-ink)}
+#dhaga-reader .dr-flow .details-grid{display:block}
+#dhaga-reader .dr-flow section{margin:0;padding:0;border:0}
+#dhaga-reader .dr-flow .tags{display:flex;flex-wrap:wrap;gap:.5em;margin:0 0 1em}
+#dhaga-reader .dr-flow .tag{font:12px/1.4 system-ui,sans-serif;letter-spacing:0;background:#f0e2c6;padding:.25em .6em;border-radius:0;color:#75462b}
+#dhaga-reader .dr-flow figure{break-inside:avoid;margin:1em 0;max-width:100%}
+#dhaga-reader .dr-flow img{display:block;width:100%;max-width:100%;height:auto;max-height:38vh;object-fit:contain;margin:auto;mix-blend-mode:multiply}
+#dhaga-reader .dr-flow figcaption{font-size:.8em;line-height:1.45;margin-top:.6em;color:#6b5742}
+#dhaga-reader .dr-flow a{color:var(--dr-clay);text-decoration:underline}
+#dhaga-reader .dr-tailpiece{font:44px/1.2 Georgia,serif;color:var(--dr-clay);letter-spacing:.15em;text-align:center;margin:1em 0;break-inside:avoid}
+#dhaga-reader .dr-footer{font:13px/1.4 system-ui,sans-serif;text-align:center}
+#dhaga-reader .dr-footer>div{flex:1;min-width:0}
+#dhaga-reader .dr-footer p{margin:0;color:inherit}
+#dhaga-reader .dr-reading-links{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:9px}
+#dhaga-reader .dr-reading-links button{border:0;padding:0;min-height:28px;text-decoration:underline;font-weight:400}
+#dhaga-reader .dr-paper.dr-scroll,#dhaga-reader .dr-paper.dr-contents-page{background:var(--dr-paper)}
+#dhaga-reader .dr-scroll .dr-viewport,#dhaga-reader .dr-contents-page .dr-viewport{overflow:auto;scrollbar-width:thin}
+#dhaga-reader .dr-scroll .dr-flow,#dhaga-reader .dr-contents-page .dr-flow{columns:auto;height:auto;max-width:760px;margin:0 auto;padding:14px 4px 30px}
+#dhaga-reader .dr-scroll .dr-flow img{max-height:none}
+#dhaga-reader .dr-contents-page .dr-flow{max-width:1000px}
+#dhaga-reader .dr-contents label{font:600 14px/1.5 system-ui,sans-serif;display:block;margin:1em 0 .5em}
+#dhaga-reader .dr-contents input{font:18px/1.5 DhagaSerif,DhagaOdia,serif;width:100%;padding:10px;border:1px solid #987c51;background:#fffdf6;color:var(--dr-ink);border-radius:3px}
+#dhaga-reader .dr-contents-links{display:flex;gap:1.5em;flex-wrap:wrap;font-size:.9em}
+#dhaga-reader #dr-results{font:13px/1.5 system-ui,sans-serif;margin:10px 0}
+#dhaga-reader .dr-contents ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+#dhaga-reader .dr-contents li{border-bottom:1px solid #d5bc91;margin:0;padding:0}
+#dhaga-reader .dr-contents li a{display:flex;gap:14px;align-items:baseline;padding:16px 0;text-decoration:none}
+#dhaga-reader .dr-contents li a:hover{background:#f0e2c6}
+#dhaga-reader .dr-entry-number{font:600 12px/1.4 system-ui,sans-serif;color:#805239;min-width:24px}
+#dhaga-reader .dr-contents li a>span:last-child>span{display:block}
+#dhaga-reader .dr-contents .dr-english{font-size:.85em;color:var(--dr-ink);margin-top:.3em}
+#dhaga-reader .dr-paper.dr-cover-page{background:transparent;box-shadow:none;border:0;padding:0;display:block}
+#dhaga-reader .dr-cover-page .dr-running,#dhaga-reader .dr-cover-page .dr-folio{display:none}
+#dhaga-reader .dr-cover-page .dr-viewport{height:100%;overflow:auto}
+#dhaga-reader .dr-cover-page .dr-flow{columns:auto;height:100%;color:#fff4dc}
+#dhaga-reader .dr-cover{height:100%;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-decoration:none!important;color:#fff4dc!important;padding:8px}
+#dhaga-reader .dr-flow .dr-cover img{width:auto;max-width:90%;height:calc(100% - 45px);max-height:none;object-fit:contain;mix-blend-mode:normal;box-shadow:10px 14px 30px #0007;border-left:7px solid #7b482e;margin:0;transform:perspective(1600px) rotateY(-5deg)}
+#dhaga-reader .dr-back{min-height:100%;width:min(580px,94%);margin:auto;background:#efe1c6;border:9px double #893e28;color:#30291f;padding:clamp(25px,5vw,70px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+#dhaga-reader .dr-back p{font-size:.9em}
+#dhaga-reader .dr-back .dr-tailpiece{margin:0 0 .6em}
+#dhaga-reader-notes{width:min(760px,94vw);max-height:90vh;max-height:90dvh;padding:clamp(20px,4vw,40px);border:3px double #893e28;background:#fff7e7;overflow:auto;overflow-wrap:anywhere}
+#dhaga-reader-notes::backdrop{background:#1f1b16b8}
+#dhaga-reader-notes h2,#dhaga-reader-notes h3{font-family:DhagaSerif,DhagaOdia,Georgia,serif;color:#893e28;line-height:1.3}
+#dhaga-reader-notes h2{margin:1em 0}
+#dhaga-reader-notes h3{font-size:1.1em}
+#dhaga-reader-notes .dr-return{color:#893e28}
+@media(max-width:800px){#dhaga-reader .dr-volume{width:96%;gap:8px;padding:8px 0}#dhaga-reader .dr-header{gap:8px;align-items:flex-start}#dhaga-reader .dr-header h1{max-width:125px;font-size:17px;padding-top:8px}#dhaga-reader .dr-header nav{gap:8px;justify-content:flex-end}#dhaga-reader .dr-header button{font-size:12px;padding:7px;min-height:36px}#dhaga-reader .dr-header a{font-size:12px;min-height:36px}#dhaga-reader .dr-paper{grid-template-rows:30px minmax(0,1fr) 28px;padding:0 20px;background:linear-gradient(90deg,#efe1c6,var(--dr-paper) 4%,var(--dr-paper) 97%,#efe1c6)}#dhaga-reader .dr-flow{column-count:1;column-gap:40px;font-size:18px;line-height:1.65}#dhaga-reader .dr-flow h2.dr-saying{font-size:1.35em}#dhaga-reader .dr-running span:last-child{display:none}#dhaga-reader .dr-running span:first-child{font-size:13px}#dhaga-reader .dr-footer{gap:8px;font-size:11px}#dhaga-reader .dr-footer>button{font-size:12px;padding:8px;min-height:40px}#dhaga-reader .dr-reading-links{gap:9px;flex-wrap:wrap;margin-top:9px}#dhaga-reader .dr-reading-links button{font-size:11px;min-height:24px}#dhaga-reader .dr-contents ol{display:block}#dhaga-reader .dr-contents li a{padding:12px 0}#dhaga-reader .dr-contents-links{gap:12px}#dhaga-reader .dr-folio{font-size:11px}#dhaga-reader .dr-back h2{font-size:1.6em}}
+@media(max-height:500px){#dhaga-reader .dr-volume{gap:5px}#dhaga-reader .dr-paper{grid-template-rows:24px minmax(0,1fr) 24px}#dhaga-reader .dr-running{font-size:10px}#dhaga-reader .dr-flow{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#dhaga-reader *,#dhaga-reader-notes *{scroll-behavior:auto;animation:none!important;transition:none!important}}
+@media(forced-colors:active){#dhaga-reader .dr-paper,#dhaga-reader .dr-back{border:1px solid CanvasText;background:Canvas;color:CanvasText}#dhaga-reader .dr-flow a{color:LinkText}}
+
+#dhaga-reader .dr-jacket{position:relative;display:block;height:calc(100% - 45px);aspect-ratio:1055/1491;max-width:90%;box-shadow:10px 14px 30px #0007;border-left:7px solid #7b482e;transform:perspective(1600px) rotateY(-5deg);color:#263535;background:#f7ecd6}
+#dhaga-reader .dr-flow .dr-jacket img{width:100%;height:100%;max-width:none;box-shadow:none;border:0;transform:none;object-fit:contain}
+#dhaga-reader .dr-jacket-type{position:absolute;inset:3.5% 5% auto;display:flex;align-items:center;flex-direction:column;gap:2px;text-align:center;text-shadow:0 1px #fff8;color:#263535;line-height:1.2}
+#dhaga-reader .dr-jacket-type strong{font:600 clamp(22px,3.9vh,46px)/1.1 DhagaSerif,DhagaOdia,Georgia,serif;letter-spacing:-.035em}
+#dhaga-reader .dr-jacket-type [lang="or"]{font:400 clamp(19px,3.1vh,37px)/1.6 DhagaChapakala,DhagaOdia,serif;color:#8a4029}
+#dhaga-reader .dr-jacket-type .dr-jacket-author{font:600 clamp(10px,1.7vh,18px)/1.4 DhagaSerif,DhagaOdia,Georgia,serif;margin-top:.5em}
+@media(max-width:500px){#dhaga-reader .dr-jacket{height:auto;width:min(100%,calc((100dvh - 180px)*.7076))}#dhaga-reader .dr-jacket-type strong{font-size:clamp(20px,7vw,32px)}#dhaga-reader .dr-jacket-type [lang="or"]{font-size:clamp(18px,6vw,28px)}#dhaga-reader .dr-jacket-type .dr-jacket-author{font-size:clamp(10px,3vw,14px)}}
+
+#dhaga-reader #dr-mode[aria-pressed="true"]{background:#fff4dc;color:#30291f}
+
+.dhaga-signature-opening{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;margin:1.3rem 0;padding:1rem 0;border-block:1px solid #c9ac73}.dhaga-signature-opening a:first-child{background:#263535;color:#fff0c9;padding:.55rem 1rem;border-radius:3px}.dhaga-signature-opening a{align-self:center}
+/* Verse-shaped sayings retain their canonical line breaks in both reading paths. */
+#dhaga-reader .dr-saying,#dhaga-reader .dr-transliteration,#dhaga-reader .dr-contents li [lang="or"]{white-space:pre-line}

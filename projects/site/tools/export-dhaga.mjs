@@ -6,6 +6,7 @@ import {copyPublicationFile} from './storage-copy.mjs';
 import {resolve,basename} from 'node:path';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
+import {dhagaSignatureManifest,signatureAssets} from './dhaga-signature.mjs';
 const site=fileURLToPath(new URL('../',import.meta.url)),book=resolve(site,'../odia-dhaga');
 const deliveryPath=resolve(book,'pdf-delivery.json');
 export async function validatePdfDelivery(){
@@ -66,6 +67,8 @@ export async function exportDhaga(destination){
  const data=JSON.parse(await readFile(resolve(book,'collection.json'),'utf8')),out=resolve(destination,'dhaga');
  if(data.entries.length!==delivery.entries)throw Error('Dhaga entry count differs from PDF delivery');
  const indexHTML=await readFile(resolve(book,'index.html'),'utf8');
+ const authorBio=JSON.parse(await readFile(resolve(site,'src/data/cultural-book.json'),'utf8')).authorBio;
+ const signature=dhagaSignatureManifest(data,authorBio,publicSourceCredit);
  validateCardImages(data.entries,indexHTML);
  const chromePath=resolve(destination,'internal/dhaga-chrome/index.html');
  const chrome=await readFile(chromePath,'utf8');
@@ -75,6 +78,8 @@ export async function exportDhaga(destination){
  const chromeHead=[...(chrome.match(/<link[^>]+rel="stylesheet"[^>]*>/g)||[]),'<link rel="stylesheet" href="/dhaga/assets/site-chrome.css">',...(chrome.match(/<script[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g)||[])].join('');
 
  await rm(out,{recursive:true,force:true});await mkdir(resolve(out,'sayings'),{recursive:true});await mkdir(resolve(out,'assets'),{recursive:true});
+ await copyPublicationFile(resolve(site,'tools/lp-words-we-carry.webp'),resolve(out,'assets/signature-cover.webp'),{allowNonMacFullCopy:process.platform==='linux'});
+ for(const name of ['signature-reader.js','signature-reader.css'])await copyPublicationFile(resolve(site,'src/scripts/dhaga',name),resolve(out,'assets',name),{allowNonMacFullCopy:process.platform==='linux'});
  await writeFile(resolve(out,'assets/site-chrome.css'),(chrome.match(/<style[^>]*>[\s\S]*?<\/style>/g)||[]).map(s=>s.replace(/^<style[^>]*>|<\/style>$/g,'')).join('\n'));
  const coverSrc=data.cover?.src;
  if(!coverSrc)throw Error('Dhaga cover metadata is required');
@@ -114,6 +119,9 @@ export async function exportDhaga(destination){
   html=html.replace(/<img ([^>]*?)src="((?:\.\.\/)?assets\/[^"]+)"([^>]*)>/g,(match,before,path,after)=>{const info=dimensions.get(path.replace(/^\.\.\//,''));return info?'<img '+before.replace(/\s*(?:width|height)="[^"]*"/g,'')+'src="'+path+'" width="'+info.width+'" height="'+info.height+'"'+after.replace(/\s*(?:width|height)="[^"]*"/g,'')+'>':match;});
   html=html.replace('Read locally, share carefully.','Read and share with care.');
   if(route==='/dhaga/'){
+   html=html.replace('</head>',signatureAssets(signature)+'</head>');
+   html=html.replace('<header class="library-hero">','<header class="library-hero" id="book-cover">').replace('<div class="browse-controls"', '<span id="book-contents"></span><div class="browse-controls"');
+   html=html.replace('<!-- dhaga-reading-links -->','<nav class="dhaga-signature-opening" aria-label="Book edition"><a href="#book-cover">Read the book →</a><a href="#book-contents">Contents &amp; search</a><a href="/books/#dhaga-memory">Share your memories</a><a href="/books/#dhaga-copy">Request a printed copy</a></nav><!-- dhaga-reading-links -->');
    const readingLinksMarker='<!-- dhaga-reading-links -->';
    if(html.split(readingLinksMarker).length!==2)throw Error('Dhaga reading-links slot missing or duplicated');
    html=html.replace(readingLinksMarker,'<nav class="web-reading-links" aria-label="More about Odia Dhaga"><a href="/stories/odia-dhaga/">Read the introduction: The Poetry We Speak →</a><a href="/stories/essential-odia-dhaga/">Essential Odia Dhaga: 25 Sayings to Carry With You →</a></nav>');
