@@ -54,7 +54,8 @@ test('every cover face has descriptive alternative text and explicit image dimen
   ['/assets/cultural-book/back-cover.png',[700,1000]],
   ['/assets/book-covers/culture-spine.png',[104,1440]],
   ['/assets/book-covers/dongria-back.png',[800,1000]],
-  ['/images/mirgan-kotpad/back-cover.png',[767,1200]],
+  [kotpad.backCover.src,[kotpad.backCover.width,kotpad.backCover.height]],
+  [kotpad.spine.src,[kotpad.spine.width,kotpad.spine.height]],
   ['/assets/book-covers/cinema-back.png',[801,1200]],
  ]);
  const seen=new Set();
