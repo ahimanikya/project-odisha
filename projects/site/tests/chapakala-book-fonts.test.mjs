@@ -23,6 +23,9 @@ for (const [slug, chapter, host] of books) {
         assert.match(css, /unicode-range:\s*U\+0?B00-0?B7F/i);
         assert.match(css, /--book-face:[^;]+Baskerville[^;]+Palatino[^;]+Georgia/);
         assert.match(css, /--book-face:\s*["']?Chapakala 20/);
+        for (const key of ['--press-body', '--press-display', '--press-odia']) {
+          assert.ok(css.replaceAll(/\s/g, '').includes(key + ':var(--book-face)'), key);
+        }
         assert.doesNotMatch(html, /<a\b[^>]*\bhref="[^"]*\/(?:odisha-culture-memory-and-living-traditions|cuttack-chronicles)\.pdf/i);
       }
     });

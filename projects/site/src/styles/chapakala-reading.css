@@ -9,6 +9,10 @@
 
 .culture-book, .cc-book, #odisha-reader, #chronicles-reader {
   --book-face: 'Chapakala 20', Baskerville, 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  /* Scrolling chapters receive the shared print stylesheet at publication. */
+  --press-body: var(--book-face);
+  --press-display: var(--book-face);
+  --press-odia: var(--book-face);
   --uds-type-reading: var(--book-face);
   --uds-type-odia: var(--book-face);
   font-family: var(--book-face);
