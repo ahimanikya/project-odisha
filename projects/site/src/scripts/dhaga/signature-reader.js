@@ -24,6 +24,7 @@
   let opener, beforeHash = '', previousOverflow = '', touch, resizeTimer, geometryFrame;
   let measuredWidth = 0, measuredHeight = 0;
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+  let acceptedHash = '';
   let noteOpener, noteReturn, currentAnchor = '', passages = [], passageMap = new Map(), positioning = false, scrollTimer;
   const narrow = () => window.matchMedia('(max-width: 800px)').matches;
   const isBookHash = hash => keys.includes(hash.replace(/^#/, '').split('/')[0]);
@@ -73,6 +74,7 @@
     return {part, word:part.words.find(word => word.offset >= offset) || part.words.at(-1)};
   }
   function visiblePassage() {
+    for (const animation of paper.getAnimations()) animation.cancel();
     const box = viewport.getBoundingClientRect();
     const intersects = rect => rect.width && rect.height && rect.right > box.left + 1 && rect.left < box.right - 1 && rect.bottom > box.top + 1 && rect.top < box.bottom - 1;
     for (const part of passages) {
@@ -82,11 +84,13 @@
     return currentAnchor;
   }
   function savePassage(anchor = visiblePassage()) {
-    if (!anchor || paper.classList.contains('dr-cover-page') || paper.classList.contains('dr-contents-page')) return;
+    if (location.hash !== acceptedHash || !anchor || paper.classList.contains('dr-cover-page') || paper.classList.contains('dr-contents-page')) return;
     currentAnchor = anchor;
-    history.replaceState(null, '', hash(index, anchor));
+    acceptedHash = hash(index, anchor);
+    history.replaceState(null, '', acceptedHash);
   }
   function restorePassage(anchor) {
+    for (const animation of paper.getAnimations()) animation.cancel();
     const place = locatePassage(anchor);
     if (!place?.word) return false;
     positioning = true;
@@ -117,7 +121,7 @@
   });
   function showNotes() {
     const entry = book.entries[index - 3];
-    if (busy || !entry?.notesHTML) return;
+    if (busy || location.hash !== acceptedHash || !entry?.notesHTML) return;
     noteOpener = $('#dr-notes');
     noteReturn = scroll ? visiblePassage() : currentAnchor || visiblePassage();
     savePassage(noteReturn);
@@ -142,6 +146,17 @@
     if (!article || !sourceBody) throw new Error('Reading missing');
     const body = sourceBody.cloneNode(true);
     body.querySelectorAll('.permalink, script, style').forEach(node => node.remove());
+    // Keep source fragment aliases without duplicating IDs in the underlying
+    // catalogue. Also retain relationships for any labelled content in a reading.
+    const sourceIds = new Map();
+    for (const element of body.querySelectorAll('[id]')) {
+      const original = element.id, unique = 'dr-reading-' + entry.id + '-' + original;
+      sourceIds.set(original, unique); element.dataset.drSourceId = original; element.id = unique;
+    }
+    for (const element of body.querySelectorAll('[for],[aria-labelledby],[aria-describedby],[headers]')) for (const attribute of ['for','aria-labelledby','aria-describedby','headers']) {
+      const value = element.getAttribute(attribute);
+      if (value) element.setAttribute(attribute, value.split(/\s+/).map(id => sourceIds.get(id) || id).join(' '));
+    }
     // Resolve against the original saying route, not the book index.
     for (const node of body.querySelectorAll('[src], [href]')) {
       for (const attribute of ['src', 'href']) {
@@ -150,7 +165,7 @@
       }
     }
     for (const detail of body.querySelectorAll('details')) detail.open = true;
-    const html = `<section id="${escape(entry.id)}" class="dr-original-entry"><p class="dr-kicker">${escape(entry.id.replace('POD-', '').replaceAll('-', ' '))}</p><h2 class="dr-saying" lang="or">${escape(entry.odia)}</h2><p class="dr-transliteration" lang="or-Latn">${escape(entry.transliteration || '')}</p><h3 class="dr-entry-title">${escape(entry.title)}</h3>${body.innerHTML}</section><section class="dr-inline-notes">${entry.notesHTML || ''}</section><section class="dr-colophon"><h3>Reading and credits</h3>${doc.querySelector('footer')?.innerHTML || ''}<p>Chapakala 2.0 by Nasim Ali. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p><p><a href="/stories/odia-dhaga/">The Poetry We Speak</a> · <a href="/stories/essential-odia-dhaga/">25 sayings to carry with you</a>.</p><p class="dr-ending"><a href="${escape(entry.route)}">Original reading and correction route</a></p></section>`;
+    const html = `<section id="dr-entry-${escape(entry.id)}" data-dr-source-id="${escape(entry.id)}" class="dr-original-entry"><p class="dr-kicker">${escape(entry.id.replace('POD-', '').replaceAll('-', ' '))}</p><h2 class="dr-saying" lang="or">${escape(entry.odia)}</h2><p class="dr-transliteration" lang="or-Latn">${escape(entry.transliteration || '')}</p><h3 class="dr-entry-title">${escape(entry.title)}</h3>${body.innerHTML}</section><section class="dr-inline-notes">${entry.notesHTML || ''}</section><section class="dr-colophon"><h3>Reading and credits</h3>${doc.querySelector('footer')?.innerHTML || ''}<p>Chapakala 2.0 by Nasim Ali. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p><p><a href="/stories/odia-dhaga/">The Poetry We Speak</a> · <a href="/stories/essential-odia-dhaga/">25 sayings to carry with you</a>.</p><p class="dr-ending"><a href="${escape(entry.route)}">Original reading and correction route</a></p></section>`;
     cache.set(entry.id, html);
     // Bound the in-memory cache; the canonical routes remain the source.
     if (cache.size > 16) cache.delete(cache.keys().next().value);
@@ -158,6 +173,7 @@
   }
   function layout(wanted = page) {
     if (!reader.open || index < 0) return;
+    for (const animation of paper.getAnimations()) animation.cancel();
     const staticPage = paper.classList.contains('dr-cover-page') || paper.classList.contains('dr-contents-page');
     paper.classList.toggle('dr-scroll', scroll && !staticPage);
     flow.style.transform = '';
@@ -173,7 +189,7 @@
         return;
       }
       const gap = parseFloat(getComputedStyle(flow).columnGap) || 0;
-      pitch = flow.clientWidth + gap;
+      pitch = parseFloat(getComputedStyle(flow).width) + gap;
       // The final indexed item is the actual last word/image of the complete
       // reading, after source notes, rights, licences and companion links. A
       // decorative margin must not manufacture a blank final screen.
@@ -201,6 +217,8 @@
     const [key, wanted] = location.hash.slice(1).split('/');
     const target = keys.indexOf(key);
     if (target < 0) { if (reader.open) close(); return; }
+    const requestedHash = location.hash;
+    acceptedHash = requestedHash;
     const token = ++sequence;
     clearTimeout(scrollTimer);
     const old = index;
@@ -233,7 +251,7 @@
       paper.classList.add('dr-cover-page');
       html = `<div class="dr-back"><span class="dr-tailpiece" aria-hidden="true">❞ · ❞</span><p class="dr-kicker">Project Odisha</p><h2>${escape(book.title)}</h2><h3 lang="or">${escape(book.titleOdia)}</h3><p>${escape(book.backText || 'Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations.')}</p><p>${book.entries.length} sayings · By ${escape(book.author)}</p>${bookColophon()}<a href="#book-cover">Return to the cover →</a></div>`;
     } else html = `<h2>About the author</h2>${book.authorHTML || `<p>${escape(book.author)}</p>`}${bookColophon()}<p><a href="#book-back">Back cover →</a></p>`;
-    if (token !== sequence) return;
+    if (token !== sequence || location.hash !== requestedHash) return;
     flow.innerHTML = html;
     currentAnchor = '';
     if (loadFailed) { passages = []; passageMap = new Map(); }
@@ -261,9 +279,9 @@
     for (const img of flow.querySelectorAll('img')) img.loading = 'eager';
     // Allow newly inserted Odia text to request its font faces before awaiting them.
     await nextFrame();
-    if (token !== sequence) return;
+    if (token !== sequence || location.hash !== requestedHash) return;
     await Promise.all([document.fonts.ready, ...[...flow.querySelectorAll('img')].map(img => img.decode?.().catch(() => {}) || Promise.resolve())]);
-    if (token !== sequence) return;
+    if (token !== sequence || location.hash !== requestedHash) return;
     // Status and tool wrapping can shrink the paper after its first measurement.
     // Keep the requested page (including /end) through both settling frames.
     const requestedAnchor = wanted?.startsWith('at-') ? wanted : '';
@@ -272,7 +290,7 @@
     if (requestedAnchor) restorePassage(requestedAnchor);
     for (let pass = 0; pass < 2; pass++) {
       await nextFrame();
-      if (token !== sequence) return;
+      if (token !== sequence || location.hash !== requestedHash) return;
       layout(requestedPage);
       if (requestedAnchor) restorePassage(requestedAnchor);
     }
@@ -285,15 +303,16 @@
     if (old !== index && old >= 0 && !wanted) { const heading = flow.querySelector('h2, .dr-cover, .dr-back'); if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); } }
   }
   function turn(direction) {
-    if (busy || !reader.open || notes.open) return;
+    if (busy || location.hash !== acceptedHash || !reader.open || notes.open) return;
     if (!scroll && page + direction >= 0 && page + direction < total) {
-      layout(page + direction); animate(direction);
-      savePassage();
+      layout(page + direction);
+      savePassage(); animate(direction);
     } else go(index + direction, direction < 0 && !scroll ? 'end' : 0);
   }
   previous.addEventListener('click', () => turn(-1));
   next.addEventListener('click', () => turn(1));
   $('#dr-mode').addEventListener('click', () => {
+    if (busy || location.hash !== acceptedHash) return;
     const anchor = scroll ? visiblePassage() : currentAnchor || visiblePassage();
     scroll = !scroll;
     $('#dr-mode').setAttribute('aria-pressed', String(scroll));
@@ -317,7 +336,7 @@
   }, {passive:true});
   // A tabbed link in a later column must bring its page into view.
   flow.addEventListener('focusin', event => {
-    if (scroll || total <= 1) return;
+    if (busy || location.hash !== acceptedHash || scroll || total <= 1) return;
     const rect = event.target.getBoundingClientRect(), base = flow.getBoundingClientRect();
     layout(Math.floor(Math.max(0, rect.left - base.left + 1) / pitch));
     if (!busy && !positioning) savePassage();
@@ -329,7 +348,7 @@
     const entry = book.entries[index - 3];
     if (url.origin !== location.origin || !url.hash || ![location.pathname, entry?.route].includes(url.pathname) || isBookHash(url.hash)) return;
     const id = decodeURIComponent(url.hash.slice(1));
-    const target = [...container.querySelectorAll('[id]'), ...flow.querySelectorAll('[id]')].find(node => node.id === id);
+    const target = [...container.querySelectorAll('[id],[data-dr-source-id]'), ...flow.querySelectorAll('[id],[data-dr-source-id]')].find(node => node.id === id || node.dataset.drSourceId === id);
     event.preventDefault();
     if (!target) {
       status.textContent = 'This reference is available in the original reading.';
@@ -357,10 +376,10 @@
   }, {passive:true});
   window.addEventListener('hashchange', render);
   function remeasure() {
-    if (!reader.open || busy) return;
+    if (!reader.open || busy || location.hash !== acceptedHash) return;
     cancelAnimationFrame(geometryFrame);
     geometryFrame = requestAnimationFrame(() => {
-      if (!reader.open || busy) return;
+      if (!reader.open || busy || location.hash !== acceptedHash) return;
       measuredWidth = viewport.clientWidth;
       measuredHeight = viewport.clientHeight;
       const anchor = currentAnchor || visiblePassage();
