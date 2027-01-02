@@ -6,6 +6,7 @@ const book=JSON.parse(read('src/data/mirgan-kotpad-book.json'));
 const html=read('dist/stories/kotpad/book/index.html');
 const manifest=JSON.parse(html.match(/<script[^>]*id="kotpad-manifest"[^>]*>([\s\S]*?)<\/script>/)[1]);
 test('Kotpad reader covers every chapter, bookend and the complete bibliography',()=>{
+ assert.ok(html.includes('id="cover"'));
  assert.equal(manifest.chapters.length,16);
  assert.equal(new Set(manifest.chapters.map(c=>c.slug)).size,16);
  assert.deepEqual(manifest.chapters.filter(c=>c.number).map(c=>[c.number,c.title,c.url]),book.chapters.map(c=>[c.number,c.title,`/stories/kotpad/${c.slug}/`]));
