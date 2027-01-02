@@ -3,9 +3,11 @@ import Shell from '../../../layouts/Shell.astro';
 import {cinemaSignature} from '../../../lib/cinema-signature.mjs';
 import front from '../../../../tools/lp-odia-cinema.webp?url';
 import back from '../../../../tools/lp-odia-cinema-back.webp?url';
-const book={...cinemaSignature,cover:{...cinemaSignature.cover,src:front,width:864,height:1232},backCover:{...cinemaSignature.backCover,src:back,width:864,height:1232}};
+import spine from '../../../../tools/lp-odia-cinema-spine.webp?url';
+const book={...cinemaSignature,spine:{src:spine,width:154,height:1540},cover:{...cinemaSignature.cover,src:front,width:864,height:1232},backCover:{...cinemaSignature.backCover,src:back,width:864,height:1232}};
 ---
 <Shell title={book.title} description="Read Odia Cinema: A Living Screen by Ahimanikya Satapathy in 49 connected chapters, with illustrations, film credits and linked source notes." active="books" related={false} shareImage={book.cover}>
+<link rel="preload" as="image" href={book.spine.src}/>
 <article class="cinema-signature-home">
  <nav aria-label="Cinema book navigation"><a href="/books/#cinema">← Books</a><a href="/cinema/">Cinema collection</a><a href="/cinema/watch/">Viewing room</a></nav>
  <header><p class="eyebrow">The projector-light edition · 49 chapters · Seven parts</p><h1>Odia Cinema:<br/><em>A Living Screen</em></h1><p class="byline">By {book.author}</p></header>
