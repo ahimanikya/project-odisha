@@ -6,7 +6,7 @@ import {copyPublicationFile} from './storage-copy.mjs';
 import {resolve,basename} from 'node:path';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
-import {dhagaSignatureManifest,signatureAssets} from './dhaga-signature.mjs';
+import {dhagaSignatureManifest,signatureAssets,publicDhagaText} from './dhaga-signature.mjs';
 const site=fileURLToPath(new URL('../',import.meta.url)),book=resolve(site,'../odia-dhaga');
 const deliveryPath=resolve(book,'pdf-delivery.json');
 export async function validatePdfDelivery(){
@@ -73,7 +73,7 @@ export async function exportDhaga(destination){
  const chromePath=resolve(destination,'internal/dhaga-chrome/index.html');
  const chrome=await readFile(chromePath,'utf8');
  const header=chrome.match(/(<div data-dhaga-header[^>]*>[\s\S]*?)<div data-dhaga-footer/)?.[1];
- const footer=chrome.match(/(<div data-dhaga-footer[^>]*>[\s\S]*?)<\/body>/)?.[1];
+ const footer=chrome.match(/(<div data-dhaga-footer[^>]*>[\s\S]*?)<\/body>/)?.[1]?.replace(/<span\b[^>]*>Preview edition · articles await editorial review<\/span>/g,'');
  if(!header||!footer)throw Error('Shared Dhaga chrome build contract missing');
  const chromeHead=[...(chrome.match(/<link[^>]+rel="stylesheet"[^>]*>/g)||[]),'<link rel="stylesheet" href="/dhaga/assets/site-chrome.css">',...(chrome.match(/<script[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g)||[])].join('');
 
@@ -133,7 +133,7 @@ export async function exportDhaga(destination){
   html=html.replace(/<body([^>]*)>/,(_,attrs)=>'<body id="page-top"'+attrs+'>'+header);
   html=html.replace('</body>',footer.replaceAll('page=__DHAGA_PATH__','page='+encodeURIComponent(route)).replaceAll('__DHAGA_PATH__',esc(route))+'</body>');
   html=html.replace(/<title>/,chromeHead+meta+'<title>');
-  return html;
+  return publicDhagaText(html);
  }
  const routes=['/dhaga/','/dhaga/reader.html'];
  for(const file of ['index.html','reader.html'])await writeFile(resolve(out,file),adapt(await readFile(resolve(book,file),'utf8'),file==='index.html'?'/dhaga/':'/dhaga/reader.html'));
