@@ -4,13 +4,13 @@
   "day_ist": "2027-01-02",
   "title": "Why did Mayurbhanj join Odisha in January if the agreement was signed in October?",
   "route": "/knowledge/mayurbhanj-joined-odisha/",
-  "status": "in_progress",
+  "status": "published_verified",
   "scope": "Daily website article and personal posting kit for 2 January IST. Story 24 only. Video TODO. No social actions. Other holds remain in place.",
   "package": "kb/collections/weekly-posts-22-24-20261224/24-mayurbhanj-merger/handoff-20270102",
   "author": "Ahimanikya Satapathy",
   "input_head": "934605ddf11169044f338f65860df6ba856dcba3",
   "handoff": {
-    "status": "Pending live verification",
+    "status": "2 January IST morning kit for personal posting in chat after public verification.",
     "video": "TODO",
     "date_ist": "2027-01-02",
     "channel": "Project Odisha chat",
@@ -40,7 +40,8 @@
     "Anvesha checked the three dates, the Chief Commissioner, district status and Baripada against the district profile, paragraph 99 and Appendix XII.",
     "Disha checked all three historical sources and the calendar. The copy separates the current headquarters from the historical merger date.",
     "Samanta implemented the article and checked all seven citations and returns, route, search hold and test syntax.",
-    "Disha verified article, image fit and note navigation in local Chrome at 1440, 360 and 390 pixels."
+    "Disha verified article, image fit and note navigation in local Chrome at 1440, 360 and 390 pixels.",
+    "Drishti independently reviewed 4cd63bae7 and confirmed dates, sources, poster, caption, seven note returns, tests and holds with no blockers."
   ],
   "sources": [
     {
@@ -58,5 +59,31 @@
       "url": "https://en.wikisource.org/wiki/Page:White_Paper_on_Indian_States_%281950%29.pdf/190",
       "supports": "Appendix XII, printed p. 180. Agreement and Article 1."
     }
-  ]
+  ],
+  "live": "https://projectodisha.org/knowledge/mayurbhanj-joined-odisha/",
+  "pull_request": "https://github.com/ahimanikya/project-odisha/pull/1006",
+  "reviewed_head": "4cd63bae7afad66ce82cd82bbffad20db1ca4e8d",
+  "validation": {
+    "run": 53235691619,
+    "conclusion": "success",
+    "notes": "Initial 403 retrieving the Dhaga release metadata. The same head passed on retry including the reviewed book check."
+  },
+  "deployment": {
+    "run": 53238937326,
+    "commit": "01c53f19b81efc927aaedcafc9599a33c9171c89",
+    "conclusion": "success",
+    "completed_utc": "2027-01-02T03:29:01Z",
+    "delivery": "verified-r2"
+  },
+  "verified_routes": [
+    "/knowledge/mayurbhanj-joined-odisha/"
+  ],
+  "verification": {
+    "checked_ist": "2027-01-02T08:59:44+05:30",
+    "article_http": 200,
+    "poster_http": 200,
+    "canonical": "https://projectodisha.org/knowledge/mayurbhanj-joined-odisha/",
+    "poster": "https://projectodisha.org/images/weekly/mayurbhanj-joined-odisha.png",
+    "verified": "Public title, author, three historical dates, source links, citation returns, further reading, corrections link, sharing image, dimensions and alt text verified. Live PNG matches the reviewed SHA-256."
+  }
 }
