@@ -21,7 +21,9 @@ test('books remain separate, with descriptive online reading links and no direct
  assert.doesNotMatch(html,/Download PDF|\bPDF \d|\d+(?:\.\d+)? MB|download(?:able)? (?:a book|edition|its complete)/i);
  for(const b of expected){const card=cards.get(b.id);
   assert.ok(card.includes(b.title));assert.ok(card.includes(`By ${kotpad.author}`));
-  assert.ok(card.includes(`href="${b.route}${b.id==='dhaga'?'#book-cover':''}" aria-label="Read online: ${b.title}"`));
+  const readerRoute = b.id === 'dongria' ? `${b.route}#read-cover` : b.id === 'dhaga' ? `${b.route}#book-cover` : b.route;
+  const readerLabel = b.id === 'dongria' ? 'Read the book' : 'Read online';
+  assert.ok(card.includes(`href="${readerRoute}" aria-label="${readerLabel}: ${b.title}"`));
   if(b.id==='dhaga')assert.ok(card.includes(`${dhaga.entries.length} sayings`));else assert.ok(card.includes(`${b.download.pages} pages`));
   let linkDepth=0;for(const tag of card.matchAll(/<\/?a\b[^>]*>/g)){linkDepth+=tag[0].startsWith('</')?-1:1;assert.ok(linkDepth>=0&&linkDepth<=1,'Native links must not nest');}assert.equal(linkDepth,0);
  }
