@@ -25,6 +25,8 @@ test('reader is published with canonical scrolling alternatives and no download 
  for(const [,fragment] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(fragment),'Static fallback target '+fragment);
  const manifest=JSON.parse(html.match(/<script[^>]+id="cinema-manifest"[^>]*>([\s\S]*?)<\/script>/)[1]);
  assert.ok(html.includes('src="'+manifest.backCover.src+'"'),'Back artwork must be retained by the publication resource scanner');
+ const released=new Set(JSON.parse(readFileSync('tools/r2/pages-media.json','utf8')));
+ for(const chapter of manifest.chapters)for(const addition of chapter.additions)for(const [,src] of addition.html.matchAll(/<img\b[^>]*src="([^"]+)"/g))assert.ok(released.has(src),'Built manifest references an unpublished portrait: '+src);
  assert.ok(html.includes('/cinema/watch/'));
  assert.doesNotMatch(html,/<a[^>]+href="[^"]+\.pdf(?:[?#][^"]*)?"/i);
  const scope=JSON.parse(readFileSync('editions/coast.json','utf8'));assert.ok(scope.routes.includes(book.route));
@@ -32,4 +34,21 @@ test('reader is published with canonical scrolling alternatives and no download 
  const card=listing.match(/<article[^>]+data-book="cinema"[^>]*>([\s\S]*?)<\/article>/)[1];
  assert.equal((card.match(/data-cinema="true"/g)||[]).length,2);
  for(const label of ['Read the book','About the book','Share your memories','Request a printed copy'])assert.ok(card.includes(label));
+});
+
+test('integrated portraits use released delivery paths while retaining original captions and rights',()=>{
+ const released=new Set(JSON.parse(readFileSync('tools/r2/pages-media.json','utf8')));
+ const patches=book.chapters.flatMap(c=>c.additions);
+ const images=patches.flatMap(p=>[...p.html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(m=>m[1]));
+ assert.equal(images.length,6);
+ for(const src of images)assert.ok(released.has(src),'Integrated portrait is not a released delivery asset: '+src);
+ assert.ok(images.includes('/assets/language-literature/fakir-mohan.webp'));
+ assert.ok(!images.includes('/assets/language-literature/fakir-mohan.jpg'),'Original retained for research is not a published URL');
+ assert.ok(images.includes('/assets/language-literature/pratibha-ray.jpg'),'Do not change unrelated JPEG delivery paths');
+ const fakir=patches.find(p=>p.id==='fakir-integrated').html;
+ assert.ok(fakir.includes('A commemorative bust of Fakir Mohan Senapati.'));
+ assert.ok(fakir.includes('Subhashish Panigrahi.'));
+ assert.ok(fakir.includes('https://commons.wikimedia.org/wiki/File:Fakirmohan_Senapati.jpg'));
+ assert.ok(fakir.includes('https://creativecommons.org/licenses/by-sa/4.0/'));
+ assert.equal(cinemaNarrative.book_images['fakir-integrated'].source,'projects/site/public/assets/language-literature/fakir-mohan.jpg','Historical book source must remain unchanged');
 });

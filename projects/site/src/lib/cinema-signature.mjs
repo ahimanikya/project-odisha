@@ -7,6 +7,8 @@ import {renderReviewedCultureArticle} from './reviewed-culture-article.mjs';
 const root=[process.cwd(),path.resolve(process.cwd(),'../..')].find(p=>fs.existsSync(path.join(p,'kb/research/culture/cinema-series/manifest.json')));
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const entries=[...cinema.articles,...cinemaCompanions,...(cinema.book_source_profiles||[])];
+// Book source records retain originals; the existing voices catalogue names their released delivery assets.
+const voiceImages=Object.values(JSON.parse(fs.readFileSync(path.join(root,'kb/research/voices/collection.json'),'utf8')).assets);
 const parts=cinemaNarrative.book_parts.map((p,i)=>({...p,number:i+1}));
 const plain=html=>html.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
 function additions(entry){
@@ -22,7 +24,9 @@ function additions(entry){
   html=html.replace(/<p>BOOKIMAGE:([^<]+)<\/p>/g,(_,id)=>{
    const image=cinemaNarrative.book_images[id];if(!image)throw Error('Missing cinema book image '+id);
    const mapped=entries.flatMap(e=>e.images||[]).find(i=>i.source===image.source);
-   const src=image.source.startsWith('projects/site/public/')?image.source.slice('projects/site/public'.length):mapped?.file;
+   const original=image.source.startsWith('projects/site/public/')?image.source.slice('projects/site/public'.length):null;
+   const delivered=original&&voiceImages.find(asset=>(asset.original_src||asset.src)===original);
+   const src=delivered?.src||mapped?.file||original;
    if(!src)throw Error('Missing public cinema image '+id);
    const credit=markdownToHtml(image.credit).html;
    return '<figure><img src="'+escape(src)+'" alt="'+escape(image.caption)+'" loading="lazy"><figcaption>'+escape(image.caption)+' '+credit+'</figcaption></figure>';
