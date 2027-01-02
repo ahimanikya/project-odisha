@@ -10,7 +10,7 @@ import dongriaChapters from '../data/dongariya.json';
 import kotpad from '../data/mirgan-kotpad-book.json';
 import cinema from '../data/cinema.json';
 import dhaga from '../../../odia-dhaga/collection.json';
-import dhagaDownload from '../../../odia-dhaga/pdf-delivery.json';
+import DhagaInvitation from '../components/DhagaInvitation.astro';
 const cinemaDownload = cinema.review_books.find(book => book.edition === 'digital')!;
 const cinemaTitle = 'Odia Cinema: A Living Screen';
 const dhagaTitle = `${dhaga.cover.title_english} — ${dhaga.cover.title_odia}`;
@@ -129,20 +129,22 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
         <a href="/cinema/" aria-label={`Read online: ${cinemaTitle}`}>Read online →</a>
       </footer>
     </article>
-    <article class="book-card" data-book="dhaga" aria-labelledby="dhaga-title">
-      <BookCover title={dhagaTitle} author={dhaga.cover.byline} ratio={dhaga.cover.width / dhaga.cover.height} spineColor="#8d5733" spineTitle="Odia Dhaga" frontSrc={dhagaCover} backText="Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations."><img src={dhagaCover} width="640" height={Math.round(dhaga.cover.height * 640 / dhaga.cover.width)} alt={dhaga.cover.alt} loading="lazy" decoding="async"/></BookCover>
+    <article class="book-card" data-book="dhaga" id="dhaga" aria-labelledby="dhaga-title">
+      <BookCover title={dhagaTitle} author={dhaga.cover.byline} ratio={dhaga.cover.width / dhaga.cover.height} spineColor="#8d5733" spineTitle="Words We Carry" frontSrc={dhagaCover} backText="Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations."><img src={dhagaCover} width="640" height={Math.round(dhaga.cover.height * 640 / dhaga.cover.width)} alt={dhaga.cover.alt} loading="lazy" decoding="async"/></BookCover>
       <header>
         <p class="eyebrow">Odia Dhaga · Illustrated collection</p>
         <h2 id="dhaga-title"><a href="/dhaga/">{dhaga.cover.title_english} — <span lang="or">{dhaga.cover.title_odia}</span></a></h2>
         
       </header>
       <div class="book-description">
-        <p>Odia sayings carry images, humour and ways of judging everyday life. Explore {dhagaDownload.entries} sayings with Odia and English meanings, usage and illustrations.</p>
-        <p class="book-details">{dhagaDownload.entries} sayings · {dhagaDownload.pages} pages</p>
+        <p>Odia sayings carry images, humour and ways of judging everyday life. Explore {dhaga.entries.length} sayings with Odia and English meanings, usage and illustrations.</p>
+        <p class="book-details">{dhaga.entries.length} sayings · Odia &amp; English</p>
         <p class="cover-credit">Cover illustration: Project Odisha · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       </div>
-      <footer class="book-actions">
-        <a href="/dhaga/" aria-label={`Read online: ${dhagaTitle}`}>Read online →</a>
+      <footer class="book-actions dhaga-actions">
+        <a href="/dhaga/#book-cover" aria-label={`Read online: ${dhagaTitle}`}>Read the book →</a>
+        <details><summary>About the book</summary><p>{dhaga.book_intro.english[0]}</p><p lang="or">{dhaga.book_intro.odia[0]}</p><a href="/dhaga/#book-contents">Browse the sayings →</a></details>
+        <DhagaInvitation />
       </footer>
     </article>
     <article class="book-card" data-book="cuttack" id="cuttack-chronicles" aria-labelledby="cuttack-title">
@@ -292,6 +294,10 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
 </style>
 
 <style>
+#dhaga{--ink:#263535;--sea:#8a4029;--line:#c9ac73;--paper:#fff8e8;background:var(--paper);border:0;box-shadow:0 6px 22px #5e3a1815;scroll-margin-top:6rem}
+#dhaga .eyebrow,#dhaga .book-details{color:#80551b}#dhaga h2 a{color:var(--ink)}
+#dhaga header:before{content:'“ · ”';display:block;color:#a44a2b;font:3rem/.8 Georgia,serif;text-align:center;margin:.5rem auto 1.2rem;letter-spacing:.12em;transform:rotate(-3deg)}
+.dhaga-actions{display:grid;gap:0}.dhaga-actions>a{justify-self:start;background:#263535;color:#fff0c9;padding:.65rem 1rem;border-radius:.25rem;margin-bottom:.6rem}.dhaga-actions>details{border-top:1px solid var(--line)}.dhaga-actions summary{padding:.8rem 0;cursor:pointer;color:#8a4029;font-weight:600}.dhaga-actions p{line-height:1.65;margin:0 0 1rem}.dhaga-actions [lang=or]{line-height:1.9}
 :global(body #main) #dongria{--press-title:#193d32;--press-rule:#914b36;--press-ink:#26352e;--ink:#193d32;--sea:#193d32;--earth:#914b36;--line:#c9bba2;--paper:#f6f0df;border:1px solid #c9bba2;box-shadow:0 5px 22px #193d3212}
 #dongria .eyebrow,#dongria .book-details{color:#80442f}#dongria h2 a{color:#193d32}#dongria .dongria-byline{font-size:1rem;letter-spacing:.025em}
 #dongria header:before{content:"";display:block;width:9rem;height:2rem;margin:0 auto 1rem;background:url('/assets/dongria-signature/printers-mark.svg') center/contain no-repeat}
