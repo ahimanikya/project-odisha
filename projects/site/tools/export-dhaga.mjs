@@ -80,7 +80,7 @@ export async function exportDhaga(destination){
  await rm(out,{recursive:true,force:true});await mkdir(resolve(out,'sayings'),{recursive:true});await mkdir(resolve(out,'assets'),{recursive:true});
  await copyPublicationFile(resolve(site,'tools/lp-words-we-carry.webp'),resolve(out,'assets/signature-cover.webp'),{allowNonMacFullCopy:process.platform==='linux'});
  for(const panel of ['back','spine'])await copyPublicationFile(resolve(site,'tools/lp-words-we-carry-'+panel+'.webp'),resolve(out,'assets/signature-'+panel+'.webp'),{allowNonMacFullCopy:process.platform==='linux'});
- for(const name of ['signature-reader.js','signature-reader.css'])await copyPublicationFile(resolve(site,'src/scripts/dhaga',name),resolve(out,'assets',name),{allowNonMacFullCopy:process.platform==='linux'});
+ for(const name of ['signature-reader.js','signature-reader.css','reading-typography.css'])await copyPublicationFile(resolve(site,'src/scripts/dhaga',name),resolve(out,'assets',name),{allowNonMacFullCopy:process.platform==='linux'});
  await writeFile(resolve(out,'assets/site-chrome.css'),(chrome.match(/<style[^>]*>[\s\S]*?<\/style>/g)||[]).map(s=>s.replace(/^<style[^>]*>|<\/style>$/g,'')).join('\n'));
  const coverSrc=data.cover?.src;
  if(!coverSrc)throw Error('Dhaga cover metadata is required');
@@ -119,6 +119,8 @@ export async function exportDhaga(destination){
   for(const [src,dst] of assets)html=html.replaceAll(src,dst);
   html=html.replace(/<img ([^>]*?)src="((?:\.\.\/)?assets\/[^"]+)"([^>]*)>/g,(match,before,path,after)=>{const info=dimensions.get(path.replace(/^\.\.\//,''));return info?'<img '+before.replace(/\s*(?:width|height)="[^"]*"/g,'')+'src="'+path+'" width="'+info.width+'" height="'+info.height+'"'+after.replace(/\s*(?:width|height)="[^"]*"/g,'')+'>':match;});
   html=html.replace('Read locally, share carefully.','Read and share with care.');
+  html=html.replace('Offline typefaces: Noto Serif Oriya and Source Serif 4, SIL Open Font License. Licences are included in assets/.','');
+  html=html.replace('</head>','<link rel="stylesheet" href="/dhaga/assets/reading-typography.css"></head>');
   if(route==='/dhaga/'){
    html=html.replace('</head>',signatureAssets(signature)+'</head>');
    html=html.replace('<header class="library-hero">','<header class="library-hero" id="book-cover">').replace('<div class="browse-controls"', '<span id="book-contents"></span><div class="browse-controls"');
@@ -130,8 +132,9 @@ export async function exportDhaga(destination){
   const links='<nav aria-label="Project Odisha and book navigation"><a href="/books/">All books</a> · <a href="/explore/">Explore Project Odisha</a> · <a href="/about/editorial-process/">Our editorial process</a></nav>';
   html=html.replace(/<footer>/,'<footer>'+links);
   if(!html.includes('<footer>'))html=html.replace('</body>','<footer>'+links+'</footer></body>');
+  html=html.replace('</footer>','<p class="dhaga-type-credit">Odia: Chapakala 20 by Nasim Ali. English: Baskerville and system serif fallbacks. Additional character fallbacks: Noto Serif Oriya and Source Serif 4. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p></footer>');
   html=html.replace(/ ·\s* ·/g,' ·').replace(/ ·\s*<\/nav>/g,'</nav>');
-  html=html.replace(/<body([^>]*)>/,(_,attrs)=>'<body id="page-top"'+attrs+'>'+header);
+  html=html.replace(/<body([^>]*)>/,(_,attrs)=>'<body id="page-top" data-dhaga-reading'+attrs+'>'+header);
   html=html.replace('</body>',footer.replaceAll('page=__DHAGA_PATH__','page='+encodeURIComponent(route)).replaceAll('__DHAGA_PATH__',esc(route))+'</body>');
   html=html.replace(/<title>/,chromeHead+meta+'<title>');
   return publicDhagaText(html);
