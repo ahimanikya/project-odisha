@@ -5,6 +5,7 @@ import json
 import os
 import time
 import urllib.request
+import urllib.error
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
@@ -66,7 +67,19 @@ def live(entry, read=fetch):
 def release():
     day = today()
     current = entries(day)
-    if os.environ['GITHUB_EVENT_NAME'] == 'schedule':
+    if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+        # Manual website work may retain daily pages but must not unlock a new one.
+        day = '2027-01-02'
+        for entry in reversed(current):
+            try:
+                live(entry)
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    raise
+            else:
+                day = entry['date']
+                break
+    elif os.environ['GITHUB_EVENT_NAME'] == 'schedule':
         require(os.environ['GITHUB_SHA'] == os.environ.get('REVIEWED_MAIN'),
                 'Scheduled release needs a reviewed main revision')
         if not current or current[-1]['date'] != day:
@@ -84,13 +97,14 @@ def release():
         else:
             print('Already live')
             return
+    else:
+        raise ValueError('Unsupported trigger')
     with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
         print('through=' + day, file=out)
 
 
 if __name__ == '__main__':
     import sys
-    import urllib.error
     mode = sys.argv[1]
     if mode == 'select':
         release()
