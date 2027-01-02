@@ -39,7 +39,7 @@ const entries=[...opening.map(section),...book.chapters.map(c=>({slug:c.slug,tit
 <section class="suggest-update"><h2>Suggest an update</h2><p><a href={`/contribute/?page=${encodeURIComponent('/stories/kotpad/'+c.slug+'/')}`}>Share a correction or source for this chapter</a>.</p><p>GitHub submissions are public. Please omit private contact details and consent documents.</p></section>
 </template>)}
 
-<script is:inline type="application/json" id="kotpad-manifest" set:html={JSON.stringify({title:book.title,author:book.author,route:'/stories/kotpad/book/',cover:book.cover,backCover:{src:'/images/mirgan-kotpad/back-cover.png',alt:'Back cover of Mirgan Households and Kotpad Textiles'},portrait:authorEdition.portrait,authorBio:authorEdition.authorBio,description:book.synopsis,chapters:entries}).replaceAll('<','\\u003c')}></script>
+<script is:inline type="application/json" id="kotpad-manifest" set:html={JSON.stringify({title:book.title,author:book.author,route:'/stories/kotpad/book/',cover:book.cover,backCover:book.backCover,spine:book.spine,portrait:authorEdition.portrait,authorBio:authorEdition.authorBio,description:book.synopsis,chapters:entries}).replaceAll('<','\\u003c')}></script>
 <script>import '../../../scripts/kotpad-reader.js';</script>
 <style>
 .kotpad-edition{--ink:#282522;--earth:#863b2d;--paper:#f5eddc}.kotpad-edition header{border-bottom:4px double #863b2d;padding-bottom:2rem}.kotpad-open{display:inline-block;background:#863b2d;color:#f5eddc;padding:.8rem 1rem;border-radius:3px}.kotpad-edition .book-section{border-top:3px double #863b2d55;padding-top:2rem}

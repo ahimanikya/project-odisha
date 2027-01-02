@@ -16,7 +16,7 @@ test('Kotpad reader covers every chapter, bookend and the complete bibliography'
  assert.equal(manifest.chapters.at(-1).source,'references');
  assert.equal((html.match(/id="book-note-/g)||[]).length,36);
  for(const c of book.chapters)assert.ok(html.includes(`id="reader-${c.slug}"`));
- assert.equal(manifest.backCover.src,'/images/mirgan-kotpad/back-cover.png');
+ assert.deepEqual(manifest.cover,book.cover);assert.deepEqual(manifest.backCover,book.backCover);assert.deepEqual(manifest.spine,book.spine);
  assert.ok(manifest.authorBio&&manifest.portrait.src);
  assert.ok(!html.includes('href="'+book.download.file+'"'));
 });

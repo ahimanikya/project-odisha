@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 const site=fileURLToPath(new URL('../',import.meta.url));
-const covers=['/assets/cultural-book/front-cover.png','/assets/cultural-book/back-cover.png','/assets/book-covers/culture-spine.png','/assets/dongria-book/cover-960w.webp','/assets/book-covers/dongria-back.png','/images/mirgan-kotpad/front-cover.png','/images/mirgan-kotpad/back-cover.png','/assets/cinema/a-living-screen-cover-20261027.jpg','/assets/book-covers/cinema-back.png','/dhaga/assets/dhaga-cultural-cover-v2.webp'];
+const covers=['/assets/lp2-kotpad.webp','/assets/lp2-kotpad-spine.webp','/assets/lp2-kotpad-back.webp','/assets/cultural-book/front-cover.png','/assets/cultural-book/back-cover.png','/assets/book-covers/culture-spine.png','/assets/dongria-book/cover-960w.webp','/assets/book-covers/dongria-back.png','/images/mirgan-kotpad/front-cover.png','/images/mirgan-kotpad/back-cover.png','/assets/cinema/a-living-screen-cover-20261027.jpg','/assets/book-covers/cinema-back.png','/dhaga/assets/dhaga-cultural-cover-v2.webp'];
 function finalize({downloads=covers,links=covers,missing=[],documents=[],extraFiles=[]}={}){
  const dir=mkdtempSync(join(tmpdir(),'book-cover-delivery-'));
  try{
@@ -21,7 +21,7 @@ function finalize({downloads=covers,links=covers,missing=[],documents=[],extraFi
   return {status:result.status,error:result.stderr,retained:[...covers,...documents,...extraFiles].filter(a=>existsSync(join(dir,'dist-coast',a)))};
  }finally{rmSync(dir,{recursive:true,force:true});}
 }
-test('all ten registered cover views pass delivery validation and remain in output',()=>{
+test('all registered cover views pass delivery validation and remain in output',()=>{
  const config=JSON.parse(readFileSync(join(site,'editions/coast.json'),'utf8'));
  for(const cover of covers)assert.ok(config.downloads.includes(cover),cover);
  const result=finalize();assert.equal(result.status,0,result.error);assert.deepEqual(result.retained,covers);
