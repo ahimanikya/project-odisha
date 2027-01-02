@@ -1,6 +1,12 @@
 ---
 import Shell from '../../../layouts/Shell.astro';
-import book from '../../../data/cultural-book.json';
+import sourceBook from '../../../data/cultural-book.json';
+import front from '../../../../tools/lp-odisha.webp?url';
+import back from '../../../../tools/lp-odisha-back.webp?url';
+const book={...sourceBook,
+  cover:{src:front,width:864,height:1232,alt:'Odisha: Culture, Memory and Living Traditions — letterpress cover with a temple wheel, sea and sailboat'},
+  backCover:{src:back,width:864,height:1232,alt:'Odisha: Culture, Memory and Living Traditions — matching letterpress back cover'}
+};
 import '../../../styles/cultural-book.css';
 ---
 <Shell title={book.title} description="Read all 48 chapters of Odisha: Culture, Memory and Living Traditions, by Ahimanikya Satapathy, online, with illustrations, source notes and chapter navigation." active="books" related={false} shareImage={book.cover}>
@@ -19,6 +25,7 @@ import '../../../styles/cultural-book.css';
     <div class="culture-parts">{book.parts.map(part=><section aria-labelledby={`part-${part.number}`}><p class="eyebrow">Part {part.number}</p><h3 id={`part-${part.number}`}>{part.title}</h3><ol start={(part.number-1)*6+1}>{book.chapters.filter(c=>c.part===part.number).map(chapter=><li><a href={`${book.route}${chapter.slug}/`}>{chapter.title}</a></li>)}</ol></section>)}</div>
   </nav>
   <section class="culture-author" aria-labelledby="about-author"><img src={book.portrait.src} width={book.portrait.width} height={book.portrait.height} alt={book.portrait.alt} loading="lazy" decoding="async"/><div><h2 id="about-author">About the author</h2><p>{book.authorBio}</p></div></section>
+  <figure id="back" class="culture-closing"><img src={book.backCover.src} width={book.backCover.width} height={book.backCover.height} alt={book.backCover.alt} loading="lazy" decoding="async"/><figcaption>Back cover · {book.title}</figcaption></figure>
   <section class="culture-update"><h2>Suggest an update</h2><p><a href={`/contribute/?page=${encodeURIComponent(book.route)}`}>Share a correction or source for this book</a>. GitHub submissions are public. Please omit private contact details and consent documents.</p></section>
   <p><a href="/books/">Explore the other books →</a></p>
 </article>
@@ -36,3 +43,5 @@ import '../../../styles/cultural-book.css';
 .culture-home .eyebrow{color:#755415}
 </style>
 </Shell>
+
+<style>.culture-closing{margin:3rem auto;text-align:center}.culture-closing img{width:min(100%,22rem);height:auto}.culture-closing figcaption{margin-top:.6rem;font-size:.9rem}</style>

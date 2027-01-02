@@ -32,5 +32,7 @@ export async function bindJackets(pages,covers,assets,retired){
  }
  </style>`;
  catalogue.html=sections.join('<div class="book-cover" ').replace('</head>',style+'</head>');
- for(const path of previous)if(!pages.some(p=>p.html.includes(path)))retired.push(path);
+ // Preserve historical Odisha jacket addresses after its reader adopts the letterpress panels.
+ const retainedOdisha=['assets/cultural-book/back-cover.png','assets/book-covers/culture-spine.png'];
+ for(const path of previous)if(!retainedOdisha.includes(path)&&!pages.some(p=>p.html.includes(path)))retired.push(path);
 }

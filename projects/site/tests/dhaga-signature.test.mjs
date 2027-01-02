@@ -25,12 +25,18 @@ test('signature edition derives all saying links and qualified notes from canoni
 test('signature manifest retains bilingual introduction and safe serialization with retained cover resource',()=>{
  for(const section of data.book_intro.sections)for(const p of section.paragraphs)for(const lang of ['odia','english'])assert.ok(manifest.introHTML.includes(esc(p[lang])));
  const html=signatureAssets(manifest);
+ for(const panel of ['back','spine']){
+  const resource=panel==='back'?manifest.backCover:manifest.spine;
+  assert.equal(resource.src,'/dhaga/assets/signature-'+panel+'.webp');
+  assert.ok(html.includes('rel="prefetch" as="image" href="'+resource.src+'"'));
+ }
  assert.match(html,/rel="preload" as="image" href="\/dhaga\/assets\/signature-cover.webp"/);
  const json=html.match(/type="application\/json">([\s\S]*?)<\/script>/)[1];
  assert.deepEqual(JSON.parse(json),manifest);assert.ok(!json.includes('<'));
 });
 test('the exported book has static fallback anchors and no PDF controls',()=>{
  const h=readFileSync('dist/dhaga/index.html','utf8');
+ for(const [panel,source] of [['cover',''],['back','-back'],['spine','-spine']])assert.deepEqual(readFileSync('dist/dhaga/assets/signature-'+panel+'.webp'),readFileSync('tools/lp-words-we-carry'+source+'.webp'));
  assert.match(h,/id="book-cover"/);assert.match(h,/id="book-contents"/);
  assert.match(h,/id="dhaga-signature-manifest"/);
  for(const route of ['index.html','reader.html',...data.entries.map(e=>'sayings/'+e.id.toLowerCase()+'.html')])assert.doesNotMatch(readFileSync('dist/dhaga/'+route,'utf8'),/Preview edition|articles await editorial review|AI reviewer|proofreading remains pending|explanation and variant review pending/,route);
