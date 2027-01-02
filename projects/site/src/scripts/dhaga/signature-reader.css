@@ -103,3 +103,8 @@
 #dhaga-reader .dr-flow .dr-colophon a{overflow-wrap:anywhere}
 #dhaga-reader .dr-scroll .dr-inline-notes{margin-top:2em;border-top:1px solid #bfa176;padding-top:1em}
 #dhaga-reader .dr-back .dr-colophon{font-size:.78em;text-align:left;margin-top:1em}
+
+/* The selected jacket panels remain uncropped; closing text follows in normal scroll flow. */
+#dhaga-reader .dr-jacket{aspect-ratio:864/1232;border-left:0;max-width:80%;margin-left:10%}
+#dhaga-reader .dr-flow .dr-jacket .dr-spine{position:absolute;right:100%;top:0;width:auto;height:100%;object-fit:contain;max-width:none;max-height:none;mix-blend-mode:normal}
+#dhaga-reader .dr-flow .dr-back-art{width:100%;height:auto;max-height:none;mix-blend-mode:normal;margin:0 0 1.5em}

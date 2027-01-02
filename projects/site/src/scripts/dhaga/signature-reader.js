@@ -239,7 +239,7 @@
     viewport.scrollTop = 0;
     if (index === 0) {
       paper.classList.add('dr-cover-page');
-      html = `<a class="dr-cover" href="#book-introduction"><span class="dr-jacket"><img src="${escape(book.cover.src)}" alt="${escape(book.cover.alt)}" width="1055" height="1491">${book.cover.hasTypography ? '' : `<span class="dr-jacket-type"><strong>${escape(book.title)}</strong><span lang="or">${escape(book.titleOdia)}</span><span class="dr-jacket-author">${escape(book.author)}</span></span>`}</span><span>Open the book →</span></a>`;
+      html = `<a class="dr-cover" href="#book-introduction"><span class="dr-jacket">${book.spine ? `<img class="dr-spine" src="${escape(book.spine.src)}" alt="${escape(book.spine.alt)}" width="154" height="1540">` : ''}<img src="${escape(book.cover.src)}" alt="${escape(book.cover.alt)}" width="864" height="1232">${book.cover.hasTypography ? '' : `<span class="dr-jacket-type"><strong>${escape(book.title)}</strong><span lang="or">${escape(book.titleOdia)}</span><span class="dr-jacket-author">${escape(book.author)}</span></span>`}</span><span>Open the book →</span></a>`;
     } else if (index === 1) {
       html = `<p class="dr-kicker">By ${escape(book.author)}</p><h2>${escape(book.title)}</h2><h3 lang="or">${escape(book.titleOdia)}</h3>${book.introHTML || ''}<p><a href="#book-contents">Find a saying →</a></p>`;
     } else if (index === 2) {
@@ -249,7 +249,7 @@
       catch { loadFailed = true; html = `<h2>This saying could not be opened</h2><p>Your place is saved. Please try again, or open its existing reader.</p><p><button type="button" id="dr-retry">Try again</button> · <a href="${escape(entry.route)}">Read this saying</a></p>`; }
     } else if (index === keys.length - 1) {
       paper.classList.add('dr-cover-page');
-      html = `<div class="dr-back"><span class="dr-tailpiece" aria-hidden="true">❞ · ❞</span><p class="dr-kicker">Project Odisha</p><h2>${escape(book.title)}</h2><h3 lang="or">${escape(book.titleOdia)}</h3><p>${escape(book.backText || 'Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations.')}</p><p>${book.entries.length} sayings · By ${escape(book.author)}</p>${bookColophon()}<a href="#book-cover">Return to the cover →</a></div>`;
+      html = `<div class="dr-back">${book.backCover ? `<img class="dr-back-art" src="${escape(book.backCover.src)}" alt="${escape(book.backCover.alt)}" width="864" height="1232">` : ''}<span class="dr-tailpiece" aria-hidden="true">❞ · ❞</span><p class="dr-kicker">Project Odisha</p><h2>${escape(book.title)}</h2><h3 lang="or">${escape(book.titleOdia)}</h3><p>${escape(book.backText || 'Odia sayings carry images, humour and ways of judging everyday life. Odia and English meanings, usage and illustrations.')}</p><p>${book.entries.length} sayings · By ${escape(book.author)}</p>${bookColophon()}<a href="#book-cover">Return to the cover →</a></div>`;
     } else html = `<h2>About the author</h2>${book.authorHTML || `<p>${escape(book.author)}</p>`}${bookColophon()}<p><a href="#book-back">Back cover →</a></p>`;
     if (token !== sequence || location.hash !== requestedHash) return;
     flow.innerHTML = html;

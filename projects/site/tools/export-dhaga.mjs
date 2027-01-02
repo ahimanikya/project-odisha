@@ -79,6 +79,7 @@ export async function exportDhaga(destination){
 
  await rm(out,{recursive:true,force:true});await mkdir(resolve(out,'sayings'),{recursive:true});await mkdir(resolve(out,'assets'),{recursive:true});
  await copyPublicationFile(resolve(site,'tools/lp-words-we-carry.webp'),resolve(out,'assets/signature-cover.webp'),{allowNonMacFullCopy:process.platform==='linux'});
+ for(const panel of ['back','spine'])await copyPublicationFile(resolve(site,'tools/lp-words-we-carry-'+panel+'.webp'),resolve(out,'assets/signature-'+panel+'.webp'),{allowNonMacFullCopy:process.platform==='linux'});
  for(const name of ['signature-reader.js','signature-reader.css'])await copyPublicationFile(resolve(site,'src/scripts/dhaga',name),resolve(out,'assets',name),{allowNonMacFullCopy:process.platform==='linux'});
  await writeFile(resolve(out,'assets/site-chrome.css'),(chrome.match(/<style[^>]*>[\s\S]*?<\/style>/g)||[]).map(s=>s.replace(/^<style[^>]*>|<\/style>$/g,'')).join('\n'));
  const coverSrc=data.cover?.src;
