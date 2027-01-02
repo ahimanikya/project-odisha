@@ -34,3 +34,12 @@ test('continuous reading keeps a working static anchor before enhancement', asyn
  assert.match(landing,/<section id="author-note">/);
  assert.match(reader,/event\.preventDefault\(\); scrolling = true; navigate\(keys\.indexOf\('author-note'\)\)/);
 });
+
+test('catalogue-only publication retains Dongria without its landing in the batch',async()=>{
+ const original=await readFile('dist/books/index.html','utf8');
+ const pages=[{path:'books/index.html',html:original}];
+ const card=html=>html.match(/<article\b[^>]*data-book="dongria"[^>]*>[\s\S]*?<\/article>/)[0];
+ const {assets}=await letterpress(pages);
+ assert.equal(card(pages[0].html),card(original));
+ for(const suffix of ['', '-spine', '-back'])assert.ok(assets.has('assets/lp2-dongria-kondh'+suffix+'.webp'));
+});

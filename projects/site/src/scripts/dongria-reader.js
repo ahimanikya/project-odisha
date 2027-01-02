@@ -270,7 +270,9 @@
     return true;
   }
   function reflow() {
-    if (!flow) return;
+    // A resize/image callback can run after a URL change but before hashchange.
+    // Only reflow the saved passage when no newer navigation is pending.
+    if (!flow || busy || !position || location.hash !== entryHash(current, position)) return;
     cancelAnimation();
     const saved = position;
     measure();
