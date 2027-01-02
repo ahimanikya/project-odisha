@@ -5,9 +5,10 @@ import '../../../styles/cultural-book.css';
 ---
 <Shell title={book.title} description="Read all 48 chapters of Odisha: Culture, Memory and Living Traditions, by Ahimanikya Satapathy, online, with illustrations, source notes and chapter navigation." active="books" related={false} shareImage={book.cover}>
 <article class="culture-book culture-home">
+  <p><a href="#cover">Open the page-turning reader →</a></p>
   <nav class="culture-breadcrumbs" aria-label="Breadcrumbs"><ol><li><a href="/books/">Books</a></li><li><a href={book.route} aria-current="page">Odisha: Culture, Memory and Living Traditions</a></li></ol></nav>
   <header class="culture-intro"><p class="eyebrow">48 chapters · Eight parts · An illustrated cultural companion</p><h1>{book.title}</h1><p class="culture-byline">By {book.author}</p></header>
-  <section class="culture-opening" aria-label="About the book">
+  <section id="cover" class="culture-opening" aria-label="About the book">
     <img class="culture-cover" src={book.cover.src} width={book.cover.width} height={book.cover.height} alt={book.cover.alt} fetchpriority="high" decoding="async" />
     <div>{book.description.map(p=><p>{p}</p>)}
       <p class="culture-actions"><a href={`${book.route}${book.chapters[0].slug}/`}>Start reading →</a><a href="#contents">Browse all chapters</a></p>
@@ -21,4 +22,17 @@ import '../../../styles/cultural-book.css';
   <section class="culture-update"><h2>Suggest an update</h2><p><a href={`/contribute/?page=${encodeURIComponent(book.route)}`}>Share a correction or source for this book</a>. GitHub submissions are public. Please omit private contact details and consent documents.</p></section>
   <p><a href="/books/">Explore the other books →</a></p>
 </article>
+<script is:inline type="application/json" id="culture-manifest" set:html={JSON.stringify({
+  title:book.title, author:book.author, route:book.route, cover:book.cover, backCover:book.backCover,
+  portrait:book.portrait, authorBio:book.authorBio, description:book.description, parts:book.parts,
+  chapters:book.chapters.map(({slug,title,number,part})=>({slug,title,number,part}))
+}).replaceAll('<','\\u003c')}></script>
+<script>
+ import '../../../scripts/culture-reader.js';
+</script>
+<style>
+.culture-home{--ink:#102749;--sea:#173a65;--line:#c6a563}
+.culture-home h1,.culture-home h2,.culture-home h3{color:var(--ink)}
+.culture-home .eyebrow{color:#755415}
+</style>
 </Shell>

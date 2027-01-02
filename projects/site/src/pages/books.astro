@@ -25,11 +25,37 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
     <p>Choose a book and follow its chapters at your own pace.</p>
   </header>
   <div class="book-grid">
-    <article class="book-card" data-book="culture" aria-labelledby="culture-title">
+    <article class="book-card" data-book="culture" id="odisha-culture" aria-labelledby="culture-title">
       <BookCover title={culture.title} author={culture.author} ratio={culture.cover.width / culture.cover.height} spineColor="#142442" spineTitle="Odisha" frontSrc={culture.cover.src} backSrc="/assets/cultural-book/back-cover.png" backWidth={700} backHeight={1000} spineSrc="/assets/book-covers/culture-spine.png" spineWidth={104} spineHeight={1440}><img src={culture.cover.src} width={culture.cover.width} height={culture.cover.height} alt={culture.cover.alt} fetchpriority="high" decoding="async"/></BookCover>
-      <header><p class="eyebrow">The complete cultural edition</p><h2 id="culture-title"><a href={culture.route}>{culture.title}</a></h2></header>
-      <div class="book-description"><p>A cultural companion across Odisha’s landscapes, languages, faiths, literature, performance, crafts, food and everyday lives. Follow forty-eight connected chapters through the people and practices that carry culture forward.</p><p class="book-details">48 chapters · {culture.download.pages} pages</p><p class="cover-credit">The Indigo &amp; Gold illustrated cover of the complete edition.</p></div>
-      <footer class="book-actions"><a href={culture.route} aria-label={`Read online: ${culture.title}`}>Read online →</a></footer>
+      <header><p class="eyebrow">An illustrated cultural companion</p><h2 id="culture-title"><a href={culture.route}>{culture.title}</a></h2></header>
+      <div class="book-description">
+        <p>What does a weaver pass on at the loom? How does a saying travel from a courtyard to a phone? Follow the people who carry Odisha’s languages, crafts and everyday traditions from one generation to the next.</p>
+        <p class="book-details">48 chapters · Eight parts · {culture.download.pages} pages</p>
+      </div>
+      <footer class="book-actions cuttack-actions">
+        <a href={culture.route} aria-label={`Read online: ${culture.title}`}>Read the book →</a>
+        <details><summary>About the book</summary>{culture.description.map(p=><p>{p}</p>)}<a href={culture.route+'#contents'}>Browse the eight parts →</a></details>
+        {['memory','copy'].map(mode => (
+          <details id={'odisha-culture-'+mode} class="reader-invitation">
+            <summary>{mode==='memory'?'Share your memories':'Request a printed copy'}</summary>
+            {mode==='memory' ? <p>What do you remember learning at home, at a festival or in a workshop? Tell me who taught you and where. Write in Odia or English.</p>
+              : <p>If you’d like to read a printed copy and share feedback, tell us about your connection to Odisha. We’ll contact you by email if one is available. Please leave out your postal address.</p>}
+            <p class="privacy">Only authorised Project Odisha editors and administrators can review your message and reply email. We’ll ask before publishing your words or name.</p>
+            <noscript>Please enable JavaScript to send this private message.</noscript>
+            <form method="post" action="/books/" hidden data-culture="true" data-invitation={mode} aria-label={mode==='memory'?'Share a memory of Odisha':'Request a printed copy of Odisha: Culture, Memory and Living Traditions'}>
+              <fieldset>
+                <legend>All fields are required</legend>
+                <label>Your name<input name="name" required maxlength="120" autocomplete="name" /></label>
+                <label>Reply email<input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+                <label>{mode==='memory'?'Your memory':'Your connection to Odisha'}<textarea name="text" rows={mode==='memory'?6:3} required maxlength="3000"></textarea></label>
+                <label class="consent"><input type="checkbox" name="consent" required /><span>I have permission to share this message and agree that Project Odisha may store it, review it and contact me about it.</span></label>
+                <button class="utk-button" type="submit">{mode==='memory'?'Send my memory':'Send my request'}</button>
+              </fieldset>
+            </form>
+            <p role="status" tabindex="-1" class="invite-status"></p>
+          </details>
+        ))}
+      </footer>
     </article>
     <article class="book-card" data-book="dongria" aria-labelledby="dongria-title">
       <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#6c3928" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} backSrc="/assets/book-covers/dongria-back.png" backWidth={800} backHeight={1000}><img src={dongriaCover.src} srcset={dongriaReading.cover.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaReading.cover_alt} loading="lazy" decoding="async"/></BookCover>
@@ -142,6 +168,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
 <script>
   import {createSubmissionAttempts, submissionData, submissionErrors} from '../lib/heritage-submission.mjs';
 
+  const cultureTitle = 'Odisha: Culture, Memory and Living Traditions';
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-invitation]')) {
     const memory = form.dataset.invitation === 'memory';
     const panel = form.closest('details')!;
@@ -155,7 +182,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       const agreed = values.has('consent');
       const data = submissionData({
         name: values.get('name'), email: values.get('email'), text: values.get('text'),
-        title: memory ? 'Cuttack Chronicles — Reader memory' : 'Cuttack Chronicles — Printed copy request',
+        title: form.dataset.culture ? cultureTitle + (memory ? ' — Reader memory' : ' — Printed copy request') : memory ? 'Cuttack Chronicles — Reader memory' : 'Cuttack Chronicles — Printed copy request',
         description: memory ? 'Private recollection for the author. Seek permission before publication.' : 'Reader requesting a printed copy for feedback. Contact by email about availability.',
         kind: memory ? 'story' : 'other', permission: agreed, reviewConsent: agreed
       });
@@ -205,7 +232,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   .cuttack-actions .consent{display:flex;gap:.65rem;align-items:start}
   .cuttack-actions input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;margin:.18rem 0 0}
   .cuttack-actions form[hidden]{display:none}
-  #cuttack-chronicles{scroll-margin-top:6rem}
+  #odisha-culture,#cuttack-chronicles{scroll-margin-top:6rem}
 
   .books-page{inline-size:min(70rem,calc(100% - 2.4rem));margin:3rem auto 5rem}
   .books-intro{max-inline-size:44rem;margin-block-end:2.8rem}
@@ -228,4 +255,10 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   .books-next h2{font-size:1.8rem;margin-block-end:1rem}
   .books-next p+p{margin-block-start:1rem}
   @media(max-width:400px){.books-page{margin-block-start:2rem}}
+  #odisha-culture{--ink:#102749;--sea:#173a65;--line:#c6a563;--paper:#fffbf1;border:0;box-shadow:0 6px 22px #10274912}
+  #odisha-culture .eyebrow,#odisha-culture .book-details{color:#735315}
+  #odisha-culture h2 a,#odisha-culture summary{color:var(--ink)}
+  #odisha-culture .book-actions{display:grid;gap:0}
+  #odisha-culture .book-actions>a{background:var(--ink);color:#ffdf95;padding:.65rem 1rem;border-radius:.25rem}
+  #odisha-culture header:before{content:"";display:block;width:7rem;height:1.6rem;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20144%2032%22%20fill%3D%22%23996e23%22%3E%3Cg%20transform%3D%22translate%2872%2016%29%22%3E%3Ccircle%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20r%3D%2210.7%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23142b50%22%2F%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2845%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2890%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28135%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28225%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28270%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28315%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;margin:0 auto 1.25rem}
 </style>
