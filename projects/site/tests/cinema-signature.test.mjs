@@ -52,3 +52,13 @@ test('integrated portraits use released delivery paths while retaining original 
  assert.ok(fakir.includes('https://creativecommons.org/licenses/by-sa/4.0/'));
  assert.equal(cinemaNarrative.book_images['fakir-integrated'].source,'projects/site/public/assets/language-literature/fakir-mohan.jpg','Historical book source must remain unchanged');
 });
+
+test('cinema reader retains the existing letterpress spine artwork in publication',()=>{
+ const html=readFileSync('dist'+book.route+'index.html','utf8');
+ const manifest=JSON.parse(html.match(/<script[^>]+id="cinema-manifest"[^>]*>([\s\S]*?)<\/script>/)[1]);
+ assert.deepEqual([manifest.spine.width,manifest.spine.height],[154,1540]);
+ const preload=[...html.matchAll(/<link\b[^>]*>/g)].map(m=>m[0]).find(tag=>tag.includes('href="'+manifest.spine.src+'"'));
+ assert.ok(preload,'Spine image must be statically retained by the publication resource scanner');
+ assert.match(preload,/rel="preload"/);assert.match(preload,/as="image"/);
+ assert.deepEqual(readFileSync('dist'+manifest.spine.src),readFileSync('tools/lp-odia-cinema-spine.webp'),'The original letterpress spine bytes remain unchanged');
+});

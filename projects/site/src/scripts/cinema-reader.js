@@ -217,7 +217,7 @@ async function render(){
  busy=true;host.dataset.readerReady='false';main.setAttribute('aria-busy','true');$('#count').textContent='Opening…';
  if(cover){
  const face=back?book.backCover:book.cover;
- html='<a class="cover" href="'+(back?'#cover':'#title')+'"><span class="book-object"><span class="board"></span><span class="paper"></span><span class="binding"></span><span class="book-front"><img width="864" height="1232" alt="'+face.alt+'" src="'+face.src+'"></span></span><span class="cover-label">'+(back?'Return to cover':'Open the book →')+'</span></a>'
+ html='<a class="cover" href="'+(back?'#cover':'#title')+'"><span class="book-object"><span class="board"></span><span class="paper"></span><span class="binding" aria-hidden="true"><img src="'+book.spine.src+'" width="154" height="1540" alt="" draggable="false"></span><span class="book-front"><img width="864" height="1232" alt="'+face.alt+'" src="'+face.src+'"></span></span><span class="cover-label">'+(back?'Return to cover':'Open the book →')+'</span></a>'
  }else if(next===1)html='<small>Project Odisha</small><h1>'+escape(book.title)+'</h1><p>By '+escape(book.author)+'</p>'+book.description.map(p=>'<p>'+escape(p)+'</p>').join('')+'<p><a href="#home">Contents →</a></p>';
  else if(next===2)html=contents();
  else if(c){
