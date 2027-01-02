@@ -1,3 +1,4 @@
+import {preserveDongriaSignature} from './dongria-signature-publication.mjs';
 import {printedPages} from './printed-pages.mjs';
 import {bindJackets} from './bindings.mjs';
 // The source editions retain their original covers. Substitute the six web
@@ -12,6 +13,7 @@ const covers = [
  ['cuttack-chronicles','Cuttack Chronicles','assets/cuttack-chronicles/cover.svg']
 ];
 export async function letterpress(pages) {
+ const restoreDongria = preserveDongriaSignature(pages);
  const assets=new Map(), retired=[];
  if (!pages.some(page=>page.path==="books/index.html")) return {assets,retired};
  for (const [slug,title,old] of covers) {
@@ -46,5 +48,6 @@ export async function letterpress(pages) {
  }
  await bindJackets(pages,covers,assets,retired);
  await printedPages(pages,assets);
+ restoreDongria(retired);
  return {assets,retired};
 }

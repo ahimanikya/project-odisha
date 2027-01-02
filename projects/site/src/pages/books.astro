@@ -1,5 +1,6 @@
 ---
 import Shell from '../layouts/Shell.astro';
+import DongriaInvitations from '../components/DongriaInvitations.astro';
 import culture from '../data/cultural-book.json';
 import BookCover from '../components/BookCover.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
@@ -57,20 +58,22 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
         ))}
       </footer>
     </article>
-    <article class="book-card" data-book="dongria" aria-labelledby="dongria-title">
-      <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#6c3928" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} backSrc="/assets/book-covers/dongria-back.png" backWidth={800} backHeight={1000}><img src={dongriaCover.src} srcset={dongriaReading.cover.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaReading.cover_alt} loading="lazy" decoding="async"/></BookCover>
+    <article class="book-card" data-book="dongria" id="dongria" aria-labelledby="dongria-title">
+      <BookCover title={dongria.title} author="Ahimanikya Satapathy" ratio={dongriaCover.width / dongriaCover.height} spineColor="#193d32" spineTitle="Dongria Kondh" frontSrc={dongriaCover.src} backSrc="/assets/book-covers/dongria-back.png" backWidth={800} backHeight={1000}><img src={dongriaCover.src} srcset={dongriaReading.cover.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 400px) 70vw, 308px" width={dongriaCover.width} height={dongriaCover.height} alt={dongriaReading.cover_alt} loading="lazy" decoding="async"/></BookCover>
       <header>
         <p class="eyebrow">{dongria.edition}</p>
         <h2 id="dongria-title"><a href="/stories/dongria/book/">{dongria.title}</a></h2>
-        
+        <p class="dongria-byline">By Ahimanikya Satapathy</p>
       </header>
       <div class="book-description">
         <p>Beginning with a shawl, this book follows the people, food, cloth, learning and songs of Niyamgiri. Its connected chapters bring together named accounts and sources for further reading.</p>
         <p class="book-details">{dongriaChapters.length} chapters · {dongria.pages} pages</p>
         <p class="cover-credit">Cover photograph: {dongriaReading.cover_credit.creator}. <a href={dongriaReading.cover_credit.source_url}>Source</a> · <a href={dongriaReading.cover_credit.licence_url}>{dongriaReading.cover_credit.licence}</a>. The preview reproduces the published cover.</p>
       </div>
-      <footer class="book-actions">
-        <a href="/stories/dongria/book/" aria-label={`Read online: ${dongria.title}`}>Read online →</a>
+      <footer class="book-actions dongria-actions">
+        <a href="/stories/dongria/book/#read-cover" aria-label={`Read the book: ${dongria.title}`}>Read the book →</a>
+        <details><summary>About the book</summary><p>{dongriaReading.author_note.paragraphs[0]}</p><p>Explore twelve connected chapters, photographs, illustrations and source notes by Ahimanikya Satapathy.</p><a href="/stories/dongria/book/#read-contents">Browse the contents →</a></details>
+        <DongriaInvitations />
       </footer>
     </article>
     <article class="book-card" data-book="kotpad" aria-labelledby="kotpad-title">
@@ -261,4 +264,14 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
   #odisha-culture .book-actions{display:grid;gap:0}
   #odisha-culture .book-actions>a{background:var(--ink);color:#ffdf95;padding:.65rem 1rem;border-radius:.25rem}
   #odisha-culture header:before{content:"";display:block;width:7rem;height:1.6rem;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20144%2032%22%20fill%3D%22%23996e23%22%3E%3Cg%20transform%3D%22translate%2872%2016%29%22%3E%3Ccircle%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20r%3D%2210.7%22%20fill%3D%22none%22%20stroke%3D%22%2393691e%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20r%3D%223.1%22%20fill%3D%22%23142b50%22%2F%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2845%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%2890%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28135%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28225%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28270%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3Cpath%20transform%3D%22rotate%28315%29%22%20d%3D%22M0%202L1.4%206%200%2011-1.4%206Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M1%2016l3-2%203%202-3%202zM9%2016l22-1v2zM33%2016l6-6%206%206-6%206zM47%2016l4-4%204%204-4%204z%22%2F%3E%3Cpath%20fill%3D%22%23fbf4df%22%20d%3D%22M36%2016l3-3%203%203-3%203z%22%2F%3E%3Cpath%20fill%3D%22%23142b50%22%20d%3D%22M20%2012q6-6%2013%201-8%201-13-1m0%208q6%206%2013-1-8-1-13%201%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;margin:0 auto 1.25rem}
+</style>
+
+<style>
+:global(body #main) #dongria{--press-title:#193d32;--press-rule:#914b36;--press-ink:#26352e;--ink:#193d32;--sea:#193d32;--earth:#914b36;--line:#c9bba2;--paper:#f6f0df;border:1px solid #c9bba2;box-shadow:0 5px 22px #193d3212}
+#dongria .eyebrow,#dongria .book-details{color:#80442f}#dongria h2 a{color:#193d32}#dongria .dongria-byline{font-size:1rem;letter-spacing:.025em}
+#dongria header:before{content:"";display:block;width:9rem;height:2rem;margin:0 auto 1rem;background:url('/assets/dongria-signature/printers-mark.svg') center/contain no-repeat}
+#dongria .dongria-actions{display:grid;grid-template-columns:1fr;gap:0}
+#dongria .dongria-actions>a{justify-self:start;background:#193d32;color:#fff6df;padding:.7rem 1rem;border-radius:.2rem;margin-bottom:.8rem}
+#dongria .dongria-actions>details{border-top:1px solid var(--line);line-height:1.6}#dongria .dongria-actions>details>summary{cursor:pointer;padding:.8rem 0;font-weight:600;color:#193d32}
+#dongria .dongria-actions>details p{margin:0 0 1rem}#dongria{scroll-margin-top:5rem}
 </style>
