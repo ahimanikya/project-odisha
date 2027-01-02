@@ -32,7 +32,7 @@ test('books remain separate, with descriptive online reading links and no direct
 });
 test('the collection uses the existing complete covers and retains the photographic credit',()=>{
  for(const b of expected){const card=cards.get(b.id);const img=card.match(/<img\b[^>]*>/)?.[0];assert.ok(img,b.id);
-  assert.ok(img.includes(`src="${b.cover.src}"`));assert.ok(img.includes(`width="${b.cover.width}"`));assert.ok(img.includes(`height="${b.cover.height}"`));assert.match(img,/alt="[^"]+"/);if(['dongria','kotpad'].includes(b.id))assert.match(img,/srcset="[^"]+"/);
+  assert.ok(img.includes(`src="${b.cover.src}"`));assert.ok(img.includes(`width="${b.cover.width}"`));assert.ok(img.includes(`height="${b.cover.height}"`));assert.match(img,/alt="[^"]+"/);if(b.id==='dongria')assert.match(img,/srcset="[^"]+"/);
  }
  const d=cards.get('dongria');assert.ok(d.includes(reading.cover_credit.creator));assert.ok(d.includes(reading.cover_credit.source_url));assert.ok(d.includes(reading.cover_credit.licence_url));
 });

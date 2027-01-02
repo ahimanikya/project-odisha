@@ -10,6 +10,6 @@ export function preserveKotpadSignature(pages) {
   if(!pattern.test(catalogue.html))throw Error('Kotpad catalogue card missing after jacket publication');
   catalogue.html=catalogue.html.replace(pattern,()=>card);
   landing.html=original;
-  for(let i=retired.length-1;i>=0;i--)if(pages.some(page=>page.html.includes('/'+retired[i])))retired.splice(i,1);
+  for(let i=retired.length-1;i>=0;i--)if(['images/mirgan-kotpad/front-cover.png','images/mirgan-kotpad/back-cover.png'].includes(retired[i])||pages.some(page=>page.html.includes('/'+retired[i])))retired.splice(i,1);
  };
 }

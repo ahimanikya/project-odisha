@@ -77,7 +77,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       </footer>
     </article>
     <article class="book-card" data-book="kotpad" id="kotpad" aria-labelledby="kotpad-title">
-      <BookCover title={kotpad.title} author={kotpad.author} ratio={kotpad.cover.width / kotpad.cover.height} spineColor="#69342b" spineTitle="Kotpad Cloth" frontSrc={kotpad.cover.src} backSrc="/images/mirgan-kotpad/back-cover.png" backWidth={767} backHeight={1200}><ResponsiveImage src={kotpad.cover.src} sizes="(max-width: 400px) 70vw, 246px" width={kotpad.cover.width} height={kotpad.cover.height} alt={kotpad.cover.alt} loading="lazy"/></BookCover>
+      <BookCover title={kotpad.title} author={kotpad.author} ratio={kotpad.cover.width / kotpad.cover.height} spineColor="#69342b" spineTitle="Kotpad Cloth" frontSrc={kotpad.cover.src} spineSrc={kotpad.spine.src} spineWidth={kotpad.spine.width} spineHeight={kotpad.spine.height} backSrc={kotpad.backCover.src} backWidth={kotpad.backCover.width} backHeight={kotpad.backCover.height} backAlt={kotpad.backCover.alt}><ResponsiveImage src={kotpad.cover.src} sizes="(max-width: 400px) 70vw, 246px" width={kotpad.cover.width} height={kotpad.cover.height} alt={kotpad.cover.alt} loading="lazy"/></BookCover>
       <header>
         <p class="eyebrow">People · Colour · Livelihoods</p>
         <h2 id="kotpad-title"><a href="/stories/kotpad/book/">{kotpad.title}</a></h2>
@@ -86,7 +86,7 @@ const dongriaCover = dongriaReading.cover.at(-1)!;
       <div class="book-description">
         <p>Follow the work behind Kotpad cloth, from making colour and sharing earnings to learning and the working year. This first edition draws on published sources and named testimony.</p>
         <p class="book-details">{kotpad.chapters.length} chapters · Three parts</p>
-        <p class="cover-credit">The illustrated cover of the first reading edition.</p>
+        <p class="cover-credit">The letterpress cover of Mirgan Households and Kotpad Textiles.</p>
       </div>
       <footer class="book-actions cuttack-actions">
         <a href="/stories/kotpad/book/" aria-label={`Read online: ${kotpad.title}`}>Read the book →</a>

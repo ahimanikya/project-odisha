@@ -8,7 +8,7 @@ import {readFile} from 'node:fs/promises';
 const covers = [
  ['odisha','Odisha: Culture, Memory and Living Traditions','assets/cultural-book/front-cover.png'],
  ['dongria-kondh','Dongria Kondh: Life in Niyamgiri','assets/dongria-book/cover-960w.webp'],
- ['kotpad','Mirgan Households and Kotpad Textiles','images/mirgan-kotpad/front-cover.png'],
+ ['kotpad','Mirgan Households and Kotpad Textiles','assets/lp2-kotpad.webp'],
  ['odia-cinema','Odia Cinema: A Living Screen','assets/cinema/a-living-screen-cover-20261027.jpg'],
  ['words-we-carry','Words We Carry — ଓଡ଼ିଆ ଢଗଢମାଳି','dhaga/assets/dhaga-cultural-cover-v2.webp'],
  ['cuttack-chronicles','Cuttack Chronicles','assets/cuttack-chronicles/cover.svg']
