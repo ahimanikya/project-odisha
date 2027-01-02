@@ -1921,3 +1921,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2027-01-02 · POD-HIS-DAILY-34-36-20270102 · [Daily posts 34–36](../collections/daily-posts-34-36-20270102/index.md). Ahimanikya requested the 12–14 January series at 07:00 IST. The reviewed editions cover Dhauli’s edicts, Rourkela hockey and Makara Chaula. Keep videos on the TODO list. The queue is separate from actual publication receipts.
 
 - 2027-01-02 · POD-HIS-DAILY-37-39-20270102 · [Daily posts 37–39](../collections/daily-posts-37-39-20270102/index.md). Ahimanikya requested the 15–17 January series at 07:00 IST. The reviewed editions cover school internet access, Chandipur’s tides and palm-leaf engraving. Keep videos on the TODO list. The queue is separate from actual publication receipts.
+
+- 2027-01-02 · POD-HIS-DAILY-40-42-20270102 · [Daily posts 40–42](../collections/daily-posts-40-42-20270102/index.md). Ahimanikya requested the 18–20 January series at 07:00 IST. The reviewed editions cover Rourkela steel, Chilika’s winter birds and Koraput rice. Keep videos on the TODO list. The queue is separate from actual publication receipts.
