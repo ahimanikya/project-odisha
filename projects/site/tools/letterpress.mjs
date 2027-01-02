@@ -1,3 +1,4 @@
+import {preserveKotpadSignature} from './kotpad-signature-publication.mjs';
 import {preserveDongriaSignature} from './dongria-signature-publication.mjs';
 import {printedPages} from './printed-pages.mjs';
 import {bindJackets} from './bindings.mjs';
@@ -14,6 +15,7 @@ const covers = [
 ];
 export async function letterpress(pages) {
  const restoreDongria = preserveDongriaSignature(pages);
+ const restoreKotpad = preserveKotpadSignature(pages);
  const assets=new Map(), retired=[];
  if (!pages.some(page=>page.path==="books/index.html")) return {assets,retired};
  for (const [slug,title,old] of covers) {
@@ -49,5 +51,6 @@ export async function letterpress(pages) {
  await bindJackets(pages,covers,assets,retired);
  await printedPages(pages,assets);
  restoreDongria(retired);
+ restoreKotpad(retired);
  return {assets,retired};
 }

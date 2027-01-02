@@ -1,5 +1,9 @@
 // Signature presentation is derived from canonical records; offline sources remain untouched.
-const esc = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+// Public wording preserves source limitations while keeping production history in canonical evidence.
+export const publicDhagaText = value => String(value ?? '')
+ .replaceAll('Meanings here are original editorial interpretations reviewed by a separate AI reviewer; human Odia proofreading remains pending.', 'Meanings here are editorial interpretations, not independently established traditional meanings. Odia wording remains subject to correction.')
+ .replaceAll('Short saying independently located; explanation and variant review pending.', 'Short saying independently located; its explanation and relationship to other variants are not established.');
+const esc = value => publicDhagaText(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const p = (value, lang='') => value ? `<p${lang ? ` lang="${lang}"` : ''}>${esc(value).replaceAll('\n','<br>')}</p>` : '';
 export function dhagaSignatureManifest(data, authorBio, sourceCredit) {
  const sources = new Map(data.sources.map(s=>[s.id,s]));

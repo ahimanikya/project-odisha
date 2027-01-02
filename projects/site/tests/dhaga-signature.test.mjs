@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {dhagaSignatureManifest,signatureAssets} from '../tools/dhaga-signature.mjs';
+import {dhagaSignatureManifest,signatureAssets,publicDhagaText} from '../tools/dhaga-signature.mjs';
 import {publicSourceCredit} from '../tools/export-dhaga.mjs';
 import {productionLabels} from '../tools/check-public-disclosures.mjs';
 const data=JSON.parse(readFileSync('../odia-dhaga/collection.json'));
 const manifest=dhagaSignatureManifest(data,'Author biography',publicSourceCredit);
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll('\n','<br>');
+const esc=s=>publicDhagaText(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll('\n','<br>');
 test('signature edition derives all saying links and qualified notes from canonical records',()=>{
  assert.equal(manifest.entries.length,data.entries.length);
  data.entries.forEach((entry,i)=>{
@@ -33,8 +33,19 @@ test('the exported book has static fallback anchors and no PDF controls',()=>{
  const h=readFileSync('dist/dhaga/index.html','utf8');
  assert.match(h,/id="book-cover"/);assert.match(h,/id="book-contents"/);
  assert.match(h,/id="dhaga-signature-manifest"/);
+ for(const route of ['index.html','reader.html',...data.entries.map(e=>'sayings/'+e.id.toLowerCase()+'.html')])assert.doesNotMatch(readFileSync('dist/dhaga/'+route,'utf8'),/Preview edition|articles await editorial review|AI reviewer|proofreading remains pending|explanation and variant review pending/,route);
  assert.doesNotMatch(h,/<a[^>]*href="[^"]*\.pdf/);
  const forms=readFileSync('src/components/DhagaInvitation.astro','utf8');
  assert.match(forms,/Words We Carry — ଓଡ଼ିଆ ଢଗଢମାଳି/);
  assert.match(forms,/data-dhaga-invitation/);assert.doesNotMatch(forms,/Cuttack Chronicles|cultureTitle/);
+});
+
+test('public wording preserves source uncertainty without production-status labels',()=>{
+ for(const n of [47,48,49]){
+  assert.match(manifest.entries[n].notesHTML,/not independently established traditional meanings/);
+  assert.match(manifest.entries[n].notesHTML,/does not establish a first author/);
+  assert.doesNotMatch(manifest.entries[n].notesHTML,/AI reviewer|proofreading remains pending/);
+ }
+ assert.match(manifest.entries[48].notesHTML,/relationship to other variants are not established/);
+ assert.match(data.entries[47].origin_note,/human Odia proofreading remains pending/);
 });

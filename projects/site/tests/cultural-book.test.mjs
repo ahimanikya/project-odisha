@@ -29,3 +29,12 @@ test('all chapter sources resolve and return to a unique citation, with adjacent
 test('the complete PDF download matches the delivered 310-page edition',()=>{
  const bytes=readFileSync('../cultural-book/odisha-culture-memory-and-living-traditions.pdf');assert.equal(book.download.pages,310);assert.equal(bytes.length,book.download.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),book.download.sha256);
 });
+test('the closing picture credits follow the notes and use publication wording',()=>{
+ for(const chapter of book.chapters){
+  const html=read(book.route+chapter.slug+'/');
+  const credit=chapter.imageLicenseStatement;
+  assert.ok(credit.trim(),chapter.slug);
+  assert.doesNotMatch(credit,/review (?:chapter|draft|edition|PDF)|for this review/i,chapter.slug);
+  assert.ok(html.indexOf(escapeHTML(credit))>html.lastIndexOf('id="source-'),chapter.slug);
+ }
+});

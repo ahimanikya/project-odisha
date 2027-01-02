@@ -24,7 +24,9 @@ test('books remain separate, with descriptive online reading links and no direct
   const readerRoute = b.id === 'dongria' ? `${b.route}#read-cover` : b.id === 'dhaga' ? `${b.route}#book-cover` : b.route;
   const readerLabel = b.id === 'dongria' ? 'Read the book' : 'Read online';
   assert.ok(card.includes(`href="${readerRoute}" aria-label="${readerLabel}: ${b.title}"`));
-  if(b.id==='dhaga')assert.ok(card.includes(`${dhaga.entries.length} sayings`));else assert.ok(card.includes(b.id==='cinema'?'Seven parts':`${b.download.pages} pages`));
+  if(b.id==='kotpad')assert.ok(card.includes(`${kotpad.chapters.length} chapters · Three parts`));
+  else if(b.id==='dhaga')assert.ok(card.includes(`${dhaga.entries.length} sayings`));
+  else assert.ok(card.includes(b.id==='cinema'?'Seven parts':`${b.download.pages} pages`));
   let linkDepth=0;for(const tag of card.matchAll(/<\/?a\b[^>]*>/g)){linkDepth+=tag[0].startsWith('</')?-1:1;assert.ok(linkDepth>=0&&linkDepth<=1,'Native links must not nest');}assert.equal(linkDepth,0);
  }
 });
