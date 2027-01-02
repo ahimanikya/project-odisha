@@ -25,6 +25,10 @@ test('authorize only approved project workflows with matching content and identi
     const good=async()=>new Response(await readFile(new URL('../../.github/workflows/'+name,import.meta.url)));
     assert.equal(await approved(claims,async()=>new Response('changed')),false);
     assert.equal(await approved(claims,good),true);
+    const scheduled={...claims,event_name:'schedule',environment:'r2-publication'};
+    assert.equal(await approved(scheduled,good),name==='publish-site.yml');
+    assert.equal(await approved({...scheduled,environment:'other'},good),false);
+    assert.equal(await approved({...scheduled,actor_id:'1'},good),false);
     const ref='refs/pull/2/merge';
     assert.equal(await approved({...claims,event_name:'pull_request',base_ref:'main',ref,workflow_ref:wf+ref},good),name==='validate-site.yml');
     for(const change of [{repository:'other'},{repository_id:'0'},{actor_id:'1'},{ref:'refs/heads/other'},

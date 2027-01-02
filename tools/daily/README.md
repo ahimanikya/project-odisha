@@ -1,0 +1,19 @@
+# Project Odisha daily publishing
+
+The public queue starts at 25 on 3 January 2027 in India. Only reviewed articles and public artwork belong here. Keep all secret values out of Git, captions, issues, artifacts and chat. Adding a package to this public repository makes its source visible before its website date.
+
+## Releases
+
+One queue row per day. The number must follow its predecessor. The row names a reviewed package and its approved date and slug. The sha256 is the digest of the exact bytes of review.json, article.md, caption.txt, alt-text.txt and write-up.md in that order, joined with a single NUL between files. The review record pins the two original poster sizes. Review records preserve historical draft and personal handoff instructions. The founder authorized cloud publication on 2 January 2027. Do not edit past packages to record deliveries.
+
+Review all dates, claims, links and permissions before submission. Pull request validation builds the complete proposed edition. In production the owner’s scheduled workflow checks DAILY_WEBSITE_SHA against the current main commit, checks for a prior release, then builds the approved prefix at 03:00 IST. A second run at 05:00 IST checks again. The previous story must be live. Manual releases preserve the live prefix. The restoration snapshot remains an explicit exception. The shared Pages workflow uploads verified R2 assets before deploying HTML and checks both poster variants and the public article. Website workflow changes require matching reader approval. Keep the previous validated reader pins during transition.
+
+After a reviewed main merge, verify the publication scope before refreshing DAILY_WEBSITE_SHA to that exact commit. Do not update it blindly on every push. Unset it to pause scheduled site and social releases. If the previous article is absent, hold subsequent releases, investigate the failed release, and review revised dates for remaining packages and group posts. Do not batch missed dates. If artwork is missing, restore the reviewed file at its existing URL before proceeding.
+
+## Social accounts
+
+Use a Page token for the Project Odisha Page only, with publishing and read permissions on that Page and its linked professional Instagram account. The Facebook Login flow needs pages_show_list for discovery, pages_read_engagement and pages_manage_posts, and instagram_basic and instagram_content_publish. Use the project app, never personal browser cookies. Store META_PAGE_TOKEN solely in the main-only project-odisha-social environment. Review validity and renew before expiry.
+
+Run the daily social workflow manually for a read-only check of both identities and recent posts. Only after that passes, disable overlapping local posting and set DAILY_META_ENABLED to true. To stop social publication, remove that variable. The scheduled runs target 07:00 and 07:40 IST. GitHub can delay or skip scheduled events. The later run checks for an existing post before acting. The two channels are independent. The job records a per-story and per-channel intent artifact before submission, uses the full reviewed caption, accessibility text and verified JPEG, then records each confirmed permalink in the run summary. A claim alone never proves publication. On an uncertain submission inspect the platform and the run before any retry. Never clear claims automatically. If one channel is missing, handle only that channel.
+
+Facebook groups are outside this workflow. Use Facebook's group scheduler as Ahimanikya Satapathy. Check the actual group schedule and published feed before adding any post. Native scheduled posts fire independently of website or API failures. Check release alerts and move the scheduled group post when its URL will not be ready. Add reviewed packages in advance and replenish the group schedule with each batch. Videos remain on the TODO list.

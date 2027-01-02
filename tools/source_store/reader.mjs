@@ -4,8 +4,8 @@ const issuer='https://token.actions.githubusercontent.com';
 const keys=createRemoteJWKSet(new URL(issuer+'/.well-known/jwks'));
 const repo='ahimanikya/project-odisha';
 const trusted={
-  'validate-site.yml':'dd243a5e7221b9b400ccc517e724d0a83c7ee3f3677494d413eeebf622da3736',
-  'publish-site.yml':'76ab5b46330bb8458b7c40cc50c1d5c9e15e5c8a7640a982707eb685956fce59'
+  'validate-site.yml':['8dd1a5756945cb0fb8b2ad82876db7d106e754be708311f6b444b683de31470a','dd243a5e7221b9b400ccc517e724d0a83c7ee3f3677494d413eeebf622da3736'],
+  'publish-site.yml':['4d52663129756fc41fdf2b0f8fa2d3a7351d74ab5b94c840aa22f622b891ebba','76ab5b46330bb8458b7c40cc50c1d5c9e15e5c8a7640a982707eb685956fce59']
 };
 const fail=()=>new Response(null,{status:404,headers:{'Cache-Control':'private, no-store'}});
 const verified=new Set();
@@ -21,11 +21,13 @@ export async function approved(p,read=fetch){
     return denied('revision');
   }
   const review=p.event_name==='pull_request' && p.base_ref==='main' && /^refs\/pull\/\d+\/merge$/.test(p.ref);
-  if(!review && !(p.event_name==='workflow_dispatch' && p.ref==='refs/heads/main'))return denied('event');
+  const scheduled=p.event_name==='schedule' && p.ref==='refs/heads/main' && p.environment==='r2-publication';
+  if(!review && !scheduled && !(p.event_name==='workflow_dispatch' && p.ref==='refs/heads/main'))return denied('event');
   const file=Object.keys(trusted).find(name=>p.workflow_ref===repo+'/.github/workflows/'+name+'@'+p.ref);
-  if(!file || (review && file!=='validate-site.yml'))return denied('workflow');
+  if(!file || (scheduled && file!=='publish-site.yml') || (review && file!=='validate-site.yml'))return denied('workflow');
   const url='https://raw.githubusercontent.com/'+repo+'/'+p.workflow_sha+'/.github/workflows/'+file;
-  if(verified.has(url))return true;
+  const key=url+'#'+p.event_name;
+  if(verified.has(key))return true;
   let response;
   try {
     response=await read(url,{redirect:'manual',headers:{'User-Agent':'Project-Odisha-Build-Verification'}});
@@ -33,9 +35,10 @@ export async function approved(p,read=fetch){
   if(response.status!==200)return denied('workflow-http-'+response.status);
   const bytes=await response.arrayBuffer();
   const sum=await crypto.subtle.digest('SHA-256',bytes);
-  if(Array.from(new Uint8Array(sum),n=>n.toString(16).padStart(2,'0')).join('')!==trusted[file])return denied('digest');
+  const digest=Array.from(new Uint8Array(sum),n=>n.toString(16).padStart(2,'0')).join('');
+  if(!(scheduled ? digest===trusted[file][0] : trusted[file].includes(digest)))return denied('digest');
   if(verified.size>=32)verified.clear();
-  verified.add(url);
+  verified.add(key);
   return true;
 }
 

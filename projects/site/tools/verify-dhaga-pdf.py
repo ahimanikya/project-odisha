@@ -57,7 +57,15 @@ def check_bytes(path,d):
 def curl(url,dest,max_bytes):
     # No credentials/cookies; HTTPS-only redirects, bounded connect and overall runtime.
     command=['curl','-q','--max-redirs','5','--fail','--location','--silent','--show-error','--proto','=https','--proto-redir','=https','--connect-timeout','10','--max-time','180','--max-filesize',str(max_bytes),'--output',str(dest),'--write-out','%{http_code}',url]
-    a=subprocess.run(command,capture_output=True,text=True,timeout=190)
+    # Only GitHub release metadata uses the ephemeral read token. Never
+    # forward it to downloads or redirects, expose it in argv, or log it.
+    token=os.environ.get('DHAGA_METADATA_READ_TOKEN')
+    headers=None
+    if token and url.startswith('https://api.github.com/repos/ahimanikya/project-odisha/'):
+        command[command.index('--max-redirs')+1]='0'
+        command[2:2]=['--header','@-']
+        headers='Authorization: Bearer '+token+'\n'
+    a=subprocess.run(command,input=headers,capture_output=True,text=True,timeout=190)
     need(a.returncode==0 and a.stdout.strip()=='200',f'Anonymous HTTP download failed: exit={a.returncode}, status={a.stdout.strip()}')
 
 def hydrate(d,packing,target,fetch=curl):
