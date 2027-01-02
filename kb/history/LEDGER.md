@@ -1909,3 +1909,5 @@ Founder-approved Personal essay published at https://projectodisha.org/stories/t
 - 2027-01-01: Published story 23 through PR 1004 and deployment 53074408369. Verified both the forest article and original poster for the 1 January IST personal handoff. No social actions. Video TODO. [Story 23](../records/forest-23-20270101.json)
 
 - 2027-01-02: Prepared the Mayurbhanj merger story for 2 January IST. Publication verification and personal handoff pending. Video TODO. [Story 24](../records/mayurbhanj-24-20270102.json)
+
+- 2027-01-02: Published story 24 through PR 1006 and deployment 53238937326. Verified both the Mayurbhanj merger article and revised calendar poster for the 2 January IST personal handoff. No social actions. Video TODO. [Story 24](../records/mayurbhanj-24-20270102.json)
