@@ -150,7 +150,7 @@
       }
     }
     for (const detail of body.querySelectorAll('details')) detail.open = true;
-    const html = `<section id="${escape(entry.id)}" class="dr-original-entry"><p class="dr-kicker">${escape(entry.id.replace('POD-', '').replaceAll('-', ' '))}</p><h2 class="dr-saying" lang="or">${escape(entry.odia)}</h2><p class="dr-transliteration" lang="or-Latn">${escape(entry.transliteration || '')}</p><h3 class="dr-entry-title">${escape(entry.title)}</h3>${body.innerHTML}</section><section class="dr-inline-notes">${entry.notesHTML || ''}</section><section class="dr-colophon"><h3>Reading and credits</h3>${doc.querySelector('footer')?.innerHTML || ''}<p>Chapakala 2.0 by Nasim Ali. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p><p><a href="/stories/odia-dhaga/">The Poetry We Speak</a> · <a href="/stories/essential-odia-dhaga/">25 sayings to carry with you</a>.</p><p class="dr-ending"><a href="${escape(entry.route)}">Original reading and correction route</a></p></section><div class="dr-tailpiece" aria-hidden="true">❞ · ❞</div>`;
+    const html = `<section id="${escape(entry.id)}" class="dr-original-entry"><p class="dr-kicker">${escape(entry.id.replace('POD-', '').replaceAll('-', ' '))}</p><h2 class="dr-saying" lang="or">${escape(entry.odia)}</h2><p class="dr-transliteration" lang="or-Latn">${escape(entry.transliteration || '')}</p><h3 class="dr-entry-title">${escape(entry.title)}</h3>${body.innerHTML}</section><section class="dr-inline-notes">${entry.notesHTML || ''}</section><section class="dr-colophon"><h3>Reading and credits</h3>${doc.querySelector('footer')?.innerHTML || ''}<p>Chapakala 2.0 by Nasim Ali. Typeface licences: <a href="/dhaga/assets/Chapakala20-OFL.txt">Chapakala</a> · <a href="/dhaga/assets/NotoSerifOriya-OFL.txt">Noto Serif Oriya</a> · <a href="/dhaga/assets/SourceSerif4-OFL.txt">Source Serif 4</a>.</p><p><a href="/stories/odia-dhaga/">The Poetry We Speak</a> · <a href="/stories/essential-odia-dhaga/">25 sayings to carry with you</a>.</p><p class="dr-ending"><a href="${escape(entry.route)}">Original reading and correction route</a></p></section>`;
     cache.set(entry.id, html);
     // Bound the in-memory cache; the canonical routes remain the source.
     if (cache.size > 16) cache.delete(cache.keys().next().value);
@@ -174,7 +174,14 @@
       }
       const gap = parseFloat(getComputedStyle(flow).columnGap) || 0;
       pitch = flow.clientWidth + gap;
-      total = Math.max(1, Math.ceil((flow.scrollWidth + gap - 2) / pitch));
+      // The final indexed item is the actual last word/image of the complete
+      // reading, after source notes, rights, licences and companion links. A
+      // decorative margin must not manufacture a blank final screen.
+      const lastWord = passages.at(-1)?.words.at(-1);
+      const lastRect = lastWord && wordRects(lastWord).at(-1);
+      total = lastRect
+        ? Math.max(1, 1 + Math.floor((lastRect.right - flow.getBoundingClientRect().left - 1) / pitch))
+        : Math.max(1, Math.ceil((flow.scrollWidth + gap - 2) / pitch));
       page = wanted === 'end' ? total - 1 : Math.max(0, Math.min(total - 1, Number(wanted) || 0));
       flow.style.transform = `translateX(${-page * pitch}px)`;
     }
